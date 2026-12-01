@@ -10,7 +10,7 @@ ressemblerait a une couverture :
 | un **niveau de couverture** | il est a la couche 3, qui le calcule sur des OBSERVATIONS |
 | une exigence **inconnue** de l analyse | rapprochement et interpretation divergeraient |
 | une capacite inconnue du registre | une correspondance vers rien |
-| une capacite **sans temoin** | 🔴 ce que `C02` ne comptabilise pas ne peut rien porter |
+| une capacite **sans temoin** | 🔴 ce que le registre ne compte pas ne peut rien porter |
 | un etat hors du domaine declare | le domaine n a qu une valeur a ce jour : `non_evalue` |
 
 ## L axe 2, et pourquoi son zero est utile
@@ -37,7 +37,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-from .capacites import Registre
+from .registre_capacites import RegistreConsomme
 
 #: 🔴 Les etats declares, et il n y en a qu UN a ce jour. Un vocabulaire qui
 #: prevoirait « couvert » ou « partiellement couvert » laisserait croire que le
@@ -120,7 +120,7 @@ def _exiger(condition: bool, message: str) -> None:
 
 
 def charger(
-    racine: Path, etat_danalyse: Path, registre: Registre
+    racine: Path, etat_danalyse: Path, registre: RegistreConsomme
 ) -> Rapprochement:
     """Charger le squelette, et refuser toute presomption de couverture."""
     cible = racine / "correspondances.json"
@@ -135,8 +135,11 @@ def charger(
         for article in etat["articles"]
         for e in (article.get("exigences") or [])
     }
-    comptabilisees = {c.identifiant for c in registre.comptabilisees}
-    toutes_capacites = comptabilisees | {c.identifiant for c in registre.sans_temoin}
+    # 🔴 Les deux ensembles viennent du registre CANONIQUE, consomme. La
+    # regle de comptabilisation n est pas redefinie ici : une capacite compte
+    # si et seulement si le registre lui a trouve un temoin.
+    comptabilisees = registre.comptabilisees
+    toutes_capacites = registre.toutes
     interdits = _niveaux_interdits()
 
     lignes: list[Ligne] = []
@@ -177,7 +180,7 @@ def charger(
             _exiger(
                 capacite in toutes_capacites,
                 f"{cible.name} : la ligne {exigence} cite la capacite "
-                f"{capacite!r}, inconnue du registre C02",
+                f"{capacite!r}, inconnue du registre canonique",
             )
             # 🔴 Une capacite que `C02` ne comptabilise pas -- faute de temoin --
             # ne peut pas porter une correspondance. Sinon le rapprochement

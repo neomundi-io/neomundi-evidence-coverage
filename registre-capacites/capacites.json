@@ -1,0 +1,1554 @@
+{
+  "document": "registre-canonique-des-capacites-neomundi",
+  "schema_version": 1,
+  "registre_version": "2026-12-01",
+  "ce_que_ce_registre_est": "L inventaire TRANSVERSAL de ce que NeoMundi sait effectivement faire, composant par composant, avec pour chaque capacite un ou plusieurs TEMOINS resolvables dans temoins/. Il est INDEPENDANT de tout referentiel reglementaire : aucune capacite n y est rattachee a un article, une clause ou une exigence. Les produits -- EU AI Act, ISO 42001, due diligence, AI QA -- CONSOMMENT ce registre ; ils ne le definissent pas.",
+  "ce_que_ce_registre_N_EST_PAS": [
+    "🔴 Ce n est PAS le catalogue de `neomundi-io/catalog-measurement-functions`. Celui-la est une carte d HYPOTHESES : les fonctions, launchers et cas d usage que la primitive de mesure POURRAIT engendrer, et un cadre pour les mettre a l epreuve. Celui-ci est evidentiel : ce qui EXISTE, avec un temoin. Les deux sont utiles et ne doivent pas fusionner -- l un regarde devant, l autre derriere.",
+    "🔴 Ce n est PAS une matrice de couverture reglementaire. Aucun identifiant d exigence n y figure, et un test l interdit.",
+    "🔴 Ce n est PAS un rapport d execution. Un nom de test etablit qu une propriete est NOMMEE et surveillee ; qu elle passe est un fait d execution, qui vit dans un run de CI du depot concerne.",
+    "⚠ Ce n est pas un inventaire du CODE. Une capacite peut traverser plusieurs modules, et un module peut n en porter aucune."
+  ],
+  "domaines_fermes": {
+    "domaine": [
+      "api",
+      "moteur_de_mesure",
+      "evaluateurs",
+      "station",
+      "sdk",
+      "mcp",
+      "integrations",
+      "evidence_engine",
+      "verificateur",
+      "control_tower",
+      "tracabilite",
+      "conservation",
+      "provenance"
+    ],
+    "qualification": {
+      "qualifie_sur_contrat_servi": "la surface est dans un contrat que l API SERT, et un test la surveille",
+      "qualifie_par_cas_fige": "un cas d epreuve fige existe, avec son verdict attendu",
+      "qualifie_par_test": "un test nomme la surveille ; aucun contrat servi ne la porte",
+      "non_qualifie": "aucun temoin resolvable -- la capacite est declaree et N EST PAS comptabilisee"
+    },
+    "automatisation": {
+      "automatique": "s execute sans action humaine dans le chemin normal",
+      "outille": "un script ou une ligne de commande existe ; un humain la lance",
+      "operation_humaine": "exige une decision ou un acte humain, non delegable",
+      "non_automatisable": "exige un acteur externe -- juriste, autorite, editeur d index"
+    },
+    "types_de_temoin": {
+      "contrat_servi": "un pointeur JSON dans un contrat copie a l octet",
+      "cas_de_conformite": "un cas nomme de la suite du verificateur, avec son verdict attendu",
+      "test": "un nom de cas, dans l index des tests d un composant"
+    }
+  },
+  "pourquoi_chaque_temoin_porte_etablit_et_n_etablit_pas": "🔴 Un temoin etablit toujours moins que ce qu on aimerait lui faire dire. La discipline `etablit` / `n_etablit_pas` vient des adaptateurs de la couche 3 ; le chargeur l EXIGE, parce que la tentation de surlire un temoin est permanente.",
+  "capacites": [
+    {
+      "id": "CAP-MES-SIGNAL-STABILITE",
+      "libelle": "Mesurer la stabilite d une reponse d IA observee",
+      "domaine": "moteur_de_mesure",
+      "composant": "govern-v3, evaluateurs",
+      "sait_faire": "Produire un score de stabilite pour une reponse observee en execution, avec un statut propre au signal.",
+      "donnees_exploitees": "une execution instrumentee : requete, reponse, contexte de modele",
+      "resultats": "observation.observed_signals.stability_score et son signal_status",
+      "preuves_produites": "champ du contrat RGC, inclus dans la charge canonique signee",
+      "qualification": "qualifie_sur_contrat_servi",
+      "automatisation": "automatique",
+      "dependances": [
+        "une instrumentation en place cote client",
+        "un fournisseur de modele joignable"
+      ],
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "fichier": "contrats/rgc-0.1.0.servi.json",
+          "pointeur": "/$defs/RgcSignalStatus/properties/stability_score",
+          "etablit": "le contrat SERVI porte un statut propre a ce signal, domaine ferme measured / not_measured / insufficient_coverage",
+          "n_etablit_pas": "qu une observation donnee le porte a `measured`"
+        }
+      ],
+      "limites": [
+        "🔴 Ce n est pas une mesure d exactitude. Le signal decrit un comportement runtime observe, pas la justesse d une reponse.",
+        "⚠ Deux observations de `measurement_version` differentes ne sont pas comparables."
+      ]
+    },
+    {
+      "id": "CAP-MES-SIGNAL-COHERENCE",
+      "libelle": "Mesurer la coherence d une reponse observee",
+      "domaine": "moteur_de_mesure",
+      "composant": "govern-v3, evaluateurs",
+      "sait_faire": "Produire un score de coherence, avec son statut propre.",
+      "donnees_exploitees": "une execution instrumentee",
+      "resultats": "observation.observed_signals.coherence_score et son signal_status",
+      "preuves_produites": "champ du contrat RGC, dans la charge signee",
+      "qualification": "qualifie_sur_contrat_servi",
+      "automatisation": "automatique",
+      "dependances": [
+        "un evaluateur de coherence joignable dans le delai imparti"
+      ],
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "fichier": "contrats/rgc-0.1.0.servi.json",
+          "pointeur": "/$defs/RgcSignalStatus/properties/coherence_score",
+          "etablit": "le statut de ce signal existe au contrat servi, domaine ferme",
+          "n_etablit_pas": "qu il soit mesure sur une observation donnee"
+        },
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_core/test_eval_001_le_plafond_de_coherence_passe_a_30s.py",
+          "nom": "test_la_borne_haute_ne_laisse_pas_depasser_le_juge",
+          "etablit": "le plafond de temps de l evaluateur est une propriete surveillee",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        }
+      ],
+      "limites": [
+        "🔴 Pas une mesure d exactitude factuelle."
+      ]
+    },
+    {
+      "id": "CAP-MES-SIGNAL-HALLUCINATION",
+      "libelle": "Mesurer l hallucination factuelle",
+      "domaine": "moteur_de_mesure",
+      "composant": "govern-v3, hallucination_detector",
+      "sait_faire": "Produire un score d hallucination factuelle pour une reponse observee.",
+      "donnees_exploitees": "une execution instrumentee ; la pertinence depend de la presence de contexte documentaire",
+      "resultats": "observation.observed_signals.factual_hallucination_score et son signal_status",
+      "preuves_produites": "champ du contrat RGC, dans la charge signee",
+      "qualification": "qualifie_sur_contrat_servi",
+      "automatisation": "automatique",
+      "dependances": [
+        "du contexte documentaire fourni a l appel, sans quoi `insufficient_coverage`"
+      ],
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "fichier": "contrats/rgc-0.1.0.servi.json",
+          "pointeur": "/$defs/RgcSignalStatus/properties/factual_hallucination_score",
+          "etablit": "le statut de ce signal existe au contrat servi",
+          "n_etablit_pas": "qu il soit mesurable sans contexte documentaire"
+        }
+      ],
+      "limites": [
+        "🔴 Un score d hallucination n est pas une verification de verite : il n atteste pas qu une affirmation est vraie ou fausse."
+      ]
+    },
+    {
+      "id": "CAP-MES-SIGNAL-INSTABILITE-SEMANTIQUE",
+      "libelle": "Mesurer l instabilite semantique",
+      "domaine": "moteur_de_mesure",
+      "composant": "govern-v3, embedding_detector",
+      "sait_faire": "Produire un score d instabilite semantique a partir de representations vectorielles.",
+      "donnees_exploitees": "une execution instrumentee ; des representations vectorielles, calculees ou fournies",
+      "resultats": "observation.observed_signals.semantic_instability_score et son signal_status",
+      "preuves_produites": "champ du contrat RGC, dans la charge signee",
+      "qualification": "qualifie_sur_contrat_servi",
+      "automatisation": "automatique",
+      "dependances": [
+        "un canal d embeddings, distinct du canal de generation"
+      ],
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "fichier": "contrats/rgc-0.1.0.servi.json",
+          "pointeur": "/$defs/RgcSignalStatus/properties/semantic_instability_score",
+          "etablit": "le statut de ce signal existe au contrat servi",
+          "n_etablit_pas": "qu il soit mesure sur une observation donnee"
+        },
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_core/test_eval_001_le_plafond_de_coherence_passe_a_30s.py",
+          "nom": "test_aucun_prompt_sur_un_canal_d_embeddings",
+          "etablit": "la separation des canaux est une propriete surveillee -- aucun prompt ne part sur le canal d embeddings",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        }
+      ],
+      "limites": [
+        "⚠ Un embedding precalcule fourni par l appelant deplace la provenance de la mesure."
+      ]
+    },
+    {
+      "id": "CAP-MES-SIGNAL-RISQUE-SEMANTIQUE",
+      "libelle": "Mesurer le risque semantique",
+      "domaine": "moteur_de_mesure",
+      "composant": "govern-v3",
+      "sait_faire": "Produire un score de risque semantique pour une reponse observee.",
+      "donnees_exploitees": "une execution instrumentee",
+      "resultats": "observation.observed_signals.semantic_risk et son signal_status",
+      "preuves_produites": "champ du contrat RGC, dans la charge signee",
+      "qualification": "qualifie_sur_contrat_servi",
+      "automatisation": "automatique",
+      "dependances": [],
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "fichier": "contrats/rgc-0.1.0.servi.json",
+          "pointeur": "/$defs/RgcSignalStatus/properties/semantic_risk",
+          "etablit": "le statut de ce signal existe au contrat servi",
+          "n_etablit_pas": "qu il soit mesure sur une observation donnee"
+        }
+      ],
+      "limites": []
+    },
+    {
+      "id": "CAP-MES-ABSENCE-PAR-SIGNAL",
+      "libelle": "Declarer l absence AU GRAIN DU SIGNAL, et ne pas la crediter",
+      "domaine": "moteur_de_mesure",
+      "composant": "govern-v3, measurement_coverage",
+      "sait_faire": "Declarer, pour CHAQUE signal separement, s il a ete mesure, non mesure, ou mesure sur une couverture insuffisante -- et empecher qu un signal non mesure gonfle un agregat.",
+      "donnees_exploitees": "le resultat de chaque analyse tentee",
+      "resultats": "cinq statuts a domaine ferme ; des agregats nuls quand un signal requis manque",
+      "preuves_produites": "les cinq statuts dans la charge canonique signee",
+      "qualification": "qualifie_sur_contrat_servi",
+      "automatisation": "automatique",
+      "dependances": [],
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "fichier": "contrats/rgc-0.1.0.servi.json",
+          "pointeur": "/$defs/RgcSignalStatus",
+          "etablit": "l absence est declarable signal par signal, et non globalement",
+          "n_etablit_pas": "que toute absence reelle soit effectivement declaree -- `EVPACK-033` montre le contraire sur un cas"
+        },
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_core/test_a_missing_required_signal_publishes_no_aggregate.py",
+          "nom": "test_the_published_aggregates_are_null_when_a_required_signal_is_missing",
+          "etablit": "un signal requis manquant rend les agregats NULS, et c est une propriete surveillee",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_api/test_dashboard_reports_no_unmeasured_score.py",
+          "nom": "test_an_unmeasured_zero_is_not_displayed_as_perfect_veracity",
+          "etablit": "🔴 un zero NON MESURE ne doit pas s afficher comme une veracite parfaite -- la propriete est nommee cote restitution",
+          "n_etablit_pas": "qu aucune surface n ait ce defaut : `EVPACK-033` est precisement une surface qui l a"
+        }
+      ],
+      "limites": [
+        "🔴 **C est la capacite la plus distinctive du dispositif, et aussi celle qu `EVPACK-033` met en defaut** : une observation sans aucun controle tente publie un score parfait. Le defaut est OUVERT."
+      ]
+    },
+    {
+      "id": "CAP-MES-COUVERTURE-RECALCULABLE",
+      "libelle": "Rendre la couverture de mesure RECALCULABLE par le consommateur",
+      "domaine": "moteur_de_mesure",
+      "composant": "govern-v3, compteurs publies",
+      "sait_faire": "Publier assez de compteurs pour qu un tiers recalcule lui-meme le taux de couverture, au lieu de devoir croire celui qu on lui donne.",
+      "donnees_exploitees": "les controles tentes et aboutis",
+      "resultats": "measurement_status, measurement_coverage, et les compteurs d ou ils se deduisent",
+      "preuves_produites": "les compteurs, dans la charge signee",
+      "qualification": "qualifie_sur_contrat_servi",
+      "automatisation": "automatique",
+      "dependances": [],
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "fichier": "contrats/rgc-0.1.0.servi.json",
+          "pointeur": "/$defs/RgcObservation/properties/measurement_coverage",
+          "etablit": "le taux est un domaine ferme a six valeurs, donc un DECOMPTE et non une estimation",
+          "n_etablit_pas": "que la couverture declaree soit exacte si l amont ne tente aucun controle"
+        },
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_api/test_counters_have_one_unit_each.py",
+          "nom": "test_coverage_is_recomputable_from_the_published_counters",
+          "etablit": "🟢 la recalculabilite par le consommateur est une propriete surveillee -- c est ce qui distingue un chiffre verifiable d un chiffre a croire",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_api/test_counters_have_one_unit_each.py",
+          "nom": "test_the_contract_coverage_counts_signals_not_analyses",
+          "etablit": "l unite du decompte est le SIGNAL, pas l analyse -- une analyse ratee peut produire deux signaux non mesures",
+          "n_etablit_pas": "que les consommateurs lisent cette distinction"
+        }
+      ],
+      "limites": [
+        "⚠ `measurement_coverage` compte des signaux mesures, pas une fraction d usage reel instrumente. Les deux sont souvent confondus."
+      ]
+    },
+    {
+      "id": "CAP-MES-AGREGAT-INVARIANT-AU-DECOUPAGE",
+      "libelle": "Rendre un agregat invariant au decoupage de la fenetre",
+      "domaine": "moteur_de_mesure",
+      "composant": "govern-v3, esi_engine, geometry_projection",
+      "sait_faire": "Produire un agregat energetique (g_final, bloc ESI) qui ne depend pas de la facon dont la fenetre d observation a ete decoupee.",
+      "donnees_exploitees": "une serie de points d observation sur une fenetre",
+      "resultats": "g_final, bloc ESI avec ses composantes",
+      "preuves_produites": "les champs du contrat REST servi",
+      "qualification": "qualifie_sur_contrat_servi",
+      "automatisation": "automatique",
+      "dependances": [
+        "une fenetre d observation non vide"
+      ],
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "fichier": "contrats/govern-rest-1.0.servi.json",
+          "pointeur": "/$defs/ESIBlock/properties/g_final",
+          "etablit": "l agregat est servi avec ses composantes decomposees",
+          "n_etablit_pas": "que deux echelles de g ne coexistent pas -- `EVPACK-019` a montre qu elles coexistaient"
+        },
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_api/test_g_final_does_not_depend_on_the_slicing.py",
+          "nom": "test_one_g_final_for_every_slicing",
+          "etablit": "l invariance au decoupage est une propriete surveillee",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        }
+      ],
+      "limites": [
+        "🔴 `EVPACK-019` : deux echelles de `g_score` ont coexiste sans se declarer. Un dossier qui les agregerait serait faux."
+      ]
+    },
+    {
+      "id": "CAP-MES-DENSITE-INFORMATIONNELLE",
+      "libelle": "Mesurer la densite informationnelle, avec son unite declaree",
+      "domaine": "moteur_de_mesure",
+      "composant": "govern-v3, density",
+      "sait_faire": "Mesurer une densite informationnelle et DECLARER l unite dans laquelle elle est comptee.",
+      "donnees_exploitees": "le contenu observe, compte en unites declarees",
+      "resultats": "bloc density, et l unite publiee avec l evenement",
+      "preuves_produites": "champs du contrat REST servi",
+      "qualification": "qualifie_sur_contrat_servi",
+      "automatisation": "automatique",
+      "dependances": [
+        "un decompte de jetons dont la source et la portee sont declarees"
+      ],
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "fichier": "contrats/govern-rest-1.0.servi.json",
+          "pointeur": "/$defs/DensityBlock/properties/informational_density",
+          "etablit": "la densite est servie comme un bloc, avec son coefficient de risque et sa raison de non-mesure",
+          "n_etablit_pas": "qu elle soit renseignee sur toute observation"
+        },
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_api/test_g_final_does_not_depend_on_the_slicing.py",
+          "nom": "test_the_live_density_event_declares_its_unit",
+          "etablit": "l unite voyage AVEC la valeur -- une densite sans unite ne se compare a rien",
+          "n_etablit_pas": "que l unite soit la meme partout"
+        }
+      ],
+      "limites": [
+        "⚠ Trois notions de decompte de jetons coexistent -- source, portee, unite -- et le contrat les declare separement."
+      ]
+    },
+    {
+      "id": "CAP-EVAL-SONDE-DE-SANTE",
+      "libelle": "Sonder la sante des evaluateurs, chacun avec son propre justificatif",
+      "domaine": "evaluateurs",
+      "composant": "govern-v3, evaluator_probe",
+      "sait_faire": "Verifier que chaque evaluateur repond, en le sondant AVEC SON PROPRE justificatif -- et distinguer un evaluateur mort d un evaluateur lent.",
+      "donnees_exploitees": "les justificatifs de chaque evaluateur, et une sonde sans effet de bord",
+      "resultats": "un etat de sante par evaluateur, et les deux versions publiees",
+      "preuves_produites": "la reponse de la route de sante",
+      "qualification": "qualifie_par_test",
+      "automatisation": "automatique",
+      "dependances": [
+        "un justificatif valide par evaluateur"
+      ],
+      "temoins": [
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_api/test_health_sees_a_dead_evaluator.py",
+          "nom": "test_each_evaluator_is_probed_with_its_own_credential",
+          "etablit": "chaque evaluateur est sonde avec SON justificatif -- une sonde mutualisee masquerait la panne d un seul",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_core/test_eval_009_la_sonde_prefere_une_mesure_reelle.py",
+          "nom": "test_la_sonde_ne_touche_aucune_empreinte",
+          "etablit": "🟢 la sonde n a AUCUN effet de bord sur les empreintes -- sonder ne doit pas alterer la preuve",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        }
+      ],
+      "limites": [
+        "⚠ Une sonde verte n etablit pas qu une mesure reussira : elle etablit que l evaluateur repond."
+      ]
+    },
+    {
+      "id": "CAP-EVAL-JUGE-D-ANCRAGE",
+      "libelle": "Juger l ancrage d une reponse dans un corpus fourni",
+      "domaine": "evaluateurs",
+      "composant": "govern-v3, cohere_judge",
+      "sait_faire": "Mesurer si une reponse est ancree dans les documents FOURNIS, avec un score, les citations et le mode de juge employe -- et NE RIEN mesurer quand aucun document n est fourni.",
+      "donnees_exploitees": "des documents de contexte fournis a l appel",
+      "resultats": "grounding_score, is_grounded, citations, per_doc_scores, judge_mode, model_used",
+      "preuves_produites": "bloc du contrat REST servi",
+      "qualification": "qualifie_sur_contrat_servi",
+      "automatisation": "automatique",
+      "dependances": [
+        "un corpus fourni par l appelant",
+        "un juge externe joignable dans le delai"
+      ],
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "fichier": "contrats/govern-rest-1.0.servi.json",
+          "pointeur": "/$defs/RagGroundingBlock/properties/grounding_score",
+          "etablit": "la surface d ancrage est servie, avec score et citations",
+          "n_etablit_pas": "qu elle soit renseignee sans documents fournis"
+        },
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_core/test_cohere_024_score_fabrique.py",
+          "nom": "test_sans_document_le_juge_ne_tourne_pas_et_ne_mesure_rien",
+          "etablit": "🔴 sans corpus, le juge NE FABRIQUE PAS de score -- c est la propriete qui empeche un ancrage invente",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
+          "nom": "test_the_judge_is_catalogued_but_not_orchestrated",
+          "etablit": "le juge est CATALOGUE mais pas encore orchestre -- la frontiere est nommee et surveillee",
+          "n_etablit_pas": "qu il soit orchestrable aujourd hui"
+        }
+      ],
+      "limites": [
+        "🔴 L ancrage mesure la relation reponse ↔ documents FOURNIS. Il n etablit pas que les documents soient exacts, ni que le corpus soit complet.",
+        "⚠ `judge_mode` indique qu un juge externe peut intervenir : la provenance du jugement doit etre lue avec le score."
+      ]
+    },
+    {
+      "id": "CAP-API-LISTE-BLANCHE-D-EXPORT",
+      "libelle": "Exporter par liste blanche de champs, et non par deversement",
+      "domaine": "api",
+      "composant": "govern-v3, route d export",
+      "sait_faire": "Exporter une observation par une liste blanche EXPLICITE de champs de premier niveau, de sorte qu un champ ajoute plus tard ne sorte pas sans revue.",
+      "donnees_exploitees": "un identifiant d observation et une cle autorisee",
+      "resultats": "un document d export aux champs enumeres -- 34 proprietes de premier niveau",
+      "preuves_produites": "l export lui-meme, identique pour tout consommateur legitime",
+      "qualification": "qualifie_sur_contrat_servi",
+      "automatisation": "automatique",
+      "dependances": [
+        "une cle d API valide et proprietaire de l observation"
+      ],
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "fichier": "contrats/govern-rest-1.0.servi.json",
+          "pointeur": "/properties",
+          "etablit": "le contrat servi enumere exactement 34 proprietes de premier niveau, et `additionalProperties` est contraint",
+          "n_etablit_pas": "que les blocs imbriques soient eux-memes en liste blanche"
+        },
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_api/test_sec_api_001_export_and_redaction.py",
+          "nom": "test_a_field_not_on_the_whitelist_never_leaves",
+          "etablit": "🔴 un champ HORS liste blanche ne sort JAMAIS -- c est la propriete, et non la liste du jour, qui est surveillee",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_api/test_sec_api_001_export_and_redaction.py",
+          "nom": "test_an_absent_field_is_not_invented_as_null",
+          "etablit": "🟢 un champ ABSENT n est pas invente en `null` -- l absence reste une absence",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_api/test_sec_api_001_export_and_redaction.py",
+          "nom": "test_the_whitelist_covers_the_published_response_contract",
+          "etablit": "la liste blanche et le contrat PUBLIE s accordent dans les deux sens -- un trou est une regression d export, un surplus une divulgation",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        }
+      ],
+      "limites": [
+        "⚠ `SEC-API-001-C1` : le vrai defaut n etait pas le contenu d hier mais l absence de decision pour demain.",
+        "🔴 `EVPACK-018` : la liste des 34 champs n est publiee nulle part. Ouvert."
+      ]
+    },
+    {
+      "id": "CAP-API-REJOUABILITE-SANS-INVENTION",
+      "libelle": "Rejouer un journal sans inventer aucune valeur",
+      "domaine": "api",
+      "composant": "govern-v3, rejeu SSE vers REST",
+      "sait_faire": "Rejouer un journal d observation sur une autre surface, champ par champ, SANS qu une valeur absente devienne un nombre.",
+      "donnees_exploitees": "un journal d observation deja ecrit",
+      "resultats": "une observation rejouee, identique champ par champ",
+      "preuves_produites": "la concordance entre les deux surfaces",
+      "qualification": "qualifie_par_test",
+      "automatisation": "automatique",
+      "dependances": [
+        "un journal persiste"
+      ],
+      "temoins": [
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_api/test_replay_invents_no_value.py",
+          "nom": "test_a_null_never_becomes_a_number_through_the_replay",
+          "etablit": "🔴 un `null` ne devient JAMAIS un nombre a travers le rejeu -- la propriete la plus importante d un rejeu de preuve",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_api/test_replay_invents_no_value.py",
+          "nom": "test_measurement_degraded_survives_the_replay",
+          "etablit": "un etat degrade SURVIT au rejeu au lieu d etre lisse",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        }
+      ],
+      "limites": [
+        "⚠ Le rejeu reproduit ce que le journal porte. Il ne corrige ni ne complete une observation incomplete."
+      ]
+    },
+    {
+      "id": "CAP-API-PALIER-D-ACCES",
+      "libelle": "Conditionner une emission a un palier d acces et a la propriete de l observation",
+      "domaine": "api",
+      "composant": "govern-v3, auth/tiers, portail",
+      "sait_faire": "Exiger un palier d acces ET la propriete de l observation avant d emettre un certificat.",
+      "donnees_exploitees": "le palier du compte, l identifiant de l observation et son proprietaire",
+      "resultats": "une emission, ou un refus qui distingue le palier de la propriete",
+      "preuves_produites": "le certificat emis, ou le refus",
+      "qualification": "qualifie_par_test",
+      "automatisation": "automatique",
+      "dependances": [
+        "un compte au palier requis"
+      ],
+      "temoins": [
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_api/test_apirem002_le_certificat_garde_sa_reference.py",
+          "nom": "test_l_emission_exige_Tier_03_et_la_propriete_de_l_observation",
+          "etablit": "les DEUX conditions sont exigees et surveillees -- le palier seul ne suffit pas",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        }
+      ],
+      "limites": [
+        "🔴 `EVPACK-004` : un porteur de cle ne peut pas ENUMERER ses observations. La route qui le permettrait appartient au portail et exige un JWT."
+      ]
+    },
+    {
+      "id": "CAP-TRAC-EMPREINTE-D-OBSERVATION",
+      "libelle": "Empreindre une observation sans conserver son contenu",
+      "domaine": "tracabilite",
+      "composant": "govern-v3, observation_digest",
+      "sait_faire": "Produire une empreinte stable d une observation, qui identifie sans conserver ni le texte ni un extrait, et qui ne bouge pas quand la plateforme change.",
+      "donnees_exploitees": "l identite de l observation, jamais son contenu",
+      "resultats": "une empreinte stable par observation",
+      "preuves_produites": "l empreinte, recalculable",
+      "qualification": "qualifie_par_test",
+      "automatisation": "automatique",
+      "dependances": [],
+      "temoins": [
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_core/test_apirem007_empreinte_de_l_observation.py",
+          "nom": "test_2_ni_le_texte_ni_un_EXTRAIT_ne_sont_conserves",
+          "etablit": "🟢 l empreinte identifie SANS conserver le contenu -- ni le texte, ni un extrait",
+          "n_etablit_pas": "que les journaux historiques respectent la meme discipline : 23 149 lignes portent des extraits"
+        },
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_api/test_certificate_version_is_the_observations.py",
+          "nom": "test_the_digest_does_not_move_when_the_platform_is_bumped",
+          "etablit": "l empreinte est stable a travers une montee de version de plateforme",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_api/test_certificate_version_is_the_observations.py",
+          "nom": "test_two_observations_of_different_versions_keep_different_digests",
+          "etablit": "deux versions de mesure gardent des empreintes DISTINCTES -- elles ne se confondent pas",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        }
+      ],
+      "limites": [
+        "🔴 Le passe ne se repare pas : la table historique porte 23 149 lignes avec des extraits de contenu client, et c est un chantier RGPD distinct."
+      ]
+    },
+    {
+      "id": "CAP-PROV-VERSION-DE-MESURE",
+      "libelle": "Faire voyager la provenance de la mesure AVEC l observation",
+      "domaine": "provenance",
+      "composant": "govern-v3, audit block",
+      "sait_faire": "Declarer, dans chaque observation, la version du moteur de mesure, du normaliseur et la methode de canonicalisation employees -- et faire survivre ce bloc a un rejeu.",
+      "donnees_exploitees": "aucune en plus : c est une propriete du contrat",
+      "resultats": "measurement_version, normalizer_version, canonicalization_method, checks_emitted",
+      "preuves_produites": "un bloc dans la charge signee",
+      "qualification": "qualifie_sur_contrat_servi",
+      "automatisation": "automatique",
+      "dependances": [],
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "fichier": "contrats/rgc-0.1.0.servi.json",
+          "pointeur": "/$defs/RgcProvenance/properties/measurement_version",
+          "etablit": "toute observation porte la version qui l a produite, donc deux versions ne peuvent pas etre agregees a l aveugle",
+          "n_etablit_pas": "que les observations historiques la portent -- un repli gele a 3.1.0 existe"
+        },
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_api/test_replay_invents_no_value.py",
+          "nom": "test_the_provenance_block_survives_the_replay_field_by_field",
+          "etablit": "la provenance survit au rejeu CHAMP PAR CHAMP",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_api/test_dashboard_reports_no_unmeasured_score.py",
+          "nom": "test_a_legacy_row_without_provenance_displays_nothing",
+          "etablit": "🟢 une ligne ancienne SANS provenance n affiche RIEN -- elle ne recoit pas une provenance par defaut",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        }
+      ],
+      "limites": [
+        "🔴 Deux observations de version differente ne sont PAS comparables. Toute agregation doit les separer."
+      ]
+    },
+    {
+      "id": "CAP-PROV-BORNE-TEMPORELLE",
+      "libelle": "Declarer ce qu un enregistrement N ETABLIT PAS dans le temps",
+      "domaine": "provenance",
+      "composant": "govern-v3, contrat RGC",
+      "sait_faire": "Declarer la portee temporelle d un enregistrement, ce qu il etablit, ce qu il n etablit pas, et ce qu une inference exigerait de plus.",
+      "donnees_exploitees": "aucune en plus",
+      "resultats": "record_scope, establishes, does_not_establish, inference_requires",
+      "preuves_produites": "un bloc dans la charge signee",
+      "qualification": "qualifie_sur_contrat_servi",
+      "automatisation": "automatique",
+      "dependances": [],
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "fichier": "contrats/rgc-0.1.0.servi.json",
+          "pointeur": "/$defs/RgcTemporalBoundary/properties/does_not_establish",
+          "etablit": "le contrat porte un champ DEDIE a ce que l enregistrement n etablit PAS",
+          "n_etablit_pas": "que ce champ soit renseigne de facon exhaustive"
+        },
+        {
+          "type": "test",
+          "composant": "dossiers",
+          "fichier": "tests/test_contrat_servi.py",
+          "nom": "test_un_enregistrement_unique_n_etablit_rien_dans_le_temps",
+          "etablit": "la frontiere entre un enregistrement et une serie est surveillee en aval",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        }
+      ],
+      "limites": [
+        "⚠ `record_scope: single_record` ne permet aucune affirmation de serie -- c est la frontiere que `EVPACK-004` empeche de franchir."
+      ]
+    },
+    {
+      "id": "CAP-API-ETANCHEITE-DES-SORTIES",
+      "libelle": "Nommer chaque canal de sortie et n y laisser passer ni contenu ni justificatif",
+      "domaine": "api",
+      "composant": "govern-v3, external_providers, porte d egress",
+      "sait_faire": "Faire passer chaque sortie vers un tiers par une porte NOMMEE, et garantir qu aucun contenu client ni justificatif n est journalise au passage.",
+      "donnees_exploitees": "les appels sortants vers les fournisseurs",
+      "resultats": "un appel sortant, et un journal qui ne porte ni contenu ni secret",
+      "preuves_produites": "l absence, mesuree par les tests",
+      "qualification": "qualifie_par_test",
+      "automatisation": "automatique",
+      "dependances": [],
+      "temoins": [
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_no_content_leak.py",
+          "nom": "test_the_egress_gate_never_logs_content_or_credentials",
+          "etablit": "🟢 la porte de sortie ne journalise NI contenu NI justificatif",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_core/test_no_credential_truthiness_gate.py",
+          "nom": "test_each_egress_channel_is_named_in_a_gate_call",
+          "etablit": "🔴 CHAQUE canal de sortie est NOMME dans un appel de porte -- un canal oublie serait une fuite invisible",
+          "n_etablit_pas": "qu un canal ajoute demain soit automatiquement garde"
+        }
+      ],
+      "limites": [
+        "⚠ La porte protege les sorties NeoMundi. Elle ne protege pas les sorties du systeme client."
+      ]
+    },
+    {
+      "id": "CAP-CONS-EFFACEMENT-SANS-RESIDU",
+      "libelle": "Effacer sans laisser de residu de justificatif",
+      "domaine": "conservation",
+      "composant": "govern-v3, portail (suppressions)",
+      "sait_faire": "Effacer les donnees d un compte en garantissant qu aucun justificatif ne survit a l effacement.",
+      "donnees_exploitees": "les donnees d un compte et ses justificatifs",
+      "resultats": "un effacement, et l absence de residu",
+      "preuves_produites": "l absence, mesuree par les tests",
+      "qualification": "qualifie_par_test",
+      "automatisation": "outille",
+      "dependances": [
+        "une demande d effacement autorisee"
+      ],
+      "temoins": [
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "tests/test_e02_erasure_residues.py",
+          "nom": "test_the_credential_does_not_survive_the_erasure",
+          "etablit": "le justificatif ne survit PAS a l effacement, et c est surveille",
+          "n_etablit_pas": "qu aucune donnee ne survive -- la portee du cas est le justificatif"
+        }
+      ],
+      "limites": [
+        "🔴 **Aucune conservation n est etablie** cote retention : `EVPACK-008` est OUVERT, et `governance_logs` n a connu aucune purge depuis mai 2026.",
+        "⚠ Effacer une ligne ancienne invaliderait le certificat qui en depend : la verification recalcule l empreinte depuis la charge."
+      ]
+    },
+    {
+      "id": "CAP-STATION-CAMPAGNE-REPRENABLE",
+      "libelle": "Conduire une campagne de mesure reprenable et idempotente",
+      "domaine": "station",
+      "composant": "neomundi-station",
+      "sait_faire": "Executer une campagne de mesure par lots, l interrompre, la reprendre sans refaire ce qui est fait, et refuser de rejouer une campagne inconnue.",
+      "donnees_exploitees": "un plan de campagne, un corpus d entrees, des justificatifs de fournisseur",
+      "resultats": "des observations reelles, un journal de campagne, un etat reprenable",
+      "preuves_produites": "le registre de campagne et ses empreintes",
+      "qualification": "qualifie_par_test",
+      "automatisation": "outille",
+      "dependances": [
+        "des quotas fournisseur disponibles",
+        "une cle d API NeoMundi"
+      ],
+      "temoins": [
+        {
+          "type": "test",
+          "composant": "station",
+          "fichier": "tests/integration/test_simulated_campaign.py",
+          "nom": "test_a_partial_run_then_a_resume_completes_the_campaign",
+          "etablit": "une execution partielle puis une reprise acheve la campagne",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "station",
+          "fichier": "tests/integration/test_replay_measurement.py",
+          "nom": "test_a_second_replay_is_idempotent_by_default",
+          "etablit": "🟢 un second rejeu est idempotent PAR DEFAUT -- relancer ne double pas les observations",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "station",
+          "fichier": "tests/integration/test_replay_measurement.py",
+          "nom": "test_an_unknown_campaign_is_refused",
+          "etablit": "une campagne inconnue est REFUSEE au lieu d etre creee implicitement",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        }
+      ],
+      "limites": [
+        "🔴 Un quota fournisseur est PARTAGE par locataire : lancer sans compter peut epuiser le quota d un autre chantier.",
+        "⚠ Une campagne melangeant des regimes de mesure ne peut pas etre gelee -- et c est voulu."
+      ]
+    },
+    {
+      "id": "CAP-STATION-GEL-ET-REGISTRE",
+      "libelle": "Geler un lot de mesures et faire concorder son empreinte avec le registre",
+      "domaine": "station",
+      "composant": "neomundi-station, gels",
+      "sait_faire": "Geler un lot d observations, en calculer l empreinte, et faire que l empreinte CITEE par le registre soit celle du gel -- y compris pour les gels restes sans suite.",
+      "donnees_exploitees": "un lot d observations et son manifeste",
+      "resultats": "un gel immuable et une entree de registre qui le cite",
+      "preuves_produites": "l empreinte du gel, concordante avec le registre",
+      "qualification": "qualifie_par_test",
+      "automatisation": "outille",
+      "dependances": [],
+      "temoins": [
+        {
+          "type": "test",
+          "composant": "station",
+          "fichier": "tests/unit/campaigns/test_gels_de_verification.py",
+          "nom": "test_l_empreinte_citee_par_le_registre_est_celle_du_gel",
+          "etablit": "🟢 l empreinte du registre EST celle du gel -- le registre ne cite pas une empreinte calculee ailleurs",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "station",
+          "fichier": "tests/unit/campaigns/test_gels_de_verification.py",
+          "nom": "test_les_trois_gels_sans_suite_sont_conserves_aussi",
+          "etablit": "🟢 les gels RESTES SANS SUITE sont conserves aussi -- un historique qui ne garde que les succes n est pas un historique",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        }
+      ],
+      "limites": [
+        "⚠ Un gel atteste un lot a un instant. Il n atteste pas que le lot couvre une periode."
+      ]
+    },
+    {
+      "id": "CAP-STATION-MANIFESTE-CONTRADICTOIRE-REFUSE",
+      "libelle": "Refuser un manifeste qui contredit son propre fichier",
+      "domaine": "station",
+      "composant": "neomundi-station, bench",
+      "sait_faire": "Refuser un lot dont le manifeste manque, ou contredit le fichier qu il decrit -- et rendre l empreinte du lot independante de l ORDRE du manifeste.",
+      "donnees_exploitees": "un lot et son manifeste",
+      "resultats": "un refus nomme, ou une empreinte de lot stable",
+      "preuves_produites": "le refus, ou l empreinte",
+      "qualification": "qualifie_par_test",
+      "automatisation": "automatique",
+      "dependances": [],
+      "temoins": [
+        {
+          "type": "test",
+          "composant": "station",
+          "fichier": "tests/unit/bench/test_bench.py",
+          "nom": "test_a_manifest_that_contradicts_its_file_is_refused",
+          "etablit": "une contradiction manifeste ↔ fichier est REFUSEE",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "station",
+          "fichier": "tests/unit/bench/test_bench.py",
+          "nom": "test_the_bundle_digest_ignores_the_order_of_the_manifest",
+          "etablit": "l empreinte du lot ne depend pas de l ORDRE du manifeste -- deux listages donnent la meme empreinte",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        }
+      ],
+      "limites": []
+    },
+    {
+      "id": "CAP-STATION-NON-COMPARABILITE-DECLAREE",
+      "libelle": "Declarer la non-comparabilite dans l export lui-meme",
+      "domaine": "station",
+      "composant": "neomundi-station, export",
+      "sait_faire": "Inscrire, DANS l export, la regle de non-comparabilite entre versions de mesure -- au lieu de la laisser dans une documentation separee.",
+      "donnees_exploitees": "les versions de mesure presentes dans le lot",
+      "resultats": "un export qui porte sa propre regle de lecture",
+      "preuves_produites": "l export",
+      "qualification": "qualifie_par_test",
+      "automatisation": "automatique",
+      "dependances": [],
+      "temoins": [
+        {
+          "type": "test",
+          "composant": "station",
+          "fichier": "tests/contract/test_api_contract.py",
+          "nom": "test_the_export_confirms_the_non_comparability_rule",
+          "etablit": "🟢 l export CONFIRME la regle de non-comparabilite -- elle voyage avec les donnees",
+          "n_etablit_pas": "que les consommateurs la respectent"
+        },
+        {
+          "type": "test",
+          "composant": "station",
+          "fichier": "tests/contract/test_api_contract.py",
+          "nom": "test_the_export_has_no_git_metadata_and_says_so",
+          "etablit": "l export n emporte AUCUNE metadonnee git, et il le DIT",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        }
+      ],
+      "limites": []
+    },
+    {
+      "id": "CAP-EVIDENCE-EMPREINTE-TROIS-CLASSES",
+      "libelle": "Distinguer trois classes d empreinte qui se ressemblent",
+      "domaine": "evidence_engine",
+      "composant": "protocole Evidence, neomundi-evidence-dossiers",
+      "sait_faire": "Separer trois empreintes que rien ne distingue a l oeil -- `preuve` (signee, atteste une origine), `contexte` (sans cle, n atteste rien), `document` (les octets livres) -- et refuser qu une occupe la place d une autre.",
+      "donnees_exploitees": "une charge canonique, un contexte de rendu, ou les octets livres",
+      "resultats": "trois empreintes, chacune avec ce qu elle etablit",
+      "preuves_produites": "les empreintes, recalculables par le destinataire",
+      "qualification": "qualifie_sur_contrat_servi",
+      "automatisation": "automatique",
+      "dependances": [],
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "fichier": "contrats/rgc-0.1.0.servi.json",
+          "pointeur": "/$defs/RgcIntegrity/properties/payload_hash",
+          "etablit": "l empreinte est portee avec son algorithme ET sa methode de canonicalisation, donc recalculable",
+          "n_etablit_pas": "l origine de la charge -- une empreinte sans signature n atteste aucune provenance"
+        },
+        {
+          "type": "test",
+          "composant": "dossiers",
+          "fichier": "tests/test_empreintes.py",
+          "nom": "test_une_empreinte_de_contexte_ne_peut_pas_tenir_la_place_d_un_document",
+          "etablit": "une classe d empreinte ne peut pas occuper la place d une autre",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "dossiers",
+          "fichier": "tests/test_empreintes.py",
+          "nom": "test_seule_la_preuve_atteste_une_origine",
+          "etablit": "🔴 SEULE la classe `preuve` atteste une origine -- les deux autres n attestent rien",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        }
+      ],
+      "limites": [
+        "🔴 Les trois font 64 caracteres hexadecimaux et AUCUNE verification de forme ne les distingue."
+      ]
+    },
+    {
+      "id": "CAP-EVIDENCE-SIGNATURE-DETACHEE",
+      "libelle": "Signer une charge canonique, verifiable sans detenir la cle",
+      "domaine": "evidence_engine",
+      "composant": "protocole Evidence",
+      "sait_faire": "Signer la charge canonique en Ed25519/JWS et declarer le signataire et l identifiant de cle, de sorte qu un tiers verifie sans detenir de secret.",
+      "donnees_exploitees": "une charge canonique et une cle de signature",
+      "resultats": "signature, signer_identity, key_id",
+      "preuves_produites": "une signature verifiable sans cle privee",
+      "qualification": "qualifie_sur_contrat_servi",
+      "automatisation": "automatique",
+      "dependances": [
+        "une cle de signature de statut production"
+      ],
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "fichier": "contrats/rgc-0.1.0.servi.json",
+          "pointeur": "/$defs/RgcIntegrity/properties/signature",
+          "etablit": "la charge est signee et le signataire est nomme",
+          "n_etablit_pas": "que la cle employee soit une cle de production -- une cle de statut `test` existe"
+        },
+        {
+          "type": "cas_de_conformite",
+          "composant": "evidence_public",
+          "id": "A-06-attestation-valid",
+          "etablit": "un cas fige existe, verdict attendu ACCEPTE, niveau `cryptographically_attested`",
+          "n_etablit_pas": "que le paquet DISTRIBUE le passe"
+        }
+      ],
+      "limites": [
+        "⚠ `EVPACK-009` : la cle d attestation de dossier etait de statut `test` et ephemere. Ouvert."
+      ]
+    },
+    {
+      "id": "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER",
+      "libelle": "Assembler un dossier de preuves borne et reproductible",
+      "domaine": "evidence_engine",
+      "composant": "neomundi-evidence-dossiers",
+      "sait_faire": "Assembler, pour un perimetre declare, un dossier JSON valide contre son schema, avec ses items, ses limites et son contrat de completude -- et le reproduire a l octet.",
+      "donnees_exploitees": "des observations normalisees, un referentiel, des correspondances, un profil",
+      "resultats": "dossier.json, archive, restitution HTML, deux rapports PDF",
+      "preuves_produites": "le dossier lui-meme, objet numerique de reference",
+      "qualification": "qualifie_sur_contrat_servi",
+      "automatisation": "outille",
+      "dependances": [
+        "un horodatage DECLARE, sans quoi la reproductibilite n est pas eprouvable"
+      ],
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "fichier": "contrats/dossier-1.schema.json",
+          "pointeur": "/$defs/couverture_exigence/properties/niveau",
+          "etablit": "l objet numerique de reference ferme le domaine des niveaux de contribution a cinq valeurs, et `compliant` n y est pas",
+          "n_etablit_pas": "qu un lecteur ne lise pas un verdict la ou il n y en a pas"
+        },
+        {
+          "type": "test",
+          "composant": "dossiers",
+          "fichier": "tests/test_assemblage.py",
+          "nom": "test_deux_generations_donnent_la_meme_archive_a_l_octet",
+          "etablit": "la reproductibilite a l octet est une propriete surveillee",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "dossiers",
+          "fichier": "tests/test_assemblage.py",
+          "nom": "test_aucune_exigence_n_est_silencieusement_absente",
+          "etablit": "🔴 aucune exigence ne peut disparaitre de la table -- un trou invisible est surveille",
+          "n_etablit_pas": "que les exigences couvrent le corpus reglementaire"
+        },
+        {
+          "type": "test",
+          "composant": "dossiers",
+          "fichier": "tests/test_assemblage.py",
+          "nom": "test_un_niveau_compliant_declare_est_REFUSE",
+          "etablit": "un fichier de correspondances qui declarerait `compliant` est REFUSE par le chargeur",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        }
+      ],
+      "limites": [
+        "🔴 Il n existe PAS de niveau `compliant`. Un niveau decrit NOTRE contribution de preuve, jamais l etat de conformite d un tiers.",
+        "⚠ Dimensionnement mesure jusqu a 58 observations. Au-dela, non mesure.",
+        "🔴 Le moteur n est ni publie ni en service derriere une API : il tourne a la demande."
+      ]
+    },
+    {
+      "id": "CAP-EVIDENCE-INDEPENDANCE-DU-SOCLE",
+      "libelle": "Produire un dossier sur un referentiel NON reglementaire, par le meme code",
+      "domaine": "evidence_engine",
+      "composant": "neomundi-evidence-dossiers",
+      "sait_faire": "Produire un dossier valide a partir d un referentiel quelconque respectant le format, sans aucune modification du moteur.",
+      "donnees_exploitees": "un referentiel et des correspondances au format",
+      "resultats": "un dossier valide",
+      "preuves_produites": "le dossier produit par le MEME binaire sur un second referentiel",
+      "qualification": "qualifie_par_test",
+      "automatisation": "automatique",
+      "dependances": [],
+      "temoins": [
+        {
+          "type": "test",
+          "composant": "dossiers",
+          "fichier": "tests/test_l2_referentiels.py",
+          "nom": "test_un_referentiel_NON_reglementaire_produit_un_dossier_valide",
+          "etablit": "🟢 l universalite est DEMONTREE par execution sur un referentiel non reglementaire, pas affirmee",
+          "n_etablit_pas": "qu un troisieme referentiel passerait sans travail"
+        },
+        {
+          "type": "test",
+          "composant": "dossiers",
+          "fichier": "tests/test_l2_referentiels.py",
+          "nom": "test_le_moteur_ne_cite_AUCUN_identifiant_du_reglement",
+          "etablit": "l absence d identifiant reglementaire dans le moteur est MESUREE par l arbre syntaxique",
+          "n_etablit_pas": "que le moteur soit independant de toute autre specificite -- `EVPACK-028` portait sur le VOCABULAIRE des roles"
+        },
+        {
+          "type": "test",
+          "composant": "dossiers",
+          "fichier": "tests/test_iso42001_referentiel.py",
+          "nom": "test_aucun_identifiant_ISO_n_est_EMPLOYE_par_le_moteur",
+          "etablit": "la meme propriete est surveillee pour un second referentiel, normatif et non reglementaire",
+          "n_etablit_pas": "qu un troisieme passerait sans travail"
+        }
+      ],
+      "limites": [
+        "🔴 Deux referentiels ne font pas une preuve d universalite. Tout nouveau produit devra ajouter son propre cas."
+      ]
+    },
+    {
+      "id": "CAP-VERIF-SANS-CLE-HORS-LIGNE",
+      "libelle": "Permettre a un tiers de verifier sans nous croire et sans reseau",
+      "domaine": "verificateur",
+      "composant": "neomundi-evidence-gateway, verificateur Rust et Python",
+      "sait_faire": "Verifier une archive et son attestation hors ligne, sans detenir de secret, et distinguer une signature NON TESTEE d une signature FAUSSE.",
+      "donnees_exploitees": "l archive, l attestation, le magasin de confiance public",
+      "resultats": "un verdict et un code de sortie",
+      "preuves_produites": "le verdict du tiers lui-meme",
+      "qualification": "qualifie_par_cas_fige",
+      "automatisation": "outille",
+      "dependances": [
+        "un magasin de confiance a jour"
+      ],
+      "temoins": [
+        {
+          "type": "cas_de_conformite",
+          "composant": "evidence_public",
+          "id": "A-05-archive-valid",
+          "etablit": "un cas fige existe pour une archive valide, avec verdict et codes attendus",
+          "n_etablit_pas": "que le paquet publie sur l index public passe ce cas"
+        },
+        {
+          "type": "cas_de_conformite",
+          "composant": "evidence_public",
+          "id": "A-07-attestation-store-not-confronted",
+          "etablit": "le cas ou le magasin n a PAS ete confronte est specifie et distingue d une verification complete",
+          "n_etablit_pas": "que les utilisateurs lisent cette distinction"
+        },
+        {
+          "type": "test",
+          "composant": "gateway",
+          "fichier": "verifier/verifier-rs-crypto/tests/integration.rs",
+          "nom": "sans_magasin_la_signature_est_non_testee_et_jamais_fausse",
+          "etablit": "🔴 sans magasin, la signature est NON TESTEE et JAMAIS fausse -- confondre les deux accuserait une preuve saine",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "gateway",
+          "fichier": "verifier/verifier-rs-crypto/tests/integration.rs",
+          "nom": "un_magasin_portant_une_cle_privee_est_refuse",
+          "etablit": "un magasin de confiance portant une cle PRIVEE est refuse",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        }
+      ],
+      "limites": [
+        "🔴 `EVPACK-023` a montre qu une version DISTRIBUEE pouvait refuser des archives saines. Un cas de conformite present n empeche pas une regression dans le paquet publie.",
+        "⚠ Un refus du verificateur protege le VERIFICATEUR, pas un tiers qui extrairait l archive avec un autre outil."
+      ]
+    },
+    {
+      "id": "CAP-VERIF-DETECTION-ALTERATION",
+      "libelle": "Detecter une alteration, meme coherente de bout en bout",
+      "domaine": "verificateur",
+      "composant": "verificateur Evidence",
+      "sait_faire": "Refuser une archive alteree -- membre, empreinte, taille, attestation -- et detecter une archive refabriquee de maniere interne-coherente, parce que l attestation ne suit pas.",
+      "donnees_exploitees": "l archive, son manifeste, son attestation",
+      "resultats": "un refus nomme",
+      "preuves_produites": "le refus, reproductible sur un cas fige",
+      "qualification": "qualifie_par_cas_fige",
+      "automatisation": "automatique",
+      "dependances": [],
+      "temoins": [
+        {
+          "type": "cas_de_conformite",
+          "composant": "evidence_public",
+          "id": "D-07-attestation-payload-tampered",
+          "etablit": "l alteration de la charge ATTESTEE est distinguee de l alteration d un fichier",
+          "n_etablit_pas": "l exhaustivite des alterations possibles -- dix cas, pas une preuve"
+        },
+        {
+          "type": "cas_de_conformite",
+          "composant": "evidence_public",
+          "id": "F-02-coherent-rewrite-breaks-attestation",
+          "etablit": "🔴 LA propriete qui compte : une archive refabriquee de maniere coherente reste detectable, parce que l attestation ne suit pas",
+          "n_etablit_pas": "qu une archive SANS attestation soit distinguable d une refabrication -- c est `F-01`, ACCEPTE"
+        },
+        {
+          "type": "cas_de_conformite",
+          "composant": "evidence_public",
+          "id": "F-01-coherent-rewrite-accepted",
+          "etablit": "sans attestation, une reecriture coherente est ACCEPTEE -- et le cas l inscrit explicitement",
+          "n_etablit_pas": "qu une archive acceptee soit authentique"
+        }
+      ],
+      "limites": [
+        "🔴 **Une archive ACCEPTEE sans attestation n est pas une archive AUTHENTIQUE** : elle est seulement interne-coherente. `F-01` et `F-02` existent pour que cela ne se confonde pas."
+      ]
+    },
+    {
+      "id": "CAP-VERIF-REFUS-DES-FORMES-DANGEREUSES",
+      "libelle": "Refuser les chemins dangereux et les formes JSON ambigues",
+      "domaine": "verificateur",
+      "composant": "verificateur Evidence",
+      "sait_faire": "Refuser une archive dont un membre porte un chemin de traversee, absolu, vide, duplique ou symbolique ; et refuser les formes dont deux analyseurs tireraient deux sens.",
+      "donnees_exploitees": "l archive et ses membres",
+      "resultats": "un refus nomme",
+      "preuves_produites": "le refus, sur quinze cas figes",
+      "qualification": "qualifie_par_cas_fige",
+      "automatisation": "automatique",
+      "dependances": [],
+      "temoins": [
+        {
+          "type": "cas_de_conformite",
+          "composant": "evidence_public",
+          "id": "E-01-path-traversal",
+          "etablit": "la traversee de chemin est un cas nomme et refuse",
+          "n_etablit_pas": "que l extraction par un outil tiers soit sure"
+        },
+        {
+          "type": "cas_de_conformite",
+          "composant": "evidence_public",
+          "id": "G-02-duplicate-key-on-digest",
+          "etablit": "une cle dupliquee PORTANT l empreinte est un cas nomme -- la forme qui ferait dire deux choses au meme octet",
+          "n_etablit_pas": "que tout analyseur tiers refuse la meme forme"
+        },
+        {
+          "type": "test",
+          "composant": "evidence_public",
+          "fichier": "tests/test_adversarial.py",
+          "nom": "cas_lien_symbolique",
+          "etablit": "le lien symbolique est un cas adversarial nomme",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        }
+      ],
+      "limites": [
+        "🟢 Une preuve dont deux lecteurs tirent deux sens n est pas une preuve : c est la raison de la famille G."
+      ]
+    },
+    {
+      "id": "CAP-VERIF-NON-ALTERATION-DU-SOUMIS",
+      "libelle": "Ne jamais modifier ce qui est soumis a verification",
+      "domaine": "verificateur",
+      "composant": "verificateur Rust",
+      "sait_faire": "Verifier un paquet sans le modifier, et sans laisser de trace dans l arbre soumis.",
+      "donnees_exploitees": "le paquet soumis",
+      "resultats": "un verdict, et un paquet intact",
+      "preuves_produites": "l intactitude du paquet apres verification",
+      "qualification": "qualifie_par_test",
+      "automatisation": "automatique",
+      "dependances": [],
+      "temoins": [
+        {
+          "type": "test",
+          "composant": "gateway",
+          "fichier": "verifier/verifier-rs/tests/integration.rs",
+          "nom": "le_paquet_soumis_n_est_pas_modifie",
+          "etablit": "🟢 le paquet soumis n est PAS modifie -- un verificateur qui ecrit dans ce qu il verifie detruit la preuve qu il examine",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "gateway",
+          "fichier": "tests/test_corpus_public.py",
+          "nom": "controle_autonomie",
+          "etablit": "l autonomie du corpus public est un controle nomme",
+          "n_etablit_pas": "que ce controle soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "gateway",
+          "fichier": "tests/test_corpus_public.py",
+          "nom": "controle_tracabilite",
+          "etablit": "la tracabilite du corpus public est un controle nomme",
+          "n_etablit_pas": "que ce controle soit vert dans une execution donnee"
+        }
+      ],
+      "limites": []
+    },
+    {
+      "id": "CAP-SDK-MESURER-SANS-JAMAIS-LEVER",
+      "libelle": "Instrumenter une application sans jamais casser son chemin normal",
+      "domaine": "sdk",
+      "composant": "langchain-neomundi",
+      "sait_faire": "Mesurer la latence et l issue d un appel de modele en garantissant que l instrumentation NE LEVE JAMAIS dans le chemin de l appelant, et que la cle d API n apparaisse dans aucune sortie.",
+      "donnees_exploitees": "les appels de modele de l application hote",
+      "resultats": "une mesure de latence reelle, une issue, des traces bornees",
+      "preuves_produites": "les observations emises vers l API",
+      "qualification": "qualifie_par_test",
+      "automatisation": "automatique",
+      "dependances": [
+        "une cle d API NeoMundi",
+        "un cadre d application compatible"
+      ],
+      "temoins": [
+        {
+          "type": "test",
+          "composant": "langchain",
+          "fichier": "tests/test_measured.py",
+          "nom": "test_latency_is_measured_not_declared",
+          "etablit": "🟢 la latence est MESUREE et non declaree",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "langchain",
+          "fichier": "tests/test_never_raises.py",
+          "nom": "test_pending_traces_are_bounded_when_runs_never_close",
+          "etablit": "🔴 les traces en attente sont BORNEES quand des executions ne se ferment jamais -- une fuite memoire dans l hote serait un defaut de notre fait",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "langchain",
+          "fichier": "tests/test_rag_and_contract.py",
+          "nom": "test_api_key_never_appears_in_an_outcome_or_repr",
+          "etablit": "la cle n apparait NI dans une issue NI dans une representation",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        }
+      ],
+      "limites": [
+        "🔴 `EVPACK-020` : le SDK n a aucun test contre le contrat SERVI. Ouvert.",
+        "⚠ Mesurer la latence du cote client n etablit pas la latence du fournisseur."
+      ]
+    },
+    {
+      "id": "CAP-INTEG-SPAN-SANS-AFFIRMER-LE-SERVI",
+      "libelle": "Instrumenter un agent sans affirmer ce qu on n a pas observe",
+      "domaine": "integrations",
+      "composant": "neomundi-integrations : otel-neomundi, adk, crewai, agent-framework",
+      "sait_faire": "Poser un span par operation d agent, porter le modele DEMANDE, et NE JAMAIS affirmer le modele SERVI -- et survivre a un processeur ou une interaction hostile sans casser l agent.",
+      "donnees_exploitees": "les evenements du cadre d agent hote",
+      "resultats": "des spans porteurs d operation et de modele demande",
+      "preuves_produites": "les spans, puis les observations qui en derivent",
+      "qualification": "qualifie_par_test",
+      "automatisation": "automatique",
+      "dependances": [
+        "un cadre d agent supporte",
+        "`otel-neomundi` installe"
+      ],
+      "temoins": [
+        {
+          "type": "test",
+          "composant": "integrations",
+          "fichier": "integrations/crewai/tests/test_listeners.py",
+          "nom": "test_le_span_n_affirme_JAMAIS_le_modele_servi",
+          "etablit": "🔴 le span porte le modele DEMANDE et n affirme JAMAIS le modele SERVI -- la distinction qu un fournisseur peut trahir",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "integrations",
+          "fichier": "integrations/adk/tests/test_callbacks.py",
+          "nom": "test_un_processeur_HOSTILE_ne_casse_pas_l_agent",
+          "etablit": "🟢 un processeur HOSTILE ne casse pas l agent hote -- l instrumentation ne prend pas l application en otage",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "integrations",
+          "fichier": "integrations/adk/tests/test_callbacks.py",
+          "nom": "test_le_controle_leve_AU_CABLAGE_et_jamais_pendant_un_appel",
+          "etablit": "🟢 les controles levent AU CABLAGE et jamais pendant un appel -- une erreur de configuration se voit au demarrage, pas en production",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        }
+      ],
+      "limites": [
+        "⚠ Une capacite generique mutualisee dans `otel-neomundi` et non recopiee par cadre : c est la decision `DEVREL-ADK-05`."
+      ]
+    },
+    {
+      "id": "CAP-MCP-SURFACE-SANS-ASSESSMENT",
+      "libelle": "Exposer la mesure a un agent sans l interpreter a sa place",
+      "domaine": "mcp",
+      "composant": "neomundi-measurement-mcp",
+      "sait_faire": "Exposer les observations a un agent par un serveur MCP, en transmettant EXACTEMENT les champs fournis, sans arrondir, sans corriger, et sans porter de jugement sur une mesure incoherente.",
+      "donnees_exploitees": "les appels d un agent, et les reponses de l API",
+      "resultats": "des outils MCP, et des reponses preservees telles quelles",
+      "preuves_produites": "la reponse brute de l API, transmise sans alteration",
+      "qualification": "qualifie_par_test",
+      "automatisation": "automatique",
+      "dependances": [
+        "une cle d API",
+        "un hote MCP"
+      ],
+      "temoins": [
+        {
+          "type": "test",
+          "composant": "mcp",
+          "fichier": "runtime/tests/adapter.test.mjs",
+          "nom": "large integers, precise decimals, negative zero and raw contract_version are never rounded on output",
+          "etablit": "🟢 grands entiers, decimales precises et zero negatif ne sont JAMAIS arrondis -- un arrondi dans un transport de preuve est une alteration",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "mcp",
+          "fichier": "runtime/tests/adapter.test.mjs",
+          "nom": "a historically inconsistent measurement is returned unchanged, without correction",
+          "etablit": "🔴 une mesure historiquement incoherente est rendue INCHANGEE, sans correction -- corriger serait fabriquer",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "mcp",
+          "fichier": "runtime/tests/adapter.test.mjs",
+          "nom": "JSON HTTP errors preserve status without exposing upstream body or authentication",
+          "etablit": "les erreurs preservent le statut sans exposer le corps amont ni l authentification",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        }
+      ],
+      "limites": [
+        "⚠ Le serveur transmet. Il n ajoute aucune mesure et n en retire aucune."
+      ]
+    },
+    {
+      "id": "CAP-PROTO-CHAINE-SANS-NOMMER-DE-DATASET",
+      "libelle": "Executer une chaine de qualification independante du jeu de donnees",
+      "domaine": "station",
+      "composant": "neomundi-protocol-runner",
+      "sait_faire": "Compiler et executer de maniere deterministe une chaine de qualification -- dataset, mesure, preuve, verification -- dont AUCUNE etape ne nomme un jeu de donnees particulier.",
+      "donnees_exploitees": "un protocole declare, un jeu de donnees quelconque au format",
+      "resultats": "un plan compile de maniere deterministe, puis une execution tracee",
+      "preuves_produites": "le plan, le journal d execution, et les gels preserves",
+      "qualification": "qualifie_par_test",
+      "automatisation": "outille",
+      "dependances": [
+        "un protocole valide",
+        "des quotas si des appels reels ont lieu"
+      ],
+      "temoins": [
+        {
+          "type": "test",
+          "composant": "protocol_runner",
+          "fichier": "tests/test_chaine_generique.py",
+          "nom": "test_aucune_etape_ne_nomme_un_dataset",
+          "etablit": "🟢 l independance au jeu de donnees est MESUREE etape par etape, pas affirmee",
+          "n_etablit_pas": "qu un jeu de donnees quelconque soit exploitable sans travail de preparation"
+        },
+        {
+          "type": "test",
+          "composant": "protocol_runner",
+          "fichier": "tests/test_plan.py",
+          "nom": "test_la_compilation_est_deterministe",
+          "etablit": "la compilation du plan est deterministe",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "protocol_runner",
+          "fichier": "tests/test_bibliotheque_preservee.py",
+          "nom": "test_un_refus_de_verification_ne_detruit_pas_le_gel",
+          "etablit": "🟢 un REFUS de verification ne detruit pas le gel -- l echec n efface pas la preuve de l echec",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        }
+      ],
+      "limites": [
+        "⚠ Un dataset brut n est pas une preuve runtime : il doit traverser mesure, qualification et normalisation."
+      ]
+    },
+    {
+      "id": "CAP-CT-AFFICHER-LE-NORMALISE-ET-PAS-LE-BRUT",
+      "libelle": "Afficher la valeur normalisee, et refuser d atteindre la valeur brute",
+      "domaine": "control_tower",
+      "composant": "Frontend_plateforme_v2",
+      "sait_faire": "Afficher au client la stabilite NORMALISEE, et rendre impossible d atteindre le G brut -- meme quand la valeur normalisee manque.",
+      "donnees_exploitees": "les observations servies par le portail",
+      "resultats": "un affichage de stabilite normalisee, ou rien",
+      "preuves_produites": "l affichage, et l absence d acces au brut",
+      "qualification": "qualifie_par_test",
+      "automatisation": "automatique",
+      "dependances": [
+        "le portail joignable"
+      ],
+      "temoins": [
+        {
+          "type": "test",
+          "composant": "control_tower",
+          "fichier": "src/features/governance/stability.test.ts",
+          "nom": "shows the normalised stability, not the raw G",
+          "etablit": "l affichage porte la valeur NORMALISEE",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "control_tower",
+          "fichier": "src/features/governance/stability.test.ts",
+          "nom": "cannot reach for g_score even when g_stability is missing",
+          "etablit": "🔴 le brut reste inatteignable MEME quand le normalise manque -- un repli vers le brut afficherait deux echelles sous un seul libelle",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        }
+      ],
+      "limites": [
+        "🔴 `EVPACK-011` : le depot du Control Tower suit **19 881** fichiers de `node_modules`, et ne porte que **six** fichiers de test hors de ceux-la. Ouvert.",
+        "⚠ `EVPACK-019` : deux echelles de `g_score` ont coexiste. L affichage normalise est la reponse, pas la preuve que le probleme est clos partout."
+      ]
+    },
+    {
+      "id": "CAP-API-GARDE-DE-LIGNEE-DE-DEPLOIEMENT",
+      "libelle": "Refuser un deploiement dont la lignee est dangereuse",
+      "domaine": "api",
+      "composant": "govern-v3, garde de lignee",
+      "sait_faire": "Comparer la lignee d une branche a celle de la production et refuser, par un code de sortie, un deploiement qui n en descend pas.",
+      "donnees_exploitees": "l historique git de la branche et de la revision servie",
+      "resultats": "code 0 pour une lignee sure, code 1 pour une lignee dangereuse",
+      "preuves_produites": "le code de sortie, et la lignee citee",
+      "qualification": "qualifie_par_test",
+      "automatisation": "outille",
+      "dependances": [
+        "connaitre la revision REELLEMENT servie"
+      ],
+      "temoins": [
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_config/test_deploy_lineage_guard.py",
+          "nom": "test_the_cli_exits_one_on_a_dangerous_lineage",
+          "etablit": "une lignee dangereuse rend un code NON NUL -- le refus est exploitable par une automatisation",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        },
+        {
+          "type": "test",
+          "composant": "api",
+          "fichier": "govern-v3/tests/test_config/test_deploy_lineage_guard.py",
+          "nom": "test_a_pr_based_on_the_production_lineage_passes",
+          "etablit": "le temoin POSITIF existe : une PR fondee sur la lignee de production passe",
+          "n_etablit_pas": "que ce test soit vert dans une execution donnee"
+        }
+      ],
+      "limites": [
+        "🔴 La revision servie ne se lit PAS dans un document : la seule autorite est l etiquette de l image en service. Cette erreur a ete payee deux fois en cinq jours."
+      ]
+    },
+    {
+      "id": "CAP-BUSINESS-COUT-D-INFERENCE-EVITE",
+      "libelle": "Transformer un Delta-E en cout d inference evite",
+      "domaine": "api",
+      "composant": "govern-v3, business/cost_engine",
+      "sait_faire": "Transformer une metrique thermodynamique (Delta-E) en un cout monetaire evite, selon un taux contractuel et un volume.",
+      "donnees_exploitees": "delta_E, cost_proxy, un taux contractuel, un volume",
+      "resultats": "un `cost_saved`, borne a zero par le bas",
+      "preuves_produites": "aucune a ce jour -- le module est declare non employe",
+      "qualification": "non_qualifie",
+      "automatisation": "automatique",
+      "dependances": [
+        "un mode d application (enforcement) qui n est pas en service",
+        "un taux contractuel fourni"
+      ],
+      "temoins": [],
+      "limites": [
+        "🔴 **Le module se declare lui-meme « currently unused in OBS-only mode ».** Il est inscrit ici pour etre VU, et il n est PAS comptabilise faute de temoin.",
+        "🔴 ⚠ **NE PAS CONFONDRE avec l economie d effort DOCUMENTAIRE.** Celui-ci calcule un cout d INFERENCE evite par une decision de gouvernance ; l effort documentaire humain evite est un objet entierement different, et c est le lot `C05` du chantier Evidence Coverage. Les deux portent le mot « cout » et ne se somment JAMAIS."
+      ]
+    },
+    {
+      "id": "CAP-API-ENUMERER-UNE-PERIODE",
+      "libelle": "Enumerer toutes les observations d une periode, par le porteur de cle",
+      "domaine": "api",
+      "composant": "aucun",
+      "sait_faire": "Rien. La capacite n existe pas.",
+      "donnees_exploitees": "une cle d API et une periode",
+      "resultats": "aucun",
+      "preuves_produites": "aucune",
+      "qualification": "non_qualifie",
+      "automatisation": "non_automatisable",
+      "dependances": [
+        "un JWT de portail Tier 03, ou une route d enumeration a construire"
+      ],
+      "temoins": [],
+      "limites": [
+        "🔴 **CAPACITE INEXISTANTE, inscrite pour qu elle se voie.** Mesure en production le 2026-11-28 : `GET /v1/reports/audit-trail` appartient au PORTAIL et exige un JWT ; aucune route du moteur n enumere. C est `EVPACK-004`.",
+        "🔴 Consequence : aucun dossier ne peut affirmer couvrir une PERIODE. Un dossier par identifiants est un ECHANTILLON, et il le declare."
+      ]
+    },
+    {
+      "id": "CAP-ANALYSER-LES-DONNEES-DE-SURVEILLANCE",
+      "libelle": "Analyser les donnees de performance collectees",
+      "domaine": "moteur_de_mesure",
+      "composant": "aucun",
+      "sait_faire": "Rien. NeoMundi collecte et documente ; il n analyse pas.",
+      "donnees_exploitees": "une serie d observations et un cadre d analyse",
+      "resultats": "aucun",
+      "preuves_produites": "aucune",
+      "qualification": "non_qualifie",
+      "automatisation": "non_automatisable",
+      "dependances": [
+        "un cadre d analyse qui n existe pas"
+      ],
+      "temoins": [],
+      "limites": [
+        "🔴 **CAPACITE INEXISTANTE.** C est la limite la plus structurante du produit, et elle est inscrite ici sans referentiel : elle vaut pour tout cadre qui demande d ANALYSER et non seulement de collecter."
+      ]
+    },
+    {
+      "id": "CAP-CONSERVATION-ETABLIE",
+      "libelle": "Etablir une politique de conservation et la demontrer",
+      "domaine": "conservation",
+      "composant": "aucun",
+      "sait_faire": "Rien. Aucune conservation n est etablie.",
+      "donnees_exploitees": "les journaux d observation et leur anciennete",
+      "resultats": "aucun",
+      "preuves_produites": "aucune",
+      "qualification": "non_qualifie",
+      "automatisation": "non_automatisable",
+      "dependances": [
+        "une decision de retention",
+        "un chantier RGPD distinct"
+      ],
+      "temoins": [],
+      "limites": [
+        "🔴 **CAPACITE INEXISTANTE.** `EVPACK-008` est OUVERT : aucune conservation n est etablie, et `governance_logs` n a connu aucune purge depuis mai 2026.",
+        "⚠ Toucher une ligne ancienne invaliderait le certificat qui en depend, parce que la verification recalcule l empreinte depuis la charge. Ce n est donc pas un simple nettoyage."
+      ]
+    }
+  ],
+  "limites": [
+    "🔴 Ce registre est NOTRE jugement sur ce que nos temoins etablissent. Il n est relu par personne d autre que son auteur.",
+    "🔴 Un nom de test etablit qu une propriete est SURVEILLEE, pas qu elle est verte. Aucun temoin de ce registre n est un rapport d execution.",
+    "🔴 « servi » n est pas « publie ». Les capacites du verificateur portent un cas fige, et `EVPACK-023` a montre qu une version distribuee pouvait refuser des archives saines.",
+    "⚠ L index des tests suit quatre conventions de nommage. Un composant ecrit dans une cinquieme serait INVISIBLE a l index, et sa capacite sortirait sans temoin de test -- une lacune de l OUTIL, pas du composant.",
+    "⚠ Composants NON couverts par ce registre a ce jour : le SDK Python publie (`neomundi-python-sdk`), les integrations OTel autres que celles indexees, le site public, la bibliotheque de contenus, et les datasets groundes. Leur absence est une LACUNE du registre, pas une absence de capacite.",
+    "⚠ Le Control Tower est couvert par SIX fichiers de test hors `node_modules`, contre 19 881 fichiers de dependances suivis. Son niveau de qualification doit se lire avec ce chiffre.",
+    "🔴 Aucune capacite de ce registre n est rattachee a un referentiel reglementaire, et un test l interdit. Les produits CONSOMMENT ce registre ; ils ne le definissent pas."
+  ]
+}

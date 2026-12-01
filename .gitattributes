@@ -16,3 +16,6 @@ tests/fixtures/** -text -diff
 # Une conversion de fin de ligne changerait leur sha256 et rendrait le controle
 # faux SANS que rien ne rougisse. C est EVPACK-015.
 corpus/**/sources/** -text -diff
+
+# 🔴 La copie du registre canonique est un artefact porteur d empreinte.
+registre-capacites/** -text -diff

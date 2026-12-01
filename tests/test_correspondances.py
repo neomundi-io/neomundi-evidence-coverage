@@ -12,22 +12,21 @@ from pathlib import Path
 
 import pytest
 
-from neomundi_coverage.capacites import charger as charger_registre
 from neomundi_coverage.correspondances import (
     ETATS,
     CorrespondancesRefusees,
     charger,
 )
+from neomundi_coverage.registre_capacites import charger as charger_registre
 
 RACINE = Path(__file__).resolve().parents[1]
 CORPUS = RACINE / "corpus" / "eu-ai-act" / "2026-07-27"
-REGISTRE = RACINE / "capacites" / "neomundi" / "2026-12-01"
 SQUELETTE = RACINE / "correspondances" / "eu-ai-act" / "2026-07-27" / "v0"
 
 
 @pytest.fixture(scope="module")
 def registre():
-    return charger_registre(REGISTRE)
+    return charger_registre()
 
 
 @pytest.fixture(scope="module")
@@ -155,7 +154,7 @@ def test_une_capacite_SANS_TEMOIN_ne_peut_pas_porter_une_correspondance(
     precisement la tentation sur l article 72(2), dont le troisieme verbe est
     « analyser ».
     """
-    sans_temoin = registre.sans_temoin[0].identifiant
+    sans_temoin = sorted(registre.sans_temoin)[0]
 
     def mutation(brut: dict) -> None:
         brut["correspondances"][0]["capacites_candidates"] = [sans_temoin]
