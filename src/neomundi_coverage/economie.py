@@ -60,6 +60,14 @@ ETATS: tuple[str, ...] = ("hypothese", "extrapole", "mesure", "valide")
 #: Domaine FERME des unites de tache.
 UNITES: tuple[str, ...] = ("par_exigence", "par_dossier")
 
+#: 🔴 Les TROIS durees d une tache, chacune portant son PROPRE etat.
+#:
+#: ⚠ Une seule etat par tache etait un defaut : C06 mesure le temps de
+#: REFERENCE (manuel) et le temps RESIDUEL (assiste) separement, et
+#: possiblement a des dates differentes. Un etat unique aurait force la mesure
+#: d une des trois a attendre les deux autres.
+DUREES: tuple[str, ...] = ("reference", "residuel_total", "residuel_partiel")
+
 #: 🔴 Domaine FERME des regles de residuel pour une tache PAR DOSSIER.
 #:
 #: Une tache par dossier ne se fait qu une fois, pour un perimetre qui melange
@@ -136,7 +144,8 @@ class Tache:
     reference_h: float
     residuel_total_h: float
     residuel_partiel_h: float
-    etat: str
+    #: 🔴 Un etat PAR DUREE, cle dans `DUREES`. Jamais un etat unique.
+    etats: dict[str, str]
     limites: tuple[str, ...]
     #: Pour une tache `par_dossier` : le perimetre pour lequel la duree a ete
     #: ESTIMEE. `None` pour une tache `par_exigence`, qui n en a pas besoin.
@@ -146,6 +155,15 @@ class Tache:
     #: perimetre dix fois plus petit la rend fausse par exces.
     calibrage_exigences: int | None = None
 
+    @property
+    def etat_le_plus_faible(self) -> str:
+        """L etat le plus faible des trois durees de CETTE tache."""
+        return min(self.etats.values(), key=ETATS.index)
+
+    def etat_de(self, duree: str) -> str:
+        """L etat d UNE duree nommee."""
+        return self.etats[duree]
+
 
 @dataclass(frozen=True)
 class Catalogue:
@@ -153,10 +171,27 @@ class Catalogue:
 
     version: str
     taches: tuple[Tache, ...]
+    #: Le schema lu -- 1 = un etat par tache, 2 = un etat par DUREE.
+    schema_version: int = 2
 
     @property
     def etat_le_plus_faible(self) -> str:
-        return min((t.etat for t in self.taches), key=ETATS.index)
+        """L etat le plus faible de TOUT le catalogue.
+
+        ⚠ Il sert d etat de TETE -- l annonce honnete -- et jamais a resumer
+        la composition : celle-la se lit dans la ventilation par etat.
+        """
+        return min(
+            (t.etat_le_plus_faible for t in self.taches), key=ETATS.index
+        )
+
+    def par_etat(self) -> dict[str, int]:
+        """Combien de DUREES dans chaque etat. 🔴 Le compte qui ne ment pas."""
+        compte = dict.fromkeys(ETATS, 0)
+        for tache in self.taches:
+            for duree in DUREES:
+                compte[tache.etats[duree]] += 1
+        return compte
 
 
 @dataclass(frozen=True)
@@ -194,6 +229,12 @@ def charger_catalogue(racine: Path) -> Catalogue:
     cible = racine / "taches.json"
     _exiger(cible.is_file(), f"catalogue des taches absent : {cible}")
     brut = json.loads(cible.read_text(encoding="utf-8"))
+    schema = int(brut.get("schema_version") or 0)
+    _exiger(
+        schema in (1, 2),
+        f"{cible.name} : schema_version {schema!r} inconnu. 1 = un etat par "
+        "tache, 2 = un etat par DUREE.",
+    )
     entrees = list(brut.get("taches") or [])
     _exiger(bool(entrees), f"{cible.name} ne porte aucune tache")
 
@@ -209,12 +250,59 @@ def charger_catalogue(racine: Path) -> Catalogue:
             f"({', '.join(UNITES)}). Une tache `par_dossier` multipliee par le "
             "nombre d exigences serait fausse d un facteur vingt.",
         )
-        etat = str(entree["etat_des_durees"])
-        _exiger(
-            etat in ETATS,
-            f"{identifiant} : etat {etat!r} hors du domaine ferme "
-            f"({', '.join(ETATS)})",
-        )
+        # 🔴 Aiguillage sur le SCHEMA, jamais sur la presence d une cle : une
+        # cle absente lue comme une valeur nulle est exactement le defaut que
+        # le chargeur des correspondances avait deja eu a eviter.
+        if schema == 1:
+            # Schema 1 : un seul etat couvrait les trois durees. Conserve pour
+            # que l artefact anterieur charge encore.
+            unique = str(entree["etat_des_durees"])
+            _exiger(
+                unique in ETATS,
+                f"{identifiant} : etat {unique!r} hors du domaine ferme "
+                f"({', '.join(ETATS)})",
+            )
+            etats = dict.fromkeys(DUREES, unique)
+        else:
+            # 🔴 Une cle du schema 1 restee dans un fichier en schema 2 serait
+            # IGNOREE EN SILENCE : elle declarerait un etat que personne ne
+            # lit. C est la meme famille de defaut qu un drapeau accepte et
+            # non branche, et elle se refuse au lieu de se tolerer.
+            _exiger(
+                "etat_des_durees" not in entree,
+                f"{identifiant} : `etat_des_durees` est une cle du schema 1 et "
+                "ce fichier declare le schema 2. Elle serait IGNOREE en "
+                "silence, donc elle est refusee -- employer `etat_par_duree`.",
+            )
+            brut_etats = entree.get("etat_par_duree")
+            _exiger(
+                isinstance(brut_etats, dict),
+                f"{identifiant} : schema 2 exige `etat_par_duree`, un etat PAR "
+                "duree. 🔴 Un etat unique forcerait la mesure d une duree a "
+                "attendre les deux autres.",
+            )
+            etats_declares: dict[str, Any] = dict(brut_etats or {})
+            manquantes = [d for d in DUREES if d not in etats_declares]
+            _exiger(
+                not manquantes,
+                f"{identifiant} : `etat_par_duree` ne porte pas {manquantes}. "
+                "Les trois durees doivent declarer leur etat, meme identique.",
+            )
+            en_trop = sorted(set(etats_declares) - set(DUREES))
+            _exiger(
+                not en_trop,
+                f"{identifiant} : `etat_par_duree` porte {en_trop}, hors du "
+                f"domaine ferme ({', '.join(DUREES)})",
+            )
+            etats = {}
+            for duree in DUREES:
+                valeur = str(etats_declares[duree])
+                _exiger(
+                    valeur in ETATS,
+                    f"{identifiant} : etat {valeur!r} de la duree {duree!r} hors "
+                    f"du domaine ferme ({', '.join(ETATS)})",
+                )
+                etats[duree] = valeur
         reference = float(entree["temps_de_reference_h"])
         total = float(entree["temps_residuel_couverture_totale_h"])
         partiel = float(entree["temps_residuel_couverture_partielle_h"])
@@ -258,7 +346,7 @@ def charger_catalogue(racine: Path) -> Catalogue:
                 reference_h=reference,
                 residuel_total_h=total,
                 residuel_partiel_h=partiel,
-                etat=etat,
+                etats=etats,
                 limites=tuple(str(x) for x in (entree.get("limites") or [])),
                 calibrage_exigences=int(calibrage) if isinstance(calibrage, int) else None,
             )
@@ -267,7 +355,9 @@ def charger_catalogue(racine: Path) -> Catalogue:
     doublons = sorted({i for i in identifiants if identifiants.count(i) > 1})
     _exiger(not doublons, f"{cible.name} : taches en double -- {doublons}")
     return Catalogue(
-        version=str(brut.get("catalogue_version") or ""), taches=tuple(taches)
+        version=str(brut.get("catalogue_version") or ""),
+        taches=tuple(taches),
+        schema_version=schema,
     )
 
 
@@ -324,6 +414,17 @@ class Resultat:
     #: 🔴 Les ecarts de calibrage constates. VIDE n est pas « aucune limite » :
     #: c est « le perimetre est dans l ordre de grandeur estime ».
     alertes: tuple[str, ...] = ()
+    #: 🔴 LA VENTILATION PAR ETAT -- ce que le simulateur doit montrer.
+    #:
+    #: Les heures evitees, reparties selon l etat de la mesure qui les etablit.
+    #: ⚠ Elles s additionnent au total, et c est la seule somme legitime ici :
+    #: additionner des heures `hypothese` a des heures `mesure` pour n annoncer
+    #: qu un chiffre serait exactement la confusion que ce champ empeche.
+    heures_evitees_par_etat: dict[str, float] = field(default_factory=dict)
+    temps_sans_neomundi_par_etat: dict[str, float] = field(default_factory=dict)
+    temps_residuel_par_etat: dict[str, float] = field(default_factory=dict)
+    #: Combien de DUREES du catalogue dans chaque etat.
+    durees_par_etat: dict[str, int] = field(default_factory=dict)
 
     def decomptes(self) -> dict[str, Any]:
         def rendu(valeur: Valeur) -> dict[str, Any]:
@@ -348,6 +449,12 @@ class Resultat:
             "3_temps_sans_neomundi_h": rendu(self.temps_sans_neomundi),
             "4_temps_residuel_h": rendu(self.temps_residuel),
             "5_heures_economisees_h": rendu(self.heures_economisees),
+            # 🔴 La ventilation accompagne TOUJOURS le total. Un lecteur qui ne
+            # voit que le total ne sait pas ce qu il lit.
+            "5_heures_economisees_PAR_ETAT": dict(self.heures_evitees_par_etat),
+            "3_temps_sans_neomundi_PAR_ETAT": dict(self.temps_sans_neomundi_par_etat),
+            "4_temps_residuel_PAR_ETAT": dict(self.temps_residuel_par_etat),
+            "durees_du_catalogue_par_etat": dict(self.durees_par_etat),
             "6_etp_libere": rendu(self.etp_libere),
             "7_economies_brutes_eur": rendu(self.economies_brutes),
             "8_prix_neomundi_eur": rendu(self.prix_neomundi),
@@ -398,6 +505,12 @@ def calculer(
     residuel_total = 0.0
     detail: list[dict[str, Any]] = []
     alertes: list[str] = []
+    # 🔴 La VENTILATION par etat. Elle existe pour que le simulateur puisse
+    # dire « X heures mesurees, Y heures hypothetiques » -- jamais un total
+    # indifferencie dont la legende dirait « certaines valeurs sont estimees ».
+    reference_par_etat: dict[str, float] = dict.fromkeys(ETATS, 0.0)
+    residuel_par_etat: dict[str, float] = dict.fromkeys(ETATS, 0.0)
+    evitees_par_etat: dict[str, float] = dict.fromkeys(ETATS, 0.0)
 
     for tache in catalogue.taches:
         if tache.unite == "par_exigence":
@@ -466,6 +579,22 @@ def calculer(
         heures_residuelles = residuel * frequence
         reference_totale += heures_reference
         residuel_total += heures_residuelles
+
+        # Quelles durees de residuel cette tache a-t-elle REELLEMENT employees ?
+        # Une exigence non couverte consomme le temps de REFERENCE, pas un
+        # residuel : son etat est celui de la reference.
+        employees = {"reference"}
+        if compte["besoin_entierement_couvert"] or tache.unite == "par_dossier":
+            employees.add("residuel_total")
+        if compte["besoin_partiellement_couvert"] or tache.unite == "par_dossier":
+            employees.add("residuel_partiel")
+        etat_de_la_tache = _minimum(*(tache.etat_de(d) for d in sorted(employees)))
+
+        evitees_de_la_tache = heures_reference - heures_residuelles
+        reference_par_etat[tache.etat_de("reference")] += heures_reference
+        residuel_par_etat[etat_de_la_tache] += heures_residuelles
+        evitees_par_etat[etat_de_la_tache] += evitees_de_la_tache
+
         detail.append(
             {
                 "tache": tache.identifiant,
@@ -474,16 +603,39 @@ def calculer(
                 "frequence_par_an": frequence,
                 "heures_de_reference": round(heures_reference, 2),
                 "heures_residuelles": round(heures_residuelles, 2),
-                "heures_evitees": round(heures_reference - heures_residuelles, 2),
-                "etat": tache.etat,
+                "heures_evitees": round(evitees_de_la_tache, 2),
+                "etat": etat_de_la_tache,
+                "etat_par_duree": {d: tache.etat_de(d) for d in sorted(employees)},
             }
         )
 
-    etat_chaine = _minimum(
-        catalogue.etat_le_plus_faible,
-        jeu.valeur("taux_horaire_charge_eur").etat,
-        jeu.valeur("base_etp_heures_par_an").etat,
-    )
+    # 🔴 TROIS chaines d etat, et pas une. Chaque sortie porte l etat des
+    # seules entrees qui la composent.
+    #
+    # ⚠ Le defaut corrige : une chaine unique faisait porter aux HEURES l etat
+    # du taux horaire. Aucun taux n entre dans une heure -- et le jour ou C06
+    # mesure les durees, une chaine unique aurait annonce `hypothese` sur des
+    # heures mesurees, a cause d une hypothese sans rapport. La mesure aurait
+    # ete CACHEE par un parametre etranger.
+    #
+    # | sortie | ce qui la compose | donc son etat |
+    # |---|---|---|
+    # | 3, 4, 5 -- les heures | les durees, la mutualisation | `etat_heures` |
+    # | 6 -- l ETP | les heures / la base ETP | `etat_etp` |
+    # | 7, 9 -- les euros | les heures x le taux | `etat_euros` |
+    # 🔴 Un parametre n affaiblit l etat d un resultat que s il en CHANGE la
+    # valeur. La mutualisation vaut 1,0 : c est l element neutre, elle ne
+    # multiplie rien. L inclure quand meme rendrait `mesure` INATTEIGNABLE sur
+    # les heures -- il aurait fallu « mesurer » une mutualisation, ce qui n a
+    # pas de sens -- et une regle inatteignable est du vocabulaire decoratif.
+    # ⚠ Des qu elle s ecarte de 1,0, elle entre dans la chaine : a 0,8 elle
+    # change le nombre, donc son etat compte.
+    etat_heures = catalogue.etat_le_plus_faible
+    if float(mutualisation.nombre or 1.0) != 1.0:
+        etat_heures = _minimum(etat_heures, mutualisation.etat)
+    etat_etp = _minimum(etat_heures, jeu.valeur("base_etp_heures_par_an").etat)
+    etat_euros = _minimum(etat_heures, jeu.valeur("taux_horaire_charge_eur").etat)
+    etat_chaine = etat_euros
 
     evitees = (reference_totale - residuel_total) * float(mutualisation.nombre or 1.0)
     taux = jeu.valeur("taux_horaire_charge_eur")
@@ -495,7 +647,7 @@ def calculer(
     brutes = (
         Valeur(
             nombre=round(evitees * float(taux.nombre), 2),
-            etat=etat_chaine,
+            etat=etat_euros,
             comment=f"heures evitees x taux horaire charge ({taux.nombre} EUR)",
         )
         if taux.nombre is not None
@@ -505,7 +657,7 @@ def calculer(
     etp = (
         Valeur(
             nombre=round(evitees / float(base.nombre), 3),
-            etat=etat_chaine,
+            etat=etat_etp,
             comment=(
                 f"heures evitees / base ETP declaree ({base.nombre} h/an). 🔴 La "
                 "base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois "
@@ -555,7 +707,9 @@ def calculer(
         hors_portee_technique=compte["besoin_hors_portee_technique"],
         temps_sans_neomundi=Valeur(
             nombre=round(reference_totale, 2),
-            etat=catalogue.etat_le_plus_faible,
+            etat=min(
+                (t.etat_de("reference") for t in catalogue.taches), key=ETATS.index
+            ),
             comment="somme, tache par tache, des durees de reference x frequence",
         ),
         temps_residuel=Valeur(
@@ -568,7 +722,7 @@ def calculer(
         ),
         heures_economisees=Valeur(
             nombre=round(evitees, 2),
-            etat=etat_chaine,
+            etat=etat_heures,
             comment=(
                 "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun "
                 "pourcentage de couverture n entre dans ce nombre."
@@ -585,8 +739,10 @@ def calculer(
         roi=roi,
         par_tache=tuple(detail),
         limites=(
-            f"🔴 Etat de la chaine : {etat_chaine}. Aucune duree et aucun "
-            "parametre n est mesure a ce jour.",
+            f"🔴 Etats : heures={etat_heures}, ETP={etat_etp}, euros={etat_euros}. "
+            "Chaque sortie porte l etat des seules entrees qui la composent -- "
+            "des heures mesurees multipliees par un taux suppose ne font PAS une "
+            "economie mesuree.",
             "🔴 Les sorties 8 et 9 sont non calculables tant que le prix n est "
             "pas fourni. C est un etat legitime, pas une panne.",
             f"⚠ Le cout d integration de premiere annee ({integration.nombre} EUR) "
@@ -600,4 +756,16 @@ def calculer(
             "qu une seule exigence n est pas couverte -- donc toujours.",
         ),
         alertes=tuple(alertes),
+        heures_evitees_par_etat={
+            k: round(v * float(mutualisation.nombre or 1.0), 2)
+            for k, v in evitees_par_etat.items()
+            if v
+        },
+        temps_sans_neomundi_par_etat={
+            k: round(v, 2) for k, v in reference_par_etat.items() if v
+        },
+        temps_residuel_par_etat={
+            k: round(v, 2) for k, v in residuel_par_etat.items() if v
+        },
+        durees_par_etat={k: v for k, v in catalogue.par_etat().items() if v},
     )
