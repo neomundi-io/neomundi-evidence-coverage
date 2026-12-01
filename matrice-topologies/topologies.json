@@ -1,0 +1,3213 @@
+{
+ "document": "matrice-des-topologies-et-capacites-neomundi",
+ "schema_version": 1,
+ "matrice_version": "2026-12-01",
+ "contrat": "../../../contrats/neomundi.topologies-1.schema.json",
+ "ce_que_cette_matrice_est": "L inventaire des TOPOLOGIES D EXECUTION des integrations NeoMundi : pour chaque couple (integration, topologie), ce qui a ete demontre contre la production, ce qui est refuse par conception, et ce que personne n a jamais execute. Chaque topologie qualifiee E2 cite une PHASE SOUMISE d un releve d execution copie a l octet, et le chargeur refuse de charger sinon.",
+ "ce_que_cette_matrice_N_EST_PAS": [
+  "🔴 Ce N EST PAS un second registre des capacites. Le registre repond « que sait faire NeoMundi » ; la matrice repond « ou cela a-t-il ete demontre ». Elle DEPEND du registre et cite ses identifiants ; jamais l inverse. Un test interdit a une topologie de porter un champ du registre.",
+  "🔴 Ce N EST PAS une matrice de couverture reglementaire. Aucun identifiant d exigence n y figure, et un controle l interdit. Les produits -- EU AI Act, ISO 42001, due diligence -- CONSOMMENT cette matrice.",
+  "🔴 Ce N EST PAS un rapport d execution. Une phase resolue etablit que le releve copie porte cette phase avec ce statut. Que la campagne soit reproductible est un autre fait, et c est E3.",
+  "⚠ Ce N EST PAS le catalogue des integrations. Le catalogue dit ce qui est publie et installable ; la matrice dit ce qui est mesurable, et les deux divergent -- `n8n-nodes-neomundi` est qualifie E2 sur une topologie et n est PAS publie sur npm."
+ ],
+ "pourquoi_la_topologie_est_le_bon_grain": "🔴 Parce que le manifeste d une integration porte UN niveau de preuve, et qu une integration en a plusieurs. `n8n` est `e2` au manifeste ; sa topologie la plus repandue -- l AI Agent avec son sous-noeud de modele -- n est PAS mesurable du tout, et n8n#26302 est close en « not planned ». Lire `e2` au manifeste et conclure « n8n est mesure » est exactement l extrapolation que cette matrice refuse.",
+ "integrations": [
+  {
+   "slug": "adk",
+   "hote": "google-adk (Python) -- LlmAgent et ses rappels before/after model",
+   "runtime": "python",
+   "hote_verifie": "2.15.1",
+   "niveau_declare": "e2",
+   "paquet": "adk-neomundi 0.1.0, publie sur PyPI"
+  },
+  {
+   "slug": "agent-framework",
+   "hote": "agent-framework-core (Python) -- ChatMiddleware au-dessus du connecteur",
+   "runtime": "python",
+   "hote_verifie": "1.26.0",
+   "niveau_declare": "e2",
+   "paquet": "agent-framework-neomundi 0.1.0, publie sur PyPI"
+  },
+  {
+   "slug": "crewai",
+   "hote": "crewai (Python) -- bus d evenements, deux classes d evenements",
+   "runtime": "python",
+   "hote_verifie": "1.15.47",
+   "niveau_declare": "e1",
+   "paquet": "crewai-neomundi 0.1.0, NON publie"
+  },
+  {
+   "slug": "langchain",
+   "hote": "langchain-core (Python) -- CallbackHandler sur la chaine LCEL",
+   "runtime": "python",
+   "hote_verifie": "1.8.5",
+   "niveau_declare": "e2",
+   "paquet": "langchain-neomundi 0.2.1, publie sur PyPI"
+  },
+  {
+   "slug": "langfuse",
+   "hote": "langfuse (Python) -- pont d ecriture de scores sur une observation Langfuse",
+   "runtime": "python",
+   "hote_verifie": "5.2.0",
+   "niveau_declare": "e2",
+   "paquet": "langfuse-neomundi 0.1.0, publie sur PyPI"
+  },
+  {
+   "slug": "litellm",
+   "hote": "litellm (Python) -- CustomLogger sur la passerelle",
+   "runtime": "python",
+   "hote_verifie": "1.111.0",
+   "niveau_declare": "e2",
+   "paquet": "litellm-neomundi 0.1.1, publie sur PyPI"
+  },
+  {
+   "slug": "mlflow",
+   "hote": "mlflow-tracing (Python) -- span processor appende par mlflow.tracing.configure",
+   "runtime": "python",
+   "hote_verifie": "3.18.0",
+   "niveau_declare": "e2",
+   "paquet": "mlflow-neomundi 0.1.0, publie sur PyPI"
+  },
+  {
+   "slug": "n8n",
+   "hote": "n8n (Node.js / TypeScript) -- noeud communautaire npm dans un workflow",
+   "runtime": "node",
+   "hote_verifie": "2.50.5",
+   "niveau_declare": "e2",
+   "paquet": "n8n-nodes-neomundi 0.1.0, 🔴 NON publie sur npm et publication non autorisee"
+  },
+  {
+   "slug": "openai-agents",
+   "hote": "openai-agents (Python) -- TraceProcessor sur les spans du Runner",
+   "runtime": "python",
+   "hote_verifie": "0.26.0",
+   "niveau_declare": "e2",
+   "paquet": "openai-agents-neomundi 0.1.1, publie sur PyPI"
+  },
+  {
+   "slug": "otel",
+   "hote": "opentelemetry-sdk (Python) -- SpanProcessor sur le tracer provider",
+   "runtime": "python",
+   "hote_verifie": "1.45.2",
+   "niveau_declare": "e2",
+   "paquet": "otel-neomundi 0.2.0, publie sur PyPI"
+  }
+ ],
+ "topologies": [
+  {
+   "id": "TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR",
+   "libelle": "Noeud NeoMundi en aval d un HTTP Request dont le fournisseur publie son bloc usage",
+   "integration": "n8n",
+   "execution": {
+    "architecture": "noeud communautaire npm, zero dependance d execution, parlant directement le contrat POST /v1/govern",
+    "ou_tourne_le_code": "dans le processus n8n, en aval du noeud qui a appele le modele",
+    "point_d_accroche": "l item d entree du noeud NeoMundi",
+    "runtime": "node"
+   },
+   "versions": {
+    "version_de_mesure_servie": "3.5.0",
+    "environnement_de_l_epreuve": "Node 24.22.1 sur Windows, provider ollama llama3.2:3b sur 127.0.0.1, api.neomundi.io",
+    "transport": "le transport compile du connecteur (dist/core/submit.js), PAS le SDK Python"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "fournisseur",
+     "provenance": "publiee_par_le_fournisseur",
+     "disponibilite": "selon_la_route",
+     "unite": "jetons",
+     "note": "lu dans `usage`, `response.tokenUsage` ou `tokenUsage` -- recherche PEU PROFONDE et chemins fermes"
+    },
+    {
+     "champ": "latency_ms",
+     "origine": "hote",
+     "provenance": "derivee",
+     "disponibilite": "selon_la_configuration",
+     "unite": "millisecondes",
+     "note": "🔴 bracket de WORKFLOW, pas la duree du fournisseur : n8n ne publie pas la duree d un noeud. Mesure : 7506 ms annonces pour une completion de 3 jetons"
+    },
+    {
+     "champ": "model_name",
+     "origine": "appelant",
+     "provenance": "declaree_par_l_appelant",
+     "disponibilite": "selon_la_configuration",
+     "unite": "nom",
+     "note": "le modele DEMANDE, jamais le modele servi"
+    },
+    {
+     "champ": "contrat_rgc",
+     "origine": "aucune",
+     "provenance": "absente",
+     "disponibilite": "jamais",
+     "unite": "sans objet",
+     "note": "🔴 `EVPACK-040` : le chemin de mesure n emet aucun contrat. Mesure le 2026-12-01 : HTTP 404 sur les quatre request_id"
+    }
+   ],
+   "mesure": {
+    "mesure": [
+     "cinq signaux avec provenance explicite et etat mesure / non mesure",
+     "la version de mesure servie, relue sur chaque observation"
+    ],
+    "non_mesure": [
+     "la duree reelle de l appel fournisseur",
+     "le modele effectivement servi",
+     "la qualite de la reponse"
+    ],
+    "refus_nommes": [
+     "not_submitted_unverified_token_count",
+     "not_submitted_no_token_count",
+     "not_submitted_no_latency"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "demontre",
+    "niveau_de_preuve": "e2",
+    "perimetre": "la forme d item que n8n ecrit quand le fournisseur publie son propre bloc usage, sur n8n 2.50.5, Node 24.22.1, Windows, un seul fournisseur local, QUATRE observations",
+    "ne_signifie_pas": "🔴 ni que quatre observations soient un echantillon, ni que la plomberie d identifiants de n8n fonctionne (elle n est PAS exercee : la cle a ete lue de l environnement en cours de processus), ni qu un tiers puisse verifier ces mesures sans cle"
+   },
+   "preuves": {
+    "generation": "demontre",
+    "persistance": "demontre",
+    "relecture": "demontre",
+    "integrite": "non_teste",
+    "authenticite": "non_teste",
+    "verification_autonome": "non_demontre",
+    "note": "4/4 relues comme persistees (HTTP 200, measurement_version 3.5.0). 🔴 Et 4/4 SANS CONTRAT RGC, mesure le meme jour sur la route publique sans cle : `items_signes = 0`. ⚠ Le 404 est un VERDICT ; le 403 de Cloudflare qu un agent Python-urllib recoit serait ILLISIBLE et ne doit jamais etre consigne comme SANS CONTRAT."
+   },
+   "limites": [
+    "🔴 La latence est un bracket de workflow : une borne SUPERIEURE de l appel fournisseur, et les signaux qui en derivent en heritent. Ne jamais la comparer a une latence mesuree en processus par otel-neomundi ou litellm-neomundi.",
+    "🔴 La plomberie d identifiants de n8n n est pas exercee par cette preuve. Ce chemin tourne pour la premiere fois quand un humain saisit l identifiant dans l interface n8n.",
+    "⚠ La couverture est ce que l auteur cable, appel par appel : un noeud communautaire ne peut ni envelopper ni intercepter l appel d un autre noeud.",
+    "⚠ Le paquet n est pas sur npm : aucun lecteur ne peut l installer par son nom aujourd hui."
+   ],
+   "extensions": [
+    {
+     "quoi": "qualifier le chemin d identifiant n8n (getCredentials)",
+     "ce_qui_manque": "une saisie humaine de l identifiant dans l interface n8n, puis une execution",
+     "qualifiable_comment": "une campagne E2 de quelques observations apres saisie de l identifiant par un humain ; c est le premier geste d un pilote externe"
+    },
+    {
+     "quoi": "verifier qu un tarball npm porte ce qu il promet",
+     "ce_qui_manque": "un equivalent node de `check_wheel.py` -- asymetrie connue et non corrigee",
+     "qualifiable_comment": "un controle de CI sur le tarball, comme pour chaque roue Python"
+    }
+   ],
+   "references": {
+    "role": "exerce",
+    "capacites": [
+     "CAP-PROV-VERSION-DE-MESURE"
+    ],
+    "temoin": {
+     "fichier": "preuves/n8n.e2_qualification_20261201T183549Z.json",
+     "phases": [
+      "provider usage 1",
+      "provider usage 2",
+      "provider usage 3",
+      "provider usage 4"
+     ]
+    },
+    "lacune_d_index": {
+     "composant": "integrations",
+     "fichier_attendu": "integrations/n8n/test/decide.test.ts",
+     "raison": "🔴 Les 41 tests hors ligne de n8n sont en TypeScript et l index des tests de ce depot est ANTERIEUR a la fusion de la PR #72 : le motif `.test.ts` existe pourtant dans le collecteur. C est une PEREMPTION de l index, pas une convention manquante. Le jour ou l index est recollecte, ce champ devient faux et le chargeur refuse -- la derogation se dissout toute seule."
+    },
+    "documents": [
+     "neomundi-integrations:integrations/n8n/LIMITATIONS.md",
+     "neomundi-technical-architecture:architecture/BIBLIOTHEQUE_INTEGRATIONS_RUNTIME_NON_PYTHON_2026-12-01.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-N8N-AI-AGENT-ET-SOUS-NOEUD",
+   "libelle": "AI Agent n8n avec son sous-noeud Chat Model -- la topologie IA la plus repandue, et elle n est PAS mesurable",
+   "integration": "n8n",
+   "execution": {
+    "architecture": "noeud AI Agent n8n, sous-noeud Chat Model attache, noeud NeoMundi en aval de l Agent",
+    "ou_tourne_le_code": "dans le processus n8n, en aval de la sortie de l Agent",
+    "point_d_accroche": "la sortie {output, intermediateSteps} de l Agent",
+    "runtime": "node"
+   },
+   "versions": {
+    "version_de_mesure_servie": "aucune -- rien n est soumis",
+    "environnement_de_l_epreuve": "forme de sortie d Agent injectee comme objet simple, puis eprouvee sur appel reel dans le releve E2",
+    "fait_d_hote": "n8n#26302, close en « not planned » le 2026-03-19"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "aucune",
+     "provenance": "absente",
+     "disponibilite": "jamais",
+     "unite": "sans objet",
+     "note": "🔴 le `tokenUsage` du sous-noeud n est JAMAIS transmis a la sortie de l Agent. `intermediateSteps` ne porte l usage que des appels d outil, pas de l invocation primaire du modele"
+    },
+    {
+     "champ": "latency_ms",
+     "origine": "hote",
+     "provenance": "derivee",
+     "disponibilite": "selon_la_configuration",
+     "unite": "millisecondes",
+     "note": "cablable, mais sans decompte il n y a pas de mesure"
+    }
+   ],
+   "mesure": {
+    "mesure": [],
+    "non_mesure": [
+     "l appel de modele primaire d un AI Agent -- il n y a rien sur l item a lire, et aucune recherche ne le trouverait"
+    ],
+    "refus_nommes": [
+     "not_submitted_no_token_count"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "non_supporte",
+    "niveau_de_preuve": "e2",
+    "perimetre": "la sortie d un AI Agent n8n sur 2.50.5 ; le refus a ete eprouve dans le releve E2 du 2026-12-01 et le refus NOMME l issue d amont",
+    "ne_signifie_pas": "⚠ ce n est pas un defaut du connecteur, et ce n est pas non plus un defaut qu on puisse contourner : la mesure directe de l appel de modele, ou le mode `Declared`, sont les deux seules routes"
+   },
+   "preuves": {
+    "generation": "sans_objet",
+    "persistance": "sans_objet",
+    "relecture": "sans_objet",
+    "integrite": "sans_objet",
+    "authenticite": "sans_objet",
+    "verification_autonome": "sans_objet",
+    "note": "Rien n est soumis, donc rien n est a persister. Le refus LUI-MEME est la preuve, et il est consigne comme phase non soumise du releve E2."
+   },
+   "limites": [
+    "🔴 C est la plus grande limite de couverture de cette integration, et elle se trouve dans la topologie IA n8n la plus populaire.",
+    "⚠ Le refus nomme n8n#26302 pour que l auteur n aille pas chercher une erreur de cablage qui n existe pas."
+   ],
+   "extensions": [
+    {
+     "quoi": "mesurer l appel de modele d un AI Agent",
+     "ce_qui_manque": "que n8n transmette le `tokenUsage` du sous-noeud a la sortie de l Agent -- demande close en « not planned »",
+     "qualifiable_comment": "non qualifiable a notre main. Les deux contournements sont de mesurer l appel de modele directement, ou de pointer le decompte en mode `Declared` -- et ce dernier porte `caller_declared`, donc une provenance plus faible"
+    }
+   ],
+   "references": {
+    "role": "protege",
+    "capacites": [
+     "CAP-MES-ABSENCE-PAR-SIGNAL"
+    ],
+    "temoin": {
+     "fichier": "preuves/n8n.e2_qualification_20261201T183549Z.json",
+     "phases": [
+      "AI Agent output (n8n#26302)"
+     ]
+    },
+    "lacune_d_index": {
+     "composant": "integrations",
+     "fichier_attendu": "integrations/n8n/test/decide.test.ts",
+     "raison": "Index anterieur a la fusion de la PR #72 ; voir TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR."
+    },
+    "documents": [
+     "neomundi-integrations:integrations/n8n/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-N8N-ESTIMATION-DE-L-HOTE",
+   "libelle": "Appel dont n8n a ecrit tokenUsageEstimate -- le fournisseur n a rien publie, et le nombre est celui de n8n",
+   "integration": "n8n",
+   "execution": {
+    "architecture": "noeud NeoMundi en aval d un noeud dont le traceur N8nLlmTracing a ecrit l estimation",
+    "ou_tourne_le_code": "dans le processus n8n",
+    "point_d_accroche": "`response.tokenUsageEstimate` de l item",
+    "runtime": "node"
+   },
+   "versions": {
+    "version_de_mesure_servie": "aucune -- rien n est soumis",
+    "environnement_de_l_epreuve": "forme lue dans la SOURCE LIVREE de n8n 2.50.5 (@n8n/ai-utilities 0.43.5), puis eprouvee sur appel reel",
+    "fait_d_hote": "`isUsageReported = tokenUsage.completionTokens > 0` ; les deux champs sont mutuellement exclusifs"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "hote",
+     "provenance": "estimee_par_l_hote",
+     "disponibilite": "selon_la_route",
+     "unite": "jetons",
+     "note": "🔴 calcule par un tokeniseur local (`estimateTokensFromGeneration`). Le refus est un NOM DE CHAMP, pas un jugement -- et le nombre refuse ne fuit jamais dans l issue"
+    }
+   ],
+   "mesure": {
+    "mesure": [],
+    "non_mesure": [
+     "tout appel dont le fournisseur n a publie aucun decompte"
+    ],
+    "refus_nommes": [
+     "not_submitted_unverified_token_count"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "non_supporte",
+    "niveau_de_preuve": "e2",
+    "perimetre": "la forme exacte que N8nLlmTracing ecrit quand le fournisseur n a rien publie, sur n8n 2.50.5 ; refus eprouve sur appel reel le 2026-12-01",
+    "ne_signifie_pas": "🟢 n8n garde lui-meme son estimation hors de ses propres metadonnees GenAI (`buildGenAiMetadata(..., isUsageReported ? tokenUsage : undefined)`) : la distinction dont ce noeud depend existe deja chez l hote"
+   },
+   "preuves": {
+    "generation": "sans_objet",
+    "persistance": "sans_objet",
+    "relecture": "sans_objet",
+    "integrite": "sans_objet",
+    "authenticite": "sans_objet",
+    "verification_autonome": "sans_objet",
+    "note": "Un refus n ouvre aucun socket et ne facture rien."
+   },
+   "limites": [
+    "⚠ Trois defauts d amont arrivent ici comme des refus plutot que comme de fausses mesures : n8n#42452 (OpenAI Responses API, usage toujours estime), n8n#43273 (AWS Bedrock, completion a 0), n8n#45239 (Custom Endpoint, `usage_metadata` ignore).",
+    "🔴 Un garde defensif dont le chemin vif n est PAS demontre : un `tokenUsage` dont `completionTokens` n est pas positif est refuse meme si un `totalTokens` positif est a cote. Sous le traceur de 2.50.5 cette forme ne peut pas survenir -- c est de la profondeur, pas un defaut observe."
+   ],
+   "extensions": [
+    {
+     "quoi": "mesurer un appel dont seul l estimateur de l hote a compte",
+     "ce_qui_manque": "rien a notre main : un decompte estime n est pas une mesure, et le soumettre serait fabriquer",
+     "qualifiable_comment": "non qualifiable, et c est voulu. La route est que le fournisseur publie son usage"
+    }
+   ],
+   "references": {
+    "role": "protege",
+    "capacites": [
+     "CAP-MES-ABSENCE-PAR-SIGNAL"
+    ],
+    "temoin": {
+     "fichier": "preuves/n8n.e2_qualification_20261201T183549Z.json",
+     "phases": [
+      "n8n tokenUsageEstimate",
+      "n8n tokenUsageEstimate zero-filled"
+     ]
+    },
+    "lacune_d_index": {
+     "composant": "integrations",
+     "fichier_attendu": "integrations/n8n/test/tokens.test.ts",
+     "raison": "Index anterieur a la fusion de la PR #72 ; voir TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR."
+    },
+    "documents": [
+     "neomundi-integrations:integrations/n8n/evidence/probe_n8n_2.50.5.json"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-N8N-SANS-LATENCE-CABLEE",
+   "libelle": "Appel mesurable dont l auteur n a pas cable la latence",
+   "integration": "n8n",
+   "execution": {
+    "architecture": "noeud NeoMundi sans expression de latence",
+    "ou_tourne_le_code": "dans le processus n8n",
+    "point_d_accroche": "le parametre Latency (Ms) du noeud",
+    "runtime": "node"
+   },
+   "versions": {
+    "version_de_mesure_servie": "aucune -- rien n est soumis",
+    "environnement_de_l_epreuve": "phase du releve E2 du 2026-12-01"
+   },
+   "donnees": [
+    {
+     "champ": "latency_ms",
+     "origine": "aucune",
+     "provenance": "absente",
+     "disponibilite": "jamais",
+     "unite": "sans objet",
+     "note": "n8n ne publie pas la duree d un appel de modele sur l item : elle se cable depuis le workflow, et elle n est JAMAIS estimee ici"
+    }
+   ],
+   "mesure": {
+    "mesure": [],
+    "non_mesure": [
+     "tout appel dont la latence n est pas cablee par le workflow"
+    ],
+    "refus_nommes": [
+     "not_submitted_no_latency"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "non_supporte",
+    "niveau_de_preuve": "e2",
+    "perimetre": "un item par ailleurs mesurable, sans expression de latence, sur n8n 2.50.5 ; refus eprouve sur appel reel",
+    "ne_signifie_pas": "ce n est pas une limite d hote : c est une decision du connecteur de ne jamais estimer une duree"
+   },
+   "preuves": {
+    "generation": "sans_objet",
+    "persistance": "sans_objet",
+    "relecture": "sans_objet",
+    "integrite": "sans_objet",
+    "authenticite": "sans_objet",
+    "verification_autonome": "sans_objet",
+    "note": "Rien n est soumis."
+   },
+   "limites": [
+    "⚠ Le cablage de la latence est a la charge de l auteur du workflow, et une erreur de cablage se lit comme une absence de mesure."
+   ],
+   "extensions": [
+    {
+     "quoi": "obtenir la duree d un noeud sans cablage manuel",
+     "ce_qui_manque": "que n8n publie la duree d execution d un noeud sur l item",
+     "qualifiable_comment": "non qualifiable a notre main ; a suivre en amont"
+    }
+   ],
+   "references": {
+    "role": "protege",
+    "capacites": [
+     "CAP-MES-ABSENCE-PAR-SIGNAL"
+    ],
+    "temoin": {
+     "fichier": "preuves/n8n.e2_qualification_20261201T183549Z.json",
+     "phases": [
+      "no latency wired"
+     ]
+    },
+    "lacune_d_index": {
+     "composant": "integrations",
+     "fichier_attendu": "integrations/n8n/test/submit.test.ts",
+     "raison": "Index anterieur a la fusion de la PR #72 ; voir TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR."
+    },
+    "documents": [
+     "neomundi-integrations:integrations/n8n/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-N8N-MODE-DECLARED",
+   "libelle": "Mode Declared -- l auteur pointe lui-meme le decompte",
+   "integration": "n8n",
+   "execution": {
+    "architecture": "noeud NeoMundi en mode Declared, l auteur designe le champ portant le decompte",
+    "ou_tourne_le_code": "dans le processus n8n",
+    "point_d_accroche": "un champ designe par expression",
+    "runtime": "node"
+   },
+   "versions": {
+    "version_de_mesure_servie": "non etablie pour cette topologie",
+    "environnement_de_l_epreuve": "aucune : cette topologie n a pas de phase dans le releve E2"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "appelant",
+     "provenance": "declaree_par_l_appelant",
+     "disponibilite": "selon_la_configuration",
+     "unite": "jetons",
+     "note": "⚠ l issue porte `tokenSource: caller_declared` : cette couche n a PAS vu la reponse du fournisseur et ne peut pas en attester. Le noeud valide seulement que c est un entier positif"
+    }
+   ],
+   "mesure": {
+    "mesure": [
+     "ce que l auteur declare, avec une provenance explicitement plus faible"
+    ],
+    "non_mesure": [
+     "la provenance reelle du nombre declare"
+    ],
+    "refus_nommes": [
+     "not_submitted_unverified_token_count"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "non_teste",
+    "niveau_de_preuve": "e0",
+    "perimetre": "aucune epreuve : le mode Declared n a aucune phase dans le releve E2 du 2026-12-01, et l index des tests de ce depot est anterieur aux tests TypeScript de n8n -- donc aucun temoin resolvable ici, dans un sens comme dans l autre",
+    "ne_signifie_pas": "⚠ ce n est PAS une absence de code : le mode existe et la suite hors ligne de 41 cas le couvre. C est une lacune de TEMOIN de cette matrice, et elle se comble en recollectant l index"
+   },
+   "preuves": {
+    "generation": "non_teste",
+    "persistance": "non_teste",
+    "relecture": "non_teste",
+    "integrite": "non_teste",
+    "authenticite": "non_teste",
+    "verification_autonome": "non_teste",
+    "note": "Aucune observation n a ete soumise par cette route."
+   },
+   "limites": [
+    "⚠ Un decompte declare ne vaut que le champ dont il vient.",
+    "🔴 Cette ligne est la seule du bloc n8n qui ne soit tenue par AUCUN temoin resolvable : ni phase, ni test indexe. Elle est inscrite POUR se voir."
+   ],
+   "extensions": [
+    {
+     "quoi": "qualifier le mode Declared",
+     "ce_qui_manque": "soit une phase dans un futur releve E2, soit une recollecte de l index des tests qui rende les cas TypeScript resolvables",
+     "qualifiable_comment": "la recollecte de l index est gratuite et ne facture rien ; une phase E2 coute 0,030 CHF par observation"
+    }
+   ],
+   "references": {
+    "role": "viserait",
+    "capacites": [
+     "CAP-PROV-VERSION-DE-MESURE"
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/n8n/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-N8N-CLOUD",
+   "libelle": "n8n Cloud -- noeud communautaire verifie",
+   "integration": "n8n",
+   "execution": {
+    "architecture": "noeud communautaire VERIFIE, installe par le catalogue n8n Cloud",
+    "ou_tourne_le_code": "dans l instance n8n Cloud du client",
+    "point_d_accroche": "identique a l auto-heberge",
+    "runtime": "node"
+   },
+   "versions": {
+    "version_de_mesure_servie": "non etablie pour cette topologie",
+    "environnement_de_l_epreuve": "aucune : le paquet n est pas publie sur npm, et la soumission a la verification n8n n est pas autorisee"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "fournisseur",
+     "provenance": "publiee_par_le_fournisseur",
+     "disponibilite": "selon_la_route",
+     "unite": "jetons",
+     "note": "la decision serait la meme ; c est l HOTE qui differe"
+    }
+   ],
+   "mesure": {
+    "mesure": [],
+    "non_mesure": [
+     "tout, sur n8n Cloud : rien n y a jamais tourne"
+    ],
+    "refus_nommes": []
+   },
+   "etat_de_qualification": {
+    "etat": "non_teste",
+    "niveau_de_preuve": "e0",
+    "perimetre": "aucune epreuve. Seuls les noeuds VERIFIES tournent sur n8n Cloud, et la verification est une interaction communautaire externe qui exige une autorisation par cible",
+    "ne_signifie_pas": "🔴 l absence d epreuve n est ni un echec demontre ni une capacite acquise. Rien dans cette matrice ne doit se lire comme un support n8n Cloud"
+   },
+   "preuves": {
+    "generation": "non_teste",
+    "persistance": "non_teste",
+    "relecture": "non_teste",
+    "integrite": "non_teste",
+    "authenticite": "non_teste",
+    "verification_autonome": "non_teste",
+    "note": "Aucune execution."
+   },
+   "limites": [
+    "🔴 La publication npm de `n8n-nodes-neomundi` n est ni outillee ni autorisee : `.github/workflows/release.yml` reste entierement Python/PyPI.",
+    "🔴 Et aucun equivalent node de `check_wheel.py` n existe : rien ne verifie qu un tarball npm porte ce qu il promet."
+   ],
+   "extensions": [
+    {
+     "quoi": "qualifier n8n Cloud",
+     "ce_qui_manque": "une publication npm autorisee, puis une soumission a la verification n8n -- deux actes sortants, chacun exigeant une autorisation",
+     "qualifiable_comment": "non qualifiable sous les autorisations actuelles. A proposer comme decision, pas comme travail"
+    }
+   ],
+   "references": {
+    "role": "viserait",
+    "capacites": [
+     "CAP-PROV-VERSION-DE-MESURE"
+    ],
+    "documents": [
+     "neomundi-technical-architecture:architecture/BIBLIOTHEQUE_INTEGRATIONS_RUNTIME_NON_PYTHON_2026-12-01.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-ADK-LITELLM-RAPPELS-DE-MODELE",
+   "libelle": "LlmAgent ADK sur InMemoryRunner, via LiteLlm, mesure par les rappels before/after model",
+   "integration": "adk",
+   "execution": {
+    "architecture": "rappels `before_model` / `after_model` de l ADK, mutualises dans otel-neomundi 0.2.0",
+    "ou_tourne_le_code": "dans le processus de l agent",
+    "point_d_accroche": "les deux rappels de modele de l LlmAgent",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "3.5.0",
+    "environnement_de_l_epreuve": "neomundi 2.2.0, Python 3.12.10, provider ollama llama3.2:3b via LiteLlm",
+    "plancher_reel": "🔴 otel-neomundi 0.2.0 exige, alors que le pyproject declare >=0.1.0 -- l exigence est tenue par un CONTROLE DE CAPACITE au cablage, pas par une chaine de version"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "fournisseur",
+     "provenance": "publiee_par_le_fournisseur",
+     "disponibilite": "selon_la_route",
+     "unite": "jetons",
+     "note": "vient de `llm_response.usage_metadata`. Sans publication du fournisseur, l interaction est REFUSEE -- jamais repliee sur une estimation"
+    },
+    {
+     "champ": "latency_ms",
+     "origine": "hote",
+     "provenance": "derivee",
+     "disponibilite": "toujours",
+     "unite": "millisecondes",
+     "note": "celle que l instrumentation de l ADK a observee"
+    },
+    {
+     "champ": "model_name",
+     "origine": "hote",
+     "provenance": "derivee",
+     "disponibilite": "toujours",
+     "unite": "nom",
+     "note": "⚠ celui que le span rapporte, et il peut differer du demande : `gemini-2.5-flash` est reroute vers `gemini-3.5-flash-lite` depuis le 2026-12-01"
+    }
+   ],
+   "mesure": {
+    "mesure": [
+     "chaque tour sequentiel, independamment",
+     "le compteur `mailbox.refused` -- non nul, il signifie que des tours ont tourne NON MESURES"
+    ],
+    "non_mesure": [
+     "le streaming : les reponses partielles ne terminent pas le span de modele",
+     "deux appels de modele simultanes partageant les memes rappels"
+    ],
+    "refus_nommes": [
+     "tool_result_not_captured"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "demontre",
+    "niveau_de_preuve": "e2",
+    "perimetre": "un LlmAgent reel sur InMemoryRunner reel, via LiteLlm vers un Ollama local, google-adk 2.15.1 ; DEUX tours simples, QUATRE observations relues comme persistees, `mailbox.refused` = 0",
+    "ne_signifie_pas": "🔴 rien sur Gemini -- le chemin Gemini de l ADK reste NON MESURE ; rien sur un outil reel ; rien sur le comportement d un modele"
+   },
+   "preuves": {
+    "generation": "demontre",
+    "persistance": "demontre",
+    "relecture": "demontre",
+    "integrite": "non_teste",
+    "authenticite": "non_teste",
+    "verification_autonome": "non_demontre",
+    "note": "4/4 relues comme persistees. 🔴 Et les quatre `request_id` rendent HTTP 404 sur `GET /v1/rgc/verify/{request_id}` -- mesure le 2026-11-30. ⚠ La difference avec les observations du 2026-11-26 n est pas l integration, c est la DATE : `EVPACK-040` a gele l emission entretemps."
+   },
+   "limites": [
+    "🔴 La jointure modele-outil exige `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=SPAN_ONLY` ou `SPAN_AND_EVENT`. Deux valeurs echouent EN SILENCE, et c est un defaut de l hote : `true` resout vers `EVENT_ONLY`, la faute de frappe `SPAN_AND_EVENTS` vers `NO_CONTENT`. Signale en amont : google/adk-python#8432.",
+    "🔴 Et cette variable ecrit le RESULTAT DES OUTILS sur les spans : si un outil manipule des donnees personnelles, votre telemetrie les porte aussi. C est une decision de confidentialite, pas un reglage, et ce paquet ne la prend jamais.",
+    "⚠ La boite tient UNE interaction : un second appel pendant qu un premier est en attente est refuse et compte."
+   ],
+   "extensions": [
+    {
+     "quoi": "qualifier le chemin Gemini de l ADK",
+     "ce_qui_manque": "un identifiant Google et une execution autorisee",
+     "qualifiable_comment": "une campagne E2 sur un fournisseur paye -- depense a autoriser par cible"
+    },
+    {
+     "quoi": "eprouver un agent reellement parallele",
+     "ce_qui_manque": "un agent ADK emettant deux appels de modele SIMULTANES partageant ces rappels",
+     "qualifiable_comment": "hors ligne, sans cout : otel-neomundi 0.2.0 tient deja des interactions distinctes sous 24 fils"
+    }
+   ],
+   "references": {
+    "role": "exerce",
+    "capacites": [
+     "CAP-INTEG-SPAN-SANS-AFFIRMER-LE-SERVI",
+     "CAP-PROV-VERSION-DE-MESURE"
+    ],
+    "temoin": {
+     "fichier": "preuves/adk.e2_qualification_20261130T113205Z.json",
+     "phases": [
+      "plain turn 1",
+      "plain turn 2"
+     ]
+    },
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/adk/tests/test_callbacks.py",
+      "nom": "test_le_decompte_vient_de_la_REPONSE_du_fournisseur"
+     },
+     {
+      "composant": "integrations",
+      "fichier": "integrations/adk/tests/test_callbacks.py",
+      "nom": "test_deux_tours_SEQUENTIELS_sont_chacun_mesures"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/adk/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-ADK-OUTIL-FONCTION",
+   "libelle": "Tour ADK ou le modele demande un outil fonction et lit son resultat -- deux appels, deux observations",
+   "integration": "adk",
+   "execution": {
+    "architecture": "memes rappels, plus la jointure modele-outil d otel-neomundi",
+    "ou_tourne_le_code": "dans le processus de l agent",
+    "point_d_accroche": "les rappels de modele, et le span d outil",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "3.5.0",
+    "environnement_de_l_epreuve": "google-adk 2.15.1, outil = fonction locale rendant une valeur fixe",
+    "configuration_exigee": "OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT = SPAN_ONLY ou SPAN_AND_EVENT"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "fournisseur",
+     "provenance": "publiee_par_le_fournisseur",
+     "disponibilite": "selon_la_route",
+     "unite": "jetons",
+     "note": "un decompte par appel de modele ; deux appels donnent deux observations"
+    },
+    {
+     "champ": "resultat_d_outil",
+     "origine": "hote",
+     "provenance": "derivee",
+     "disponibilite": "selon_la_configuration",
+     "unite": "texte",
+     "note": "🔴 disponible SEULEMENT si la variable d environnement de capture de contenu est posee -- et alors le contenu de l outil est sur vos spans"
+    }
+   ],
+   "mesure": {
+    "mesure": [
+     "les deux appels de modele d un tour avec outil, chacun comme une observation"
+    ],
+    "non_mesure": [
+     "un outil reel : l outil de ce releve est une fonction locale a valeur fixe"
+    ],
+    "refus_nommes": [
+     "tool_result_not_captured"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "demontre",
+    "niveau_de_preuve": "e2",
+    "perimetre": "un tour avec outil FONCTION LOCALE sur google-adk 2.15.1 ; deux observations relues comme persistees",
+    "ne_signifie_pas": "🔴 rien sur Google Maps ni sur aucun outil reel. L outil de ce releve rend une valeur fixe"
+   },
+   "preuves": {
+    "generation": "demontre",
+    "persistance": "demontre",
+    "relecture": "demontre",
+    "integrite": "non_teste",
+    "authenticite": "non_teste",
+    "verification_autonome": "non_demontre",
+    "note": "Memes quatre observations que la topologie precedente, memes 404 sur le contrat RGC."
+   },
+   "limites": [
+    "🔴 La jointure depend d une variable d environnement de l hote dont deux valeurs fautives echouent SANS diagnostic (google/adk-python#8432).",
+    "⚠ Un outil reel manipulant des donnees personnelles les ferait porter par votre telemetrie."
+   ],
+   "extensions": [
+    {
+     "quoi": "qualifier un outil reel",
+     "ce_qui_manque": "un outil a effet externe, et une decision de confidentialite sur la capture de son resultat",
+     "qualifiable_comment": "une campagne E2 avec un outil reel ; la decision de confidentialite precede la mesure"
+    }
+   ],
+   "references": {
+    "role": "exerce",
+    "capacites": [
+     "CAP-INTEG-SPAN-SANS-AFFIRMER-LE-SERVI",
+     "CAP-PROV-VERSION-DE-MESURE"
+    ],
+    "temoin": {
+     "fichier": "preuves/adk.e2_qualification_20261130T113205Z.json",
+     "phases": [
+      "function tool / call 1",
+      "function tool / call 2"
+     ]
+    },
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/adk/tests/test_callbacks.py",
+      "nom": "test_le_tour_complet_declare_puis_SORT_sans_decider"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/adk/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-ADK-STREAMING",
+   "libelle": "Reponses partielles ADK -- le span de modele ne se termine pas",
+   "integration": "adk",
+   "execution": {
+    "architecture": "memes rappels, reponses partielles",
+    "ou_tourne_le_code": "dans le processus de l agent",
+    "point_d_accroche": "aucun : le span ne se ferme pas",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "non etablie pour cette topologie",
+    "environnement_de_l_epreuve": "aucune execution reelle ; constat lu sur google-adk 2.15.1"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "aucune",
+     "provenance": "absente",
+     "disponibilite": "jamais",
+     "unite": "sans objet",
+     "note": "les reponses partielles ne terminent pas le span de modele, donc rien ne se decide"
+    }
+   ],
+   "mesure": {
+    "mesure": [],
+    "non_mesure": [
+     "tout appel ADK en streaming"
+    ],
+    "refus_nommes": []
+   },
+   "etat_de_qualification": {
+    "etat": "non_teste",
+    "niveau_de_preuve": "e0",
+    "perimetre": "aucune epreuve. Le constat « non mesure » vient d une lecture de l hote, pas d une execution ni d un test nomme",
+    "ne_signifie_pas": "⚠ ce n est pas un refus NOMME : rien ne se decide, donc aucun statut de refus n est emis. C est un angle mort, pas une decision"
+   },
+   "preuves": {
+    "generation": "non_teste",
+    "persistance": "non_teste",
+    "relecture": "non_teste",
+    "integrite": "non_teste",
+    "authenticite": "non_teste",
+    "verification_autonome": "non_teste",
+    "note": "Aucune execution."
+   },
+   "limites": [
+    "🔴 Un angle mort sans refus nomme est plus dangereux qu un refus : l auteur du workflow ne voit RIEN, ni mesure ni raison."
+   ],
+   "extensions": [
+    {
+     "quoi": "soit mesurer le streaming ADK, soit le REFUSER par un nom",
+     "ce_qui_manque": "la fermeture differee existe deja dans otel-neomundi 0.2.0 ; ce qui manque est l accrochage a la fin de flux de l ADK",
+     "qualifiable_comment": "hors ligne d abord, sans cout : un refus nomme est qualifiable par un test. La mesure demande une epreuve E2"
+    }
+   ],
+   "references": {
+    "role": "viserait",
+    "capacites": [
+     "CAP-INTEG-SPAN-SANS-AFFIRMER-LE-SERVI"
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/adk/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-AGENTFRAMEWORK-OPENAI-CHAT-COMPLETIONS",
+   "libelle": "ChatMiddleware au-dessus d un OpenAIChatCompletionClient reel",
+   "integration": "agent-framework",
+   "execution": {
+    "architecture": "ChatMiddleware, attache AU-DESSUS du connecteur -- donc non couple a une forme de fournisseur",
+    "ou_tourne_le_code": "dans le processus de l application, autour de `await call_next()`",
+    "point_d_accroche": "la couche chat du pipeline de middleware",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "3.5.0",
+    "environnement_de_l_epreuve": "agent-framework-core 1.26.0, agent-framework-openai 1.18.2, openai 3.60.0, neomundi 2.2.0, Python 3.12"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "hote",
+     "provenance": "derivee",
+     "disponibilite": "selon_la_route",
+     "unite": "jetons",
+     "note": "🔴 vient de `ChatResponse.usage_details`, et il N EST PAS VERIFIE PAR APPEL : `raw_representation` est `None` sur ChatResponse, sur Message et sur l item de contenu. Le controle que litellm-neomundi applique n a RIEN a confronter ici"
+    },
+    {
+     "champ": "latency_ms",
+     "origine": "neomundi",
+     "provenance": "derivee",
+     "disponibilite": "toujours",
+     "unite": "millisecondes",
+     "note": "mesuree autour de `call_next()` : inclut le connecteur, l aller-retour HTTP et tout middleware enregistre A L INTERIEUR du notre"
+    }
+   ],
+   "mesure": {
+    "mesure": [
+     "un appel de modele non streame a travers la couche chat"
+    ],
+    "non_mesure": [
+     "les couches Agent et Function : seule la couche chat est accrochee",
+     "le run lui-meme, les invocations d outils, l orchestration -- aucun agregat n est calcule"
+    ],
+    "refus_nommes": [
+     "not_submitted_streaming",
+     "not_submitted_application_error",
+     "not_submitted_invalid_token_count",
+     "not_submitted_transport_error"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "demontre",
+    "niveau_de_preuve": "e2",
+    "perimetre": "UN connecteur sur une trentaine -- `agent-framework-openai` / `OpenAIChatCompletionClient` -- sur agent-framework-core 1.26.0 ; DEUX observations relues comme persistees",
+    "ne_signifie_pas": "🔴 cela ne leve PAS la limite de provenance : la provenance d un decompte mesure ici repose sur une PROPRIETE du cadre observee en 1.26.0, pas sur une preuve par reponse"
+   },
+   "preuves": {
+    "generation": "demontre",
+    "persistance": "demontre",
+    "relecture": "demontre",
+    "integrite": "non_teste",
+    "authenticite": "non_teste",
+    "verification_autonome": "non_teste",
+    "note": "2/2 relues comme persistees. ⚠ Aucun relevé de contrat RGC dans l artefact de cette integration : la verification autonome est `non_teste`, et non `non_demontre` -- personne ne l a regardee ici. ⚠ Et le PREMIER essai reel a echoue en HTTP 422 (`source_type` et `mode` transmis en null explicite) sans rien facturer ; le releve de cet echec est conserve."
+   },
+   "limites": [
+    "🔴 Si une version future remplissait `usage_details` depuis `CharacterEstimatorTokenizer` -- qui existe dans la surface publique -- cette integration le soumettrait sans s en apercevoir. `upstream.yml` surveille la derive : c est une mitigation, pas une preuve.",
+    "🔴 Ni Copilot Studio ni Microsoft Foundry ne sont couverts : leurs connecteurs existent DANS le cadre, ce qui ne veut pas dire qu ils sont mesures.",
+    "🔴 Une exception de middleware atteint l hote : le cadre n isole PAS les defaillances de middleware. Tout chemin est donc enveloppe -- sauf l echec de l appel de l HOTE, re-leve a dessein.",
+    "⚠ Aucun echantillonnage en 0.1.0 : chaque appel de l application est facture."
+   ],
+   "extensions": [
+    {
+     "quoi": "mesurer le streaming",
+     "ce_qui_manque": "l implementation de `stream_result_hooks` / `stream_cleanup_hooks` -- la route honnete existe, l argument `measure_streaming` lui est reserve",
+     "qualifiable_comment": "hors ligne d abord ; puis une phase E2"
+    },
+    {
+     "quoi": "qualifier un second connecteur",
+     "ce_qui_manque": "une epreuve sur `OpenAIChatClient` (Responses), Azure, Anthropic, Bedrock, Gemini, Mistral ou Ollama",
+     "qualifiable_comment": "le middleware s attache AU-DESSUS du connecteur ; ce qui n est pas etabli est que chaque connecteur laisse `usage_details` absent sur un fournisseur silencieux"
+    }
+   ],
+   "references": {
+    "role": "exerce",
+    "capacites": [
+     "CAP-INTEG-SPAN-SANS-AFFIRMER-LE-SERVI",
+     "CAP-PROV-VERSION-DE-MESURE"
+    ],
+    "temoin": {
+     "fichier": "preuves/agent-framework.e2_qualification_20261127T140858Z.json",
+     "phases": [
+      "measure 1",
+      "measure 2"
+     ]
+    },
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/agent-framework/tests/test_measurement.py",
+      "nom": "test_usage_token_count_prefers_the_total"
+     },
+     {
+      "composant": "integrations",
+      "fichier": "integrations/agent-framework/tests/test_measurement.py",
+      "nom": "test_usage_token_count_refuses_absent_usage"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/agent-framework/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-AGENTFRAMEWORK-STREAMING",
+   "libelle": "Invocation streamee Agent Framework -- refusee par un NOM, pas a moitie mesuree",
+   "integration": "agent-framework",
+   "execution": {
+    "architecture": "meme middleware ; `context.result` est un `ResponseStream` a la reprise",
+    "ou_tourne_le_code": "dans le processus de l application",
+    "point_d_accroche": "la reprise du middleware, avant consommation du flux",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "aucune -- rien n est soumis",
+    "environnement_de_l_epreuve": "phase du releve E2 du 2026-11-27, sur un appel REEL"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "aucune",
+     "provenance": "absente",
+     "disponibilite": "jamais",
+     "unite": "sans objet",
+     "note": "l usage n existe qu une fois le flux consomme ; mesurer a cet instant serait DEVINER"
+    }
+   ],
+   "mesure": {
+    "mesure": [],
+    "non_mesure": [
+     "toute invocation streamee"
+    ],
+    "refus_nommes": [
+     "not_submitted_streaming"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "non_supporte",
+    "niveau_de_preuve": "e2",
+    "perimetre": "une invocation streamee reelle sur agent-framework-core 1.26.0 ; refus eprouve et consigne, zero facture",
+    "ne_signifie_pas": "ce n est pas definitif : `stream_result_hooks` est la route honnete, et elle n est pas implementee en 0.1.0"
+   },
+   "preuves": {
+    "generation": "sans_objet",
+    "persistance": "sans_objet",
+    "relecture": "sans_objet",
+    "integrite": "sans_objet",
+    "authenticite": "sans_objet",
+    "verification_autonome": "sans_objet",
+    "note": "Un refus n ouvre aucun socket."
+   },
+   "limites": [
+    "⚠ Un refus par nom est un fait utilisable ; une demi-mesure ne l est pas."
+   ],
+   "extensions": [
+    {
+     "quoi": "mesurer le streaming",
+     "ce_qui_manque": "l implementation des deux hooks de flux du `ChatContext`",
+     "qualifiable_comment": "hors ligne, puis une phase E2"
+    }
+   ],
+   "references": {
+    "role": "protege",
+    "capacites": [
+     "CAP-MES-ABSENCE-PAR-SIGNAL"
+    ],
+    "temoin": {
+     "fichier": "preuves/agent-framework.e2_qualification_20261127T140858Z.json",
+     "phases": [
+      "streaming"
+     ]
+    },
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/agent-framework/tests/test_measurement.py",
+      "nom": "test_an_unknown_status_cannot_be_constructed"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/agent-framework/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-AGENTFRAMEWORK-AUTRES-CONNECTEURS",
+   "libelle": "Les autres connecteurs du cadre -- Responses, Azure, Anthropic, Bedrock, Gemini, Mistral, Ollama, Copilot Studio, Foundry",
+   "integration": "agent-framework",
+   "execution": {
+    "architecture": "meme middleware, connecteur different",
+    "ou_tourne_le_code": "dans le processus de l application",
+    "point_d_accroche": "la couche chat, inchangee",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "non etablie pour ces topologies",
+    "environnement_de_l_epreuve": "aucune : UN seul chemin a ete sonde"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "hote",
+     "provenance": "derivee",
+     "disponibilite": "selon_la_route",
+     "unite": "jetons",
+     "note": "⚠ qu un connecteur laisse `usage_details` ABSENT sur un fournisseur silencieux n est PAS etabli hors d `OpenAIChatCompletionClient`"
+    }
+   ],
+   "mesure": {
+    "mesure": [],
+    "non_mesure": [
+     "toute route autre que OpenAI Chat Completions"
+    ],
+    "refus_nommes": []
+   },
+   "etat_de_qualification": {
+    "etat": "non_teste",
+    "niveau_de_preuve": "e0",
+    "perimetre": "aucune epreuve. Le cadre livre une trentaine de paquets ; exactement un chemin a ete sonde",
+    "ne_signifie_pas": "🔴 rien ici ne doit se lire comme un support Copilot Studio ou Foundry. Leurs connecteurs existent DANS le cadre -- ce n est pas la meme chose"
+   },
+   "preuves": {
+    "generation": "non_teste",
+    "persistance": "non_teste",
+    "relecture": "non_teste",
+    "integrite": "non_teste",
+    "authenticite": "non_teste",
+    "verification_autonome": "non_teste",
+    "note": "Aucune execution."
+   },
+   "limites": [
+    "⚠ Trouve par un echec de sonde plutot que par lecture : `OpenAIChatClient` vise l API Responses et leve `'NoneType' object is not iterable` sur un corps `chat.completion`. Deux clients, deux formes."
+   ],
+   "extensions": [
+    {
+     "quoi": "qualifier connecteur par connecteur",
+     "ce_qui_manque": "une epreuve par route, et un fournisseur silencieux pour chacune",
+     "qualifiable_comment": "hors ligne pour la forme d usage, puis E2 par route -- a prioriser par usage pilote reel, pas par exhaustivite"
+    }
+   ],
+   "references": {
+    "role": "viserait",
+    "capacites": [
+     "CAP-INTEG-SPAN-SANS-AFFIRMER-LE-SERVI"
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/agent-framework/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-CREWAI-BUS-D-EVENEMENTS",
+   "libelle": "Bus d evenements CrewAI, deux classes d evenements, contre un bouchon local",
+   "integration": "crewai",
+   "execution": {
+    "architecture": "ecouteurs sur le bus d evenements de CrewAI, span pose par otel-neomundi",
+    "ou_tourne_le_code": "dans le processus de l equipage",
+    "point_d_accroche": "deux classes d evenements du bus",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "aucune (E1)",
+    "environnement_de_l_epreuve": "🔴 BOUCHON LOCAL et vrais appels HTTP, crewai 1.15.45 -- aucun fournisseur reel. `real_observations: 0`, `cost_chf: 0.0`"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "fournisseur",
+     "provenance": "publiee_par_le_fournisseur",
+     "disponibilite": "selon_la_route",
+     "unite": "jetons",
+     "note": "le total n est declare que si la charge le SOUTIENT ; sans total publie on declare `None` et le refus suit"
+    },
+    {
+     "champ": "model_name",
+     "origine": "appelant",
+     "provenance": "declaree_par_l_appelant",
+     "disponibilite": "selon_la_configuration",
+     "unite": "nom",
+     "note": "🔴 CrewAI ne publie le modele SERVI nulle part -- ni sur l evenement, ni dans la reponse, qui est du texte. Le span porte le modele DEMANDE et ne l affirme jamais"
+    }
+   ],
+   "mesure": {
+    "mesure": [
+     "un tour complet, avec le total du fournisseur quand la charge le soutient"
+    ],
+    "non_mesure": [
+     "le streaming : `LLMStreamChunkEvent` existe dans CrewAI et n est PAS ecoute",
+     "les outils : la correlation modele-outil d otel-neomundi n est pas cablee ici",
+     "deux appels d un equipage emis en parallele -- un seul serait mesure, l autre compte dans `mailbox.refused`"
+    ],
+    "refus_nommes": []
+   },
+   "etat_de_qualification": {
+    "etat": "demontre",
+    "niveau_de_preuve": "e1",
+    "perimetre": "VINGT-QUATRE cas deterministes hors ligne, sans identifiant et sans socket -- `crewai` n est PAS importe par la suite, le bus et les deux classes d evenements sont INJECTES. Chaine passee de bout en bout contre crewai 1.15.45 avec un BOUCHON local",
+    "ne_signifie_pas": "🔴 un bouchon n est pas un fournisseur. Aucune observation reelle, aucun cout, aucune persistance"
+   },
+   "preuves": {
+    "generation": "non_teste",
+    "persistance": "non_teste",
+    "relecture": "non_teste",
+    "integrite": "non_teste",
+    "authenticite": "non_teste",
+    "verification_autonome": "non_teste",
+    "note": "🔴 E2 n est PAS atteignable aujourd hui, quel que soit l hote : la cinquieme capacite exigee -- la verifiabilite par un tiers -- est bloquee en amont par `EVPACK-040`."
+   },
+   "limites": [
+    "⚠ La detection de double instrumentation est GROSSIERE : elle lit les noms des traceurs deja obtenus du provider. Un tracage CrewAI active APRES le cablage ne serait pas vu.",
+    "⚠ Et une limite de methode, qui merite d etre dite : trois conclusions sur l instrumentation de CrewAI, tirees d une recherche TEXTUELLE, se sont revelees fausses avant que l execution ne tranche. Sur de l instrumentation, une recherche textuelle ne conclut pas.",
+    "⚠ Le manifeste declare 32 tests hors ligne et le fichier de limites en annonce 24 : l ecart n est pas resolu ici, et il est NOMME."
+   ],
+   "extensions": [
+    {
+     "quoi": "atteindre E2",
+     "ce_qui_manque": "une campagne reelle facturee, un seul fournisseur, un corpus scelle -- et la verifiabilite, bloquee en amont",
+     "qualifiable_comment": "quatre des cinq capacites sont qualifiables aujourd hui ; la cinquieme attend la levee d `EVPACK-040`. Declarer E2 avant serait faux"
+    },
+    {
+     "quoi": "ecouter LLMStreamChunkEvent",
+     "ce_qui_manque": "le cablage de l evenement de flux",
+     "qualifiable_comment": "hors ligne, sans cout"
+    }
+   ],
+   "references": {
+    "role": "exerce",
+    "capacites": [
+     "CAP-INTEG-SPAN-SANS-AFFIRMER-LE-SERVI"
+    ],
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_le_span_n_affirme_JAMAIS_le_modele_servi"
+     },
+     {
+      "composant": "integrations",
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_le_total_n_est_declare_que_si_la_charge_le_SOUTIENT"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/crewai/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-CREWAI-FOURNISSEUR-REEL",
+   "libelle": "Equipage CrewAI contre un fournisseur reel",
+   "integration": "crewai",
+   "execution": {
+    "architecture": "memes ecouteurs, fournisseur reel",
+    "ou_tourne_le_code": "dans le processus de l equipage",
+    "point_d_accroche": "inchange",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "non etablie",
+    "environnement_de_l_epreuve": "aucune : aucun appel a un fournisseur reel n a eu lieu"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "fournisseur",
+     "provenance": "publiee_par_le_fournisseur",
+     "disponibilite": "selon_la_route",
+     "unite": "jetons",
+     "note": "la decision serait la meme ; ce qui manque est l EXECUTION"
+    }
+   ],
+   "mesure": {
+    "mesure": [],
+    "non_mesure": [
+     "tout : aucune observation reelle n existe pour cette integration"
+    ],
+    "refus_nommes": []
+   },
+   "etat_de_qualification": {
+    "etat": "non_teste",
+    "niveau_de_preuve": "e0",
+    "perimetre": "aucune epreuve reelle. Et E2 n est pas atteignable tant qu `EVPACK-040` gele la verifiabilite",
+    "ne_signifie_pas": "⚠ l absence d epreuve n est ni un echec demontre ni une capacite acquise"
+   },
+   "preuves": {
+    "generation": "non_teste",
+    "persistance": "non_teste",
+    "relecture": "non_teste",
+    "integrite": "non_teste",
+    "authenticite": "non_teste",
+    "verification_autonome": "non_demontre",
+    "note": "🔴 Mesure sur un AUTRE hote : 0/30 observations portaient un contrat RGC. `POST /v1/govern` n en emet pas, et l appel separe n a jamais ete fait."
+   },
+   "limites": [
+    "🔴 C est la seule integration de la bibliotheque dont AUCUNE topologie n est demontree contre la production."
+   ],
+   "extensions": [
+    {
+     "quoi": "une premiere campagne reelle",
+     "ce_qui_manque": "une autorisation de depense et un fournisseur",
+     "qualifiable_comment": "quatre observations suffisent a qualifier la chaine, pour 0,12 CHF -- c est le format des neuf autres"
+    }
+   ],
+   "references": {
+    "role": "viserait",
+    "capacites": [
+     "CAP-PROV-VERSION-DE-MESURE"
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/crewai/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-LANGCHAIN-LCEL-CHAINE-SIMPLE",
+   "libelle": "CallbackHandler sur une chaine LCEL simple",
+   "integration": "langchain",
+   "execution": {
+    "architecture": "CallbackHandler synchrone sur la surface de rappels de LangChain",
+    "ou_tourne_le_code": "dans le processus de l application ; LangChain l execute dans un fil pour les chaines async",
+    "point_d_accroche": "`on_llm_end`",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "3.5.0",
+    "environnement_de_l_epreuve": "neomundi 2.1.0, langchain_neomundi 0.1.0, Python 3.12.10",
+    "plancher": "neomundi >= 2.2.0 : en dessous, RIEN n avertirait d une derive de version de mesure"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "fournisseur",
+     "provenance": "publiee_par_le_fournisseur",
+     "disponibilite": "selon_la_route",
+     "unite": "jetons",
+     "note": "normalise par LangChain dans `AIMessage.usage_metadata`. Quand le fournisseur ne publie rien, `usage_metadata` vaut `None` et AUCUNE observation n est soumise"
+    },
+    {
+     "champ": "latency_ms",
+     "origine": "neomundi",
+     "provenance": "derivee",
+     "disponibilite": "toujours",
+     "unite": "millisecondes",
+     "note": "MESUREE, pas declaree ; pour un flux, elle couvre la generation entiere"
+    },
+    {
+     "champ": "model_name",
+     "origine": "appelant",
+     "provenance": "declaree_par_l_appelant",
+     "disponibilite": "toujours",
+     "unite": "nom",
+     "note": "celui que votre configuration LangChain declare. Une passerelle qui reroute en silence ne sera pas signalee"
+    }
+   ],
+   "mesure": {
+    "mesure": [
+     "chaque interaction de modele, independamment",
+     "la latence, mesuree et non declaree"
+    ],
+    "non_mesure": [
+     "les appels d outil et les etapes d agent : aucune observation",
+     "les embeddings et les retrievers : la recherche est lue POUR LE CONTEXTE, jamais mesuree",
+     "la verite : NeoMundi verifie l integrite et l authenticite d un enregistrement, pas la justesse de la reponse"
+    ],
+    "refus_nommes": [
+     "not_submitted_no_token_count",
+     "not_submitted_transport_error",
+     "skipped_sampling"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "demontre",
+    "niveau_de_preuve": "e2",
+    "perimetre": "cinq interactions de chaine simple reelles, langchain-core 1.8.5 ; 6 observations au total sur le releve, toutes relues comme persistees",
+    "ne_signifie_pas": "⚠ 59 tests hors ligne et une preuve d execution reelle suffisent a faire confiance aux refus et a la garantie de non-levee. Ce n est pas assez pour dire le paquet eprouve au combat"
+   },
+   "preuves": {
+    "generation": "demontre",
+    "persistance": "demontre",
+    "relecture": "demontre",
+    "integrite": "non_teste",
+    "authenticite": "non_teste",
+    "verification_autonome": "non_teste",
+    "note": "6/6 relues comme persistees (HTTP 200). ⚠ Aucun relevé de contrat RGC dans l artefact : `non_teste`, pas `non_demontre`."
+   },
+   "limites": [
+    "🔴 Deux resultats produits sous deux versions de mesure differentes NE SONT PAS comparables pour la meme entree. Aucun paquet ne peut corriger cela : l `Outcome` porte sa `measurement_version` pour exactement cette raison.",
+    "⚠ Limite de debit du compte : 60 requetes par minute, rafale 20. Une chaine au-dela voit `not_submitted_transport_error` sur l exces -- la chaine continue, ces interactions ne sont PAS mesurees.",
+    "⚠ `run_id` n est pas une identite cote serveur : `request_id` est la seule cle de correlation fiable.",
+    "🔴 La version 0.1.0 publiee sur PyPI pointe vers un depot ARCHIVE, et la 0.2.0 declare mal deux de ses propres nombres. Les metadonnees PyPI d une version publiee sont immuables : installer 0.2.0 ou plus, et lire la version par `importlib.metadata`."
+   ],
+   "extensions": [
+    {
+     "quoi": "un AsyncCallbackHandler dedie",
+     "ce_qui_manque": "il n existe pas : la surface synchrone est heritee, et LangChain la fait tourner dans un fil",
+     "qualifiable_comment": "hors ligne, sans cout"
+    },
+    {
+     "quoi": "confronter `[project.urls]` au depot reel",
+     "ce_qui_manque": "le controle de conformite verifie le NOM du paquet, pas ou l integration vit. Deliberement non corrige : fermer ce trou cree une regle bloquante, et c est une decision du proprietaire",
+     "qualifiable_comment": "un controle de CI, apres decision"
+    }
+   ],
+   "references": {
+    "role": "exerce",
+    "capacites": [
+     "CAP-SDK-MESURER-SANS-JAMAIS-LEVER",
+     "CAP-PROV-VERSION-DE-MESURE"
+    ],
+    "temoin": {
+     "fichier": "preuves/langchain.real_execution_20261125T234924Z.json",
+     "phases": [
+      "plain_chain"
+     ]
+    },
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/langchain/tests/test_measured.py",
+      "nom": "test_latency_is_measured_not_declared"
+     },
+     {
+      "composant": "integrations",
+      "fichier": "integrations/langchain/tests/test_refusals.py",
+      "nom": "test_no_token_count_submits_nothing"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/langchain/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-LANGCHAIN-RAG-PAR-ANCETRE",
+   "libelle": "Chaine RAG -- le contexte recupere est attache par ascendance",
+   "integration": "langchain",
+   "execution": {
+    "architecture": "meme handler ; les documents sont rattaches en remontant `parent_run_id`, borne a 32 niveaux",
+    "ou_tourne_le_code": "dans le processus de l application",
+    "point_d_accroche": "`on_llm_end`, plus l arbre de runs",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "3.5.0",
+    "environnement_de_l_epreuve": "forme LCEL normale : retriever et modele FRERES sous un meme run de chaine, recherche achevee avant le modele"
+   },
+   "donnees": [
+    {
+     "champ": "rag_context",
+     "origine": "hote",
+     "provenance": "derivee",
+     "disponibilite": "selon_la_configuration",
+     "unite": "documents",
+     "note": "ABSENT quand aucun contexte n est trouve -- jamais une liste vide tenant lieu de « rien recupere »"
+    },
+    {
+     "champ": "token_count",
+     "origine": "fournisseur",
+     "provenance": "publiee_par_le_fournisseur",
+     "disponibilite": "selon_la_route",
+     "unite": "jetons",
+     "note": "inchange"
+    }
+   ],
+   "mesure": {
+    "mesure": [
+     "l interaction de modele, avec son contexte recupere quand l ascendance le permet"
+    ],
+    "non_mesure": [
+     "le contexte quand la recherche a lieu dans un arbre de runs SEPARE",
+     "le contexte quand les documents sont recuperes HORS de LangChain",
+     "les contextes multiples : avec plusieurs retrievers, l ancetre le PLUS PROCHE gagne et les autres ne sont pas fusionnes"
+    ],
+    "refus_nommes": [
+     "not_submitted_no_token_count"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "demontre",
+    "niveau_de_preuve": "e2",
+    "perimetre": "UNE interaction de chaine RAG reelle, forme LCEL normale, langchain-core 1.8.5 ; relue comme persistee",
+    "ne_signifie_pas": "⚠ une seule observation RAG. Elle etablit que le rattachement par ascendance fonctionne sur la forme normale, rien de plus"
+   },
+   "preuves": {
+    "generation": "demontre",
+    "persistance": "demontre",
+    "relecture": "demontre",
+    "integrite": "non_teste",
+    "authenticite": "non_teste",
+    "verification_autonome": "non_teste",
+    "note": "Comprise dans les 6/6 du releve."
+   },
+   "limites": [
+    "⚠ L ascendance peut etre inhabituelle, et alors le contexte n est pas attache -- sans erreur, et c est la facon la plus discrete de perdre une donnee."
+   ],
+   "extensions": [
+    {
+     "quoi": "fusionner plusieurs retrievers",
+     "ce_qui_manque": "une regle de fusion, qui est une DECISION : l ancetre le plus proche gagne aujourd hui",
+     "qualifiable_comment": "hors ligne, apres decision sur la regle"
+    }
+   ],
+   "references": {
+    "role": "exerce",
+    "capacites": [
+     "CAP-SDK-MESURER-SANS-JAMAIS-LEVER"
+    ],
+    "temoin": {
+     "fichier": "preuves/langchain.real_execution_20261125T234924Z.json",
+     "phases": [
+      "rag_chain"
+     ]
+    },
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/langchain/tests/test_rag_and_contract.py",
+      "nom": "test_rag_context_is_attached_to_a_sibling_llm_run"
+     },
+     {
+      "composant": "integrations",
+      "fichier": "integrations/langchain/tests/test_rag_and_contract.py",
+      "nom": "test_retriever_is_not_an_ancestor_of_the_model_run"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/langchain/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-LANGCHAIN-OUTILS-ET-ETAPES-D-AGENT",
+   "libelle": "Appels d outil et etapes d agent LangChain -- hors perimetre par conception",
+   "integration": "langchain",
+   "execution": {
+    "architecture": "le handler n ecoute que les interactions de modele",
+    "ou_tourne_le_code": "dans le processus de l application",
+    "point_d_accroche": "aucun : aucun rappel d outil n est ecoute",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "aucune",
+    "environnement_de_l_epreuve": "constat de conception, tenu par la surface du handler"
+   },
+   "donnees": [
+    {
+     "champ": "invocation_d_outil",
+     "origine": "aucune",
+     "provenance": "absente",
+     "disponibilite": "jamais",
+     "unite": "sans objet",
+     "note": "les invocations d outil d un agent ne produisent AUCUNE observation"
+    }
+   ],
+   "mesure": {
+    "mesure": [],
+    "non_mesure": [
+     "les appels d outil, les etapes d agent, les embeddings et les retrievers comme unites mesurees"
+    ],
+    "refus_nommes": []
+   },
+   "etat_de_qualification": {
+    "etat": "non_supporte",
+    "niveau_de_preuve": "e1",
+    "perimetre": "le handler n implemente que la surface de rappels de modele ; la suite hors ligne tient la surface publique et ses bornes",
+    "ne_signifie_pas": "ce n est pas un manque a combler a tout prix : mesurer un outil n est pas mesurer un appel de modele, et agreger les deux produirait un nombre sans population"
+   },
+   "preuves": {
+    "generation": "sans_objet",
+    "persistance": "sans_objet",
+    "relecture": "sans_objet",
+    "integrite": "sans_objet",
+    "authenticite": "sans_objet",
+    "verification_autonome": "sans_objet",
+    "note": "Rien n est soumis pour un outil."
+   },
+   "limites": [
+    "⚠ Un utilisateur qui attend une couverture « par etape d agent » ne la trouvera pas, et le fichier de limites le dit."
+   ],
+   "extensions": [
+    {
+     "quoi": "correler modele et outil",
+     "ce_qui_manque": "la jointure existe dans otel-neomundi et n est pas cablee ici",
+     "qualifiable_comment": "hors ligne, sans cout -- c est le meme travail que pour crewai"
+    }
+   ],
+   "references": {
+    "role": "protege",
+    "capacites": [
+     "CAP-SDK-MESURER-SANS-JAMAIS-LEVER"
+    ],
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/langchain/tests/test_refusals.py",
+      "nom": "test_unknown_run_is_ignored_not_crashed"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/langchain/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-LANGFUSE-SDK-TRACE-VERS-LANGFUSE",
+   "libelle": "Pont langfuse-neomundi -- mesure par le SDK, scores ecrits sur une observation Langfuse",
+   "integration": "langfuse",
+   "execution": {
+    "architecture": "pont a DEUX destinations : l API NeoMundi pour la mesure, le serveur Langfuse pour les scores",
+    "ou_tourne_le_code": "dans le processus de l application",
+    "point_d_accroche": "`bridge.write()` sur un `TraceRecord` ou un `GovernResult`",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "3.5.0",
+    "environnement_de_l_epreuve": "langfuse 5.2.0 (service gere), neomundi 2.1.0, Python 3.12.10"
+   },
+   "donnees": [
+    {
+     "champ": "signaux",
+     "origine": "neomundi",
+     "provenance": "derivee",
+     "disponibilite": "selon_la_configuration",
+     "unite": "score",
+     "note": "la valeur du serveur, NON remise a l echelle. Seuls les signaux que le serveur liste dans `measured_signals` deviennent des scores"
+    },
+    {
+     "champ": "agregats",
+     "origine": "aucune",
+     "provenance": "absente",
+     "disponibilite": "jamais",
+     "unite": "sans objet",
+     "note": "🔴 `g_score` et `g_final` ne sont deliberement PAS ecrits : leur plage effective n est pas [0,1] et deux comptes de ponderations differentes ne sont pas comparables"
+    }
+   ],
+   "mesure": {
+    "mesure": [
+     "cinq signaux numeriques et un resume categoriel, par observation Langfuse"
+    ],
+    "non_mesure": [
+     "la latence, le cout et les jetons : Langfuse les possede, rien n est reecrit",
+     "la verite"
+    ],
+    "refus_nommes": [
+     "not_written_no_trace",
+     "not_written_unsupported_input"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "demontre",
+    "niveau_de_preuve": "e2",
+    "perimetre": "DEUX mesures reelles par `client.trace()`, chacune dans une observation Langfuse reelle ; E2 est ici une DOUBLE revendication et les deux moities sont prouvees -- 2/2 relues comme persistees chez NeoMundi, et 6/6 scores RELUS DU SERVEUR Langfuse sur les deux traces",
+    "ne_signifie_pas": "🔴 ni un Langfuse AUTO-HEBERGE, ni une version de Langfuse autre que 5.2.0, ni la route `langchain-neomundi` ou seul le resume est ecrit"
+   },
+   "preuves": {
+    "generation": "demontre",
+    "persistance": "demontre",
+    "relecture": "demontre",
+    "integrite": "non_teste",
+    "authenticite": "non_teste",
+    "verification_autonome": "non_teste",
+    "note": "🔴 La seconde moitie est celle qui compte ici : `WriteOutcome.status == queued` veut dire REMIS AU CLIENT Langfuse et rien de plus. Seule une relecture depuis Langfuse tranche. ⚠ Le releve facture lui-meme consigne 2/6 et 1/6, parce que sa sonde s arretait au PREMIER score alors que Langfuse ingere de maniere asynchrone ; une relecture gratuite quelques minutes plus tard a trouve 6/6. Le defaut etait celui de la sonde, jamais du pont, et le releve est laisse tel quel plutot que range."
+   },
+   "limites": [
+    "🔴 `queued` n est PAS un accuse de livraison : quand l API Langfuse echoue, Langfuse JOURNALISE une erreur et ABANDONNE les scores plutot que de lever. Mesure sur transport simule : 401, 429, 500, erreur de connexion, expiration -- le pont rapporte `queued` et aucun score n atteint de serveur.",
+    "⚠ `langfuse.flush()` BLOQUE pendant ses reprises : 5,6 s mesures sur HTTP 500, 8,8 s sur erreur de connexion. C est le comportement de Langfuse, et il est atteint des que votre application appelle `flush()` ou `shutdown()`.",
+    "⚠ Les identifiants de score sont deterministes dans (trace, request_id, nom). Que Langfuse fasse un upsert sur ces identifiants N A PAS ETE VERIFIE : aucun serveur Langfuse n etait disponible pour l etablir.",
+    "🔴 `semantic_risk` est BINAIRE (0.0 ou 0.85), pas un gradient ; et `factual_hallucination_score = 0.0` veut dire que le juge n a rien trouve, jamais qu il n y a pas d hallucination."
+   ],
+   "extensions": [
+    {
+     "quoi": "qualifier un Langfuse auto-heberge",
+     "ce_qui_manque": "une instance auto-hebergee et une epreuve",
+     "qualifiable_comment": "E2 sur deux observations, 0,06 CHF -- le format du releve existant"
+    },
+    {
+     "quoi": "etablir le comportement d upsert de Langfuse",
+     "ce_qui_manque": "un serveur Langfuse joignable, et une double ecriture des memes identifiants",
+     "qualifiable_comment": "gratuit : l ecriture de scores n est pas facturee par NeoMundi"
+    }
+   ],
+   "references": {
+    "role": "exerce",
+    "capacites": [
+     "CAP-PROV-VERSION-DE-MESURE",
+     "CAP-MES-ABSENCE-PAR-SIGNAL"
+    ],
+    "temoin": {
+     "fichier": "preuves/langfuse.e2_qualification_20261126T220436Z.json",
+     "phases": [
+      "measure + write 1",
+      "measure + write 2"
+     ]
+    },
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/langfuse/tests/test_scores.py",
+      "nom": "test_each_measured_signal_becomes_one_numeric_score_with_the_server_value"
+     },
+     {
+      "composant": "integrations",
+      "fichier": "integrations/langfuse/tests/test_scores.py",
+      "nom": "test_a_measured_signal_with_a_null_value_is_withheld_not_zeroed"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/langfuse/LIMITATIONS.md",
+     "neomundi-integrations:integrations/langfuse/evidence/langfuse_readback_20261126.json"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-LANGFUSE-HORS-OBSERVATION",
+   "libelle": "Mesure VALIDE ecrite hors de toute observation Langfuse",
+   "integration": "langfuse",
+   "execution": {
+    "architecture": "meme pont, aucune observation Langfuse active",
+    "ou_tourne_le_code": "dans le processus de l application",
+    "point_d_accroche": "`bridge.write()` sans trace",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "aucune pour l ecriture",
+    "environnement_de_l_epreuve": "phase du releve E2 du 2026-11-26, sur un appel REEL"
+   },
+   "donnees": [
+    {
+     "champ": "signaux",
+     "origine": "neomundi",
+     "provenance": "derivee",
+     "disponibilite": "jamais",
+     "unite": "sans objet",
+     "note": "⚠ la MESURE est valide ; c est la DESTINATION qui manque. Ne pas lire ce refus comme un defaut de mesure"
+    }
+   ],
+   "mesure": {
+    "mesure": [],
+    "non_mesure": [
+     "l ecriture : sans observation Langfuse, aucun score n a de support"
+    ],
+    "refus_nommes": [
+     "not_written_no_trace",
+     "not_written_unsupported_input"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "non_supporte",
+    "niveau_de_preuve": "e2",
+    "perimetre": "deux refus eprouves sur des appels REELS -- une mesure valide hors observation, et une entree qui n est pas une mesure NeoMundi ; zero facture",
+    "ne_signifie_pas": "ce n est pas une limite de mesure : c est l absence d un support d ecriture"
+   },
+   "preuves": {
+    "generation": "sans_objet",
+    "persistance": "sans_objet",
+    "relecture": "sans_objet",
+    "integrite": "sans_objet",
+    "authenticite": "sans_objet",
+    "verification_autonome": "sans_objet",
+    "note": "Rien n est ecrit, rien n est facture."
+   },
+   "limites": [
+    "⚠ Le refus est explicite, ce qui est la bonne conduite -- mais il se produit APRES une mesure deja facturee si l appelant a mesure avant d ecrire."
+   ],
+   "extensions": [
+    {
+     "quoi": "avertir avant de mesurer quand aucune trace n est active",
+     "ce_qui_manque": "un controle en amont de la mesure",
+     "qualifiable_comment": "hors ligne, sans cout -- et cela eviterait une mesure facturee pour rien"
+    }
+   ],
+   "references": {
+    "role": "protege",
+    "capacites": [
+     "CAP-MES-ABSENCE-PAR-SIGNAL"
+    ],
+    "temoin": {
+     "fichier": "preuves/langfuse.e2_qualification_20261126T220436Z.json",
+     "phases": [
+      "no active trace",
+      "unsupported input"
+     ]
+    },
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/langfuse/tests/test_refusals.py",
+      "nom": "test_no_trace_means_nothing_is_written"
+     },
+     {
+      "composant": "integrations",
+      "fichier": "integrations/langfuse/tests/test_refusals.py",
+      "nom": "test_an_unknown_object_is_refused"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/langfuse/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-LANGFUSE-VIA-LANGCHAIN-NEOMUNDI",
+   "libelle": "Pont compose avec langchain-neomundi -- seul le RESUME est ecrit",
+   "integration": "langfuse",
+   "execution": {
+    "architecture": "`as_outcome_callback()` du pont, branche sur le handler langchain-neomundi",
+    "ou_tourne_le_code": "dans le processus de l application",
+    "point_d_accroche": "le rappel d issue du handler",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "non etablie pour cette topologie",
+    "environnement_de_l_epreuve": "mesure sur la CLASSE REELLE, hors ligne : `langchain_neomundi.Outcome` 0.1.0"
+   },
+   "donnees": [
+    {
+     "champ": "signaux",
+     "origine": "aucune",
+     "provenance": "absente",
+     "disponibilite": "jamais",
+     "unite": "sans objet",
+     "note": "🔴 `Outcome` porte le `request_id` mais PAS le resultat de mesure : le pont ecrit `neomundi.measurement = submitted_no_result` et aucun score de signal"
+    },
+    {
+     "champ": "request_id",
+     "origine": "neomundi",
+     "provenance": "derivee",
+     "disponibilite": "toujours",
+     "unite": "identifiant",
+     "note": "la seule chose qui traverse"
+    }
+   ],
+   "mesure": {
+    "mesure": [
+     "le resume, avec son `request_id`"
+    ],
+    "non_mesure": [
+     "les cinq signaux : ils ne sont pas dans l `Outcome` du handler"
+    ],
+    "refus_nommes": []
+   },
+   "etat_de_qualification": {
+    "etat": "non_supporte",
+    "niveau_de_preuve": "e1",
+    "perimetre": "compose sur la classe REELLE, hors ligne. 🟢 Et le test se RETOURNE : `tests/test_composition.py` ECHOUE le jour ou le handler exposera son resultat -- la lacune est surveillee, pas seulement notee",
+    "ne_signifie_pas": "ce n est pas un defaut du pont : lever cette limite demande un changement a `langchain-neomundi`, pas ici"
+   },
+   "preuves": {
+    "generation": "non_teste",
+    "persistance": "non_teste",
+    "relecture": "non_teste",
+    "integrite": "non_teste",
+    "authenticite": "non_teste",
+    "verification_autonome": "non_teste",
+    "note": "Aucune observation reelle par cette route : elle est hors du perimetre du releve E2."
+   },
+   "limites": [
+    "🔴 Pour obtenir les signaux aujourd hui : mesurer avec le SDK (`client.trace()` ou `client.govern()`) et passer le `TraceRecord` ou le `GovernResult`."
+   ],
+   "extensions": [
+    {
+     "quoi": "faire porter le resultat de mesure par l `Outcome` de langchain-neomundi",
+     "ce_qui_manque": "un changement dans `langchain-neomundi`",
+     "qualifiable_comment": "hors ligne ; et le test de composition passera du rouge au vert tout seul"
+    }
+   ],
+   "references": {
+    "role": "protege",
+    "capacites": [
+     "CAP-SDK-MESURER-SANS-JAMAIS-LEVER"
+    ],
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/langfuse/tests/test_composition.py",
+      "nom": "test_the_handler_outcome_still_does_not_carry_the_result"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/langfuse/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-LITELLM-ROUTE-OPENAI-COMPATIBLE",
+   "libelle": "CustomLogger LiteLLM sur la route OpenAI-compatible -- le corps brut du fournisseur atteint le logger",
+   "integration": "litellm",
+   "execution": {
+    "architecture": "`CustomLogger` LiteLLM ; le decompte est CONFRONTE au corps brut du fournisseur (`kwargs['original_response']`)",
+    "ou_tourne_le_code": "dans le processus de la passerelle",
+    "point_d_accroche": "les hooks de succes de LiteLLM",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "3.5.0",
+    "environnement_de_l_epreuve": "litellm 1.111.0, neomundi 2.1.0, Python 3.12 sur Linux, ollama llama3.2:3b via le point d entree `/v1` avec le prefixe `openai/`"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "fournisseur",
+     "provenance": "publiee_par_le_fournisseur",
+     "disponibilite": "selon_la_route",
+     "unite": "jetons",
+     "note": "🟢 soumis SEULEMENT s il se derive d entiers que le fournisseur a lui-meme publies : le total litteralement, ou la completion litteralement plus le prompt litteralement ou comme somme de nombres publies. Tout le reste est refuse"
+    },
+    {
+     "champ": "latency_ms",
+     "origine": "hote",
+     "provenance": "derivee",
+     "disponibilite": "toujours",
+     "unite": "millisecondes",
+     "note": "⚠ `end_time - start_time` de l HORLOGE MURALE de LiteLLM, pas une horloge monotone, et cela couvre le pre- et post-traitement de LiteLLM. Un delta negatif est REFUSE, pas borne"
+    },
+    {
+     "champ": "declared_cost",
+     "origine": "hote",
+     "provenance": "estimee_par_l_hote",
+     "disponibilite": "selon_la_configuration",
+     "unite": "devise",
+     "note": "la valeur de la TABLE DE PRIX de LiteLLM -- `0.0` pour Ollama, `None` pour un modele inconnu. Ce n est PAS la facture du fournisseur, et elle n est envoyee qu avec `send_declared_cost=True`"
+    }
+   ],
+   "mesure": {
+    "mesure": [
+     "les appels non streames, synchrones et asynchrones",
+     "les flux SYNCHRONES, dont les morceaux sont atteignables"
+    ],
+    "non_mesure": [
+     "les flux ASYNCHRONES -- le chemin courant du LiteLLM Proxy",
+     "les hits de cache, les appels echoues, les embeddings, les images"
+    ],
+    "refus_nommes": [
+     "not_submitted_unverified_token_count",
+     "not_submitted_cache_hit",
+     "not_submitted_application_error",
+     "not_submitted_unsupported_call",
+     "not_submitted_no_latency"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "demontre",
+    "niveau_de_preuve": "e2",
+    "perimetre": "UNE route -- OpenAI-compatible -- UN fournisseur -- Ollama local -- UNE plateforme -- Python 3.12 / Linux. QUATRE observations relues comme persistees",
+    "ne_signifie_pas": "🔴 les fournisseurs payes et le bloc d usage d Anthropic n ont ete eprouves que par transports simules"
+   },
+   "preuves": {
+    "generation": "demontre",
+    "persistance": "demontre",
+    "relecture": "demontre",
+    "integrite": "non_teste",
+    "authenticite": "non_teste",
+    "verification_autonome": "non_teste",
+    "note": "4/4 relues comme persistees. ⚠ Aucun relevé de contrat RGC dans l artefact."
+   },
+   "limites": [
+    "🔴 LiteLLM CACHE le silence d un fournisseur, il ne le remplit pas -- il le remplit en fait : `0/0/0` sur OpenAI-compatible sans bloc usage, `14/5/19` sur Ollama sans compteur, `14/5/19` sur un flux synchrone sans morceau d usage. Chacune RESSEMBLE a un decompte rapporte, et c est le refus qui se tient entre vous et un nombre invente.",
+    "⚠ Le controle de provenance confronte des entiers sous des cles d allure usage (`usage`, `*token*`, `*count*`, `*billed*`). Une collision fortuite n a pas ete observee, mais n est pas impossible -- elle ne pourrait admettre qu un decompte que LiteLLM a aussi calcule.",
+    "🔴 Retirer le logger n est PAS ce qu il semble : apres `litellm.callbacks = []`, un logger deja declenche CONTINUE de tirer -- et de facturer. Le coupe-circuit est `logger.sample_rate = 0.0` ; pour detacher vraiment, `remove_callback_from_all_lists`.",
+    "🔴 Une passerelle voit chaque appel de chaque application derriere elle : a 100 000 completions par jour, `sample_rate=1.0` fait 3 000 CHF par jour.",
+    "🔴 Le vocabulaire `known` / `estimated` / `unknown` de LiteLLM N EST PAS equivalent au notre, et le marqueur n atteint jamais un `CustomLogger`. Ne JAMAIS traduire `known` par « mesure par NeoMundi »."
+   ],
+   "extensions": [
+    {
+     "quoi": "mesurer les flux asynchrones",
+     "ce_qui_manque": "que LiteLLM expose le morceau d usage brut aux loggers -- ce n est pas contourne ici",
+     "qualifiable_comment": "non qualifiable a notre main ; a suivre en amont. C est le chemin courant du Proxy, donc l extension la plus utile de cette integration"
+    },
+    {
+     "quoi": "qualifier un fournisseur paye",
+     "ce_qui_manque": "une depense autorisee",
+     "qualifiable_comment": "E2 sur quatre observations ; le bloc d usage d Anthropic est deja couvert hors ligne"
+    }
+   ],
+   "references": {
+    "role": "exerce",
+    "capacites": [
+     "CAP-PROV-VERSION-DE-MESURE",
+     "CAP-MES-ABSENCE-PAR-SIGNAL"
+    ],
+    "temoin": {
+     "fichier": "preuves/litellm.e2_qualification_20261126T094917Z.json",
+     "phases": [
+      "openai-compatible 1",
+      "openai-compatible 2",
+      "openai-compatible 3",
+      "openai-compatible 4"
+     ]
+    },
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/litellm/tests/test_measured.py",
+      "nom": "test_reported_usage_is_submitted_with_the_providers_total"
+     },
+     {
+      "composant": "integrations",
+      "fichier": "integrations/litellm/tests/test_refusals.py",
+      "nom": "test_openai_compatible_provider_silent_is_refused_not_zero"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/litellm/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-LITELLM-ROUTE-OLLAMA-NATIVE",
+   "libelle": "Route ollama/ NATIVE de LiteLLM -- rien ne peut etre prouve, donc rien n est mesure",
+   "integration": "litellm",
+   "execution": {
+    "architecture": "meme logger ; sur la route native, LiteLLM remet `original_response = None`",
+    "ou_tourne_le_code": "dans le processus de la passerelle",
+    "point_d_accroche": "les memes hooks, sans corps brut a confronter",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "aucune -- rien n est soumis",
+    "environnement_de_l_epreuve": "litellm 1.111.0 ; refus eprouve sur un APPEL REEL dans le releve E2 du 2026-11-26"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "hote",
+     "provenance": "estimee_par_l_hote",
+     "disponibilite": "selon_la_route",
+     "unite": "jetons",
+     "note": "🔴 LiteLLM rapporte un bloc d usage, et ces nombres sont peut-etre ceux du fournisseur -- mais RIEN qui atteigne le logger ne peut prouver qu ils ne sont pas l estimation du tokeniseur de LiteLLM"
+    }
+   ],
+   "mesure": {
+    "mesure": [],
+    "non_mesure": [
+     "tout appel passant par une route ou `original_response` est absent"
+    ],
+    "refus_nommes": [
+     "not_submitted_unverified_token_count"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "non_supporte",
+    "niveau_de_preuve": "e2",
+    "perimetre": "le MEME modele par la route native `ollama/`, litellm 1.111.0 ; refus eprouve sur un appel reel, zero facture",
+    "ne_signifie_pas": "🟢 ce n est pas un defaut : c est l invariant qui fonctionne. Un decompte improuvable n est pas une mesure. ⚠ Et cela varie PAR ROUTE, pas par fournisseur"
+   },
+   "preuves": {
+    "generation": "sans_objet",
+    "persistance": "sans_objet",
+    "relecture": "sans_objet",
+    "integrite": "sans_objet",
+    "authenticite": "sans_objet",
+    "verification_autonome": "sans_objet",
+    "note": "Rien n est soumis, rien n est facture."
+   },
+   "limites": [
+    "⚠ Si vos appels prennent une route ou `original_response` est absent, cette integration ne mesure RIEN et le dit a chaque appel. Lire `outcome.status` avant de compter sur une couverture."
+   ],
+   "extensions": [
+    {
+     "quoi": "rendre la route native mesurable",
+     "ce_qui_manque": "que LiteLLM transmette le corps brut du fournisseur sur cette route -- c est son choix, pas le notre",
+     "qualifiable_comment": "non qualifiable a notre main. Le contournement est de pointer LiteLLM sur `/v1` avec le prefixe `openai/`"
+    }
+   ],
+   "references": {
+    "role": "protege",
+    "capacites": [
+     "CAP-MES-ABSENCE-PAR-SIGNAL"
+    ],
+    "temoin": {
+     "fichier": "preuves/litellm.e2_qualification_20261126T094917Z.json",
+     "phases": [
+      "ollama native route"
+     ]
+    },
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/litellm/tests/test_refusals.py",
+      "nom": "test_ollama_silent_estimate_is_refused"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/litellm/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-LITELLM-FLUX-ASYNCHRONE",
+   "libelle": "acompletion(stream=True) -- le chemin courant du LiteLLM Proxy, et il n est jamais mesure",
+   "integration": "litellm",
+   "execution": {
+    "architecture": "meme logger ; `original_response` est une COROUTINE et les morceaux du fournisseur sont inatteignables",
+    "ou_tourne_le_code": "dans le processus de la passerelle ou du Proxy",
+    "point_d_accroche": "`async_log_success_event`",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "aucune",
+    "environnement_de_l_epreuve": "mesure hors ligne avec un simulateur OpenAI-compatible ayant envoye un morceau d usage : le hook a recu le bon `Usage(11, 7, 18)` et RIEN pour le confronter"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "fournisseur",
+     "provenance": "publiee_par_le_fournisseur",
+     "disponibilite": "jamais",
+     "unite": "jetons",
+     "note": "🔴 meme quand le fournisseur a BIEN publie son usage, le logger ne peut pas le verifier -- et il refuse"
+    }
+   ],
+   "mesure": {
+    "mesure": [],
+    "non_mesure": [
+     "tout flux asynchrone"
+    ],
+    "refus_nommes": [
+     "not_submitted_unverified_token_count"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "non_supporte",
+    "niveau_de_preuve": "e1",
+    "perimetre": "mesure hors ligne sur litellm 1.111.0, avec un morceau d usage reellement envoye. Aucun appel reel de cette forme dans le releve E2",
+    "ne_signifie_pas": "⚠ ce refus coute de la couverture, et il n est pas gratuit : c est le chemin courant du Proxy"
+   },
+   "preuves": {
+    "generation": "sans_objet",
+    "persistance": "sans_objet",
+    "relecture": "sans_objet",
+    "integrite": "sans_objet",
+    "authenticite": "sans_objet",
+    "verification_autonome": "sans_objet",
+    "note": "Rien n est soumis."
+   },
+   "limites": [
+    "🔴 C est la limite de couverture la plus couteuse de cette integration, parce qu elle touche le deploiement le plus repandu de l hote."
+   ],
+   "extensions": [
+    {
+     "quoi": "mesurer les flux asynchrones",
+     "ce_qui_manque": "que LiteLLM expose le morceau d usage brut -- non contourne ici, a dessein",
+     "qualifiable_comment": "non qualifiable a notre main. ⚠ A porter en amont : c est l extension a plus fort rendement de la bibliotheque"
+    }
+   ],
+   "references": {
+    "role": "protege",
+    "capacites": [
+     "CAP-MES-ABSENCE-PAR-SIGNAL"
+    ],
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/litellm/tests/test_refusals.py",
+      "nom": "test_async_stream_is_refused_because_nothing_can_be_verified"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/litellm/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-LITELLM-APPELS-NON-CHAT",
+   "libelle": "Embeddings, images, hits de cache et appels echoues",
+   "integration": "litellm",
+   "execution": {
+    "architecture": "meme logger, types d appel autres que chat",
+    "ou_tourne_le_code": "dans le processus de la passerelle",
+    "point_d_accroche": "les memes hooks",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "aucune",
+    "environnement_de_l_epreuve": "l embedding a ete eprouve sur un APPEL REEL dans le releve E2 ; le hit de cache est teste AU HOOK seulement -- `litellm.Cache` exige les extras du proxy"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "aucune",
+     "provenance": "absente",
+     "disponibilite": "jamais",
+     "unite": "sans objet",
+     "note": "un hit de cache n a appele AUCUN modele ; un appel echoue n a pas d issue a mesurer"
+    }
+   ],
+   "mesure": {
+    "mesure": [],
+    "non_mesure": [
+     "les embeddings, les images, les autres types d appel",
+     "les hits de cache",
+     "les appels echoues -- votre exception vous parvient inchangee"
+    ],
+    "refus_nommes": [
+     "not_submitted_unsupported_call",
+     "not_submitted_cache_hit",
+     "not_submitted_application_error"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "non_supporte",
+    "niveau_de_preuve": "e2",
+    "perimetre": "l embedding refuse sur un appel REEL du releve E2 ; le hit de cache teste au hook seulement",
+    "ne_signifie_pas": "ce n est pas une lacune a combler : un embedding n est pas une interaction de modele au sens mesure ici"
+   },
+   "preuves": {
+    "generation": "sans_objet",
+    "persistance": "sans_objet",
+    "relecture": "sans_objet",
+    "integrite": "sans_objet",
+    "authenticite": "sans_objet",
+    "verification_autonome": "sans_objet",
+    "note": "Rien n est soumis."
+   },
+   "limites": [
+    "⚠ Le cas du cache est teste AU HOOK et pas de bout en bout : une installation propre de ce paquet ne porte pas `fastapi`."
+   ],
+   "extensions": [
+    {
+     "quoi": "eprouver le hit de cache de bout en bout",
+     "ce_qui_manque": "les extras du proxy dans l environnement d epreuve",
+     "qualifiable_comment": "hors ligne, sans cout"
+    }
+   ],
+   "references": {
+    "role": "protege",
+    "capacites": [
+     "CAP-MES-ABSENCE-PAR-SIGNAL"
+    ],
+    "temoin": {
+     "fichier": "preuves/litellm.e2_qualification_20261126T094917Z.json",
+     "phases": [
+      "embedding"
+     ]
+    },
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/litellm/tests/test_refusals.py",
+      "nom": "test_cache_hit_is_not_a_model_interaction"
+     },
+     {
+      "composant": "integrations",
+      "fichier": "integrations/litellm/tests/test_refusals.py",
+      "nom": "test_non_chat_call_is_not_measured"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/litellm/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-MLFLOW-OPENAI-AUTOLOG-CHAT",
+   "libelle": "mlflow.openai.autolog() sur le client openai -- Chat Completions",
+   "integration": "mlflow",
+   "execution": {
+    "architecture": "un span processor APPENDE par `mlflow.tracing.configure(span_processors=[...])`, le hook public documente",
+    "ou_tourne_le_code": "dans le processus de l application, sur un fil travailleur borne",
+    "point_d_accroche": "le span MLflow, juste AVANT sa fermeture",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "3.5.0",
+    "environnement_de_l_epreuve": "mlflow-tracing 3.18.0 (+ mlflow-skinny 3.18.0 pour un magasin local), opentelemetry-sdk 1.45.2, openai 3.60.0, neomundi 2.1.0, Python 3.12 / Linux, ollama llama3.2:3b sur `/v1`",
+    "epinglage": "mlflow-tracing >= 3.18.0, < 3.19 -- tout le mecanisme lu peut changer dans une version mineure"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "fournisseur",
+     "provenance": "publiee_par_le_fournisseur",
+     "disponibilite": "selon_la_route",
+     "unite": "jetons",
+     "note": "🔴 `total_tokens` de `mlflow.chat.tokenUsage`, LITTERALEMENT, comme entier positif. Jamais reconstruit depuis entree + sortie, meme quand les deux sont presents"
+    },
+    {
+     "champ": "latency_ms",
+     "origine": "hote",
+     "provenance": "derivee",
+     "disponibilite": "toujours",
+     "unite": "millisecondes",
+     "note": "`end_time_ns - start_time_ns` du span MLflow, jamais re-mesure. Le fil travailleur attend la fin du span jusqu a `latency_wait_s` (5 s) et REFUSE plutot que d inventer"
+    },
+    {
+     "champ": "llm_prompt",
+     "origine": "hote",
+     "provenance": "derivee",
+     "disponibilite": "selon_la_configuration",
+     "unite": "texte",
+     "note": "le texte que MLflow a enregistre comme entrees du span. Un span processor de redaction a vous tourne AVANT celui-ci et est respecte"
+    }
+   ],
+   "mesure": {
+    "mesure": [
+     "un appel Chat Completions traite par l autolog `openai`"
+    ],
+    "non_mesure": [
+     "les span d application parents -- refuses comme AGREGATS",
+     "tout autre ecrivain : `openai-agent`, `litellm`, `langchain`, ou un span ecrit a la main"
+    ],
+    "refus_nommes": [
+     "not_submitted_unverified_token_count",
+     "not_submitted_invalid_token_count",
+     "not_submitted_no_latency",
+     "not_submitted_no_token_count"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "demontre",
+    "niveau_de_preuve": "e2",
+    "perimetre": "UN ecrivain -- l autolog `openai` -- UN fournisseur, UNE plateforme. Deux appels Chat Completions dans un span d application, relus comme persistes",
+    "ne_signifie_pas": "🔴 la frontiere de confiance : « le fournisseur » est le point d entree que le client `openai` appelle. Un proxy qui ESTIME ne peut pas etre distingue d un fournisseur qui COMPTE"
+   },
+   "preuves": {
+    "generation": "demontre",
+    "persistance": "demontre",
+    "relecture": "demontre",
+    "integrite": "non_teste",
+    "authenticite": "non_teste",
+    "verification_autonome": "non_teste",
+    "note": "4/4 relues comme persistees sur le releve. ⚠ Aucun relevé de contrat RGC dans l artefact. ⚠ L API ne persiste PAS `metadata` : l identifiant de requete sur la trace ou sur l issue est la seule cle de jointure."
+   },
+   "limites": [
+    "🔴 MLflow stocke le decompte de CHAQUE ecrivain sous le MEME attribut `mlflow.chat.tokenUsage`, et AUCUN attribut ne dit d ou vient le nombre. Le code de tracage de MLflow lui-meme n estime jamais -- `tiktoken` n apparait pas dans `mlflow/tracing/` -- mais plusieurs autologs COPIENT des decomptes qui ne sont pas ceux du fournisseur.",
+    "🔴 Rester accroche : `mlflow.tracing.reset()`, un `set_tracking_uri()` vers une AUTRE URI, et votre propre `configure(span_processors=[...])` RETIRENT le hook. Installer APRES `set_tracking_uri`, et verifier `processor.installed` -- MLflow ne donne aucun signal.",
+    "⚠ Avec `mlflow-tracing` installe SEUL et sans URI de suivi, MLflow n enregistre AUCUN span : cette integration ne voit rien, et donc ne dit rien.",
+    "⚠ Pour un appel streame, MLflow termine le span quand VOTRE code finit de consommer le flux : le temps de votre boucle est dans la latence."
+   ],
+   "extensions": [
+    {
+     "quoi": "mesurer un second ecrivain",
+     "ce_qui_manque": "un attribut de provenance sur le span MLflow, ou une route par ecrivain confrontant le corps du fournisseur",
+     "qualifiable_comment": "⚠ a ne PAS faire sans provenance : copier le decompte d un autre autolog reviendrait a soumettre une estimation. A porter en amont chez MLflow"
+    }
+   ],
+   "references": {
+    "role": "exerce",
+    "capacites": [
+     "CAP-PROV-VERSION-DE-MESURE",
+     "CAP-MES-ABSENCE-PAR-SIGNAL"
+    ],
+    "temoin": {
+     "fichier": "preuves/mlflow.e2_qualification_20261126T165539Z.json",
+     "phases": [
+      "plain 1",
+      "plain 2"
+     ]
+    },
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/mlflow/tests/test_measured.py",
+      "nom": "test_chat_call_is_measured_with_the_provider_total"
+     },
+     {
+      "composant": "integrations",
+      "fichier": "integrations/mlflow/tests/test_refusals.py",
+      "nom": "test_partial_or_zero_usage_is_never_rebuilt"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/mlflow/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-MLFLOW-OPENAI-AUTOLOG-RESPONSES-ET-FLUX",
+   "libelle": "Meme autolog, API Responses et flux avec stream_options.include_usage",
+   "integration": "mlflow",
+   "execution": {
+    "architecture": "meme span processor",
+    "ou_tourne_le_code": "dans le processus de l application",
+    "point_d_accroche": "le span MLflow de l appel Responses, ou du flux",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "3.5.0",
+    "environnement_de_l_epreuve": "mlflow-tracing 3.18.0, ollama `/v1`",
+    "fait_d_hote": "🟢 mesure et non plus suppose : Ollama HONORE `stream_options.include_usage`"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "fournisseur",
+     "provenance": "publiee_par_le_fournisseur",
+     "disponibilite": "selon_la_configuration",
+     "unite": "jetons",
+     "note": "pour un flux, le decompte n existe que si l appelant a demande `include_usage`"
+    }
+   ],
+   "mesure": {
+    "mesure": [
+     "un appel a l API Responses",
+     "un flux AVEC `stream_options.include_usage`"
+    ],
+    "non_mesure": [
+     "un flux SANS `include_usage` -- refuse, jamais estime"
+    ],
+    "refus_nommes": [
+     "not_submitted_no_token_count"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "demontre",
+    "niveau_de_preuve": "e2",
+    "perimetre": "un appel Responses et un flux avec `include_usage`, reels, relus comme persistes. Le flux SANS `include_usage` a produit un refus eprouve, consigne a part",
+    "ne_signifie_pas": "⚠ un fournisseur qui n honore pas `include_usage` rendra cette route non mesurable, et Ollama est le seul ou cela a ete verifie"
+   },
+   "preuves": {
+    "generation": "demontre",
+    "persistance": "demontre",
+    "relecture": "demontre",
+    "integrite": "non_teste",
+    "authenticite": "non_teste",
+    "verification_autonome": "non_teste",
+    "note": "Comprises dans les 4/4 du releve."
+   },
+   "limites": [
+    "⚠ MLflow garde un total manquant a `null` sur le span vif, ce qui est juste -- mais son agregation au niveau de la trace echoue alors en `int += None` et continue sans l agregat, avec un simple avertissement."
+   ],
+   "extensions": [
+    {
+     "quoi": "verifier `include_usage` sur un autre fournisseur",
+     "ce_qui_manque": "une epreuve sur un fournisseur paye",
+     "qualifiable_comment": "E2, quatre observations"
+    }
+   ],
+   "references": {
+    "role": "exerce",
+    "capacites": [
+     "CAP-PROV-VERSION-DE-MESURE"
+    ],
+    "temoin": {
+     "fichier": "preuves/mlflow.e2_qualification_20261126T165539Z.json",
+     "phases": [
+      "responses api",
+      "stream with usage"
+     ]
+    },
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/mlflow/tests/test_measured.py",
+      "nom": "test_responses_api_is_measured"
+     },
+     {
+      "composant": "integrations",
+      "fichier": "integrations/mlflow/tests/test_measured.py",
+      "nom": "test_stream_with_include_usage_is_measured"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/mlflow/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-MLFLOW-AUTRES-ECRIVAINS",
+   "libelle": "Les autres autologs MLflow et les spans ecrits a la main -- refuses, et le refus NOMME l ecrivain",
+   "integration": "mlflow",
+   "execution": {
+    "architecture": "meme span processor ; l ecrivain se lit dans `mlflow.message.format`",
+    "ou_tourne_le_code": "dans le processus de l application",
+    "point_d_accroche": "le span, quel que soit son ecrivain",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "aucune -- rien n est soumis",
+    "environnement_de_l_epreuve": "chaque ecrivain PILOTE avec un fournisseur qui ne publie AUCUN usage : `openai-agent` produit `0/0/0`, le MlflowLogger de LiteLLM produit `14/7/21` (son estimation locale), `langchain` produit ce que le modele a mis dans `usage_metadata`. Le span ecrit a la main a ete refuse sur un APPEL REEL du releve E2"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "hote",
+     "provenance": "estimee_par_l_hote",
+     "disponibilite": "selon_la_route",
+     "unite": "jetons",
+     "note": "🔴 meme attribut, provenance differente, et AUCUN attribut ne les distingue"
+    }
+   ],
+   "mesure": {
+    "mesure": [],
+    "non_mesure": [
+     "tout appel passant par LangChain, LiteLLM, le SDK Agents ou un autre cadre -- chacun refuse, et la raison NOMME l ecrivain",
+     "les span d application parents, refuses comme agregats"
+    ],
+    "refus_nommes": [
+     "not_submitted_unverified_token_count"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "non_supporte",
+    "niveau_de_preuve": "e2",
+    "perimetre": "le span ecrit a la main et le span d application parent refuses sur des appels REELS du releve E2 ; les trois autres autologs pilotes HORS LIGNE, un par un, avec un fournisseur silencieux",
+    "ne_signifie_pas": "🟢 et une bonne propriete mesuree : un run du SDK Agents sous `mlflow.openai.autolog()` porte DEUX spans, le span interne du client `openai` est mesure a la place, et il est facture UNE fois"
+   },
+   "preuves": {
+    "generation": "sans_objet",
+    "persistance": "sans_objet",
+    "relecture": "sans_objet",
+    "integrite": "sans_objet",
+    "authenticite": "sans_objet",
+    "verification_autonome": "sans_objet",
+    "note": "Rien n est soumis, rien n est facture. Et rien n est passe en silence : la raison nomme l ecrivain."
+   },
+   "limites": [
+    "🔴 C est la plus grande limite de couverture de cette integration : MLflow est souvent utilise DERRIERE un cadre, et c est precisement la configuration refusee."
+   ],
+   "extensions": [
+    {
+     "quoi": "un attribut de provenance sur le span MLflow",
+     "ce_qui_manque": "une convention d amont disant d ou vient le decompte",
+     "qualifiable_comment": "non qualifiable a notre main. ⚠ A porter en amont -- c est la meme demande que celle discutee pour OpenTelemetry GenAI (open-telemetry/semantic-conventions#4075)"
+    }
+   ],
+   "references": {
+    "role": "protege",
+    "capacites": [
+     "CAP-MES-ABSENCE-PAR-SIGNAL"
+    ],
+    "temoin": {
+     "fichier": "preuves/mlflow.e2_qualification_20261126T165539Z.json",
+     "phases": [
+      "hand-written span"
+     ]
+    },
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/mlflow/tests/test_refusals.py",
+      "nom": "test_agents_tracer_zero_fill_is_refused"
+     },
+     {
+      "composant": "integrations",
+      "fichier": "integrations/mlflow/tests/test_refusals.py",
+      "nom": "test_langchain_estimate_is_refused"
+     },
+     {
+      "composant": "integrations",
+      "fichier": "integrations/mlflow/tests/test_refusals.py",
+      "nom": "test_the_table_covers_every_real_span_type"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/mlflow/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-OPENAIAGENTS-RESPONSES-MODEL",
+   "libelle": "Runner openai-agents sur OpenAIResponsesModel -- la route par defaut du SDK",
+   "integration": "openai-agents",
+   "execution": {
+    "architecture": "`TraceProcessor` ajoute par `add_trace_processor` ; soumission sur un fil travailleur demon a file bornee (`max_queue`, 1024)",
+    "ou_tourne_le_code": "dans le processus de l application",
+    "point_d_accroche": "le `ResponseSpanData` du span de reponse",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "3.5.0",
+    "environnement_de_l_epreuve": "openai-agents 0.26.0, openai 3.60.0, litellm 1.111.0, neomundi 2.1.0, Python 3.12 / Linux, ollama llama3.2:3b sur `/v1/responses`",
+    "epinglage": ">= 0.26.0, < 0.27 -- le SDK est pre-1.0 et a change sa surface de tracage dans cette mineure"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "fournisseur",
+     "provenance": "publiee_par_le_fournisseur",
+     "disponibilite": "selon_la_configuration",
+     "unite": "jetons",
+     "note": "🔴 `response.usage.total_tokens`, un entier positif que le FOURNISSEUR a publie. Jamais reconstruit depuis entree + sortie, meme quand les deux sont presents"
+    },
+    {
+     "champ": "latency_ms",
+     "origine": "hote",
+     "provenance": "derivee",
+     "disponibilite": "toujours",
+     "unite": "millisecondes",
+     "note": "`ended_at - started_at` du span de reponse, horodatages ISO poses par le SDK. Un pas d horloge en arriere rend la latence negative, et elle est REFUSEE, jamais bornee"
+    },
+    {
+     "champ": "llm_prompt",
+     "origine": "hote",
+     "provenance": "derivee",
+     "disponibilite": "selon_la_configuration",
+     "unite": "texte",
+     "note": "⚠ les items `input` du span -- la conversation que le modele a vue. Les `instructions` de l agent n y sont PAS, et `response.instructions` n y est que si le fournisseur le renvoie"
+    }
+   ],
+   "mesure": {
+    "mesure": [
+     "un appel de modele non streame sur la route Responses",
+     "chaque appel de modele d un run avec outil, separement"
+    ],
+    "non_mesure": [
+     "les spans de generation -- Chat Completions et LitellmModel",
+     "tout span de reponse quand `agents.extensions.models.any_llm_model` est CHARGE dans le processus"
+    ],
+    "refus_nommes": [
+     "not_submitted_unverified_token_count",
+     "not_submitted_no_provider_response",
+     "not_submitted_queue_full"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "demontre",
+    "niveau_de_preuve": "e2",
+    "perimetre": "deux runs simples et un run avec outil d un `Agent` reel, par le `Runner` reel sur `OpenAIResponsesModel`, openai-agents 0.26.0 ; QUATRE appels de modele relus comme persistes",
+    "ne_signifie_pas": "🔴 les fournisseurs payes n ont ete eprouves que par transports simules ; une plateforme, une version"
+   },
+   "preuves": {
+    "generation": "demontre",
+    "persistance": "demontre",
+    "relecture": "demontre",
+    "integrite": "non_teste",
+    "authenticite": "non_teste",
+    "verification_autonome": "non_teste",
+    "note": "4/4 relues comme persistees. ⚠ Aucun relevé de contrat RGC dans l artefact. ⚠ L API ne persiste pas `metadata` : la jointure est l `Outcome`, `(trace_id, span_id, agent_name, tool_calls) -> request_id`."
+   },
+   "limites": [
+    "🔴 `set_trace_processors()` est un PIEGE : il REMPLACE la liste et retire le `BatchTraceProcessor` du SDK -- donc l export vers le tableau de bord OpenAI -- sans avertissement. `install()` utilise `add_trace_processor`.",
+    "🔴 Une file pleine ABANDONNE l appel en `not_submitted_queue_full` plutot que de bloquer l agent. Appeler `flush()` avant de sortir, sinon les dernieres soumissions partent avec le processus.",
+    "⚠ Installer un second processeur par `install()` RETIRE le premier ; appeler `add_trace_processor` soi-meme deux fois contourne ce garde-fou, et chaque processeur facture alors."
+   ],
+   "extensions": [
+    {
+     "quoi": "mesurer un run streame",
+     "ce_qui_manque": "rien a ecrire : le cas est deja couvert hors ligne. Ce qui manque est une PHASE REELLE",
+     "qualifiable_comment": "une phase E2 de deux observations, 0,06 CHF"
+    }
+   ],
+   "references": {
+    "role": "exerce",
+    "capacites": [
+     "CAP-INTEG-SPAN-SANS-AFFIRMER-LE-SERVI",
+     "CAP-PROV-VERSION-DE-MESURE"
+    ],
+    "temoin": {
+     "fichier": "preuves/openai-agents.e2_qualification_20261126T140137Z.json",
+     "phases": [
+      "plain 1",
+      "plain 2",
+      "tool run / call 1",
+      "tool run / call 2"
+     ]
+    },
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/openai-agents/tests/test_measured.py",
+      "nom": "test_provider_total_is_what_is_sent"
+     },
+     {
+      "composant": "integrations",
+      "fichier": "integrations/openai-agents/tests/test_measured.py",
+      "nom": "test_tool_run_submits_one_per_model_call"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/openai-agents/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-OPENAIAGENTS-SPANS-DE-GENERATION",
+   "libelle": "OpenAIChatCompletionsModel et LitellmModel -- le span de generation est refuse MEME quand le fournisseur a tout publie",
+   "integration": "openai-agents",
+   "execution": {
+    "architecture": "meme processeur ; ces modeles produisent un `GenerationSpanData` dont l `usage` est un dictionnaire RECONSTRUIT par le SDK",
+    "ou_tourne_le_code": "dans le processus de l application",
+    "point_d_accroche": "le span de generation",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "aucune -- rien n est soumis",
+    "environnement_de_l_epreuve": "Chat Completions refuse sur un APPEL REEL du releve E2 ; la table des formes mesuree hors ligne sur openai-agents 0.26.0",
+    "fait_d_hote": "🔴 un fournisseur publiant 31/9 et un fournisseur ne publiant RIEN donnent respectivement 31/9/40 et 21/7/28 -- MEMES CLES, MEME DICTIONNAIRE, et rien sur le span ne nomme la route"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "hote",
+     "provenance": "estimee_par_l_hote",
+     "disponibilite": "selon_la_route",
+     "unite": "jetons",
+     "note": "🔴 un fournisseur silencieux donne `0/0/0`, et un `prompt_tokens: null` avec 7 en sortie donne `0/7/0`. Un processeur ne peut PAS distinguer un decompte publie d une estimation ici"
+    }
+   ],
+   "mesure": {
+    "mesure": [],
+    "non_mesure": [
+     "tout agent sur `OpenAIChatCompletionsModel` ou `LitellmModel`"
+    ],
+    "refus_nommes": [
+     "not_submitted_unverified_token_count"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "non_supporte",
+    "niveau_de_preuve": "e2",
+    "perimetre": "un span de generation Chat Completions refuse sur un appel reel du releve E2, zero facture ; la table des cinq formes etablie hors ligne",
+    "ne_signifie_pas": "⚠ ce n est pas un defaut du fournisseur : le refus tient meme quand le fournisseur a publie un bloc d usage COMPLET, parce que le span ne permet pas de le prouver"
+   },
+   "preuves": {
+    "generation": "sans_objet",
+    "persistance": "sans_objet",
+    "relecture": "sans_objet",
+    "integrite": "sans_objet",
+    "authenticite": "sans_objet",
+    "verification_autonome": "sans_objet",
+    "note": "Rien n est soumis."
+   },
+   "limites": [
+    "🔴 `AnyLLMModel` desactive la mesure pour TOUT LE PROCESSUS : tant que `agents.extensions.models.any_llm_model` est charge, CHAQUE span de reponse est refuse -- y compris ceux d `OpenAIResponsesModel`. C est deliberement conservateur. `import agents` ne le charge pas.",
+    "⚠ Non detecte : un `Model` que VOUS ecrivez, qui ouvrirait un span de reponse en y placant un objet construit par vous. C est votre code, pas une bibliotheque qui estime en silence."
+   ],
+   "extensions": [
+    {
+     "quoi": "mesurer la route Chat Completions d un agent",
+     "ce_qui_manque": "un attribut de provenance sur le `GenerationSpanData`, ou mesurer le client de chat DIRECTEMENT",
+     "qualifiable_comment": "le contournement existe et il est meilleur : `litellm-neomundi` confronte un decompte LiteLLM au corps du fournisseur"
+    }
+   ],
+   "references": {
+    "role": "protege",
+    "capacites": [
+     "CAP-MES-ABSENCE-PAR-SIGNAL"
+    ],
+    "temoin": {
+     "fichier": "preuves/openai-agents.e2_qualification_20261126T140137Z.json",
+     "phases": [
+      "chat completions"
+     ]
+    },
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/openai-agents/tests/test_refusals.py",
+      "nom": "test_generation_span_is_refused"
+     },
+     {
+      "composant": "integrations",
+      "fichier": "integrations/openai-agents/tests/test_refusals.py",
+      "nom": "test_any_llm_loaded_refuses_every_response_span"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/openai-agents/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-OPENAIAGENTS-SANS-DONNEES-SENSIBLES",
+   "libelle": "RunConfig.trace_include_sensitive_data = false -- chaque span de reponse est refuse",
+   "integration": "openai-agents",
+   "execution": {
+    "architecture": "meme processeur ; le SDK ne pose `ResponseSpanData.response` QUE si cette option est vraie",
+    "ou_tourne_le_code": "dans le processus de l application",
+    "point_d_accroche": "le span de reponse, sans objet `Response`",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "aucune -- rien n est soumis",
+    "environnement_de_l_epreuve": "refus eprouve sur un APPEL REEL du releve E2 ; le defaut vient de `OPENAI_AGENTS_TRACE_INCLUDE_SENSITIVE_DATA` et vaut `true`"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "aucune",
+     "provenance": "absente",
+     "disponibilite": "jamais",
+     "unite": "sans objet",
+     "note": "le dictionnaire `usage` du span est toujours la, mais il est rempli de zeros exactement comme celui d un span de generation : il ne prouve RIEN"
+    }
+   ],
+   "mesure": {
+    "mesure": [],
+    "non_mesure": [
+     "tout run dont la configuration exclut les donnees sensibles"
+    ],
+    "refus_nommes": [
+     "not_submitted_no_provider_response"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "non_supporte",
+    "niveau_de_preuve": "e2",
+    "perimetre": "un run reel avec `trace_include_sensitive_data=False`, refuse et consigne, zero facture",
+    "ne_signifie_pas": "⚠ et la consequence a peser est DANS L AUTRE SENS : avec le defaut, l EXPORTEUR DU SDK envoie aussi prompts et reponses au tableau de bord OpenAI. Ce paquet n y change rien"
+   },
+   "preuves": {
+    "generation": "sans_objet",
+    "persistance": "sans_objet",
+    "relecture": "sans_objet",
+    "integrite": "sans_objet",
+    "authenticite": "sans_objet",
+    "verification_autonome": "sans_objet",
+    "note": "Rien n est soumis."
+   },
+   "limites": [
+    "🔴 Un arbitrage reel : mesurer exige l option, et l option fait sortir prompts et reponses vers le tableau de bord OpenAI quand une cle OpenAI est presente. Ce processeur lit la reponse EN PROCESSUS et n envoie le texte a NeoMundi que si `capture_prompt` / `capture_response` sont laisses actifs."
+   ],
+   "extensions": [
+    {
+     "quoi": "mesurer sans donnees sensibles sur le span",
+     "ce_qui_manque": "que le SDK pose un objet de reponse MINIMAL -- usage seul -- independamment de cette option",
+     "qualifiable_comment": "non qualifiable a notre main ; a porter en amont. C est l extension la plus utile pour un pilote soucieux de confidentialite"
+    }
+   ],
+   "references": {
+    "role": "protege",
+    "capacites": [
+     "CAP-MES-ABSENCE-PAR-SIGNAL"
+    ],
+    "temoin": {
+     "fichier": "preuves/openai-agents.e2_qualification_20261126T140137Z.json",
+     "phases": [
+      "no sensitive data"
+     ]
+    },
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/openai-agents/tests/test_refusals.py",
+      "nom": "test_run_without_sensitive_data_is_refused"
+     },
+     {
+      "composant": "integrations",
+      "fichier": "integrations/openai-agents/tests/test_refusals.py",
+      "nom": "test_env_without_sensitive_data_is_refused"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/openai-agents/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-OPENAIAGENTS-RUN-STREAME",
+   "libelle": "Runner.run_streamed -- couvert hors ligne, jamais sur un appel reel",
+   "integration": "openai-agents",
+   "execution": {
+    "architecture": "meme processeur ; le span reste ouvert jusqu a consommation du flux",
+    "ou_tourne_le_code": "dans le processus de l application",
+    "point_d_accroche": "le span de reponse, ferme apres consommation",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "non etablie pour cette topologie",
+    "environnement_de_l_epreuve": "hors ligne, openai-agents 0.26.0"
+   },
+   "donnees": [
+    {
+     "champ": "latency_ms",
+     "origine": "hote",
+     "provenance": "derivee",
+     "disponibilite": "toujours",
+     "unite": "millisecondes",
+     "note": "⚠ inclut le temps que VOTRE code passe a consommer les evenements"
+    }
+   ],
+   "mesure": {
+    "mesure": [
+     "un run streame, couvert par un test nomme"
+    ],
+    "non_mesure": [
+     "aucune observation reelle n a emprunte cette route"
+    ],
+    "refus_nommes": []
+   },
+   "etat_de_qualification": {
+    "etat": "demontre",
+    "niveau_de_preuve": "e1",
+    "perimetre": "un cas de test nomme, hors ligne, sur openai-agents 0.26.0. AUCUNE phase du releve E2 ne porte cette route",
+    "ne_signifie_pas": "🔴 et c est exactement la distinction de cette matrice : `openai-agents` est `e2` AU MANIFESTE, et cette topologie-la ne l est PAS"
+   },
+   "preuves": {
+    "generation": "non_teste",
+    "persistance": "non_teste",
+    "relecture": "non_teste",
+    "integrite": "non_teste",
+    "authenticite": "non_teste",
+    "verification_autonome": "non_teste",
+    "note": "Aucune observation reelle par cette route."
+   },
+   "limites": [
+    "⚠ La latence d un run streame est en partie celle de votre boucle, et elle n est pas comparable a celle d un run non streame."
+   ],
+   "extensions": [
+    {
+     "quoi": "une phase E2 sur un run streame",
+     "ce_qui_manque": "deux observations reelles",
+     "qualifiable_comment": "0,06 CHF -- c est l extension la moins couteuse de toute la bibliotheque"
+    }
+   ],
+   "references": {
+    "role": "exerce",
+    "capacites": [
+     "CAP-INTEG-SPAN-SANS-AFFIRMER-LE-SERVI"
+    ],
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/openai-agents/tests/test_measured.py",
+      "nom": "test_streamed_run_is_measured"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/openai-agents/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-OTEL-INTERACTION-DECLAREE",
+   "libelle": "Bloc with processor.interaction() -- l appelant DECLARE le decompte que son fournisseur a rendu",
+   "integration": "otel",
+   "execution": {
+    "architecture": "`SpanProcessor` sur le tracer provider ; aucune seconde instrumentation, aucun second exporteur, aucun second pipeline",
+    "ou_tourne_le_code": "dans le processus de l application ; la sortie du bloc ATTEND `POST /v1/govern` (`async with` soumet sur un fil travailleur)",
+    "point_d_accroche": "le span GenAI de l instrumentation, delimite par un bloc d interaction",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "3.5.0",
+    "environnement_de_l_epreuve": "opentelemetry-sdk 1.45.2, semantic-conventions 0.66b2, instrumentation-openai-v2 2.4b0 avec util-genai 1.1b0, openai 3.60.0, neomundi 2.1.0, Python 3.12 / Linux, Ollama OpenAI-compatible",
+    "epinglage": "🔴 `opentelemetry-util-genai >= 1.1b0, < 1.2` : 2.4b0 declare la dependance SANS BORNE, et 1.2b0 comme 1.3b0 echouent a l import"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "appelant",
+     "provenance": "declaree_par_l_appelant",
+     "disponibilite": "selon_la_configuration",
+     "unite": "jetons",
+     "note": "🔴 DECLARE depuis l objet de reponse du fournisseur par l appelant. Le serveur le republie en `token_count_source: caller_declared`. Un span seul, aussi complet soit-il, produit `not_submitted_no_token_count` et ne coute rien"
+    },
+    {
+     "champ": "latency_ms",
+     "origine": "hote",
+     "provenance": "derivee",
+     "disponibilite": "toujours",
+     "unite": "millisecondes",
+     "note": "`end_time - start_time` du span GenAI, nanosecondes de l horloge murale du SDK, telles que l instrumentation les a posees. Mesure : 2 a 11 ms contre un point d entree local"
+    },
+    {
+     "champ": "contenu_du_span",
+     "origine": "aucune",
+     "provenance": "absente",
+     "disponibilite": "jamais",
+     "unite": "sans objet",
+     "note": "🟢 ce processeur ne lit JAMAIS `gen_ai.input.messages`, `gen_ai.output.messages`, `gen_ai.system_instructions` ni aucun `gen_ai.prompt*` / `gen_ai.completion*` -- teste avec la capture de contenu ACTIVEE"
+    }
+   ],
+   "mesure": {
+    "mesure": [
+     "une interaction delimitee par l appelant, avec son decompte declare",
+     "un appel streame, avec le decompte declare",
+     "un span d application imbrique : il est SUIVI jusqu au span de modele"
+    ],
+    "non_mesure": [
+     "le decompte d un span : jamais, et c est la conception",
+     "zero span GenAI dans le bloc, ou PLUSIEURS -- les deux sont refuses"
+    ],
+    "refus_nommes": [
+     "not_submitted_no_token_count",
+     "not_submitted_no_genai_span",
+     "not_submitted_ambiguous_spans",
+     "not_submitted_unsupported_operation"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "demontre",
+    "niveau_de_preuve": "e2",
+    "perimetre": "QUATRE interactions reelles par le client `openai` instrumente par `opentelemetry-instrumentation-openai-v2`, contre le point d entree OpenAI-compatible d Ollama, avec `NeoMundiSpanProcessor` sur le tracer provider ; 4/4 relues comme persistees",
+    "ne_signifie_pas": "🔴 E2 ne dit RIEN de la justesse des decomptes que votre application declare -- OpenTelemetry n a aucun attribut distinguant un decompte publie d une estimation, et c est precisement pourquoi un decompte non declare est refuse plutot que lu sur le span"
+   },
+   "preuves": {
+    "generation": "demontre",
+    "persistance": "demontre",
+    "relecture": "demontre",
+    "integrite": "non_teste",
+    "authenticite": "non_teste",
+    "verification_autonome": "non_teste",
+    "note": "4/4 relues comme persistees -- une soumission acquittee n est pas une soumission persistee. ⚠ Aucun relevé de contrat RGC dans l artefact."
+   },
+   "limites": [
+    "🔴 Ce n est PAS zero-touch, et le fichier de limites le dit : la cible etait de mesurer une application instrumentee « sans seconde instrumentation ». C est atteint pour le CHRONOMETRE et pour la TRACE ; ce n est pas atteint pour le SITE D APPEL -- vous delimitez chaque appel mesure et vous declarez son decompte.",
+    "🔴 Les noms d attributs ne sont PAS stables : tout attribut GenAI est en statut *Development*, et dans 0.66b2 chaque constante GenAI d `_incubating` est marquee *Deprecated*. `gen_ai.system` est devenu `gen_ai.provider.name`, `gen_ai.usage.prompt_tokens` est devenu `input_tokens`.",
+    "🔴 VOTRE echantillonneur decide D ABORD : si le sampler du tracer provider abandonne une trace, le SDK n appelle aucun processeur et l interaction est refusee. A 10 % d echantillonnage de traces, au plus 10 % des interactions peuvent etre mesurees -- avant que `sample_rate` ne s applique.",
+    "⚠ Et ce que fait VOTRE instrumentation est une autre affaire : contrib openai-v2 2.4b0 ne met pas le prompt sur le span par defaut ; OpenLLMetry 0.63.1 le met, SANS configuration."
+   ],
+   "extensions": [
+    {
+     "quoi": "un attribut de provenance de decompte dans la convention GenAI",
+     "ce_qui_manque": "une decision d amont -- la discussion existe (open-telemetry/semantic-conventions#4075)",
+     "qualifiable_comment": "non qualifiable a notre main. ⚠ C est la MEME demande que pour MLflow et pour n8n : trois integrations butent sur l absence d un attribut de provenance"
+    }
+   ],
+   "references": {
+    "role": "exerce",
+    "capacites": [
+     "CAP-INTEG-SPAN-SANS-AFFIRMER-LE-SERVI",
+     "CAP-PROV-VERSION-DE-MESURE"
+    ],
+    "temoin": {
+     "fichier": "preuves/otel.e2_qualification_20261126T210719Z.json",
+     "phases": [
+      "declared 1",
+      "declared 2",
+      "declared 3",
+      "declared 4"
+     ]
+    },
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/otel/tests/test_measured.py",
+      "nom": "test_measured_interaction_submits_the_declared_count"
+     },
+     {
+      "composant": "integrations",
+      "fichier": "integrations/otel/tests/test_measured.py",
+      "nom": "test_span_content_never_reaches_the_wire"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/otel/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-OTEL-DECOMPTE-LU-SUR-LE-SPAN",
+   "libelle": "Decompte lu sur un span GenAI -- refuse, et c est la conception",
+   "integration": "otel",
+   "execution": {
+    "architecture": "meme processeur, aucune declaration de l appelant",
+    "ou_tourne_le_code": "dans le processus de l application",
+    "point_d_accroche": "le span GenAI, portant `gen_ai.usage.*`",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "aucune -- rien n est soumis",
+    "environnement_de_l_epreuve": "refus eprouve sur des SPANS REELS du releve E2 : un span portant l usage du fournisseur sans declaration, et un appel streame sans `include_usage`",
+    "fait_d_hote": "🔴 mesure : OpenLLMetry 0.30.0 avec `enrich_token_usage=True`, sur un flux PORTANT l usage 11/7 du fournisseur, ecrit `7/5` -- une estimation tiktoken a REMPLACE le decompte du fournisseur"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "hote",
+     "provenance": "estimee_par_l_hote",
+     "disponibilite": "selon_la_configuration",
+     "unite": "jetons",
+     "note": "🔴 `gen_ai.usage.input_tokens` / `output_tokens` sont ecrits par une INSTRUMENTATION, pas par le fournisseur, et aucun attribut ne dit d ou vient le nombre. La specification dit *SHOULD* : il n existe aucun attribut de provenance"
+    }
+   ],
+   "mesure": {
+    "mesure": [],
+    "non_mesure": [
+     "tout decompte present sur un span et non declare par l appelant"
+    ],
+    "refus_nommes": [
+     "not_submitted_no_token_count",
+     "not_submitted_unsupported_operation"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "non_supporte",
+    "niveau_de_preuve": "e2",
+    "perimetre": "deux refus eprouves sur des SPANS REELS du releve E2, zero facture. Plus une table mesuree hors ligne sur quatre instrumentations",
+    "ne_signifie_pas": "🟢 et une bonne nouvelle mesuree : les deux instrumentations courantes eprouvees -- contrib openai-v2 2.4b0 et OpenLLMetry 0.63.1 -- COPIENT le decompte du fournisseur et laissent l attribut ABSENT quand il est silencieux. Mais « l instrumentation que je fais tourner aujourd hui copie fidelement » n est pas une propriete qu un span puisse prouver"
+   },
+   "preuves": {
+    "generation": "sans_objet",
+    "persistance": "sans_objet",
+    "relecture": "sans_objet",
+    "integrite": "sans_objet",
+    "authenticite": "sans_objet",
+    "verification_autonome": "sans_objet",
+    "note": "Rien n est soumis. 🟢 Et ces refus reposent desormais sur des SPANS REELS plutot que sur un point d entree scripte : c est le progres du releve du 2026-11-26."
+   },
+   "limites": [
+    "🔴 Dix lignes de code sur un helper PUBLIC (`opentelemetry.util.genai.handler`) posant `len(text)//4` produisent un span de MEME nom de scope, MEME version et MEMES cles que le contrib officiel. Le scope ne discrimine pas.",
+    "⚠ Une instrumentation ancienne n ecrivant aucun nom d operation (OpenLLMetry 0.30.0) est refusee en `not_submitted_unsupported_operation` plutot que devinee."
+   ],
+   "extensions": [
+    {
+     "quoi": "un attribut de provenance sur le span GenAI",
+     "ce_qui_manque": "une decision d amont",
+     "qualifiable_comment": "non qualifiable a notre main. ⚠ C est le MEME manque que chez MLflow et chez n8n -- et c est le levier le plus structurant de toute la bibliotheque"
+    }
+   ],
+   "references": {
+    "role": "protege",
+    "capacites": [
+     "CAP-MES-ABSENCE-PAR-SIGNAL"
+    ],
+    "temoin": {
+     "fichier": "preuves/otel.e2_qualification_20261126T210719Z.json",
+     "phases": [
+      "span usage only",
+      "stream without usage"
+     ]
+    },
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/otel/tests/test_refusals.py",
+      "nom": "test_span_usage_alone_is_refused"
+     },
+     {
+      "composant": "integrations",
+      "fichier": "integrations/otel/tests/test_refusals.py",
+      "nom": "test_unsupported_operation_is_refused"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/otel/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-OTEL-ECHANTILLONNAGE-ET-SPANS-AMBIGUS",
+   "libelle": "Trace abandonnee par VOTRE echantillonneur, ou plusieurs spans GenAI dans un bloc",
+   "integration": "otel",
+   "execution": {
+    "architecture": "meme processeur ; le sampler du tracer provider decide AVANT lui",
+    "ou_tourne_le_code": "dans le processus de l application",
+    "point_d_accroche": "aucun span observe, ou plusieurs",
+    "runtime": "python"
+   },
+   "versions": {
+    "version_de_mesure_servie": "aucune",
+    "environnement_de_l_epreuve": "mesure hors ligne avec `ALWAYS_OFF`, et avec deux appels dans une interaction"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "aucune",
+     "provenance": "absente",
+     "disponibilite": "jamais",
+     "unite": "sans objet",
+     "note": "une trace que vous ne gardez pas n est jamais mesuree ; un decompte entre deux appels n est jamais attribue par defaut"
+    }
+   ],
+   "mesure": {
+    "mesure": [],
+    "non_mesure": [
+     "toute interaction dont la trace est abandonnee en tete",
+     "toute interaction contenant zero ou plusieurs spans GenAI"
+    ],
+    "refus_nommes": [
+     "not_submitted_no_genai_span",
+     "not_submitted_ambiguous_spans"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "non_supporte",
+    "niveau_de_preuve": "e1",
+    "perimetre": "mesure hors ligne. Aucune phase du releve E2 n a exerce l echantillonnage en tete",
+    "ne_signifie_pas": "⚠ ce refus a un COUT de couverture qui se multiplie : a 10 % d echantillonnage de traces, au plus 10 % des interactions sont mesurables, AVANT que `sample_rate` ne s applique"
+   },
+   "preuves": {
+    "generation": "sans_objet",
+    "persistance": "sans_objet",
+    "relecture": "sans_objet",
+    "integrite": "sans_objet",
+    "authenticite": "sans_objet",
+    "verification_autonome": "sans_objet",
+    "note": "Rien n est soumis."
+   },
+   "limites": [
+    "🔴 La composition de deux echantillonnages est multiplicative, et c est le piege de deploiement le plus facile a manquer dans toute la bibliotheque.",
+    "⚠ Le processeur doit etre sur LE provider que l instrumentation utilise, sinon l interaction est refusee avec une raison qui le dit."
+   ],
+   "extensions": [
+    {
+     "quoi": "avertir au cablage quand le sampler du provider abandonnerait des traces",
+     "ce_qui_manque": "une lecture du sampler a l installation, et un avertissement nomme",
+     "qualifiable_comment": "hors ligne, sans cout. ⚠ Et cela eviterait a un pilote de conclure a une panne de mesure"
+    }
+   ],
+   "references": {
+    "role": "protege",
+    "capacites": [
+     "CAP-MES-ABSENCE-PAR-SIGNAL"
+    ],
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/otel/tests/test_refusals.py",
+      "nom": "test_trace_dropped_by_the_application_sampler_is_refused"
+     },
+     {
+      "composant": "integrations",
+      "fichier": "integrations/otel/tests/test_refusals.py",
+      "nom": "test_two_calls_in_one_interaction_are_refused"
+     },
+     {
+      "composant": "integrations",
+      "fichier": "integrations/otel/tests/test_refusals.py",
+      "nom": "test_processor_on_another_provider_is_refused"
+     }
+    ],
+    "documents": [
+     "neomundi-integrations:integrations/otel/LIMITATIONS.md"
+    ]
+   }
+  }
+ ],
+ "limites": [
+  "🔴 Cette matrice est NOTRE jugement sur ce que nos releves etablissent. Elle n est relue par personne d autre que son auteur.",
+  "🔴 Une phase resolue etablit que le releve COPIE porte cette phase avec ce statut. Elle n etablit pas que la campagne soit reproductible : c est E3, et aucune integration ne l a.",
+  "🔴 `demontre` n est JAMAIS `verifiable par un tiers`. La facette `verification_autonome` vaut `non_demontre` ou `non_teste` partout, et jamais `demontre` : `EVPACK-040` gele l emission du contrat RGC. Deux integrations l ont MESURE -- n8n (4/4 HTTP 404 le 2026-12-01) et adk (4/4 HTTP 404 le 2026-11-30) ; les huit autres ne l ont pas regarde, et c est pourquoi elles portent `non_teste`.",
+  "⚠ Le releve du 2026-11-30 d adk note que les observations du 2026-11-26 des autres integrations rendaient `200` et `valid: true`. 🔴 Cette affirmation vit dans un DOCUMENT et dans l artefact d une AUTRE integration : aucun des huit artefacts du 26/11 ne porte de relevé de contrat RGC. Elle n est donc pas retenue comme temoin ici -- c est la regle `EVPACK-028` : un document qui affirme une capacite n en est pas le temoin.",
+  "⚠ Les topologies `non_teste` sont une lacune de la MATRICE autant que de la bibliotheque : certaines sont couvertes par des tests hors ligne que cette matrice n a pas cables, faute d index resolvable ou de temps. Chacune le dit dans son `perimetre`.",
+  "🔴 L index des tests partage avec le registre est ANTERIEUR a la fusion de la PR #72 de `neomundi-integrations` : les 41 cas TypeScript de n8n n y sont PAS, et les six topologies n8n s appuient donc sur une derogation `lacune_d_index` qui se dissout a la prochaine recollecte.",
+  "🔴 Et un angle mort MESURE du collecteur de temoins, independant de la peremption : son motif Python est `^\\s*def ((?:test|cas|controle)_...)` et il ne reconnait PAS `async def`. Mesure sur `neomundi-integrations` : l index porte 7 cas pour `agent-framework` alors que le fichier en contient 21, dont 14 en `async def test_`. Le collecteur ne rendait pas une erreur : il rendait MOINS de temoins, en silence.",
+  "⚠ Les versions d hote de cette matrice sont confrontees au manifeste collecte a chaque chargement, mais le manifeste lui-meme est une COPIE : une derive du depot source est possible, et la reconciliation est une operation humaine outillee.",
+  "⚠ Aucune des dix integrations n a plus d UN fournisseur eprouve en reel, et neuf sur dix l ont eprouve contre un Ollama LOCAL. Aucun fournisseur paye n est couvert par une execution reelle."
+ ]
+}

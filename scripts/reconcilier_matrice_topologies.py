@@ -1,0 +1,330 @@
+"""Reconcilier la copie de la matrice des topologies -- operation HUMAINE.
+
+## 🔴 Pourquoi ce script existe, et pourquoi il n est PAS dans la CI
+
+`matrice-topologies/` porte une COPIE a l octet de la matrice des topologies de
+`neomundi-io/neomundi-capability-registry`. Le depot source est PRIVE, et
+l organisation ne porte aucun secret inter-depots : la CI de ce depot ne peut
+pas le joindre.
+
+La CI verifie ce qu elle PEUT verifier -- que la copie est intacte. Elle ne peut
+pas verifier que la source n a pas bouge. Ce script comble l ecart, et il se
+lance depuis un poste qui a acces aux deux depots.
+
+🔴 **C est le `REFUS-LIEN-VIF-SUPPOSE` du contrat de raccord**, applique a
+nous-memes : une copie n est pas un lien vif, et la derive est NOMMEE plutot que
+supposee absente.
+
+## 🔴 Et le changement le plus grave est le moins visible
+
+Une comparaison d empreintes dit « ca a bouge ». Elle ne dit pas **dans quel
+sens**, et un sens compte beaucoup plus que les autres :
+
+> **Une topologie qui passe de `demontre` a `non_teste`** -- parce qu un releve
+> a ete retire, ou qu une version d hote a change -- **retire le fondement de
+> toute jointure qui s y appuyait.** Le rapport le nomme separement.
+
+## Usage
+
+    python scripts/reconcilier_matrice_topologies.py \\
+        --source /chemin/vers/neomundi-capability-registry
+
+    python scripts/reconcilier_matrice_topologies.py \\
+        --source /chemin/vers/neomundi-capability-registry --copier
+
+Codes de sortie, et ils se distinguent a dessein :
+
+| code | sens |
+|---|---|
+| `0` | la copie est a jour -- octets identiques a la source |
+| `1` | la source a CHANGE -- la copie est en retard, decision requise |
+| `2` | la copie est ALTEREE par rapport a sa propre provenance |
+| `3` | la comparaison n a pas pu avoir lieu -- et c est NON TESTE, pas un accord |
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+RACINE = Path(__file__).resolve().parents[1]
+COPIE = RACINE / "matrice-topologies"
+
+#: Le depot source de la matrice, et il est PRIVE.
+DEPOT = "neomundi-io/neomundi-capability-registry"
+
+#: Les trois artefacts copies, et ce que chacun tient.
+#:
+#: ⚠ Le schema n est pas une commodite : c est de LUI que `topologies.py` lit
+#: les domaines fermes, au lieu de les retaper. C est la lecon `EVPACK-028`,
+#: deja payee par le contrat L3.
+ARTEFACTS: tuple[tuple[str, str, str], ...] = (
+    (
+        "topologies.json",
+        "topologies/neomundi/2026-12-01/topologies.json",
+        "la matrice elle-meme : 34 topologies, leur etat et leurs preuves",
+    ),
+    (
+        "neomundi.topologies-1.schema.json",
+        "contrats/neomundi.topologies-1.schema.json",
+        "le contrat de FORME -- les domaines fermes sont lus ICI, jamais retapes",
+    ),
+    (
+        "neomundi.topologies-raccord-1.contrat.json",
+        "contrats/neomundi.topologies-raccord-1.contrat.json",
+        "les dix refus obligatoires, LUS et eprouves par le corpus de conformite",
+    ),
+)
+
+if hasattr(sys.stdout, "reconfigure"):
+    # 🔴 COV-001 : la console Windows est en cp1252 et les emoji la font lever.
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+
+def _empreinte(octets: bytes) -> str:
+    return hashlib.sha256(octets).hexdigest()
+
+
+def _octets_a_la_source(depot: Path, ref: str, chemin: str) -> bytes | None:
+    """Lire un fichier au commit demande, sans toucher a l arbre de travail.
+
+    🔴 `git show` et non une lecture de fichier : l arbre de travail du depot
+    source peut etre sur une branche de chantier, et deux sessions locales
+    partagent un arbre sans verrou.
+    """
+    try:
+        acheve = subprocess.run(
+            ["git", "-C", str(depot), "show", f"{ref}:{chemin}"],
+            capture_output=True,
+            check=False,
+        )
+    except OSError:
+        return None
+    return acheve.stdout if acheve.returncode == 0 else None
+
+
+def _commit(depot: Path, ref: str) -> str | None:
+    try:
+        acheve = subprocess.run(
+            ["git", "-C", str(depot), "rev-parse", ref],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except OSError:
+        return None
+    return acheve.stdout.strip() if acheve.returncode == 0 else None
+
+
+def _etats_des_topologies(octets: bytes) -> dict[str, tuple[str, str]]:
+    """Par identifiant de topologie : son etat et son niveau de preuve."""
+    brut = json.loads(octets.decode("utf-8"))
+    rendu: dict[str, tuple[str, str]] = {}
+    for entree in brut.get("topologies") or []:
+        qualification = entree.get("etat_de_qualification") or {}
+        rendu[str(entree["id"])] = (
+            str(qualification.get("etat")),
+            str(qualification.get("niveau_de_preuve")),
+        )
+    return rendu
+
+
+def _copier(depot: Path, ref: str) -> int:
+    """Ecrire la copie et sa provenance. 🔴 C est une DECISION d operateur."""
+    commit = _commit(depot, ref)
+    if commit is None:
+        print(f"[NON TESTE] {ref} illisible dans {depot}. Rien n a ete ecrit.")
+        return 3
+
+    COPIE.mkdir(parents=True, exist_ok=True)
+    artefacts: list[dict[str, Any]] = []
+    for nom, chemin_source, tient in ARTEFACTS:
+        octets = _octets_a_la_source(depot, ref, chemin_source)
+        if octets is None:
+            print(f"[NON TESTE] {chemin_source} illisible a {ref}. Rien n a ete ecrit.")
+            return 3
+        (COPIE / nom).write_bytes(octets)
+        artefacts.append(
+            {
+                "fichier": nom,
+                "chemin_source": chemin_source,
+                "ce_qu_il_tient": tient,
+                "sha256": _empreinte(octets),
+                "octets": len(octets),
+            }
+        )
+
+    fiche = {
+        "document": "provenance-de-la-matrice-des-topologies-consommee",
+        "schema_version": 1,
+        "pourquoi": (
+            "La couche 4 CONSOMME la matrice des topologies ; elle ne la redefinit "
+            "pas. 🔴 C est le `REFUS-SECOND-CATALOGUE` du contrat de raccord, "
+            "applique a nous-memes : deux matrices divergeraient, et le mot "
+            "« canonique » perdrait son sens. La porte des phases est tenue A LA "
+            "SOURCE, une seule fois -- la re-tenir ici obligerait a recopier les "
+            "releves d execution de dix integrations dans un moteur de couverture "
+            "reglementaire."
+        ),
+        "copie_le": "2026-12-01",
+        "source": {
+            "depot": DEPOT,
+            "visibilite": "prive",
+            "ref": ref,
+            "commit": commit,
+        },
+        "ou_la_porte_est_tenue": (
+            "A LA SOURCE, une seule fois. La CI du depot de la matrice resout CHAQUE "
+            "phase citee contre les octets du releve de qualification copie a "
+            "l octet, et refuse une qualification E2 qui ne s adosse a aucune phase "
+            "soumise."
+        ),
+        "ce_que_cette_copie_garantit": [
+            "🟢 que les octets sont ceux du commit cite -- sha256 recalcule AVANT "
+            "toute interpretation",
+            "🟢 que les domaines fermes sont LUS du schema copie, jamais retapes "
+            "ici -- c est la lecon `EVPACK-028`",
+        ],
+        "limites": [
+            "🔴 Ceci est une COPIE, pas un lien vif. Le depot source est PRIVE et "
+            "l organisation ne porte aucun secret inter-depots : la CI de ce depot "
+            "ne peut PAS le joindre. La derive est donc possible, et elle est "
+            "NOMMEE ici au lieu d etre supposee absente.",
+            "🔴 Ce que cette copie n etablit PAS : que le commit cite soit encore la "
+            "tete du depot de la matrice. La reconciliation est une operation "
+            "HUMAINE, outillee par scripts/reconcilier_matrice_topologies.py.",
+            "🔴 Aucune phase n est re-resolue ici. Une phase cassee a la source "
+            "ferait rougir la CI DU DEPOT DE LA MATRICE, pas celle-ci.",
+            "⚠ Le changement le plus grave est le moins visible : une topologie qui "
+            "passe de `demontre` a `non_teste` retire le fondement de toute jointure "
+            "qui s y appuyait. Le script de reconciliation le nomme separement.",
+        ],
+        "artefacts": artefacts,
+    }
+    with (COPIE / "PROVENANCE.json").open("w", encoding="utf-8", newline="\n") as flux:
+        flux.write(json.dumps(fiche, ensure_ascii=False, indent=1) + "\n")
+
+    print(f"[COPIE] {len(artefacts)} artefacts depuis {DEPOT} a {commit[:12]}")
+    for artefact in artefacts:
+        print(f"  {artefact['fichier']:46} {artefact['sha256'][:16]}  "
+              f"{artefact['octets']} octets")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    analyseur = argparse.ArgumentParser(description="reconcilier la matrice copiee")
+    analyseur.add_argument("--source", type=Path, required=True)
+    analyseur.add_argument(
+        "--ref",
+        default=None,
+        help="ref a comparer (defaut : le commit declare dans PROVENANCE.json)",
+    )
+    analyseur.add_argument(
+        "--copier",
+        action="store_true",
+        help="🔴 ECRIRE la copie et sa provenance. C est une DECISION d operateur.",
+    )
+    arguments = analyseur.parse_args(argv)
+
+    if arguments.copier:
+        return _copier(arguments.source, arguments.ref or "origin/main")
+
+    fiche_sur_disque = COPIE / "PROVENANCE.json"
+    if not fiche_sur_disque.is_file():
+        print(f"[NON TESTE] {fiche_sur_disque} absent. Ce n est PAS un accord.")
+        return 3
+    fiche = json.loads(fiche_sur_disque.read_text(encoding="utf-8"))
+    commit_declare = str(fiche["source"]["commit"])
+    ref = arguments.ref or commit_declare
+
+    # 1. La copie est-elle fidele a sa PROPRE provenance ?
+    for artefact in fiche["artefacts"]:
+        cible = COPIE / str(artefact["fichier"])
+        if not cible.is_file():
+            print(f"[ALTEREE] {artefact['fichier']} -- absent")
+            return 2
+        obtenue = _empreinte(cible.read_bytes())
+        if obtenue != str(artefact["sha256"]):
+            print(
+                f"[ALTEREE] {artefact['fichier']} -- declaree "
+                f"{artefact['sha256']}, obtenue {obtenue}"
+            )
+            return 2
+
+    # 2. La source a-t-elle bouge ?
+    en_retard: list[tuple[str, str, str]] = []
+    for artefact in fiche["artefacts"]:
+        distants = _octets_a_la_source(
+            arguments.source, ref, str(artefact["chemin_source"])
+        )
+        if distants is None:
+            print(
+                f"[NON TESTE] {artefact['chemin_source']} illisible a {ref} dans "
+                f"{arguments.source}. Ce n est PAS un accord."
+            )
+            return 3
+        empreinte_source = _empreinte(distants)
+        if empreinte_source != str(artefact["sha256"]):
+            en_retard.append(
+                (str(artefact["fichier"]), empreinte_source, str(artefact["sha256"]))
+            )
+
+    if not en_retard:
+        print(f"[A JOUR] {len(fiche['artefacts'])} artefacts -- identiques a {ref}")
+        return 0
+
+    for nom, a_la_source, en_copie in en_retard:
+        print(f"[EN RETARD] {nom} -- source : {a_la_source[:16]}, copie : {en_copie[:16]}")
+
+    # 🔴 Et le detail qui compte : quelles topologies ont bouge, et dans quel
+    # SENS. Une topologie qui perd son etat `demontre` retire le fondement de
+    # toute jointure qui s y appuyait -- c est le changement le plus grave, et
+    # le moins visible dans une comparaison d empreintes.
+    locaux = (COPIE / "topologies.json").read_bytes()
+    distants = _octets_a_la_source(
+        arguments.source, ref, "topologies/neomundi/2026-12-01/topologies.json"
+    )
+    if distants is not None:
+        avant = _etats_des_topologies(locaux)
+        apres = _etats_des_topologies(distants)
+        perdues = sorted(set(avant) - set(apres))
+        gagnees = sorted(set(apres) - set(avant))
+        degradees = sorted(
+            identifiant
+            for identifiant in set(avant) & set(apres)
+            if avant[identifiant][0] == "demontre" and apres[identifiant][0] != "demontre"
+        )
+        promues = sorted(
+            identifiant
+            for identifiant in set(avant) & set(apres)
+            if avant[identifiant][0] != "demontre" and apres[identifiant][0] == "demontre"
+        )
+        for intitule, ensemble in (
+            ("topologies RETIREES", perdues),
+            ("topologies AJOUTEES", gagnees),
+            (
+                "🔴 topologies qui PERDENT leur etat `demontre` (toute jointure qui "
+                "s y appuyait perd son fondement)",
+                degradees,
+            ),
+            ("🟢 topologies qui DEVIENNENT `demontre`", promues),
+        ):
+            if ensemble:
+                print(f"  {intitule} : {ensemble}")
+
+    if arguments.ref and arguments.ref != commit_declare:
+        print(
+            f"⚠ Comparaison conduite sur {ref}, alors que la provenance declare "
+            f"{commit_declare}."
+        )
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

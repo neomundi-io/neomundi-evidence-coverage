@@ -249,13 +249,127 @@ particulier celles qui **perdent leur témoin** : toute correspondance qui s'y
 appuyait devient sans fondement, et c'est le changement le plus grave et le
 moins visible dans une simple comparaison d'empreintes.
 
-## 6. Aucune dépendance d'exécution
+## 6. P7 — la jointure **topologie × capacité × exigence**
+
+Deux artefacts répondaient à une moitié de la question chacun, et **rien ne les
+joignait** :
+
+| artefact | ce qu'il sait | ce qu'il ignore |
+|---|---|---|
+| les correspondances | exigence → `CAP-…` candidates | **où** ces capacités ont été démontrées |
+| la matrice des topologies | topologie → `CAP-…`, avec son état | quelle **exigence** cela concerne |
+
+🟢 **La clé de jointure est le `CAP-…`**, et elle existait déjà dans les deux.
+Aucun identifiant n'a été créé pour ce lot.
+
+### 🔴 L'incompatibilité de granularité, **mesurée avant d'être contournée**
+
+La première version du module prenait le **minimum sur toutes** les capacités
+candidates d'une exigence. Mesuré : les trois topologies éprouvées rendaient un
+résultat **identique**.
+
+🔴 **C'est la contre-preuve du contrat de raccord qui échouait** — *« à exigences
+couvertes égales, un client exécutant une topologie `non_supporte` doit obtenir
+un résultat DIFFÉRENT »*. Et une règle qui se déclenche toujours **n'est pas de
+la prudence : c'est du code mort habillé en prudence**.
+
+La cause, mesurée :
+
+| | |
+|---|---|
+| capacités liées à une topologie par la matrice | **4** |
+| capacités citées par les correspondances | **25** |
+| exigences contributives dont **toutes** les capacités sont liées | **0** — au mieux 2 sur 5 |
+| exigences contributives dont **aucune** n'est liée | **4** |
+
+⚠ Et ces quatre-là ne sont pas un oubli : `AIA-ANNEXIV-2G`, `AIA-ART15-4` et
+`AIA-ART55-1A` reposent sur les **campagnes Station**, `AIA-ART11` sur
+l'**assemblage d'un dossier Evidence**. Aucune ne passe par un connecteur, donc
+**aucune topologie de connecteur ne les gouverne**.
+
+### Ce que la topologie gouverne réellement : **un bit**
+
+> **`observations_possibles`** — cette topologie produit-elle des observations
+> soumises ? Dérivé de la matrice et de rien d'autre : rôle `exerce`, niveau
+> `e2`, au moins une phase citée.
+
+Sans observation, il n'y a rien à documenter pour une exigence qui en dépend.
+**12 topologies sur 34** observent.
+
+### ⚠ Et le proxy, **déclaré comme tel**
+
+Une exigence est dite `sensible_a_la_topologie` si au moins une de ses capacités
+candidates est liée à une topologie.
+
+🔴 **C'est un PROXY, pas un fait.** Rien dans les correspondances ne déclare de
+quelle **voie d'observation** une contribution dépend — connecteur, campagne
+Station, assemblage de dossier. **Cette donnée manque**, et le proxy la remplace
+en attendant.
+
+### Les deux lignes qui ne bougent **jamais**
+
+| cas | sous une topologie sans observation |
+|---|---|
+| exigence sensible | → `besoin_non_couvert` |
+| exigence **insensible** | 🔴 **inchangée** |
+| `besoin_hors_portee_technique` | 🔴 **inchangée, toujours** |
+
+🔴 Dégrader `hors_portee_technique` dirait *« pas encore »* là où la vérité est
+*« jamais par la mesure »*. Deux phrases différentes, et une seule est vraie.
+
+### 🔴 Ce que la jointure ne fait pas
+
+- **elle ne recalcule aucune heure.** Le moteur économique est **inchangé** : la
+  topologie entre dans les heures **par la ventilation de couverture**, qui est
+  déjà une entrée du moteur, et par nulle autre voie ;
+- **elle ne convertit jamais un palier en état de valorisation.** Un palier dit
+  *si une capacité a été exercée* ; un état dit *comment une durée a été
+  obtenue*. Mesuré : l'état des heures est le **même** pour les 34 topologies,
+  seule la **valeur** change ;
+- **elle ne somme jamais sur les capacités.** Le diagnostic par couple
+  (exigence, capacité) porte `DIAGNOSTIC` dans son nom pour qu'on ne l'additionne
+  pas avec les effectifs d'exigences.
+
+### La chaîne, mesurée de bout en bout
+
+```
+python scripts/joindre_topologies.py            # produit jointure/…/jointure.json
+python scripts/joindre_topologies.py --verifier  # la porte contre la dérive
+```
+
+| topologie | observe | non couvertes | heures | état |
+|---|---|---|---|---|
+| *sans topologie* (couverture potentielle) | — | 9 | **14,75 h** | `simule` |
+| `TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR` | 🟢 oui | 9 | **14,75 h** | `simule` |
+| `TOPO-N8N-AI-AGENT-ET-SOUS-NOEUD` | 🔴 non | 18 | **4,39 h** | `simule` |
+
+🟢 **La contre-preuve du contrat est satisfaite**, et elle est **publiée dans
+l'artefact** — pas seulement dans une suite de tests.
+
+### 🟢 Ce dépôt est le **premier implémenteur** du contrat de raccord
+
+`neomundi.topologies-raccord-1` déclarait n'avoir **aucun implémenteur**, *« et
+c'est la seule épreuve qui compte pour un contrat partagé »*. Les **dix refus**
+sont désormais **lus** du contrat copié et éprouvés un par un contre ce moteur —
+`tests/test_conformite_raccord_topologies.py`.
+
+### Le terrain MED, et ce qu'il n'établit pas
+
+🔴 **MED ne relève l'état d'aucune durée du catalogue.** Il mesure le temps
+**machine** (0,617 s pour toute la chaîne), qui est un **plancher** du résiduel ;
+le temps **humain actif** — celui qu'on paie — n'est pas mesuré.
+
+⚠ **Le seul maillon mesuré de cette chaîne est l'axe topologie** : 44 phases
+résolues contre les octets de relevés d'exécution réels. Les heures, elles,
+restent `simule`.
+
+## 7. Aucune dépendance d'exécution
 
 Pas une seule, et c'est structurel : sans `pyyaml`, charger ici un référentiel
 ou une correspondance est **impossible**, pas seulement interdit. Le test par
 arbre syntaxique le double.
 
-## 7. Développement
+## 8. Développement
 
 ```sh
 python -m pip install -e ".[validation]"
@@ -265,7 +379,7 @@ python -m ruff check .
 python -m mypy src
 ```
 
-## 8. Défauts
+## 9. Défauts
 
 | id | sujet | état |
 |---|---|---|

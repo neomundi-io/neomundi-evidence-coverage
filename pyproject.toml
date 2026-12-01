@@ -42,6 +42,7 @@ packages = ["src/neomundi_coverage"]
 # d assemblage, et la CI l a annonce comme un defaut de TYPAGE.
 [tool.hatch.build.targets.wheel.force-include]
 "contrat-l3" = "neomundi_coverage/contrat-l3"
+"matrice-topologies" = "neomundi_coverage/matrice-topologies"
 
 [dependency-groups]
 dev = ["jsonschema>=4.21", "mypy>=1.14", "pytest>=8.3", "pytest-cov>=6.0",
