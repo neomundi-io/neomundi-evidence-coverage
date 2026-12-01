@@ -1,0 +1,14 @@
+GRILLE SYNTHETIQUE — NE CONTIENT AUCUNE MESURE REELLE
+Elle sert UNIQUEMENT a eprouver le chemin d import avant que la donnee existe.
+Les durees ci-dessous sont INVENTEES pour le test. Elles ne doivent jamais entrer dans un artefact publie.
+date,operateur,exigence,tache,bras,unite,exigences_du_perimetre,humain_actif_min,ecoule_min,machine_s,equivalence_tenue,elements_attendus,elements_produits,ordre_des_bras,incident,remarque
+2026-12-02,role-conf-1,AIA-ART72-1,TACHE-COLLECTE,manuel,par_exigence,,185,240,,oui,6,6,manuel_d_abord,,seance synthetique
+2026-12-02,role-conf-1,AIA-ANNEXIV-9,TACHE-COLLECTE,manuel,par_exigence,,172,172,,oui,4,4,manuel_d_abord,,seance synthetique
+2026-12-03,role-conf-2,AIA-ART11,TACHE-COLLECTE,manuel,par_exigence,,201,300,,oui,5,5,manuel_d_abord,,seance synthetique
+2026-12-02,role-conf-1,AIA-ART72-1,TACHE-COLLECTE,assiste,par_exigence,,62,70,2,oui,6,6,manuel_d_abord,,seance synthetique
+2026-12-02,role-conf-1,AIA-ANNEXIV-9,TACHE-COLLECTE,assiste,par_exigence,,58,58,2,oui,4,4,manuel_d_abord,,seance synthetique
+2026-12-03,role-conf-2,AIA-ART11,TACHE-COLLECTE,assiste,par_exigence,,71,95,3,oui,5,5,manuel_d_abord,,seance synthetique
+2026-12-02,role-conf-1,AIA-ART72-1,TACHE-STRUCTURATION,manuel,par_exigence,,118,118,,oui,3,3,manuel_d_abord,,seance synthetique
+2026-12-02,role-conf-1,AIA-ART72-1,TACHE-STRUCTURATION,assiste,par_exigence,,21,21,1,oui,3,3,manuel_d_abord,,seance synthetique
+2026-12-02,role-conf-1,AIA-ART72-1,TACHE-VERIFICATION,manuel,par_exigence,,95,95,,non,2,1,manuel_d_abord,,ECARTEE : equivalence non tenue
+2026-12-02,role-conf-1,AIA-ANNEXIV-9,TACHE-VERIFICATION,manuel,par_exigence,,,,,oui,2,2,manuel_d_abord,,ECARTEE : duree non chronometree

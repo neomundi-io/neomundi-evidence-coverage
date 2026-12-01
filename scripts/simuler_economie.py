@@ -16,7 +16,6 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -31,6 +30,8 @@ from neomundi_coverage.economie import (  # noqa: E402
     charger_catalogue,
     charger_jeux,
 )
+from neomundi_coverage.profils import PROFILS  # noqa: E402
+from neomundi_coverage.profils import verifier as verifier_profils  # noqa: E402
 from neomundi_coverage.registre_capacites import charger as charger_registre  # noqa: E402
 
 RACINE = Path(__file__).resolve().parents[1]
@@ -40,18 +41,6 @@ TACHES = RACINE / "economie" / "taches" / "2026-12-01"
 HYPOTHESES = RACINE / "economie" / "hypotheses" / "2026-12-01"
 SORTIE = RACINE / "economie" / "resultats" / "2026-12-01" / "resultats.json"
 
-#: Les profils simules. 🔴 La DATE fait partie du profil : au 2026-12-01, un
-#: fournisseur de systeme a haut risque de l annexe III n a AUCUNE exigence
-#: applicable, et toute economie annoncee aujourd hui serait fausse.
-PROFILS: tuple[tuple[str, str, date], ...] = (
-    ("provider", "annex_iii_high_risk", date(2026, 12, 1)),
-    ("provider", "annex_iii_high_risk", date(2028, 1, 1)),
-    ("provider", "annex_i_high_risk", date(2028, 9, 1)),
-    ("deployer", "annex_iii_high_risk", date(2028, 1, 1)),
-    ("gpai_systemic_provider", "gpai_systemic", date(2026, 12, 1)),
-    ("gpai_provider", "gpai", date(2026, 12, 1)),
-    ("importer", "annex_iii_high_risk", date(2028, 1, 1)),
-)
 
 
 def main() -> int:
@@ -69,6 +58,9 @@ def main() -> int:
 
     registre = charger_registre()
     exigences = charger_exigences(CORPUS)
+    # 🔴 Un role mal orthographie rendrait un perimetre VIDE, donc une
+    # economie de zero -- et zero se lit comme un resultat.
+    verifier_profils(exigences.roles, exigences.categories)
     rapprochement = charger_rap(V1, CORPUS, registre)
     catalogue = charger_catalogue(TACHES)
     jeux = charger_jeux(HYPOTHESES)
@@ -98,7 +90,8 @@ def main() -> int:
         "schema_version": 1,
         "resultats_version": "2026-12-01",
         "ce_que_ce_fichier_est": (
-            "Les neuf sorties du moteur economique, pour sept profils x trois jeux "
+            f"Les neuf sorties du moteur economique, pour {len(PROFILS)} profils "
+            f"x {len(jeux)} jeux "
             "d hypotheses. Chaque nombre porte son ETAT."
         ),
         "ce_que_ce_fichier_N_EST_PAS": [

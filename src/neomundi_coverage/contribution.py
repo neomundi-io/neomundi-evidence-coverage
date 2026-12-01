@@ -49,9 +49,48 @@ from typing import Any
 from .applicabilite import Perimetre
 from .correspondances import Rapprochement
 
+#: 🔴 Domaine FERME des granularites d imputation de la preuve.
+#:
+#: ⚠ Les trois doivent etre ATTEIGNABLES, et l ecart entre elles rendu. Une
+#: granularite qui ne changerait jamais le resultat serait du vocabulaire
+#: decoratif -- le defaut exact de la regle qui ne se declenchait jamais.
+GRANULARITES_DE_PREUVE: tuple[str, ...] = (
+    "par_exigence",
+    "par_signature_de_preuve",
+    "par_intersection_de_preuve",
+    "par_capacite_mobilisee",
+)
+
+#: 🔴 Les granularites DISJOINTES -- les seules utilisables pour IMPUTER.
+#:
+#: ⚠ `par_capacite_mobilisee` place une exigence dans PLUSIEURS groupes :
+#: « la premiere exigence du groupe » n y veut rien dire, et un facteur
+#: incremental y compterait certaines exigences plusieurs fois -- soit
+#: exactement le defaut qu il doit corriger.
+#:
+#: 🟢 Elle reste un DIAGNOSTIC : elle repond a « combien de preuves
+#: distinctes faut-il produire », et c est une information utile.
+GRANULARITES_DISJOINTES: tuple[str, ...] = (
+    "par_exigence",
+    "par_signature_de_preuve",
+    "par_intersection_de_preuve",
+)
+
 
 class ContributionRefusee(Exception):
     """Le perimetre et le rapprochement ne se rapprochent pas."""
+
+
+def _exiger_granularite(granularite: str) -> None:
+    if granularite not in GRANULARITES_DE_PREUVE:
+        msg = (
+            f"granularite {granularite!r} hors du domaine ferme "
+            f"({', '.join(GRANULARITES_DE_PREUVE)}). 🔴 L imputation de la "
+            "preuve est un parametre DECLARE : un defaut silencieux "
+            "choisirait a notre place entre compter chaque exigence et "
+            "compter chaque preuve."
+        )
+        raise ContributionRefusee(msg)
 
 
 @dataclass(frozen=True)
@@ -100,6 +139,13 @@ class Contribution:
         return {
             "profil": self.profil,
             "denominateur_exigences_applicables": self.denominateur,
+            # 🔴 Le second denominateur, celui qui empeche le double comptage.
+            # ⚠ Il est RENDU a cote du premier, jamais a sa place : les deux
+            # repondent a deux questions differentes -- « combien d exigences
+            # vous concernent » et « combien de preuves distinctes il faut
+            # produire ».
+            "denominateurs_par_granularite": self.denominateurs_par_granularite(),
+            "groupes_par_couverture": self.groupes_par_couverture(),
             "entierement_couvertes": compte["besoin_entierement_couvert"],
             "partiellement_couvertes": compte["besoin_partiellement_couvert"],
             "non_couvertes": compte["besoin_non_couvert"],
@@ -110,6 +156,193 @@ class Contribution:
                 {c for x in self.lignes for c in x.capacites_candidates}
             ),
         }
+
+    def groupes_de_preuve(
+        self, granularite: str = "par_signature_de_preuve"
+    ) -> tuple[tuple[str, tuple[str, ...]], ...]:
+        """Les UNITES de preuve du perimetre : (identifiant, exigences servies).
+
+        🔴 Deux exigences qui mobilisent la MEME preuve ne font produire ce
+        travail qu UNE fois. Le charger par exigence le compte autant de fois
+        qu il y a d exigences -- c est le double comptage que le refus
+        `REFUS-DOUBLE-COMPTAGE-DE-PREUVE` du contrat interdit de TAIRE.
+
+        ## 🔴 Trois granularites, parce que je ne sais pas laquelle modelise le reel
+
+        | granularite | l unite de travail |
+        |---|---|
+        | `par_exigence` | une exigence -- **aucun** partage |
+        | `par_signature_de_preuve` | un ENSEMBLE de capacites identique |
+        | `par_capacite_mobilisee` | une capacite |
+
+        ⚠ `par_signature_de_preuve` exige une egalite EXACTE des ensembles, et
+        elle ne trouve presque rien. Deux exigences partageant l essentiel de
+        leur preuve n y sont pas regroupees.
+
+        ⚠ `par_capacite_mobilisee` suppose qu instrumenter une capacite se fait
+        une fois pour toutes, quel que soit le nombre d exigences qu elle sert.
+        C est plausible et **non mesure**.
+
+        🔴 Les trois sont atteignables, et l ecart entre elles est RENDU. Le
+        choix est un parametre declare -- jamais un defaut silencieux.
+
+        ## ⚠ Une exigence SANS capacite citee est toujours sa PROPRE unite
+
+        Les regrouper serait le defaut symetrique : dix exigences non couvertes
+        demandent dix travaux distincts, et les fondre en une seule effacerait
+        neuf dixiemes de la charge du client.
+        """
+        _exiger_granularite(granularite)
+        groupes: dict[str, list[str]] = {}
+        for ligne in self.lignes:
+            if not ligne.capacites_candidates:
+                # 🔴 Jamais une unite commune « vide » : chacune est la sienne.
+                groupes.setdefault(
+                    f"sans-preuve-partagee::{ligne.exigence}", []
+                ).append(ligne.exigence)
+                continue
+            if granularite == "par_exigence":
+                clefs = [f"exigence::{ligne.exigence}"]
+            elif granularite == "par_signature_de_preuve":
+                clefs = [
+                    "signature::" + "|".join(sorted(ligne.capacites_candidates))
+                ]
+            elif granularite == "par_intersection_de_preuve":
+                # Traite dans un second temps : la fermeture transitive ne se
+                # calcule pas ligne par ligne.
+                continue
+            else:
+                # Une unite par capacite mobilisee. ⚠ L exigence apparait alors
+                # dans PLUSIEURS unites, et c est voulu : elle mobilise
+                # plusieurs preuves.
+                clefs = [
+                    f"capacite::{c}" for c in sorted(ligne.capacites_candidates)
+                ]
+            for clef in clefs:
+                groupes.setdefault(clef, []).append(ligne.exigence)
+
+        if granularite == "par_intersection_de_preuve":
+            groupes.update(self._fermeture_par_intersection())
+
+        return tuple(
+            (clef, tuple(sorted(set(exigences))))
+            for clef, exigences in sorted(groupes.items())
+        )
+
+    def _fermeture_par_intersection(self) -> dict[str, list[str]]:
+        """Grouper les exigences dont les ensembles de capacites s intersectent.
+
+        🔴 Fermeture TRANSITIVE : si A partage avec B et B avec C, les trois
+        sont dans le meme groupe -- meme si A et C ne partagent rien. C est la
+        definition de « relie par une preuve commune », et c est aussi ce qui
+        rend cette granularite AGRESSIVE.
+
+        ⚠ Elle est la borne HAUTE du partage, comme `par_exigence` est la borne
+        basse. Le reel est entre les deux, et le mesurer exige des durees PAR
+        PREUVE -- que C06 peut produire.
+        """
+        # Union-find elementaire sur les exigences qui citent des capacites.
+        parent: dict[str, str] = {}
+
+        def racine(x: str) -> str:
+            while parent.get(x, x) != x:
+                x = parent[x]
+            return x
+
+        def unir(a: str, b: str) -> None:
+            ra, rb = racine(a), racine(b)
+            if ra != rb:
+                parent[ra] = rb
+
+        par_capacite: dict[str, list[str]] = {}
+        for ligne in self.lignes:
+            if not ligne.capacites_candidates:
+                continue
+            parent.setdefault(ligne.exigence, ligne.exigence)
+            for capacite in ligne.capacites_candidates:
+                par_capacite.setdefault(capacite, []).append(ligne.exigence)
+        for exigences in par_capacite.values():
+            for autre in exigences[1:]:
+                unir(exigences[0], autre)
+
+        groupes: dict[str, list[str]] = {}
+        for exigence in parent:
+            groupes.setdefault(f"intersection::{racine(exigence)}", []).append(
+                exigence
+            )
+        return groupes
+
+    def denominateur_groupes_de_preuve(
+        self, granularite: str = "par_signature_de_preuve"
+    ) -> int:
+        """Combien d unites de preuve DISTINCTES le perimetre demande."""
+        return len(self.groupes_de_preuve(granularite))
+
+    def rang_dans_son_groupe(
+        self, granularite: str = "par_signature_de_preuve"
+    ) -> dict[str, int]:
+        """Pour chaque exigence, son RANG dans son groupe de preuve (0 = premiere).
+
+        🔴 C est ce rang qui porte la deduplication : la premiere exigence d un
+        groupe fait PRODUIRE la preuve, les suivantes la CITENT.
+
+        ⚠ Refuse une granularite non disjointe : une exigence presente dans
+        plusieurs groupes n a pas un rang, elle en a plusieurs -- et le facteur
+        incremental la compterait alors plusieurs fois.
+        """
+        if granularite not in GRANULARITES_DISJOINTES:
+            msg = (
+                f"granularite {granularite!r} n est pas DISJOINTE "
+                f"({', '.join(GRANULARITES_DISJOINTES)}). 🔴 Elle place une "
+                "exigence dans plusieurs groupes : « la premiere du groupe » "
+                "n y veut rien dire, et le facteur incremental compterait "
+                "certaines exigences plusieurs fois -- le defaut meme qu il "
+                "doit corriger."
+            )
+            raise ContributionRefusee(msg)
+        rangs: dict[str, int] = {}
+        for _clef, exigences in self.groupes_de_preuve(granularite):
+            for rang, exigence in enumerate(exigences):
+                rangs[exigence] = rang
+        return rangs
+
+    def exigences_partageant_une_preuve(
+        self, granularite: str = "par_signature_de_preuve"
+    ) -> int:
+        """Combien d exigences ne sont PAS la premiere de leur groupe.
+
+        🟢 C est le nombre d exigences dont l economie etait comptee en double.
+        """
+        return sum(1 for r in self.rang_dans_son_groupe(granularite).values() if r > 0)
+
+    def denominateurs_par_granularite(self) -> dict[str, int]:
+        """🔴 Les trois denominateurs, cote a cote.
+
+        ⚠ N en rendre qu un laisserait croire qu il n y a qu une facon de
+        compter -- et ce serait la plus flatteuse qui s installerait.
+        """
+        return {
+            g: self.denominateur_groupes_de_preuve(g)
+            for g in GRANULARITES_DE_PREUVE
+        }
+
+    def groupes_par_couverture(
+        self, granularite: str = "par_signature_de_preuve"
+    ) -> dict[str, int]:
+        """Les groupes de preuve, ventiles par couverture du besoin.
+
+        ⚠ Le groupe prend la couverture de ses exigences. Elles la partagent
+        par construction : meme ensemble de capacites citees -> meme couverture,
+        puisque le chargeur refuse une couverture etablie sans capacite citee et
+        une absence de couverture AVEC des capacites citees.
+        """
+        from .correspondances import COUVERTURES
+
+        index = {ligne.exigence: ligne for ligne in self.lignes}
+        compte: dict[str, int] = dict.fromkeys(COUVERTURES, 0)
+        for _clef, exigences in self.groupes_de_preuve(granularite):
+            compte[index[exigences[0]].couverture_du_besoin] += 1
+        return compte
 
     def ce_qui_reste_a_la_charge_du_client(self) -> tuple[tuple[str, str], ...]:
         """🔴 La sortie la plus utile au client : exigence par exigence.

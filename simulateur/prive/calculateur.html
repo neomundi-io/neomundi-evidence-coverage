@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeoMundi — calculateur param&eacute;trique (priv&eacute;)</title>
+<style>
+ :root{--encre:#1a1a1a;--papier:#fdfdfc;--trait:#d8d4cc;--sim:#8a6d1f;
+        --absent:#8c2f2f;--mes:#1f5d3a;--fond:#f4f2ee}
+ *{box-sizing:border-box}
+ body{margin:0;padding:1.5rem 1.25rem 4rem;background:var(--papier);color:var(--encre);
+      font:15px/1.55 Georgia,'Times New Roman',serif;max-width:78rem;margin-inline:auto}
+ h1{font-size:1.5rem;margin:0 0 .2rem}
+ h2{font-size:1.05rem;margin:1.8rem 0 .5rem;border-bottom:1px solid var(--trait);
+    padding-bottom:.25rem}
+ h3{font-size:.95rem;margin:1.1rem 0 .35rem}
+ .st{color:#5a564e;margin:0 0 1.2rem;font-size:.9rem}
+ .bandeau{border:2px solid var(--absent);background:#fdf4f4;padding:.9rem 1rem;margin:1.2rem 0}
+ .bandeau strong{color:var(--absent)}
+ .ok{border-color:#2f6b47;background:#f0f7f2}
+ .ok strong{color:var(--mes)}
+ .grille{display:grid;grid-template-columns:minmax(21rem,1fr) minmax(24rem,1.1fr);gap:1.6rem;
+         align-items:start}
+ @media(max-width:62rem){.grille{grid-template-columns:1fr}}
+ fieldset{border:1px solid var(--trait);margin:0 0 .9rem;padding:.7rem .85rem}
+ legend{font-weight:600;font-size:.88rem;padding:0 .35rem}
+ label{display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:center;
+        margin:.3rem 0;font-size:.85rem}
+ label span.n{font-variant-numeric:tabular-nums;font-family:ui-monospace,monospace;
+               font-size:.82rem;min-width:5.5rem;text-align:right}
+ input[type=range]{grid-column:1/-1;width:100%;margin:.1rem 0 .35rem}
+ input[type=number]{width:7rem;font:inherit;font-size:.82rem;padding:.12rem .3rem;
+                    text-align:right}
+ select{font:inherit;font-size:.85rem;padding:.15rem .3rem;max-width:100%}
+ table{border-collapse:collapse;width:100%;margin:.5rem 0 1rem;font-size:.87rem}
+ th,td{border:1px solid var(--trait);padding:.35rem .5rem;text-align:left;vertical-align:top}
+ th{background:var(--fond);font-weight:600}
+ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ .etat{display:inline-block;font-size:.7rem;font-family:ui-monospace,monospace;
+        padding:.03rem .3rem;border-radius:.18rem;margin-left:.35rem}
+ .e-simule{background:#fdf6e3;color:var(--sim);border:1px solid #e8d9a8}
+ .e-estime{background:#f4f2ee;color:#5a564e;border:1px solid var(--trait)}
+ .e-mesure{background:#eef7f1;color:var(--mes);border:1px solid #b9ddc7}
+ .e-non_calculable{background:#fdf4f4;color:var(--absent);border:1px solid #e8c0c0}
+ .hachure{background-image:repeating-linear-gradient(135deg,transparent 0 6px,
+          rgba(138,109,31,.09) 6px 7px)}
+ .vide{color:var(--absent);font-style:italic}
+ .note{font-size:.82rem;color:#5a564e;margin:.3rem 0 .8rem}
+ ul.lim{font-size:.83rem;color:#4a463f;padding-left:1.15rem;margin:.3rem 0}
+ ul.lim li{margin:.22rem 0}
+ button{font:inherit;font-size:.85rem;padding:.3rem .7rem;cursor:pointer;
+         border:1px solid var(--trait);background:var(--fond)}
+ code{font-family:ui-monospace,monospace;font-size:.85em;background:var(--fond);
+       padding:.03rem .22rem}
+ footer{margin-top:2.5rem;padding-top:.9rem;border-top:1px solid var(--trait);
+         font-size:.8rem;color:#5a564e}
+</style></head><body>
+
+<h1>Calculateur param&eacute;trique — couverture et &eacute;conomie</h1>
+<p class="st">Interface <strong>priv&eacute;e</strong>. EU AI Act, corpus
+<code>2026-07-27</code>, registre des capacit&eacute;s
+<code>2026-12-01</code>, catalogue de t&acirc;ches
+<code>2026-12-01</code>. Recalcule dans le navigateur,
+sans aucun appel r&eacute;seau.</p>
+
+<div class="bandeau"><strong>Rien ici n&rsquo;est une mesure.</strong> Toutes les
+dur&eacute;es sont des dires d&rsquo;expert et quatre param&egrave;tres sortent d&rsquo;un mod&egrave;le.
+<strong>Toute valeur que vous modifiez devient <code>simul&eacute;e</code></strong> — une
+valeur saisie &agrave; la main n&rsquo;est ni mesur&eacute;e ni d&eacute;clar&eacute;e par un tiers.</div>
+
+<div class="bandeau"><strong>Ce calculateur ne fait pas autorit&eacute;.</strong> La formule
+y est <strong>r&eacute;impl&eacute;ment&eacute;e en JavaScript</strong>, et deux impl&eacute;mentations de la
+m&ecirc;me formule divergent toujours. La page compare donc son calcul &agrave; celui du
+moteur Python aux hypoth&egrave;ses d&rsquo;origine, et le dit si les deux diff&egrave;rent.</div>
+
+<div class="grille">
+  <div>
+    <h2>Hypoth&egrave;ses</h2>
+    <fieldset><legend>Profil et sc&eacute;nario</legend>
+      <label><span>profil</span><select id="profil"></select></label>
+      <label><span>sc&eacute;nario</span><select id="scenario"></select></label>
+      <p class="note"><button id="reinit" type="button">R&eacute;initialiser le sc&eacute;nario</button></p>
+    </fieldset>
+    <fieldset><legend>Param&egrave;tres &eacute;conomiques et m&eacute;thodes</legend>
+      <div id="params"></div>
+    </fieldset>
+    <h2>Dur&eacute;es du catalogue</h2>
+    <p class="note">Vingt-et-une dur&eacute;es, toutes modifiables. ⚠ Une dur&eacute;e modifi&eacute;e
+      passe &agrave; <code>simul&eacute;</code> et le reste tant que le sc&eacute;nario n&rsquo;est pas
+      r&eacute;initialis&eacute;.</p>
+    <div id="durees"></div>
+  </div>
+  <div>
+    <h2>R&eacute;sultat</h2>
+    <div id="resultat"></div>
+  </div>
+</div>
+
+<footer>
+<p><strong>Interface priv&eacute;e.</strong> Elle n&rsquo;est pas expos&eacute;e publiquement, et elle
+ne doit pas l&rsquo;&ecirc;tre sans validation : exposer ces chiffres aujourd&rsquo;hui publierait
+une estimation dont aucune composante n&rsquo;est mesur&eacute;e.</p>
+<p>G&eacute;n&eacute;r&eacute; par <code>scripts/rendre_calculateur.py</code>. Aucune ressource externe,
+aucun appel r&eacute;seau, aucun stockage. Le moteur Python fait autorit&eacute; ; ce
+calculateur explore.</p>
+</footer>
+
+<script>
+const D = {"etats":["simule","estime","declare","extrapole","mesure","valide"],"libelles_etat":{"simule":"SIMULÉ","estime":"estimé","declare":"déclaré","extrapole":"extrapolé","mesure":"mesuré","valide":"validé","non_calculable":"non calculable"},"regles_par_dossier":["plus_defavorable","pondere_par_couverture"],"granularites":["par_exigence","par_signature_de_preuve","par_intersection_de_preuve"],"taches":[{"id":"TACHE-COLLECTE","libelle":"Collecter les elements de preuve pour une exigence","unite":"par_exigence","frequence":4.0,"reference":3.0,"residuel_total":0.25,"residuel_partiel":1.5,"etats":{"reference":"estime","residuel_total":"estime","residuel_partiel":"estime"},"calibrage":null},{"id":"TACHE-STRUCTURATION","libelle":"Structurer et normaliser les elements collectes","unite":"par_exigence","frequence":4.0,"reference":2.0,"residuel_total":0.1,"residuel_partiel":1.0,"etats":{"reference":"estime","residuel_total":"estime","residuel_partiel":"estime"},"calibrage":null},{"id":"TACHE-VERIFICATION","libelle":"Verifier l integrite et l authenticite des elements","unite":"par_exigence","frequence":2.0,"reference":1.5,"residuel_total":0.05,"residuel_partiel":0.75,"etats":{"reference":"estime","residuel_total":"estime","residuel_partiel":"estime"},"calibrage":null},{"id":"TACHE-CONSOLIDATION","libelle":"Consolider les elements en un dossier presentable","unite":"par_dossier","frequence":2.0,"reference":16.0,"residuel_total":1.0,"residuel_partiel":4.0,"etats":{"reference":"estime","residuel_total":"estime","residuel_partiel":"estime"},"calibrage":20},{"id":"TACHE-MAINTENANCE","libelle":"Maintenir la documentation a jour au fil des evolutions","unite":"par_exigence","frequence":2.0,"reference":1.0,"residuel_total":0.1,"residuel_partiel":0.5,"etats":{"reference":"estime","residuel_total":"estime","residuel_partiel":"estime"},"calibrage":null},{"id":"TACHE-PREPARATION-AUDIT","libelle":"Preparer un audit : rassembler, expliquer, repondre aux questions","unite":"par_dossier","frequence":1.0,"reference":24.0,"residuel_total":4.0,"residuel_partiel":10.0,"etats":{"reference":"estime","residuel_total":"estime","residuel_partiel":"estime"},"calibrage":20},{"id":"TACHE-PRESENTATION","libelle":"Produire les rapports et les presenter aux parties prenantes","unite":"par_dossier","frequence":2.0,"reference":8.0,"residuel_total":0.5,"residuel_partiel":2.0,"etats":{"reference":"estime","residuel_total":"estime","residuel_partiel":"estime"},"calibrage":20}],"catalogue_version":"2026-12-01","jeux":{"prudent":{"libelle":"Scenario prudent -- le plus defavorable a l economie annoncee","parametres":{"taux_horaire_charge_eur":{"valeur":55.0,"etat":"estime","source":"borne basse d un cout charge de profil conformite junior, supposition assumee -- aucune source publique citee"},"base_etp_heures_par_an":{"valeur":1607,"etat":"estime","source":"duree legale annuelle de reference en France (35 h hebdomadaires). ⚠ C est une base LEGALE, pas une mesure du temps effectivement travaille."},"cout_integration_premiere_annee_eur":{"valeur":20000.0,"etat":"estime","source":"borne haute supposee d une integration avec instrumentation a poser -- non mesure"},"cout_exploitation_annuel_eur":{"valeur":6000.0,"etat":"estime","source":"supposition assumee, non mesuree"},"prix_neomundi_annuel_eur":{"valeur":null,"etat":"estime","source":"🔴 ABSENT. Decision commerciale du porteur du projet. Les sorties 8 et 9 sortent `non_calculable`."},"nombre_de_dossiers_par_an":{"valeur":1,"etat":"estime","source":"un dossier annuel, borne basse"},"mutualisation_entre_referentiels":{"valeur":1.0,"etat":"estime","source":"aucune mutualisation supposee : chaque referentiel paye son propre travail documentaire"},"regle_residuel_par_dossier":{"valeur":"pondere_par_couverture","etat":"estime","source":"Ponderation des residuels par les EFFECTIFS de chaque niveau de couverture, une exigence non couverte apportant le temps de reference entier. ⚠ La MEME valeur dans les trois jeux, a dessein : faire varier la REGLE entre scenarios melangerait deux choses -- l incertitude sur les parametres et le choix de methode. Pour comparer deux regles il faut deux resultats, pas deux scenarios. L alternative `plus_defavorable` reste disponible et testee."},"granularite_de_preuve":{"valeur":"par_intersection_de_preuve","etat":"simule","source":"🔴 Choix de MODELE, identique dans les trois jeux -- faire varier une METHODE entre scenarios melangerait l incertitude sur les parametres et le choix de methode. `par_intersection_de_preuve` regroupe les exigences dont les ensembles de capacites s intersectent, par fermeture transitive. ⚠ C est la granularite la plus DEFAVORABLE a NeoMundi : elle trouve le plus de partage, donc elle reduit le plus l economie annoncee. Choisir `par_signature_de_preuve`, qui n en trouve presque aucun, aurait ete se flatter de 70 %."},"part_incrementale_sur_preuve_partagee":{"valeur":0.25,"etat":"simule","source":"🔴 SIMULE : aucune mesure. Part du gain accordee a une exigence qui CITE une preuve deja produite, au lieu de la faire produire. 1,0 = aucune deduplication (le gain compte autant de fois qu il y a d exigences) ; 0,0 = deduplication totale (une seule exigence par groupe economise). ⚠ 0,25 suppose qu un quart du travail reste a faire pour rattacher une preuve existante a une seconde exigence -- la relire, la citer, verifier qu elle couvre bien le besoin."},"facteur_duree_de_reference":{"valeur":0.7,"etat":"simule","source":"🔴 SIMULE : borne de modele, sans aucune source. Multiplie les durees de REFERENCE du catalogue -- combien de temps le travail manuel prend vraiment. ⚠ En dessous de 1,0 le travail manuel coute MOINS que suppose, donc l economie baisse."},"facteur_residuel":{"valeur":1.3,"etat":"simule","source":"🔴 SIMULE : borne de modele, sans aucune source. Multiplie les durees RESIDUELLES -- combien de travail reste avec NeoMundi. ⚠ Au-dessus de 1,0 NeoMundi aide MOINS que suppose, donc l economie baisse. 🔴 Il varie en sens OPPOSE du facteur de reference : les faire varier dans le meme sens ne changerait que l echelle, pas le ratio -- et le ratio est ce qui compte."}}},"median":{"libelle":"Scenario median -- le catalogue tel qu il est","parametres":{"taux_horaire_charge_eur":{"valeur":75.0,"etat":"estime","source":"cout charge suppose d un profil conformite confirme -- supposition assumee"},"base_etp_heures_par_an":{"valeur":1607,"etat":"estime","source":"duree legale annuelle de reference en France"},"cout_integration_premiere_annee_eur":{"valeur":12000.0,"etat":"estime","source":"supposition assumee, non mesuree"},"cout_exploitation_annuel_eur":{"valeur":4000.0,"etat":"estime","source":"supposition assumee, non mesuree"},"prix_neomundi_annuel_eur":{"valeur":null,"etat":"estime","source":"🔴 ABSENT. Decision commerciale du porteur du projet."},"nombre_de_dossiers_par_an":{"valeur":2,"etat":"estime","source":"deux dossiers annuels -- une revue semestrielle"},"mutualisation_entre_referentiels":{"valeur":1.0,"etat":"estime","source":"aucune mutualisation supposee. ⚠ Elle serait pourtant reelle : les sept taches sont les memes pour l EU AI Act et ISO/IEC 42001. La supposer a 1,0 SOUS-estime l economie, et c est le sens prudent."},"regle_residuel_par_dossier":{"valeur":"pondere_par_couverture","etat":"estime","source":"Ponderation des residuels par les EFFECTIFS de chaque niveau de couverture, une exigence non couverte apportant le temps de reference entier. ⚠ La MEME valeur dans les trois jeux, a dessein : faire varier la REGLE entre scenarios melangerait deux choses -- l incertitude sur les parametres et le choix de methode. Pour comparer deux regles il faut deux resultats, pas deux scenarios. L alternative `plus_defavorable` reste disponible et testee."},"granularite_de_preuve":{"valeur":"par_intersection_de_preuve","etat":"simule","source":"🔴 Choix de MODELE, identique dans les trois jeux -- faire varier une METHODE entre scenarios melangerait l incertitude sur les parametres et le choix de methode. `par_intersection_de_preuve` regroupe les exigences dont les ensembles de capacites s intersectent, par fermeture transitive. ⚠ C est la granularite la plus DEFAVORABLE a NeoMundi : elle trouve le plus de partage, donc elle reduit le plus l economie annoncee. Choisir `par_signature_de_preuve`, qui n en trouve presque aucun, aurait ete se flatter de 70 %."},"part_incrementale_sur_preuve_partagee":{"valeur":0.25,"etat":"simule","source":"🔴 SIMULE : aucune mesure. Part du gain accordee a une exigence qui CITE une preuve deja produite, au lieu de la faire produire. 1,0 = aucune deduplication (le gain compte autant de fois qu il y a d exigences) ; 0,0 = deduplication totale (une seule exigence par groupe economise). ⚠ 0,25 suppose qu un quart du travail reste a faire pour rattacher une preuve existante a une seconde exigence -- la relire, la citer, verifier qu elle couvre bien le besoin."},"facteur_duree_de_reference":{"valeur":1.0,"etat":"simule","source":"🔴 SIMULE : borne de modele, sans aucune source. Multiplie les durees de REFERENCE du catalogue -- combien de temps le travail manuel prend vraiment. ⚠ En dessous de 1,0 le travail manuel coute MOINS que suppose, donc l economie baisse."},"facteur_residuel":{"valeur":1.0,"etat":"simule","source":"🔴 SIMULE : borne de modele, sans aucune source. Multiplie les durees RESIDUELLES -- combien de travail reste avec NeoMundi. ⚠ Au-dessus de 1,0 NeoMundi aide MOINS que suppose, donc l economie baisse. 🔴 Il varie en sens OPPOSE du facteur de reference : les faire varier dans le meme sens ne changerait que l echelle, pas le ratio -- et le ratio est ce qui compte."}}},"optimiste":{"libelle":"Scenario optimiste -- le plus favorable a l economie annoncee","parametres":{"taux_horaire_charge_eur":{"valeur":110.0,"etat":"estime","source":"cout charge suppose d un profil senior ou d une prestation externe -- supposition assumee"},"base_etp_heures_par_an":{"valeur":1607,"etat":"estime","source":"duree legale annuelle de reference en France"},"cout_integration_premiere_annee_eur":{"valeur":8000.0,"etat":"estime","source":"borne basse supposee, instrumentation deja en place"},"cout_exploitation_annuel_eur":{"valeur":3000.0,"etat":"estime","source":"supposition assumee, non mesuree"},"prix_neomundi_annuel_eur":{"valeur":null,"etat":"estime","source":"🔴 ABSENT. Decision commerciale du porteur du projet."},"nombre_de_dossiers_par_an":{"valeur":4,"etat":"estime","source":"quatre dossiers annuels -- une revue trimestrielle"},"mutualisation_entre_referentiels":{"valeur":1.0,"etat":"estime","source":"aucune mutualisation supposee, meme dans le scenario haut. 🔴 Une mutualisation declaree au-dela de 1,0 ferait compter DEUX FOIS la meme tache entre deux produits, et le moteur la refuse."},"regle_residuel_par_dossier":{"valeur":"pondere_par_couverture","etat":"estime","source":"Ponderation des residuels par les EFFECTIFS de chaque niveau de couverture, une exigence non couverte apportant le temps de reference entier. ⚠ La MEME valeur dans les trois jeux, a dessein : faire varier la REGLE entre scenarios melangerait deux choses -- l incertitude sur les parametres et le choix de methode. Pour comparer deux regles il faut deux resultats, pas deux scenarios. L alternative `plus_defavorable` reste disponible et testee."},"granularite_de_preuve":{"valeur":"par_intersection_de_preuve","etat":"simule","source":"🔴 Choix de MODELE, identique dans les trois jeux -- faire varier une METHODE entre scenarios melangerait l incertitude sur les parametres et le choix de methode. `par_intersection_de_preuve` regroupe les exigences dont les ensembles de capacites s intersectent, par fermeture transitive. ⚠ C est la granularite la plus DEFAVORABLE a NeoMundi : elle trouve le plus de partage, donc elle reduit le plus l economie annoncee. Choisir `par_signature_de_preuve`, qui n en trouve presque aucun, aurait ete se flatter de 70 %."},"part_incrementale_sur_preuve_partagee":{"valeur":0.25,"etat":"simule","source":"🔴 SIMULE : aucune mesure. Part du gain accordee a une exigence qui CITE une preuve deja produite, au lieu de la faire produire. 1,0 = aucune deduplication (le gain compte autant de fois qu il y a d exigences) ; 0,0 = deduplication totale (une seule exigence par groupe economise). ⚠ 0,25 suppose qu un quart du travail reste a faire pour rattacher une preuve existante a une seconde exigence -- la relire, la citer, verifier qu elle couvre bien le besoin."},"facteur_duree_de_reference":{"valeur":1.3,"etat":"simule","source":"🔴 SIMULE : borne de modele, sans aucune source. Multiplie les durees de REFERENCE du catalogue -- combien de temps le travail manuel prend vraiment. ⚠ En dessous de 1,0 le travail manuel coute MOINS que suppose, donc l economie baisse."},"facteur_residuel":{"valeur":0.7,"etat":"simule","source":"🔴 SIMULE : borne de modele, sans aucune source. Multiplie les durees RESIDUELLES -- combien de travail reste avec NeoMundi. ⚠ Au-dessus de 1,0 NeoMundi aide MOINS que suppose, donc l economie baisse. 🔴 Il varie en sens OPPOSE du facteur de reference : les faire varier dans le meme sens ne changerait que l echelle, pas le ratio -- et le ratio est ce qui compte."}}}},"profils":[{"cle":"provider|annex_iii_high_risk|2026-12-01","libelle":"provider / annex_iii_high_risk / 2026-12-01","role":"provider","categorie":"annex_iii_high_risk","date":"2026-12-01","denominateur":0,"compte":{"besoin_entierement_couvert":0,"besoin_partiellement_couvert":0,"besoin_non_couvert":0,"besoin_hors_portee_technique":0},"lignes":[],"rangs":{"par_exigence":{},"par_signature_de_preuve":{},"par_intersection_de_preuve":{}},"partagees":{"par_exigence":0,"par_signature_de_preuve":0,"par_intersection_de_preuve":0},"denominateurs_par_granularite":{"par_exigence":0,"par_signature_de_preuve":0,"par_intersection_de_preuve":0,"par_capacite_mobilisee":0},"reference_moteur":{"prudent":0.0,"median":0.0,"optimiste":0.0}},{"cle":"provider|annex_iii_high_risk|2028-01-01","libelle":"provider / annex_iii_high_risk / 2028-01-01","role":"provider","categorie":"annex_iii_high_risk","date":"2028-01-01","denominateur":26,"compte":{"besoin_entierement_couvert":0,"besoin_partiellement_couvert":12,"besoin_non_couvert":9,"besoin_hors_portee_technique":5},"lignes":[{"exigence":"AIA-ART72-1","couverture":"besoin_partiellement_couvert","capacites":["CAP-MES-ABSENCE-PAR-SIGNAL","CAP-MES-COUVERTURE-RECALCULABLE","CAP-PROV-VERSION-DE-MESURE","CAP-STATION-CAMPAGNE-REPRENABLE","CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"]},{"exigence":"AIA-ART72-2","couverture":"besoin_partiellement_couvert","capacites":["CAP-MES-SIGNAL-STABILITE","CAP-MES-SIGNAL-COHERENCE","CAP-MES-SIGNAL-HALLUCINATION","CAP-MES-SIGNAL-INSTABILITE-SEMANTIQUE","CAP-MES-SIGNAL-RISQUE-SEMANTIQUE","CAP-MES-ABSENCE-PAR-SIGNAL","CAP-PROV-VERSION-DE-MESURE","CAP-TRAC-EMPREINTE-D-OBSERVATION","CAP-EVIDENCE-SIGNATURE-DETACHEE"]},{"exigence":"AIA-ART72-3","couverture":"besoin_non_couvert","capacites":[]},{"exigence":"AIA-ANNEXIV-9","couverture":"besoin_partiellement_couvert","capacites":["CAP-MES-COUVERTURE-RECALCULABLE","CAP-MES-ABSENCE-PAR-SIGNAL","CAP-PROV-BORNE-TEMPORELLE","CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"]},{"exigence":"AIA-ANNEXIV-2G","couverture":"besoin_partiellement_couvert","capacites":["CAP-PROTO-CHAINE-SANS-NOMMER-DE-DATASET","CAP-STATION-CAMPAGNE-REPRENABLE","CAP-STATION-GEL-ET-REGISTRE","CAP-STATION-MANIFESTE-CONTRADICTOIRE-REFUSE"]},{"exigence":"AIA-ART15-3","couverture":"besoin_non_couvert","capacites":[]},{"exigence":"AIA-ART15-4","couverture":"besoin_partiellement_couvert","capacites":["CAP-MES-SIGNAL-STABILITE","CAP-MES-SIGNAL-INSTABILITE-SEMANTIQUE","CAP-MES-AGREGAT-INVARIANT-AU-DECOUPAGE","CAP-STATION-CAMPAGNE-REPRENABLE"]},{"exigence":"AIA-ART14","couverture":"besoin_non_couvert","capacites":[]},{"exigence":"AIA-ART12-1-2","couverture":"besoin_partiellement_couvert","capacites":["CAP-TRAC-EMPREINTE-D-OBSERVATION","CAP-PROV-VERSION-DE-MESURE","CAP-PROV-BORNE-TEMPORELLE","CAP-API-REJOUABILITE-SANS-INVENTION","CAP-EVIDENCE-SIGNATURE-DETACHEE"]},{"exigence":"AIA-ART19","couverture":"besoin_non_couvert","capacites":[]},{"exigence":"AIA-ART73","couverture":"besoin_non_couvert","capacites":[]},{"exigence":"AIA-ART9","couverture":"besoin_hors_portee_technique","capacites":[]},{"exigence":"AIA-ANNEXIV-3","couverture":"besoin_partiellement_couvert","capacites":["CAP-MES-ABSENCE-PAR-SIGNAL","CAP-MES-COUVERTURE-RECALCULABLE","CAP-PROV-BORNE-TEMPORELLE","CAP-MES-DENSITE-INFORMATIONNELLE"]},{"exigence":"AIA-ANNEXIV-4","couverture":"besoin_partiellement_couvert","capacites":["CAP-PROV-BORNE-TEMPORELLE","CAP-MES-COUVERTURE-RECALCULABLE","CAP-MES-ABSENCE-PAR-SIGNAL","CAP-MES-DENSITE-INFORMATIONNELLE"]},{"exigence":"AIA-ART11","couverture":"besoin_partiellement_couvert","capacites":["CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER","CAP-EVIDENCE-EMPREINTE-TROIS-CLASSES","CAP-VERIF-SANS-CLE-HORS-LIGNE","CAP-EVIDENCE-INDEPENDANCE-DU-SOCLE"]},{"exigence":"AIA-ART15-1","couverture":"besoin_partiellement_couvert","capacites":["CAP-MES-SIGNAL-STABILITE","CAP-MES-SIGNAL-COHERENCE","CAP-MES-AGREGAT-INVARIANT-AU-DECOUPAGE","CAP-MES-ABSENCE-PAR-SIGNAL"]},{"exigence":"AIA-ART12-3","couverture":"besoin_non_couvert","capacites":[]},{"exigence":"AIA-ART17","couverture":"besoin_hors_portee_technique","capacites":[]},{"exigence":"AIA-ART10","couverture":"besoin_non_couvert","capacites":[]},{"exigence":"AIA-ART13","couverture":"besoin_partiellement_couvert","capacites":["CAP-PROV-BORNE-TEMPORELLE","CAP-CT-AFFICHER-LE-NORMALISE-ET-PAS-LE-BRUT","CAP-MCP-SURFACE-SANS-ASSESSMENT","CAP-MES-ABSENCE-PAR-SIGNAL"]},{"exigence":"AIA-ANNEXIV-1","couverture":"besoin_non_couvert","capacites":[]},{"exigence":"AIA-ANNEXIV-2A-2F","couverture":"besoin_hors_portee_technique","capacites":[]},{"exigence":"AIA-ANNEXIV-5","couverture":"besoin_non_couvert","capacites":[]},{"exigence":"AIA-ANNEXIV-6","couverture":"besoin_partiellement_couvert","capacites":["CAP-PROV-VERSION-DE-MESURE","CAP-PROV-BORNE-TEMPORELLE","CAP-TRAC-EMPREINTE-D-OBSERVATION","CAP-STATION-CAMPAGNE-REPRENABLE"]},{"exigence":"AIA-ANNEXIV-7","couverture":"besoin_hors_portee_technique","capacites":[]},{"exigence":"AIA-ANNEXIV-8","couverture":"besoin_hors_portee_technique","capacites":[]}],"rangs":{"par_exigence":{"AIA-ANNEXIV-2G":0,"AIA-ANNEXIV-3":0,"AIA-ANNEXIV-4":0,"AIA-ANNEXIV-6":0,"AIA-ANNEXIV-9":0,"AIA-ART11":0,"AIA-ART12-1-2":0,"AIA-ART13":0,"AIA-ART15-1":0,"AIA-ART15-4":0,"AIA-ART72-1":0,"AIA-ART72-2":0,"AIA-ANNEXIV-1":0,"AIA-ANNEXIV-2A-2F":0,"AIA-ANNEXIV-5":0,"AIA-ANNEXIV-7":0,"AIA-ANNEXIV-8":0,"AIA-ART10":0,"AIA-ART12-3":0,"AIA-ART14":0,"AIA-ART15-3":0,"AIA-ART17":0,"AIA-ART19":0,"AIA-ART72-3":0,"AIA-ART73":0,"AIA-ART9":0},"par_signature_de_preuve":{"AIA-ANNEXIV-1":0,"AIA-ANNEXIV-2A-2F":0,"AIA-ANNEXIV-5":0,"AIA-ANNEXIV-7":0,"AIA-ANNEXIV-8":0,"AIA-ART10":0,"AIA-ART12-3":0,"AIA-ART14":0,"AIA-ART15-3":0,"AIA-ART17":0,"AIA-ART19":0,"AIA-ART72-3":0,"AIA-ART73":0,"AIA-ART9":0,"AIA-ART12-1-2":0,"AIA-ART13":0,"AIA-ART11":0,"AIA-ANNEXIV-9":0,"AIA-ART72-1":0,"AIA-ART72-2":0,"AIA-ART15-1":0,"AIA-ANNEXIV-3":0,"AIA-ANNEXIV-4":1,"AIA-ART15-4":0,"AIA-ANNEXIV-2G":0,"AIA-ANNEXIV-6":0},"par_intersection_de_preuve":{"AIA-ANNEXIV-2G":0,"AIA-ANNEXIV-3":1,"AIA-ANNEXIV-4":2,"AIA-ANNEXIV-6":3,"AIA-ANNEXIV-9":4,"AIA-ART11":5,"AIA-ART12-1-2":6,"AIA-ART13":7,"AIA-ART15-1":8,"AIA-ART15-4":9,"AIA-ART72-1":10,"AIA-ART72-2":11,"AIA-ANNEXIV-1":0,"AIA-ANNEXIV-2A-2F":0,"AIA-ANNEXIV-5":0,"AIA-ANNEXIV-7":0,"AIA-ANNEXIV-8":0,"AIA-ART10":0,"AIA-ART12-3":0,"AIA-ART14":0,"AIA-ART15-3":0,"AIA-ART17":0,"AIA-ART19":0,"AIA-ART72-3":0,"AIA-ART73":0,"AIA-ART9":0}},"partagees":{"par_exigence":0,"par_signature_de_preuve":1,"par_intersection_de_preuve":11},"denominateurs_par_granularite":{"par_exigence":26,"par_signature_de_preuve":25,"par_intersection_de_preuve":15,"par_capacite_mobilisee":38},"reference_moteur":{"prudent":14.75,"median":93.03,"optimiste":233.43}},{"cle":"provider|annex_i_high_risk|2028-09-01","libelle":"provider / annex_i_high_risk / 2028-09-01","role":"provider","categorie":"annex_i_high_risk","date":"2028-09-01","denominateur":25,"compte":{"besoin_entierement_couvert":0,"besoin_partiellement_couvert":12,"besoin_non_couvert":8,"besoin_hors_portee_technique":5},"lignes":[{"exigence":"AIA-ART72-1","couverture":"besoin_partiellement_couvert","capacites":["CAP-MES-ABSENCE-PAR-SIGNAL","CAP-MES-COUVERTURE-RECALCULABLE","CAP-PROV-VERSION-DE-MESURE","CAP-STATION-CAMPAGNE-REPRENABLE","CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"]},{"exigence":"AIA-ART72-2","couverture":"besoin_partiellement_couvert","capacites":["CAP-MES-SIGNAL-STABILITE","CAP-MES-SIGNAL-COHERENCE","CAP-MES-SIGNAL-HALLUCINATION","CAP-MES-SIGNAL-INSTABILITE-SEMANTIQUE","CAP-MES-SIGNAL-RISQUE-SEMANTIQUE","CAP-MES-ABSENCE-PAR-SIGNAL","CAP-PROV-VERSION-DE-MESURE","CAP-TRAC-EMPREINTE-D-OBSERVATION","CAP-EVIDENCE-SIGNATURE-DETACHEE"]},{"exigence":"AIA-ART72-3","couverture":"besoin_non_couvert","capacites":[]},{"exigence":"AIA-ANNEXIV-9","couverture":"besoin_partiellement_couvert","capacites":["CAP-MES-COUVERTURE-RECALCULABLE","CAP-MES-ABSENCE-PAR-SIGNAL","CAP-PROV-BORNE-TEMPORELLE","CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"]},{"exigence":"AIA-ANNEXIV-2G","couverture":"besoin_partiellement_couvert","capacites":["CAP-PROTO-CHAINE-SANS-NOMMER-DE-DATASET","CAP-STATION-CAMPAGNE-REPRENABLE","CAP-STATION-GEL-ET-REGISTRE","CAP-STATION-MANIFESTE-CONTRADICTOIRE-REFUSE"]},{"exigence":"AIA-ART15-3","couverture":"besoin_non_couvert","capacites":[]},{"exigence":"AIA-ART15-4","couverture":"besoin_partiellement_couvert","capacites":["CAP-MES-SIGNAL-STABILITE","CAP-MES-SIGNAL-INSTABILITE-SEMANTIQUE","CAP-MES-AGREGAT-INVARIANT-AU-DECOUPAGE","CAP-STATION-CAMPAGNE-REPRENABLE"]},{"exigence":"AIA-ART14","couverture":"besoin_non_couvert","capacites":[]},{"exigence":"AIA-ART12-1-2","couverture":"besoin_partiellement_couvert","capacites":["CAP-TRAC-EMPREINTE-D-OBSERVATION","CAP-PROV-VERSION-DE-MESURE","CAP-PROV-BORNE-TEMPORELLE","CAP-API-REJOUABILITE-SANS-INVENTION","CAP-EVIDENCE-SIGNATURE-DETACHEE"]},{"exigence":"AIA-ART19","couverture":"besoin_non_couvert","capacites":[]},{"exigence":"AIA-ART73","couverture":"besoin_non_couvert","capacites":[]},{"exigence":"AIA-ART9","couverture":"besoin_hors_portee_technique","capacites":[]},{"exigence":"AIA-ANNEXIV-3","couverture":"besoin_partiellement_couvert","capacites":["CAP-MES-ABSENCE-PAR-SIGNAL","CAP-MES-COUVERTURE-RECALCULABLE","CAP-PROV-BORNE-TEMPORELLE","CAP-MES-DENSITE-INFORMATIONNELLE"]},{"exigence":"AIA-ANNEXIV-4","couverture":"besoin_partiellement_couvert","capacites":["CAP-PROV-BORNE-TEMPORELLE","CAP-MES-COUVERTURE-RECALCULABLE","CAP-MES-ABSENCE-PAR-SIGNAL","CAP-MES-DENSITE-INFORMATIONNELLE"]},{"exigence":"AIA-ART11","couverture":"besoin_partiellement_couvert","capacites":["CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER","CAP-EVIDENCE-EMPREINTE-TROIS-CLASSES","CAP-VERIF-SANS-CLE-HORS-LIGNE","CAP-EVIDENCE-INDEPENDANCE-DU-SOCLE"]},{"exigence":"AIA-ART15-1","couverture":"besoin_partiellement_couvert","capacites":["CAP-MES-SIGNAL-STABILITE","CAP-MES-SIGNAL-COHERENCE","CAP-MES-AGREGAT-INVARIANT-AU-DECOUPAGE","CAP-MES-ABSENCE-PAR-SIGNAL"]},{"exigence":"AIA-ART17","couverture":"besoin_hors_portee_technique","capacites":[]},{"exigence":"AIA-ART10","couverture":"besoin_non_couvert","capacites":[]},{"exigence":"AIA-ART13","couverture":"besoin_partiellement_couvert","capacites":["CAP-PROV-BORNE-TEMPORELLE","CAP-CT-AFFICHER-LE-NORMALISE-ET-PAS-LE-BRUT","CAP-MCP-SURFACE-SANS-ASSESSMENT","CAP-MES-ABSENCE-PAR-SIGNAL"]},{"exigence":"AIA-ANNEXIV-1","couverture":"besoin_non_couvert","capacites":[]},{"exigence":"AIA-ANNEXIV-2A-2F","couverture":"besoin_hors_portee_technique","capacites":[]},{"exigence":"AIA-ANNEXIV-5","couverture":"besoin_non_couvert","capacites":[]},{"exigence":"AIA-ANNEXIV-6","couverture":"besoin_partiellement_couvert","capacites":["CAP-PROV-VERSION-DE-MESURE","CAP-PROV-BORNE-TEMPORELLE","CAP-TRAC-EMPREINTE-D-OBSERVATION","CAP-STATION-CAMPAGNE-REPRENABLE"]},{"exigence":"AIA-ANNEXIV-7","couverture":"besoin_hors_portee_technique","capacites":[]},{"exigence":"AIA-ANNEXIV-8","couverture":"besoin_hors_portee_technique","capacites":[]}],"rangs":{"par_exigence":{"AIA-ANNEXIV-2G":0,"AIA-ANNEXIV-3":0,"AIA-ANNEXIV-4":0,"AIA-ANNEXIV-6":0,"AIA-ANNEXIV-9":0,"AIA-ART11":0,"AIA-ART12-1-2":0,"AIA-ART13":0,"AIA-ART15-1":0,"AIA-ART15-4":0,"AIA-ART72-1":0,"AIA-ART72-2":0,"AIA-ANNEXIV-1":0,"AIA-ANNEXIV-2A-2F":0,"AIA-ANNEXIV-5":0,"AIA-ANNEXIV-7":0,"AIA-ANNEXIV-8":0,"AIA-ART10":0,"AIA-ART14":0,"AIA-ART15-3":0,"AIA-ART17":0,"AIA-ART19":0,"AIA-ART72-3":0,"AIA-ART73":0,"AIA-ART9":0},"par_signature_de_preuve":{"AIA-ANNEXIV-1":0,"AIA-ANNEXIV-2A-2F":0,"AIA-ANNEXIV-5":0,"AIA-ANNEXIV-7":0,"AIA-ANNEXIV-8":0,"AIA-ART10":0,"AIA-ART14":0,"AIA-ART15-3":0,"AIA-ART17":0,"AIA-ART19":0,"AIA-ART72-3":0,"AIA-ART73":0,"AIA-ART9":0,"AIA-ART12-1-2":0,"AIA-ART13":0,"AIA-ART11":0,"AIA-ANNEXIV-9":0,"AIA-ART72-1":0,"AIA-ART72-2":0,"AIA-ART15-1":0,"AIA-ANNEXIV-3":0,"AIA-ANNEXIV-4":1,"AIA-ART15-4":0,"AIA-ANNEXIV-2G":0,"AIA-ANNEXIV-6":0},"par_intersection_de_preuve":{"AIA-ANNEXIV-2G":0,"AIA-ANNEXIV-3":1,"AIA-ANNEXIV-4":2,"AIA-ANNEXIV-6":3,"AIA-ANNEXIV-9":4,"AIA-ART11":5,"AIA-ART12-1-2":6,"AIA-ART13":7,"AIA-ART15-1":8,"AIA-ART15-4":9,"AIA-ART72-1":10,"AIA-ART72-2":11,"AIA-ANNEXIV-1":0,"AIA-ANNEXIV-2A-2F":0,"AIA-ANNEXIV-5":0,"AIA-ANNEXIV-7":0,"AIA-ANNEXIV-8":0,"AIA-ART10":0,"AIA-ART14":0,"AIA-ART15-3":0,"AIA-ART17":0,"AIA-ART19":0,"AIA-ART72-3":0,"AIA-ART73":0,"AIA-ART9":0}},"partagees":{"par_exigence":0,"par_signature_de_preuve":1,"par_intersection_de_preuve":11},"denominateurs_par_granularite":{"par_exigence":25,"par_signature_de_preuve":24,"par_intersection_de_preuve":14,"par_capacite_mobilisee":37},"reference_moteur":{"prudent":15.15,"median":94.88,"optimiste":239.21}},{"cle":"deployer|annex_iii_high_risk|2028-01-01","libelle":"deployer / annex_iii_high_risk / 2028-01-01","role":"deployer","categorie":"annex_iii_high_risk","date":"2028-01-01","denominateur":3,"compte":{"besoin_entierement_couvert":0,"besoin_partiellement_couvert":1,"besoin_non_couvert":1,"besoin_hors_portee_technique":1},"lignes":[{"exigence":"AIA-ART26-5","couverture":"besoin_partiellement_couvert","capacites":["CAP-MES-ABSENCE-PAR-SIGNAL","CAP-MES-COUVERTURE-RECALCULABLE","CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER","CAP-CT-AFFICHER-LE-NORMALISE-ET-PAS-LE-BRUT"]},{"exigence":"AIA-ART26-6","couverture":"besoin_non_couvert","capacites":[]},{"exigence":"AIA-ART27","couverture":"besoin_hors_portee_technique","capacites":[]}],"rangs":{"par_exigence":{"AIA-ART26-5":0,"AIA-ART26-6":0,"AIA-ART27":0},"par_signature_de_preuve":{"AIA-ART26-6":0,"AIA-ART27":0,"AIA-ART26-5":0},"par_intersection_de_preuve":{"AIA-ART26-5":0,"AIA-ART26-6":0,"AIA-ART27":0}},"partagees":{"par_exigence":0,"par_signature_de_preuve":0,"par_intersection_de_preuve":0},"denominateurs_par_granularite":{"par_exigence":3,"par_signature_de_preuve":3,"par_intersection_de_preuve":3,"par_capacite_mobilisee":6},"reference_moteur":{"prudent":8.52,"median":45.83,"optimiste":128.02}},{"cle":"importer|annex_iii_high_risk|2028-01-01","libelle":"importer / annex_iii_high_risk / 2028-01-01","role":"importer","categorie":"annex_iii_high_risk","date":"2028-01-01","denominateur":3,"compte":{"besoin_entierement_couvert":0,"besoin_partiellement_couvert":0,"besoin_non_couvert":2,"besoin_hors_portee_technique":1},"lignes":[{"exigence":"AIA-ART23-3","couverture":"besoin_hors_portee_technique","capacites":[]},{"exigence":"AIA-ART23-5","couverture":"besoin_non_couvert","capacites":[]},{"exigence":"AIA-ART23-6","couverture":"besoin_non_couvert","capacites":[]}],"rangs":{"par_exigence":{"AIA-ART23-3":0,"AIA-ART23-5":0,"AIA-ART23-6":0},"par_signature_de_preuve":{"AIA-ART23-3":0,"AIA-ART23-5":0,"AIA-ART23-6":0},"par_intersection_de_preuve":{"AIA-ART23-3":0,"AIA-ART23-5":0,"AIA-ART23-6":0}},"partagees":{"par_exigence":0,"par_signature_de_preuve":0,"par_intersection_de_preuve":0},"denominateurs_par_granularite":{"par_exigence":3,"par_signature_de_preuve":3,"par_intersection_de_preuve":3,"par_capacite_mobilisee":3},"reference_moteur":{"prudent":0.0,"median":0.0,"optimiste":0.0}},{"cle":"distributor|annex_iii_high_risk|2028-01-01","libelle":"distributor / annex_iii_high_risk / 2028-01-01","role":"distributor","categorie":"annex_iii_high_risk","date":"2028-01-01","denominateur":2,"compte":{"besoin_entierement_couvert":0,"besoin_partiellement_couvert":0,"besoin_non_couvert":0,"besoin_hors_portee_technique":2},"lignes":[{"exigence":"AIA-ART24-1","couverture":"besoin_hors_portee_technique","capacites":[]},{"exigence":"AIA-ART24-6","couverture":"besoin_hors_portee_technique","capacites":[]}],"rangs":{"par_exigence":{"AIA-ART24-1":0,"AIA-ART24-6":0},"par_signature_de_preuve":{"AIA-ART24-1":0,"AIA-ART24-6":0},"par_intersection_de_preuve":{"AIA-ART24-1":0,"AIA-ART24-6":0}},"partagees":{"par_exigence":0,"par_signature_de_preuve":0,"par_intersection_de_preuve":0},"denominateurs_par_granularite":{"par_exigence":2,"par_signature_de_preuve":2,"par_intersection_de_preuve":2,"par_capacite_mobilisee":2},"reference_moteur":{"prudent":0.0,"median":0.0,"optimiste":0.0}},{"cle":"gpai_systemic_provider|gpai_systemic|2026-12-01","libelle":"gpai_systemic_provider / gpai_systemic / 2026-12-01","role":"gpai_systemic_provider","categorie":"gpai_systemic","date":"2026-12-01","denominateur":4,"compte":{"besoin_entierement_couvert":0,"besoin_partiellement_couvert":1,"besoin_non_couvert":1,"besoin_hors_portee_technique":2},"lignes":[{"exigence":"AIA-ART55-1A","couverture":"besoin_partiellement_couvert","capacites":["CAP-PROTO-CHAINE-SANS-NOMMER-DE-DATASET","CAP-STATION-CAMPAGNE-REPRENABLE","CAP-STATION-GEL-ET-REGISTRE","CAP-STATION-NON-COMPARABILITE-DECLAREE","CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"]},{"exigence":"AIA-ART55-1C","couverture":"besoin_non_couvert","capacites":[]},{"exigence":"AIA-ART55-1B","couverture":"besoin_hors_portee_technique","capacites":[]},{"exigence":"AIA-ART55-1D","couverture":"besoin_hors_portee_technique","capacites":[]}],"rangs":{"par_exigence":{"AIA-ART55-1A":0,"AIA-ART55-1B":0,"AIA-ART55-1C":0,"AIA-ART55-1D":0},"par_signature_de_preuve":{"AIA-ART55-1B":0,"AIA-ART55-1C":0,"AIA-ART55-1D":0,"AIA-ART55-1A":0},"par_intersection_de_preuve":{"AIA-ART55-1A":0,"AIA-ART55-1B":0,"AIA-ART55-1C":0,"AIA-ART55-1D":0}},"partagees":{"par_exigence":0,"par_signature_de_preuve":0,"par_intersection_de_preuve":0},"denominateurs_par_granularite":{"par_exigence":4,"par_signature_de_preuve":4,"par_intersection_de_preuve":4,"par_capacite_mobilisee":8},"reference_moteur":{"prudent":6.7,"median":37.5,"optimiste":101.95}},{"cle":"gpai_provider|gpai|2026-12-01","libelle":"gpai_provider / gpai / 2026-12-01","role":"gpai_provider","categorie":"gpai","date":"2026-12-01","denominateur":1,"compte":{"besoin_entierement_couvert":0,"besoin_partiellement_couvert":1,"besoin_non_couvert":0,"besoin_hors_portee_technique":0},"lignes":[{"exigence":"AIA-ART53-1A","couverture":"besoin_partiellement_couvert","capacites":["CAP-PROTO-CHAINE-SANS-NOMMER-DE-DATASET","CAP-STATION-CAMPAGNE-REPRENABLE","CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER","CAP-PROV-VERSION-DE-MESURE"]}],"rangs":{"par_exigence":{"AIA-ART53-1A":0},"par_signature_de_preuve":{"AIA-ART53-1A":0},"par_intersection_de_preuve":{"AIA-ART53-1A":0}},"partagees":{"par_exigence":0,"par_signature_de_preuve":0,"par_intersection_de_preuve":0},"denominateurs_par_granularite":{"par_exigence":1,"par_signature_de_preuve":1,"par_intersection_de_preuve":1,"par_capacite_mobilisee":4},"reference_moteur":{"prudent":23.05,"median":112.5,"optimiste":336.55}}],"corpus_version":"2026-07-27","registre_version":"2026-12-01"};
+
+// 🔴 LE CALCUL, REIMPLEMENTE. Il n a PAS autorite : le moteur Python l a.
+// La page compare son resultat a `reference_moteur` et crie si elle diverge.
+const ORDRE = D.etats;
+const plusFaible = (...e) => e.filter(Boolean).sort((a,b)=>ORDRE.indexOf(a)-ORDRE.indexOf(b))[0];
+
+function etatDeLaDuree(tache, duree, modifs) {
+  // ⚠ Une duree SAISIE A LA MAIN devient `simule` : elle sort du modele de la
+  // personne qui l a saisie, et ce n est ni une mesure ni la declaration d un
+  // tiers.
+  return modifs.has(`${tache.id}.${duree}`) ? "simule" : tache.etats[duree];
+}
+
+function calculer(profil, p, taches, modifs) {
+  const coefRef = +p.facteur_duree_de_reference.valeur;
+  const coefRes = +p.facteur_residuel.valeur;
+  const mut = +p.mutualisation_entre_referentiels.valeur;
+  const dossiers = +p.nombre_de_dossiers_par_an.valeur;
+  const gran = p.granularite_de_preuve.valeur;
+  const part = +p.part_incrementale_sur_preuve_partagee.valeur;
+  const regle = p.regle_residuel_par_dossier.valeur;
+  const rangs = profil.rangs[gran] || {};
+  const partagees = profil.partagees[gran] || 0;
+  const n = profil.denominateur;
+
+  let refTot = 0, resTot = 0;
+  const detail = [], parEtat = {}, refParEtat = {};
+  for (const t of taches) {
+    const refH = t.reference * coefRef;
+    // ⚠ Un residuel mis a l echelle peut depasser sa reference : on BORNE,
+    // parce qu une economie negative se lirait comme un gain.
+    const resT = Math.min(t.residuel_total * coefRes, refH);
+    const resP = Math.min(t.residuel_partiel * coefRes, refH);
+    let unites = 0, residuel = 0;
+    const employees = new Set(["reference"]);
+
+    if (t.unite === "par_exigence") {
+      unites = n;
+      for (const l of profil.lignes) {
+        let r;
+        if (l.couverture === "besoin_entierement_couvert") { r = resT; employees.add("residuel_total"); }
+        else if (l.couverture === "besoin_partiellement_couvert") { r = resP; employees.add("residuel_partiel"); }
+        else { residuel += refH; continue; }
+        if ((rangs[l.exigence] || 0) > 0) { r = refH - (refH - r) * part; }
+        residuel += r;
+      }
+    } else {
+      employees.add("residuel_total"); employees.add("residuel_partiel");
+      if (n === 0) { unites = 0; residuel = 0; }
+      else if (regle === "plus_defavorable") {
+        unites = 1;
+        if (profil.compte.besoin_non_couvert || profil.compte.besoin_hors_portee_technique) residuel = refH;
+        else if (profil.compte.besoin_partiellement_couvert) residuel = resP;
+        else residuel = resT;
+      } else {
+        unites = 1;
+        residuel = (profil.compte.besoin_entierement_couvert * resT
+          + profil.compte.besoin_partiellement_couvert * resP
+          + (profil.compte.besoin_non_couvert + profil.compte.besoin_hors_portee_technique) * refH) / n;
+      }
+    }
+    let freq = t.frequence;
+    if (t.unite === "par_dossier") freq *= dossiers;
+    const hRef = unites * refH * freq, hRes = residuel * freq;
+    refTot += hRef; resTot += hRes;
+
+    let etat = plusFaible(...[...employees].map(d => etatDeLaDuree(t, d, modifs)));
+    if (coefRef !== 1 || coefRes !== 1) etat = plusFaible(etat, p.facteur_duree_de_reference.etat, p.facteur_residuel.etat);
+    if (t.unite === "par_exigence" && partagees > 0 && part !== 1)
+      etat = plusFaible(etat, p.granularite_de_preuve.etat, p.part_incrementale_sur_preuve_partagee.etat);
+    parEtat[etat] = (parEtat[etat] || 0) + (hRef - hRes);
+    const eRef = etatDeLaDuree(t, "reference", modifs);
+    refParEtat[eRef] = (refParEtat[eRef] || 0) + hRef;
+    detail.push({ tache: t.id, unite: t.unite, freq, hRef, hRes, evitees: hRef - hRes, etat });
+  }
+
+  const evitees = (refTot - resTot) * mut;
+  let etatHeures = plusFaible(...taches.flatMap(t => Object.keys(t.etats).map(d => etatDeLaDuree(t, d, modifs))));
+  if (mut !== 1) etatHeures = plusFaible(etatHeures, p.mutualisation_entre_referentiels.etat);
+  if (coefRef !== 1 || coefRes !== 1) etatHeures = plusFaible(etatHeures, p.facteur_duree_de_reference.etat, p.facteur_residuel.etat);
+  if (partagees > 0 && part !== 1) etatHeures = plusFaible(etatHeures, p.granularite_de_preuve.etat, p.part_incrementale_sur_preuve_partagee.etat);
+
+  const taux = p.taux_horaire_charge_eur.valeur, base = p.base_etp_heures_par_an.valeur;
+  const prix = p.prix_neomundi_annuel_eur.valeur, expl = p.cout_exploitation_annuel_eur.valeur;
+  const etatEtp = plusFaible(etatHeures, p.base_etp_heures_par_an.etat);
+  const etatEuros = plusFaible(etatHeures, p.taux_horaire_charge_eur.etat);
+  const brutes = taux == null ? null : evitees * +taux;
+  const etp = base ? evitees / +base : null;
+  const couts = prix == null ? null : +prix + (+expl || 0);
+  const nettes = (couts == null || brutes == null) ? null : brutes - couts;
+  const roi = (nettes == null || !couts) ? null : nettes / couts;
+
+  // 🔴 Les alertes de calibrage, comme dans le moteur.
+  const alertes = [];
+  for (const t of taches) {
+    if (t.unite !== "par_dossier" || !t.calibrage || !n) continue;
+    const f = Math.max(n, t.calibrage) / Math.min(n, t.calibrage);
+    if (f >= 2) alertes.push(`${t.tache || t.id} : duree estimee pour ${t.calibrage} exigences, appliquee a ${n} — facteur ${f.toFixed(1)}`);
+  }
+  return { refTot, resTot, evitees, etp, brutes, nettes, roi, prix, etatHeures, etatEtp, etatEuros,
+           parEtat, refParEtat, detail, alertes, partagees, gran, part };
+}
+
+
+const $ = s => document.querySelector(s);
+const modifs = new Set();
+let scenario = "median";
+let profil = D.profils.find(p => p.denominateur > 0);
+let params = structuredClone(D.jeux[scenario].parametres);
+let taches = structuredClone(D.taches);
+
+const fr = (x, d = 2) => x == null ? "\u2014"
+  : x.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const badge = et => `<span class="etat e-${et}">${D.libelles_etat[et] || et}</span>`;
+const cell = (v, et, u = "") => v == null
+  ? `<span class="vide">non calculable</span>${badge("non_calculable")}`
+  : `<span class="${et === "simule" ? "hachure" : ""}">${fr(v)}${u}</span>${badge(et)}`;
+
+// Les bornes des curseurs. Elles sont LARGES a dessein : un curseur etroit
+// cacherait qu une hypothese peut etre tres differente de celle qu on a posee.
+const BORNES = {
+  taux_horaire_charge_eur: [20, 250, 1],
+  base_etp_heures_par_an: [1200, 2200, 1],
+  cout_integration_premiere_annee_eur: [0, 60000, 500],
+  cout_exploitation_annuel_eur: [0, 30000, 250],
+  prix_neomundi_annuel_eur: [0, 120000, 500],
+  nombre_de_dossiers_par_an: [1, 12, 1],
+  mutualisation_entre_referentiels: [0.1, 1, 0.05],
+  part_incrementale_sur_preuve_partagee: [0, 1, 0.05],
+  facteur_duree_de_reference: [0.3, 3, 0.05],
+  facteur_residuel: [0.3, 3, 0.05]
+};
+
+function champParam(nom, p) {
+  const b = BORNES[nom];
+  if (!b) {
+    const choix = nom === "regle_residuel_par_dossier" ? D.regles_par_dossier : D.granularites;
+    return `<label><span>${nom} ${badge(p.etat)}</span>
+      <select data-param="${nom}">${choix.map(c =>
+        `<option value="${c}"${c === p.valeur ? " selected" : ""}>${c}</option>`).join("")}</select></label>`;
+  }
+  const vide = p.valeur == null;
+  return `<label><span>${nom} ${badge(p.etat)}</span>
+      <input type="number" data-param="${nom}" step="${b[2]}" value="${vide ? "" : p.valeur}" placeholder="absent">
+      <input type="range" data-param="${nom}" min="${b[0]}" max="${b[1]}" step="${b[2]}" value="${vide ? b[0] : p.valeur}"></label>`;
+}
+
+function rendreFormulaire() {
+  $("#profil").innerHTML = D.profils.map(p =>
+    `<option value="${p.cle}"${p.cle === profil.cle ? " selected" : ""}>${p.libelle} \u2014 ${p.denominateur} exig.</option>`).join("");
+  $("#scenario").innerHTML = Object.entries(D.jeux).map(([k, v]) =>
+    `<option value="${k}"${k === scenario ? " selected" : ""}>${k}</option>`).join("");
+  $("#params").innerHTML = Object.entries(params).map(([n, p]) => champParam(n, p)).join("");
+  $("#durees").innerHTML = taches.map((t, i) => `
+    <fieldset><legend>${t.id} <span style="font-weight:400">(${t.unite}, ${t.frequence}\u00d7/an)</span></legend>
+    ${["reference", "residuel_total", "residuel_partiel"].map(d =>
+      `<label><span>${d} (h) ${badge(etatDeLaDuree(t, d, modifs))}</span>
+        <input type="number" data-tache="${i}" data-duree="${d}" step="0.05" min="0" value="${t[d]}"></label>`
+    ).join("")}</fieldset>`).join("");
+}
+
+function rendreResultat() {
+  const r = calculer(profil, params, taches, modifs);
+  const ref = profil.reference_moteur[scenario];
+  const intact = modifs.size === 0;
+  let bandeau;
+  if (!intact) {
+    bandeau = `<div class="bandeau"><strong>Hypoth&egrave;ses modifi&eacute;es.</strong> Ce r&eacute;sultat est
+      <strong>simul&eacute;</strong> \u2014 il sort du mod&egrave;le, et d&rsquo;aucune mesure. Le moteur Python
+      fait autorit&eacute; ; ce calculateur explore.</div>`;
+  } else if (ref != null && Math.abs(r.evitees - ref) > 0.01) {
+    bandeau = `<div class="bandeau"><strong>DIVERGENCE avec le moteur.</strong>
+      Cette page calcule ${fr(r.evitees)} h, le moteur Python ${fr(ref)} h \u2014 &eacute;cart
+      ${fr(Math.abs(r.evitees - ref))} h. <strong>Ne pas se servir de ce r&eacute;sultat</strong> :
+      deux impl&eacute;mentations de la m&ecirc;me formule ont diverg&eacute;, et c&rsquo;est le moteur qui
+      fait autorit&eacute;.</div>`;
+  } else {
+    bandeau = `<div class="bandeau ok"><strong>Concordance avec le moteur :</strong>
+      ${fr(r.evitees)} h des deux c&ocirc;t&eacute;s, aux hypoth&egrave;ses d&rsquo;origine du sc&eacute;nario
+      <code>${scenario}</code>. Le moteur Python fait autorit&eacute;.</div>`;
+  }
+
+  const ventil = Object.entries(r.parEtat).filter(([, v]) => Math.abs(v) > 0.004)
+    .map(([k, v]) => `<tr><td>${D.libelles_etat[k] || k}</td><td class="n">${fr(v)} h</td></tr>`).join("")
+    || `<tr><td colspan="2" class="vide">aucune heure</td></tr>`;
+  const mesurees = Object.entries(r.parEtat)
+    .filter(([k]) => ORDRE.indexOf(k) >= ORDRE.indexOf("mesure"))
+    .reduce((s, [, v]) => s + v, 0);
+  const part = r.evitees ? mesurees / r.evitees : null;
+
+  $("#resultat").innerHTML = `
+  ${bandeau}
+  <div class="bandeau"><strong>Part mesur&eacute;e de l&rsquo;&eacute;conomie :
+    ${part == null ? "sans objet" : fr(part * 100, 1) + " %"}.</strong>
+    Aucune dur&eacute;e n&rsquo;est chronom&eacute;tr&eacute;e &agrave; ce jour : le lot C06 est ce qui la fera monter.</div>
+
+  <h3>P&eacute;rim&egrave;tre r&eacute;glementaire applicable</h3>
+  <table><tr><th>applicables</th><th>enti&egrave;rement</th><th>partiellement</th><th>non couvertes</th>
+    <th>hors port&eacute;e</th><th>unit&eacute;s de preuve</th></tr>
+    <tr><td class="n">${profil.denominateur}</td>
+    <td class="n">${profil.compte.besoin_entierement_couvert}</td>
+    <td class="n">${profil.compte.besoin_partiellement_couvert}</td>
+    <td class="n">${profil.compte.besoin_non_couvert}</td>
+    <td class="n">${profil.compte.besoin_hors_portee_technique}</td>
+    <td class="n">${profil.denominateurs_par_granularite[r.gran]}</td></tr></table>
+  <p class="note">Ces nombres ne s&rsquo;additionnent <strong>pas</strong> en un
+    &laquo;&nbsp;taux de couverture&nbsp;&raquo;. \u2014 <strong>${r.partagees}</strong> exigence(s) ne sont
+    pas la premi&egrave;re de leur groupe de preuve sous <code>${r.gran}</code> : leur &eacute;conomie
+    serait compt&eacute;e en double sans la part incr&eacute;mentale <code>${r.part}</code>.</p>
+
+  <h3>Temps et &eacute;conomie</h3>
+  <table><tr><th>grandeur</th><th>valeur</th></tr>
+    <tr><td>sans NeoMundi</td><td class="n">${cell(r.refTot, r.etatHeures, " h")}</td></tr>
+    <tr><td>r&eacute;siduel avec NeoMundi</td><td class="n">${cell(r.resTot, r.etatHeures, " h")}</td></tr>
+    <tr><td><strong>heures &eacute;conomis&eacute;es</strong></td><td class="n">${cell(r.evitees, r.etatHeures, " h")}</td></tr>
+    <tr><td>ETP lib&eacute;r&eacute;</td><td class="n">${cell(r.etp, r.etatEtp)}</td></tr>
+    <tr><td>&eacute;conomies brutes</td><td class="n">${cell(r.brutes, r.etatEuros, "&nbsp;&euro;")}</td></tr>
+    <tr><td>prix NeoMundi</td><td class="n">${cell(r.prix == null ? null : +r.prix, r.etatEuros, "&nbsp;&euro;")}</td></tr>
+    <tr><td>&eacute;conomies nettes</td><td class="n">${cell(r.nettes, r.etatEuros, "&nbsp;&euro;")}</td></tr>
+    <tr><td>retour sur investissement</td><td class="n">${cell(r.roi, r.etatEuros)}</td></tr></table>
+
+  <h3>D&rsquo;o&ugrave; viennent ces heures</h3>
+  <table><tr><th>&eacute;tat</th><th>heures &eacute;vit&eacute;es</th></tr>${ventil}</table>
+
+  <h3>Par t&acirc;che</h3>
+  <table><tr><th>t&acirc;che</th><th>r&eacute;f&eacute;rence</th><th>r&eacute;siduel</th><th>&eacute;vit&eacute;es</th><th>&eacute;tat</th></tr>
+    ${r.detail.map(d => `<tr><td>${d.tache}</td><td class="n">${fr(d.hRef)}</td>
+      <td class="n">${fr(d.hRes)}</td><td class="n">${fr(d.evitees)}</td>
+      <td>${badge(d.etat)}</td></tr>`).join("")}</table>
+
+  ${r.alertes.length ? `<div class="bandeau"><strong>Alerte de calibrage.</strong>
+    Les dur&eacute;es forfaitaires ont &eacute;t&eacute; estim&eacute;es pour un autre ordre de grandeur de
+    p&eacute;rim&egrave;tre : ces chiffres sur&eacute;valuent.<ul class="lim">${
+      r.alertes.map(a => `<li>${a}</li>`).join("")}</ul></div>` : ""}`;
+}
+
+function rendre() { rendreFormulaire(); rendreResultat(); }
+
+document.addEventListener("input", ev => {
+  const t = ev.target;
+  if (t.dataset.param) {
+    const nom = t.dataset.param;
+    const v = t.tagName === "SELECT" ? t.value : (t.value === "" ? null : +t.value);
+    params[nom] = Object.assign({}, params[nom], { valeur: v, etat: "simule" });
+    modifs.add("param." + nom);
+    rendre();
+  } else if (t.dataset.tache !== undefined) {
+    const i = +t.dataset.tache, d = t.dataset.duree;
+    taches[i][d] = +t.value;
+    modifs.add(taches[i].id + "." + d);
+    rendre();
+  }
+});
+document.addEventListener("change", ev => {
+  if (ev.target.id === "profil") {
+    profil = D.profils.find(p => p.cle === ev.target.value); rendre();
+  } else if (ev.target.id === "scenario") {
+    scenario = ev.target.value;
+    params = structuredClone(D.jeux[scenario].parametres);
+    taches = structuredClone(D.taches);
+    modifs.clear();
+    rendre();
+  }
+});
+document.getElementById("reinit").addEventListener("click", () => {
+  params = structuredClone(D.jeux[scenario].parametres);
+  taches = structuredClone(D.taches);
+  modifs.clear();
+  rendre();
+});
+rendre();
+
+</script>
+</body></html>

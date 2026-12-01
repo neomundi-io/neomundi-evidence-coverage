@@ -1,0 +1,172 @@
+{
+  "document": "contrat-de-valorisation-economique",
+  "contrat": "neomundi.valorisation",
+  "version": 2,
+  "date": "2026-12-01",
+  "remplace": 1,
+  "pourquoi_une_version_2": "🔴 Le domaine des ETATS change, et un domaine ferme ne se modifie pas sans changer de version. La v1 portait quatre etats et ne savait pas distinguer une valeur SIMULEE par un modele parametrique d un dire d expert, ni un dire d expert d une DECLARATION attribuable a un praticien nomme. ⚠ Confondre les trois est exactement ce que la mise en simulation parametrique rend dangereux : un chiffre sorti d un modele a l air d une mesure quand rien ne le distingue.",
+  "ce_que_ce_contrat_est": "Le NOYAU de valorisation economique, commun a tout moteur NeoMundi qui convertit du temps humain evite en economie. Il declare le vocabulaire des etats, la regle de propagation, la forme du calcul et les refus obligatoires. Il ne declare AUCUNE donnee.",
+  "les_deux_objets": {
+    "regle": "🔴 La forme du calcul est la MEME ; les objets ne le sont pas. Les confondre ferait additionner une productivite interne a une economie client, et le total ne voudrait rien dire.",
+    "economie_client": {
+      "ce_qui_est_evite": "le travail DOCUMENTAIRE du client sur un referentiel reglementaire",
+      "denominateur": "les exigences reglementaires APPLICABLES",
+      "qui_paie_la_reference": "le client",
+      "moteur": "neomundi-evidence-coverage, couche 4"
+    },
+    "productivite_interne": {
+      "ce_qui_est_evite": "le travail de PRODUCTION interne des agents NeoMundi",
+      "denominateur": "les livrables produits",
+      "qui_paie_la_reference": "NeoMundi",
+      "moteur": "Performance & Value Engine"
+    },
+    "ce_qui_est_MUTUALISABLE": [
+      "le vocabulaire des etats et sa regle de propagation",
+      "la forme du calcul : evite = reference − residuel",
+      "les refus obligatoires",
+      "le catalogue des TACHES documentaires, parce qu il est independant du referentiel"
+    ],
+    "ce_qui_NE_l_est_PAS": [
+      "🔴 les denominateurs -- ils ne mesurent pas la meme population",
+      "🔴 les taux horaires -- un cout interne et un cout client ne sont pas le meme nombre",
+      "🔴 tout total qui additionnerait les deux objets"
+    ]
+  },
+  "etats": {
+    "domaine_ferme": [
+      "simule",
+      "estime",
+      "declare",
+      "extrapole",
+      "mesure",
+      "valide"
+    ],
+    "ordre": "du plus FAIBLE au plus FORT. L ordre n est pas decoratif : la regle de propagation prend le MINIMUM.",
+    "definitions": {
+      "simule": "🔴 sorti d un MODELE PARAMETRIQUE, sans aucune source exterieure. C est l etat le plus faible, et il doit le rester : un chiffre simule n a pour garantie que la coherence interne du modele qui l a produit.",
+      "estime": "dire d expert INTERNE, non mesure. Plus fort que `simule` parce qu une personne en repond.",
+      "declare": "affirme par un TIERS NOMME -- un praticien, un fournisseur, un client -- et non verifie. Plus fort que `estime` parce que la source est attribuable et donc CONTESTABLE.",
+      "extrapole": "deduit d une mesure voisine, et le lien est DECLARE.",
+      "mesure": "chronometre sur un cas reel, avec son protocole et au moins trois repetitions.",
+      "valide": "confirme par un tiers independant."
+    },
+    "pourquoi_declare_est_au_dessus_de_estime": "⚠ Une declaration attribuable a quelqu un peut etre confrontee a lui ; un dire d expert interne ne peut etre confronte qu a nous-memes. Ce n est pas une hierarchie de competence, c est une hierarchie de CONTESTABILITE. 🔴 Et l ordre est contestable : s il devait changer, c est une version 3 du contrat, pas une retouche.",
+    "regle_de_propagation": "🔴 Une sortie porte le MINIMUM des etats des seules entrees QUI LA COMPOSENT. Pas le maximum, pas une moyenne, et pas l etat d une entree etrangere.",
+    "pourquoi_les_seules_entrees_qui_la_composent": "⚠ Defaut mesure le 2026-12-01 : une chaine d etat UNIQUE faisait porter aux HEURES l etat du taux horaire. Aucun taux n entre dans une heure -- et le jour ou les durees seraient mesurees, la chaine unique aurait annonce l etat le plus faible sur des heures mesurees, a cause d une hypothese sans rapport. La mesure aurait ete CACHEE par un parametre etranger.",
+    "regle_de_l_element_neutre": "🔴 Un parametre n affaiblit l etat d un resultat que s il en CHANGE la valeur. Un facteur a 1,0 est l element neutre : l inclure rendrait `mesure` INATTEIGNABLE, et une regle inatteignable est du vocabulaire decoratif.",
+    "ventilation_obligatoire": "🔴 Un total dont les composantes n ont pas le meme etat DOIT etre rendu avec sa ventilation par etat. Un total indifferencie dont la legende dit « certaines valeurs sont estimees » ne dit pas LESQUELLES, et c est precisement l information qui compte.",
+    "migration_depuis_la_v1": {
+      "hypothese": "estime -- c etait un dire d expert interne",
+      "extrapole": "extrapole -- inchange",
+      "mesure": "mesure -- inchange",
+      "valide": "valide -- inchange",
+      "remarque": "⚠ Aucune valeur de la v1 ne devient `simule` ni `declare` : ces deux etats n existaient pas, et retiqueter apres coup un dire d expert en declaration de tiers serait fabriquer une source."
+    }
+  },
+  "forme_du_calcul": {
+    "heures_evitees": "Σ_taches Σ_unites (reference − residuel) × frequence",
+    "regle_absolue": "🔴 Ne JAMAIS deduire une economie de temps d un POURCENTAGE de couverture. Un pourcentage multiplie par un forfait donne un nombre du bon ordre de grandeur et faux de construction -- pire qu un nombre visiblement absurde, parce que personne ne le verifie.",
+    "contre_preuve_exigee": "A effectif couvert EGAL, une ventilation differente doit rendre des heures DIFFERENTES. Si elles ne bougent pas, le calcul derive d un taux.",
+    "economie_brute": "heures evitees × taux horaire charge",
+    "economie_nette": "economie brute − couts incrementaux complets",
+    "etp_libere": "heures evitees / base ETP DECLAREE",
+    "roi": "economie nette / couts incrementaux"
+  },
+  "refus_obligatoires": [
+    {
+      "id": "REFUS-PRIX-ABSENT",
+      "regle": "Sans prix fourni, les economies nettes et le ROI sortent `non_calculable`.",
+      "pourquoi": "🔴 Jamais zero, jamais l infini. Un cout suppose nul rendrait un ROI INFINI et faux. Le prix est une ENTREE -- une decision commerciale -- et aucun moteur ne l invente."
+    },
+    {
+      "id": "REFUS-COUT-NUL",
+      "regle": "Un cout incremental nul rend le ROI `non_calculable`, pas infini.",
+      "pourquoi": "Une division par zero n est pas un resultat favorable."
+    },
+    {
+      "id": "REFUS-ROI-TOUJOURS-POSITIF",
+      "regle": "Le moteur DOIT pouvoir rendre un ROI negatif.",
+      "pourquoi": "⚠ Un moteur qui ne sait rendre qu un ROI positif est un argumentaire, pas un calcul."
+    },
+    {
+      "id": "REFUS-ETP-UNIVERSEL",
+      "regle": "La base ETP est un parametre DECLARE, cite avec le resultat, et identique entre scenarios.",
+      "pourquoi": "🔴 Un ETP n est pas une unite universelle : 1 607, 1 820 ou 2 080 h donnent TROIS resultats pour les memes heures. Faire varier la base entre scenarios ferait bouger le resultat sans qu aucune heure ne change."
+    },
+    {
+      "id": "REFUS-MUTUALISATION-SUPERIEURE-A-UN",
+      "regle": "Un facteur de mutualisation entre produits est borne a 1,0.",
+      "pourquoi": "🔴 Au-dela, il compterait DEUX FOIS la meme tache entre deux produits."
+    },
+    {
+      "id": "REFUS-RESIDUEL-SUPERIEUR-A-LA-REFERENCE",
+      "regle": "Un residuel superieur a sa reference est refuse.",
+      "pourquoi": "Il rendrait une economie NEGATIVE, qui se lit comme un gain de signe oppose."
+    },
+    {
+      "id": "REFUS-PARAMETRE-COMBLE",
+      "regle": "Un parametre absent du jeu d hypotheses fait ECHOUER le calcul ; aucun defaut n est applique.",
+      "pourquoi": "Un defaut raisonnable finit par etre lu comme une mesure."
+    },
+    {
+      "id": "REFUS-FORFAIT-SANS-CALIBRAGE",
+      "regle": "Une duree forfaitaire declare le perimetre pour lequel elle a ete estimee, et le moteur ALERTE au-dela d un facteur deux. Il n AJUSTE rien.",
+      "pourquoi": "🔴 Mesure : un forfait estime pour 20 exigences, applique a UNE, rendait 212,5 h economisees contre 247,5 h pour vingt -- dans le sens qui FLATTE. ⚠ Et mettre la duree a l echelle inventerait une loi d echelle : une seconde hypothese cachee derriere la premiere."
+    },
+    {
+      "id": "REFUS-REGLE-IMPLICITE",
+      "regle": "Toute regle d agregation est un parametre DECLARE a domaine ferme, et chacune de ses valeurs doit etre atteignable.",
+      "pourquoi": "🔴 Mesure : une regle « prudente » prenant le pire cas present rendait EXACTEMENT zero sur tout perimetre reel -- 288 h invisibles. Une regle qui ne peut pas se declencher n est pas de la prudence : c est du code mort habille en prudence, et elle sous-estime sans le dire."
+    },
+    {
+      "id": "REFUS-ETAT-SURCLASSE",
+      "regle": "Aucune sortie ne peut porter un etat PLUS FORT que le minimum des entrees qui la composent.",
+      "pourquoi": "C est la regle de propagation, et elle est la seule honnete. ⚠ En v1 ce refus s intitulait REFUS-ETAT-MESURE-SANS-MESURE ; il est generalise, parce qu il y a desormais SIX etats et qu annoncer `declare` sur du `simule` est le meme defaut qu annoncer `mesure` sur de l `estime`."
+    },
+    {
+      "id": "REFUS-SIMULE-PRESENTE-COMME-EXPERIMENTAL",
+      "regle": "Une sortie dont l etat est `simule` ne peut JAMAIS etre presentee comme un resultat experimental, mesure ou observe. Tout rendu destine a un lecteur porte l etat AVEC le nombre, et la part `simule` du total est rendue separement.",
+      "pourquoi": "🔴 C est le refus propre a la mise en simulation parametrique. Un chiffre sorti d un modele a l air d une mesure quand rien ne le distingue -- et il a l air d autant plus solide que le modele est soigne. ⚠ Le danger n est pas le modele : c est la presentation du modele.",
+      "nouveau_en_v2": true
+    },
+    {
+      "id": "REFUS-DOUBLE-COMPTAGE-DE-PREUVE",
+      "regle": "Lorsque plusieurs exigences mobilisent la MEME preuve, le travail de production de cette preuve ne se compte qu UNE fois. La regle d imputation est un parametre DECLARE a domaine ferme, et les deux bornes doivent etre atteignables.",
+      "pourquoi": "🔴 Charger une collecte par exigence alors que huit exigences citent la meme observation la compte huit fois. ⚠ Et l effet va dans les DEUX sens : la reference baisse aussi, donc l economie nette doit etre CALCULEE, jamais supposee. Le refus porte sur le silence, pas sur le choix.",
+      "nouveau_en_v2": true
+    },
+    {
+      "id": "REFUS-CONFORMITE",
+      "regle": "Aucune sortie d un moteur de valorisation ne porte le mot `conforme`, `compliant` ou `conformite`.",
+      "pourquoi": "🔴 Une economie documentaire ne dit rien de la conformite reglementaire d un systeme. Ne jamais assimiler couverture documentaire et conformite. ⚠ Le controle porte sur la partie AFFIRMANTE d un rendu : un bloc de DENEGATION porte necessairement ces mots, et le supprimer rendrait le rendu pire."
+    },
+    {
+      "id": "REFUS-ADDITION-DES-DEUX-OBJETS",
+      "regle": "Aucun total n additionne une economie client et une productivite interne.",
+      "pourquoi": "🔴 Les deux objets ne mesurent pas la meme population, et le total ne voudrait rien dire."
+    }
+  ],
+  "comment_un_moteur_se_declare_CONFORME": "Il copie ce contrat et son corpus de conformite OCTET POUR OCTET, avec sa provenance, verifie l empreinte avant interpretation, et fait passer les cas du corpus. ⚠ Il ne copie AUCUNE donnee : ni tache, ni hypothese, ni taux.",
+  "limites": [
+    "🔴 Ce contrat ne declare AUCUNE donnee. Il ne dit ni combien de temps une tache prend, ni combien coute une heure : ce sont des faits propres a chaque moteur et a chaque client.",
+    "⚠ Un seul moteur l implemente a ce jour -- `neomundi-evidence-coverage`. Le Performance & Value Engine n existe pas encore comme depot. Le contrat est donc ECRIT mais pas encore EPROUVE par un second implementeur, et c est la seule epreuve qui compte pour un contrat partage.",
+    "⚠ L ordre des six etats est un JUGEMENT, pas une mesure. Il est declare pour etre contestable, et le changer exigerait une version 3.",
+    "⚠ Aucun champ de ce contrat n est une interface de programmation : il declare des INVARIANTS, pas des signatures. Deux moteurs conformes peuvent n avoir aucune ligne de code commune."
+  ],
+  "migration_des_refus_depuis_la_v1": {
+    "pourquoi": "🔴 La v2 portait une table de migration pour les ETATS et AUCUNE pour les refus -- et un refus de la v1 avait disparu par son nom. Il avait ete GENERALISE, pas abandonne, mais rien dans l artefact ne le disait. Un refus peut donc s evaporer entre deux versions sans laisser de trace, et c est exactement le genre d absence qui ressemble a un succes.",
+    "regle": "Tout refus de la v1 doit se retrouver dans la v2 -- soit sous le meme identifiant, soit nomme ici comme GENERALISE par un refus plus large. ⚠ Aucun refus ne peut etre simplement supprime : un refus retire est une promesse retiree, et elle se declare.",
+    "table": {
+      "REFUS-ETAT-MESURE-SANS-MESURE": {
+        "devient": "REFUS-ETAT-SURCLASSE",
+        "nature": "generalise",
+        "pourquoi": "La v1 ne gardait que l etat `mesure`. Le domaine de six etats en compte deux au-dessus de `estime` -- `declare` et `extrapole` -- et chacun pouvait etre usurpe de la meme maniere. Le refus porte desormais sur TOUT surclassement, pas seulement sur celui de `mesure`."
+      }
+    },
+    "ajoutes_en_v2": {
+      "REFUS-SIMULE-PRESENTE-COMME-EXPERIMENTAL": "🔴 Le danger n est pas le modele : c est la presentation du modele.",
+      "REFUS-DOUBLE-COMPTAGE-DE-PREUVE": "🔴 Une capacite qui sert sept exigences ne fait economiser son gain qu UNE fois. ⚠ Et l effet va dans les DEUX sens : la reference baisse aussi, donc l economie nette doit etre CALCULEE, jamais supposee. Le refus porte sur le silence, pas sur le choix.",
+      "REFUS-ETAT-SURCLASSE": "Generalisation de REFUS-ETAT-MESURE-SANS-MESURE de la v1."
+    }
+  }
+}

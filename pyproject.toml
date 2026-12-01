@@ -22,6 +22,13 @@ dependencies = []
 # NON TESTE **en nommant ce qui manque**, jamais un vert muet.
 validation = ["jsonschema>=4.21"]
 
+# 🔴 `pyyaml` sert a EPROUVER les corps d etape de la CI -- COV-003 : une
+# antiquote y est executee par bash avant que Python voie la source.
+# ⚠ Analyser le YAML a la main pour eviter une dependance, c est remplacer
+# un analyseur eprouve par le mien, dans un controle qui existe precisement
+# parce que les oublis subtils coutent cher. La CI l installe A DESSEIN.
+controles = ["pyyaml>=6"]
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
