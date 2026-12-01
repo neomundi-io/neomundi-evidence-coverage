@@ -61,8 +61,25 @@ jobs:
             | tee /tmp/collecte.txt
           n=$(grep -c "test_aucun_module_ne_RETAPE_un_niveau_du_domaine_ferme\[" /tmp/collecte.txt || true)
           echo "modules mesures : $n"
-          if [ "$n" -lt 2 ]; then
+          if [ "$n" -lt 3 ]; then
             echo "::error::le controle de non-reimplementation ne porte que sur $n module(s)"
+            exit 1
+          fi
+
+      # 🔴 COV-002 : un `\b` mange par un shell devient `U+0008`, et toute
+      # expression reguliere qui le porte cesse de correspondre EN SILENCE.
+      # Douze l ont ete le 2026-12-01. Le controle vit dans la suite -- le
+      # defaut naît a l ecriture, sur le poste -- et cette etape exige qu il
+      # ait bien PORTE sur des fichiers, pour la meme raison que ci-dessus.
+      - name: le controle des caracteres invisibles a bien MESURE des fichiers
+        shell: bash
+        run: |
+          python -m pytest tests/test_cov002_caracteres_invisibles.py -q --collect-only \
+            | tee /tmp/invisibles.txt
+          n=$(grep -c "test_aucun_caractere_de_controle_invisible\[" /tmp/invisibles.txt || true)
+          echo "fichiers de texte mesures : $n"
+          if [ "$n" -lt 8 ]; then
+            echo "::error::le controle ne porte que sur $n fichier(s)"
             exit 1
           fi
 
@@ -97,6 +114,38 @@ jobs:
           set -e
           echo "code de sortie : $code"
           test "$code" -eq 3 || { echo "::error::attendu 3 (NON TESTE), obtenu $code"; exit 1; }
+
+      # 🔴 LE CORPUS EST REPRODUCTIBLE, OU IL N EST PAS UNE MESURE. Les octets
+      # officiels du JO sont archives sous `corpus/**/sources/` avec leur
+      # sha256 ; cette etape REGENERE l inventaire et exige qu il soit
+      # identique a celui qui est suivi.
+      #
+      # ⚠ `--verifier` n ecrit rien. Un `git diff` apres regeneration dirait la
+      # meme chose, mais il dirait AUSSI « propre » si la generation avait
+      # echoue sans rien produire. Le code de sortie, lui, distingue.
+      - name: l inventaire du corpus se regenere a l identique
+        run: |
+          python scripts/construire_corpus.py \
+            --corpus corpus/eu-ai-act/2026-07-27 --verifier
+
+      # 🔴 Le controle qui garde le controle precedent : l inventaire doit
+      # porter les DECOMPTES attendus. Une regeneration identique a un
+      # inventaire vide serait « identique » et ne prouverait rien.
+      - name: l inventaire porte bien 119 articles et 14 annexes
+        run: |
+          python -c "
+          from pathlib import Path
+          from neomundi_coverage.corpus import charger
+          c = charger(Path('corpus/eu-ai-act/2026-07-27'))
+          print('corpus        :', c.corpus_id, c.corpus_version)
+          print('articles      :', c.denominateur_articles)
+          print('annexes       :', c.denominateur_annexes)
+          print('acte de base  :', len(c.par_origine('acte_de_base')))
+          print('inseres       :', len(c.par_origine('insere_par_2026_1744')))
+          assert c.denominateur_articles == 119, c.denominateur_articles
+          assert c.denominateur_annexes == 14, c.denominateur_annexes
+          assert len(c.par_origine('acte_de_base')) == 113
+          "
 
       - name: ruff
         run: python -m ruff check .

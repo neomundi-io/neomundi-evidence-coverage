@@ -1,0 +1,51 @@
+{
+  "document": "sources-officielles-du-corpus",
+  "schema_version": 1,
+  "corpus_id": "eu-ai-act",
+  "corpus_version": "2026-07-27",
+  "pourquoi_cette_version": "Le texte de base tel que modifie par le reglement (UE) 2026/1744, dont l article 4 dispose : « This Regulation shall enter into force on the third day following that of its publication in the Official Journal of the European Union ». Publie au JO le 2026-07-24, donc EN VIGUEUR le 2026-07-27. 🔴 Date VERIFIEE sur le texte officiel, et non reprise d une consolidation tierce : le referentiel de la couche 3 portait la meme date depuis un miroir non officiel, et elle tient.",
+  "archive_le": "2026-12-01",
+  "canal": "Cellar de l Office des publications de l Union europeenne, publications.europa.eu/resource/celex/<CELEX>, negociation de contenu Accept: application/xhtml+xml et Accept-Language: eng.",
+  "pourquoi_ce_canal": "🔴 eur-lex.europa.eu rend HTTP 202 avec un corps VIDE a tout client non navigateur -- mesure le 2026-12-01, y compris avec un agent de navigateur declare. Le Cellar est le canal officiel lisible par machine du MEME editeur, et il rend les octets du JO. Un texte de loi recupere par grattage d une page de rendu n aurait pas la meme autorite.",
+  "sources": [
+    {
+      "role": "acte_de_base",
+      "celex": "32024R1689",
+      "eli": "http://data.europa.eu/eli/reg/2024/1689/oj",
+      "titre_officiel": "Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence and amending Regulations (EC) No 300/2008, (EU) No 167/2013, (EU) No 168/2013, (EU) 2018/858, (EU) 2018/1139 and (EU) 2019/2144 and Directives 2014/90/EU, (EU) 2016/797 and (EU) 2020/1828 (Artificial Intelligence Act)",
+      "nom_usuel": "EU AI Act",
+      "journal_officiel": "OJ L series 2024/1689",
+      "date_journal_officiel": "2024-07-12",
+      "date_de_l_acte": "2024-06-13",
+      "langue": "eng",
+      "fichier": "base-32024R1689.xhtml",
+      "format": "application/xhtml+xml",
+      "octets": 1262391,
+      "sha256": "8f0b656302f9864cc87e040c371f209a9d65ae1a6cecc25ca5eb737e872d721a"
+    },
+    {
+      "role": "acte_modificatif",
+      "celex": "32026R1744",
+      "eli": "http://data.europa.eu/eli/reg/2026/1744/oj",
+      "titre_officiel": "Regulation (EU) 2026/1744 of the European Parliament and of the Council of 8 July 2026 amending Regulations (EU) 2024/1689, (EU) 2018/1139 and (EU) 2023/1230 as regards the simplification of the implementation of harmonised rules on artificial intelligence (Digital Omnibus on AI)",
+      "nom_usuel": "Digital Omnibus on AI",
+      "journal_officiel": "OJ L series 2026/1744",
+      "date_journal_officiel": "2026-07-24",
+      "date_de_l_acte": "2026-07-08",
+      "entree_en_vigueur": "2026-07-27",
+      "entree_en_vigueur_fondement": "article 4 : troisieme jour suivant la publication au JO",
+      "langue": "eng",
+      "fichier": "amend-32026R1744.xhtml",
+      "format": "application/xhtml+xml",
+      "octets": 351287,
+      "sha256": "9d754652b867722807e4219c85912ce354233e58a1b4eb8c7752b4d1922993db"
+    }
+  ],
+  "limites": [
+    "🔴 Ces octets sont l expression ANGLAISE du JO. Les vingt-trois autres langues font egalement foi, et une divergence entre versions linguistiques se tranche devant la Cour -- pas ici. Toute interpretation portee par un produit NeoMundi devra dire sur quelle langue elle repose.",
+    "🔴 Ce ne sont PAS des versions consolidees. Ce sont l acte de base et son acte modificatif, bruts. L inventaire engendre les rapproche -- il nomme les articles inseres et les dispositions touchees -- mais il ne reecrit AUCUN texte d article : le texte en vigueur d un article modifie se lit en superposant les deux sources, et c est la lecture du juriste.",
+    "⚠ 2026/1744 modifie aussi les reglements (UE) 2018/1139 et (UE) 2023/1230. Ces modifications sont HORS de ce corpus, et l inventaire ne les porte pas.",
+    "⚠ Les actes delegues et d execution pris sur le fondement du reglement, les lignes directrices de la Commission et les codes de bonne pratique ne sont PAS dans ce corpus. Plusieurs sont attendus et certains conditionnent des obligations.",
+    "🔴 L intitule officiel de l article 1er se termine par un accent grave -- « Subject matter` » -- et l intitule de l article 111 porte « on the marked » pour « market ». Les deux sont DANS le texte du JO. Ils sont conserves verbatim : corriger silencieusement un texte de loi serait pire que de recopier sa coquille."
+  ]
+}
