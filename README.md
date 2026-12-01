@@ -8,11 +8,14 @@ tâches documentaires, modèle économique.
 > aux couches 1 à 3, et les y laisser est la seule raison pour laquelle ce
 > dépôt peut exister sans dupliquer quoi que ce soit.
 
-**État au 2026-12-01 : lot C00 — socle initialisé.** Le contrat avec la couche 3
-est posé et **mesuré** ; aucun moteur de couverture ni modèle économique n'est
-encore construit. Le plan, les décisions et les arbitrages vivent dans
-`neomundi-io/neomundi-technical-architecture` — **pas ici**, parce qu'un plan
-recopié dans deux dépôts divergerait.
+**État au 2026-12-01 : `C00` socle · `C01` corpus et axe 1.** Le contrat avec
+la couche 3 est posé et **mesuré**. Le corpus est inventorié sur les octets du
+Journal officiel — **119 articles, 14 annexes** — et le premier axe se calcule :
+🔴 **17 articles sur 119** portent au moins une exigence atomique extraite,
+**aucune** interprétation n'est relue par un juriste. L'axe 2 (contribution
+documentaire) et l'axe 3 (économie) ne sont **pas** construits. Le plan, les décisions et les arbitrages vivent
+dans `neomundi-io/neomundi-technical-architecture` — **pas ici**, parce qu'un
+plan recopié dans deux dépôts divergerait.
 
 ---
 
@@ -90,13 +93,122 @@ python scripts/reconcilier_contrat_l3.py --source /chemin/vers/neomundi-evidence
 | `2` | la **copie est altérée** |
 | `3` | comparaison impossible — **et ce n'est pas un accord** |
 
-## 4. Aucune dépendance d'exécution
+## 4. Le corpus EU AI Act — le dénominateur, et d'où il vient
+
+`corpus/eu-ai-act/2026-07-27/` porte les **octets officiels** du Journal
+officiel, archivés avec leur empreinte, et l'inventaire qui en est **dérivé**.
+
+| | mesuré sur le JO |
+|---|---|
+| articles de l'acte de base | **113** — numéros exactement 1 à 113, sans trou |
+| articles insérés par 2026/1744 | **6** — `4a`, `60a`, `75a`, `75b`, `75c`, `75d` |
+| **articles du corpus en vigueur** | 🔴 **119**, et non 113 |
+| annexes de l'acte de base | **13** |
+| annexe ajoutée par 2026/1744 | **1** — `XIV` |
+| **annexes du corpus en vigueur** | 🔴 **14**, et non 13 |
+| items d'amendement | **43**, tous qualifiés |
+| articles effectivement modifiés | **36** |
+
+🔴 **Un taux d'exhaustivité calculé sur 113 serait surévalué**, et sa
+surévaluation serait invisible. C'est exactement pourquoi ce dénominateur
+existe.
+
+### D'où viennent les octets, et pourquoi pas d'EUR-Lex
+
+`eur-lex.europa.eu` rend **HTTP 202 avec un corps vide** à tout client non
+navigateur — mesuré le 2026-12-01, agent de navigateur déclaré compris. Le
+canal retenu est le **Cellar de l'Office des publications**, canal officiel
+lisible par machine du même éditeur :
+
+```
+http://publications.europa.eu/resource/celex/32024R1689
+   Accept: application/xhtml+xml   Accept-Language: eng
+```
+
+| source | octets | sha256 |
+|---|---|---|
+| `32024R1689` — acte de base, JO du 2024-07-12 | 1 262 391 | `8f0b6563…721a` |
+| `32026R1744` — Digital Omnibus on AI, JO du 2026-07-24 | 351 287 | `9d754652…93db` |
+
+🟢 **La date d'entrée en vigueur `2026-07-27` est désormais fondée**, et non
+reprise d'un miroir : l'article 4 de 2026/1744 dispose *« third day following
+that of its publication »*, et la publication est du 24 juillet.
+
+### Ce que l'inventaire ne porte pas, à dessein
+
+🔴 **Aucun état d'analyse, aucune exigence atomique.** Ce sont des **jugements**
+— les nôtres —, pas des faits du texte. Les inscrire dans un fichier engendré
+depuis le Journal officiel ferait passer notre avancement pour une propriété de
+la loi, et le rendrait reproductible donc indiscutable, alors qu'il est
+précisément discutable. Un test le verrouille.
+
+Il ne **recopie pas** le texte des articles non plus : une seconde copie du JO
+divergerait de la première. Les extraits d'amendement sont bornés, et la borne
+est annoncée.
+
+### 🔴 L'axe 1 aujourd'hui : **17 / 119**
+
+Le numérateur existe désormais, et il est bas.
+
+| | |
+|---|---|
+| articles portant **au moins une exigence atomique** extraite et sourcée | **17** |
+| articles du corpus versionné | **119** |
+| articles **non analysés** | **102** |
+| exigences atomiques | **30** |
+| interprétations **relues par un juriste** | 🔴 **0 sur 119** |
+
+⚠ **Trente exigences sur dix-sept articles ne font pas « 30 / 119 ».** L'axe 1
+compte des **articles** ; mélanger les unités gonflerait le numérateur de treize
+sans qu'un seul article de plus ait été lu. Un test le tient.
+
+🔴 **Et `exigences_extraites` ne veut pas dire « article entièrement analysé ».**
+Il veut dire qu'au moins une exigence en a été tirée. Un article peut porter dix
+obligations dont une seule est décomposée.
+
+🔴 **Un article `non_analyse` n'est pas un article hors périmètre.** La
+qualification « examiné, et sans contribution possible » appartient au lot `C03`,
+et le domaine d'états n'en porte **aucune** aujourd'hui — un vocabulaire qui
+prévoit des états vides laisse croire que le travail est partiellement fait.
+
+### Le jugement vit à part du texte
+
+`analyse.json` porte **notre** état d'avancement ; `articles.json` porte le
+**texte**. Les deux ne peuvent pas vivre dans le même fichier : inscrire notre
+avancement dans un artefact reproductible le rendrait **indiscutable**, alors
+qu'il est précisément discutable.
+
+```sh
+python scripts/rapprocher_analyse.py     --source /chemin/vers/neomundi-evidence-dossiers     --corpus corpus/eu-ai-act/2026-07-27
+```
+
+Opération **humaine** — la CI ne peut pas joindre le dépôt privé. `analyse.json`
+déclare donc sa provenance : commit source et sha256 du référentiel lu. ⚠ Sans
+source, le script rend **`3`** et jamais `0` : un `0` faute d'avoir pu lire
+signerait un accord jamais constaté.
+
+🔴 **Le piège que le chargement rend impossible.** Un état d'analyse réduit aux
+seuls articles analysés rendrait **17 / 17**, soit **100 %** — parfaitement
+cohérent avec lui-même, et parfaitement faux. La couverture du corpus est donc
+vérifiée **avant** tout décompte.
+
+### Régénérer
+
+```sh
+python scripts/construire_corpus.py --corpus corpus/eu-ai-act/2026-07-27
+python scripts/construire_corpus.py --corpus corpus/eu-ai-act/2026-07-27 --verifier
+```
+
+`--verifier` n'écrit rien : il régénère en mémoire et compare. La CI l'exige
+identique — **un corpus reproductible, ou ce n'est pas une mesure**.
+
+## 5. Aucune dépendance d'exécution
 
 Pas une seule, et c'est structurel : sans `pyyaml`, charger ici un référentiel
 ou une correspondance est **impossible**, pas seulement interdit. Le test par
 arbre syntaxique le double.
 
-## 5. Développement
+## 6. Développement
 
 ```sh
 python -m pip install -e ".[validation]"
@@ -106,8 +218,11 @@ python -m ruff check .
 python -m mypy src
 ```
 
-## 6. Défauts
+## 7. Défauts
 
 | id | sujet | état |
 |---|---|---|
 | `COV-001` | la console Windows en `cp1252` faisait **planter** la réconciliation sur un emoji, exactement sur le chemin qui annonce un changement de source | 🟢 **CORRIGÉ** — témoin positif contre-éprouvé le 2026-12-01 : sans le correctif, le cas échoue ; le code de retour **seul** passait à tort, parce que Python sort en `1` sur une trace comme sur un « EN RETARD » |
+| `COV-002` | 🔴 douze `\b` d'expressions régulières, mangés par un document d'entrée de shell, devenus le caractère de contrôle `U+0008`. `re.search` cherchait un **backspace** : zéro correspondance, **aucune erreur**. 43 items d'amendement sortaient `non_qualifie` et 0 article comptait comme modifié | 🟢 **CORRIGÉ** — et **aucun outil ne le montrait** : l'éditeur n'affiche pas `U+0008`, `ruff` et `mypy` restaient verts. Trouvé en inspectant `__code__.co_consts`. Deux contrôles le verrouillent désormais : les octets de tout fichier de texte suivi, et les **constantes compilées** du qualificateur |
+| `COV-003` | l'extraction des annexes bornait sur le premier `</table>` dans 4 000 caractères : l'annexe **VI** n'en porte pas, elle a été **perdue**, et le décompte est sorti à **12 au lieu de 13** | 🟢 **CORRIGÉ** — bornage sur la région entre deux annexes, **et** un rapprochement qui lève quand le nombre extrait diffère du nombre annoncé. 🔴 Le vrai défaut n'était pas la fenêtre : c'était qu'un extracteur pouvait **sous-compter en silence** |
+| `COV-004` | le champ `modifie_par_2026_1744` comptait les articles **cités** dans la tête d'un item, pas sa **cible** : **41** articles flagués là où le texte en touche **36**. Les articles 7 et 12 n'apparaissent que dans des textes remplaçants | 🟢 **CORRIGÉ** — la règle coupe l'item au premier guillemet ouvrant du JO : les renvois vivent dans le texte cité, la cible est nommée avant. 🔴 Un champ nommé « modifié par » qui signifie « cité quelque part » est pire qu'absent : il se lit comme un fait |

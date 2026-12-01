@@ -11,3 +11,8 @@
 # est declaree. Git ne doit JAMAIS y toucher.
 contrat-l3/** -text -diff
 tests/fixtures/** -text -diff
+
+# 🔴 Les sources officielles du JO sont des octets porteurs d empreinte.
+# Une conversion de fin de ligne changerait leur sha256 et rendrait le controle
+# faux SANS que rien ne rougisse. C est EVPACK-015.
+corpus/**/sources/** -text -diff
