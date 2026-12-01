@@ -102,22 +102,38 @@
     {
       "duree": "reference",
       "bras": "manuel",
+      "composante": "humain_actif",
       "pourquoi": "il faut qu un humain produise la MEME documentation a la main, chronometre, a qualite et perimetre equivalents. Aucun script ne peut le faire a sa place."
+    },
+    {
+      "duree": "reference",
+      "bras": "manuel",
+      "composante": "ecoule",
+      "pourquoi": "le delai de bout en bout de la production manuelle, attentes comprises. Il ne coute rien et il decale la date de livraison."
     },
     {
       "duree": "residuel_total",
       "bras": "assiste",
-      "pourquoi": "la composante SUPERVISION manque : lire la sortie des outils, arbitrer, corriger. Le temps machine est mesure, la supervision ne l est pas."
+      "composante": "humain_actif",
+      "pourquoi": "la part HUMAINE du residuel assiste : lancer l outil, lire sa sortie, arbitrer, corriger. Le temps machine est mesure, celui-la non -- et c est lui qui porte l economie."
     },
     {
       "duree": "residuel_partiel",
       "bras": "assiste",
-      "pourquoi": "meme manque, et c est le cas le PLUS FREQUENT -- quatorze exigences sur trente sont partiellement couvertes."
+      "composante": "humain_actif",
+      "pourquoi": "meme manque, et c est le cas le PLUS FREQUENT -- quinze exigences sur quarante-et-une sont partiellement couvertes."
     }
   ],
   "limites": [
     "🔴 Un seul terrain, un seul operateur, une seule machine. Une duree machine mesuree ici n est comparable qu a elle-meme.",
     "⚠ `verifier_dossier.py` rend le code 1 sur ce terrain : le manifeste du dossier couvre 73 fichiers et 9 fichiers du sous-dossier de diagnostic ne sont pas inventories. Aucun fichier manquant, aucune empreinte divergente -- un inventaire incomplet. La duree reste valide ; le verdict du terrain, non.",
     "⚠ Les cinq outils ne couvrent que quatre des sept taches du catalogue. `TACHE-MAINTENANCE`, `TACHE-PREPARATION-AUDIT` et `TACHE-PRESENTATION` n ont aucun outil sur ce terrain."
-  ]
+  ],
+  "les_TROIS_composantes": {
+    "machine": "le temps d execution d un outil -- MESURE ici",
+    "humain_actif": "🔴 le temps ou un humain TRAVAILLE. C est lui qu on PAIE, et il n est pas mesure.",
+    "ecoule": "⚠ le temps de bout en bout, attentes comprises. Il ne coute aucune heure facturee et il decale une DATE -- deux effets opposes.",
+    "relation": "🔴 `ecoule >= machine + humain_actif`, toujours. L ecart est l ATTENTE : une reponse de fournisseur, une relecture, un rendez-vous.",
+    "pourquoi_trois_et_non_deux": "⚠ Confondre `ecoule` et `humain_actif` surevaluerait le cout de tout ce qui attend. Confondre `humain_actif` et `machine` surevaluerait l economie. Deux composantes ne permettaient de calculer qu une des deux grandeurs -- le cout ou le delai, pas les deux."
+  }
 }

@@ -86,6 +86,12 @@ def test_une_exigence_MANQUANTE_est_refusee(tmp_path: Path, registre) -> None:
 
     def mutation(brut: dict) -> None:
         brut["correspondances"] = brut["correspondances"][:-1]
+        # 🔴 La mutation declare la version ACTIVE : l exhaustivite n est
+        # exigee que d une version active, et `v0` est desormais `supersede`.
+        # Sans cette ligne, le test passerait sans rien eprouver -- il
+        # verifierait qu un etat anterieur n est pas tenu a l exhaustivite,
+        # ce qui n est pas la propriete visee.
+        brut["statut_de_version"] = "active"
 
     with pytest.raises(CorrespondancesRefusees, match="ne couvre pas toutes"):
         charger(_v0_modifie(tmp_path, mutation), CORPUS, registre)

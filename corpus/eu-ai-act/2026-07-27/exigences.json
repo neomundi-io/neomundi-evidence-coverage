@@ -35,17 +35,17 @@
     "depot": "neomundi-io/neomundi-evidence-dossiers",
     "visibilite": "prive",
     "ref": "origin/main",
-    "commit": "af5a6330aed129510fbd67a56d3c6ab7cd15b406",
+    "commit": "91dc62cf18c1c0d11f143ee61c7ff63f83259d23",
     "chemin": "referentials/eu-ai-act/2026-07-27/referential.yaml",
-    "octets": 21018,
-    "sha256": "fa53ead8d49da986a8bbe4bea86e4400d39be85199d16e3de568dadbf50de3cc",
+    "octets": 30071,
+    "sha256": "e8e62443a90105b2bf25e4b1b6046e35e90ca1ca5caa68ed88281370d8293e5d",
     "referential_version": "2026-07-27",
     "status_du_referentiel": "proposed"
   },
   "decomptes": {
-    "exigences": 30,
-    "articles_distincts": 17,
-    "exigences_tirees_d_une_annexe": 2,
+    "exigences": 41,
+    "articles_distincts": 19,
+    "exigences_tirees_d_une_annexe": 8,
     "annexes_distinctes": 1,
     "exigences_sans_date_pour_une_categorie": 1
   },
@@ -759,6 +759,270 @@
       "besoin_de_preuve": "Détermination de la qualification du système au regard des critères des paragraphes 1a à 1c, introduits par le règlement (UE) 2026/1744.",
       "source_texte": "https://artificialintelligenceact.eu/article/6/",
       "relu_le": "2026-11-27"
+    },
+    {
+      "exigence": "AIA-ART23-3",
+      "article": "23",
+      "paragraphe": "3",
+      "point": null,
+      "annexe": null,
+      "intitule": "Apposer son identification sur le système et sa documentation",
+      "roles": [
+        "importer"
+      ],
+      "categories": [
+        "annex_i_high_risk",
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_i_high_risk": "2028-08-02",
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [],
+      "besoin_de_preuve": "Que l'importateur a indiqué son nom, sa raison sociale ou sa marque déposée, et une adresse de contact, sur le système à haut risque et sur son emballage ou la documentation qui l'accompagne.",
+      "source_texte": "https://artificialintelligenceact.eu/article/23/",
+      "relu_le": "2026-12-01"
+    },
+    {
+      "exigence": "AIA-ART23-5",
+      "article": "23",
+      "paragraphe": "5",
+      "point": null,
+      "annexe": null,
+      "intitule": "Conserver dix ans le certificat, les instructions et la déclaration UE",
+      "roles": [
+        "importer"
+      ],
+      "categories": [
+        "annex_i_high_risk",
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_i_high_risk": "2028-08-02",
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [],
+      "besoin_de_preuve": "Que l'importateur conserve, pendant dix ans à compter de la mise sur le marché ou de la mise en service, une copie du certificat délivré par l'organisme notifié le cas échéant, des instructions d'utilisation et de la déclaration UE de conformité.",
+      "source_texte": "https://artificialintelligenceact.eu/article/23/",
+      "relu_le": "2026-12-01"
+    },
+    {
+      "exigence": "AIA-ART23-6",
+      "article": "23",
+      "paragraphe": "6",
+      "point": null,
+      "annexe": null,
+      "intitule": "Fournir sur demande motivée l'information et la documentation de conformité",
+      "roles": [
+        "importer"
+      ],
+      "categories": [
+        "annex_i_high_risk",
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_i_high_risk": "2028-08-02",
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [],
+      "besoin_de_preuve": "Que l'importateur a fourni aux autorités compétentes, sur demande motivée, toute information et documentation nécessaires à démontrer la conformité du système, et qu'il assure que la documentation technique peut leur être mise à disposition.",
+      "source_texte": "https://artificialintelligenceact.eu/article/23/",
+      "relu_le": "2026-12-01"
+    },
+    {
+      "exigence": "AIA-ART24-1",
+      "article": "24",
+      "paragraphe": "1",
+      "point": null,
+      "annexe": null,
+      "intitule": "Vérifier marquage CE, déclaration UE et instructions avant mise à disposition",
+      "roles": [
+        "distributor"
+      ],
+      "categories": [
+        "annex_i_high_risk",
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_i_high_risk": "2028-08-02",
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [],
+      "besoin_de_preuve": "Que le distributeur a vérifié, AVANT de rendre le système disponible, qu'il porte le marquage CE requis, qu'il est accompagné d'une copie de la déclaration UE de conformité et des instructions d'utilisation, et que le fournisseur et l'importateur ont rempli leurs obligations respectives.",
+      "source_texte": "https://artificialintelligenceact.eu/article/24/",
+      "relu_le": "2026-12-01"
+    },
+    {
+      "exigence": "AIA-ART24-6",
+      "article": "24",
+      "paragraphe": "6",
+      "point": null,
+      "annexe": null,
+      "intitule": "Fournir sur demande motivée l'information sur son action de distribution",
+      "roles": [
+        "distributor"
+      ],
+      "categories": [
+        "annex_i_high_risk",
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_i_high_risk": "2028-08-02",
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [],
+      "besoin_de_preuve": "Que le distributeur a fourni à l'autorité compétente, sur demande motivée, toute information et documentation relatives à son action de distribution, et qu'il coopère à toute mesure prise au sujet du système.",
+      "source_texte": "https://artificialintelligenceact.eu/article/24/",
+      "relu_le": "2026-12-01"
+    },
+    {
+      "exigence": "AIA-ANNEXIV-1",
+      "article": "11",
+      "paragraphe": null,
+      "point": "1",
+      "annexe": "IV",
+      "intitule": "Documentation technique — description générale du système",
+      "roles": [
+        "provider"
+      ],
+      "categories": [
+        "annex_i_high_risk",
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_i_high_risk": "2028-08-02",
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [],
+      "besoin_de_preuve": "Que la documentation technique porte une description générale du système : finalité prévue, fournisseur et version ; interactions avec du matériel ou du logiciel extérieurs ; versions de logiciel ou de micrologiciel et exigences de mise à jour ; formes de mise sur le marché ; matériel visé ; aspect externe lorsque le système est un composant de produit ; interface fournie au déployeur et instructions d'utilisation.",
+      "source_texte": "https://artificialintelligenceact.eu/annex/4/",
+      "relu_le": "2026-12-01"
+    },
+    {
+      "exigence": "AIA-ANNEXIV-2A-2F",
+      "article": "11",
+      "paragraphe": null,
+      "point": "2 (a) à (f)",
+      "annexe": "IV",
+      "intitule": "Documentation technique — conception et processus de développement",
+      "roles": [
+        "provider"
+      ],
+      "categories": [
+        "annex_i_high_risk",
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_i_high_risk": "2028-08-02",
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [],
+      "besoin_de_preuve": "Que la documentation technique décrit les méthodes et étapes de développement, y compris le recours à des systèmes pré-entraînés ; les spécifications de conception, la logique générale et les choix clés avec leur justification ; l'architecture du système ; les exigences de données sous forme de fiches décrivant les jeux d'entraînement ; l'évaluation des mesures de surveillance humaine requises par l'article 14 ; et, le cas échéant, les changements prédéterminés du système et de sa performance.",
+      "source_texte": "https://artificialintelligenceact.eu/annex/4/",
+      "relu_le": "2026-12-01"
+    },
+    {
+      "exigence": "AIA-ANNEXIV-5",
+      "article": "11",
+      "paragraphe": null,
+      "point": "5",
+      "annexe": "IV",
+      "intitule": "Documentation technique — système de gestion des risques",
+      "roles": [
+        "provider"
+      ],
+      "categories": [
+        "annex_i_high_risk",
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_i_high_risk": "2028-08-02",
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [],
+      "besoin_de_preuve": "Que la documentation technique porte une description détaillée du système de gestion des risques établi conformément à l'article 9.",
+      "source_texte": "https://artificialintelligenceact.eu/annex/4/",
+      "relu_le": "2026-12-01"
+    },
+    {
+      "exigence": "AIA-ANNEXIV-6",
+      "article": "11",
+      "paragraphe": null,
+      "point": "6",
+      "annexe": "IV",
+      "intitule": "Documentation technique — changements au long du cycle de vie",
+      "roles": [
+        "provider"
+      ],
+      "categories": [
+        "annex_i_high_risk",
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_i_high_risk": "2028-08-02",
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [],
+      "besoin_de_preuve": "Que la documentation technique décrit les changements pertinents apportés au système par le fournisseur au long de son cycle de vie.",
+      "source_texte": "https://artificialintelligenceact.eu/annex/4/",
+      "relu_le": "2026-12-01"
+    },
+    {
+      "exigence": "AIA-ANNEXIV-7",
+      "article": "11",
+      "paragraphe": null,
+      "point": "7",
+      "annexe": "IV",
+      "intitule": "Documentation technique — normes harmonisées appliquées",
+      "roles": [
+        "provider"
+      ],
+      "categories": [
+        "annex_i_high_risk",
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_i_high_risk": "2028-08-02",
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [],
+      "besoin_de_preuve": "Que la documentation technique porte la liste des normes harmonisées appliquées en tout ou en partie, avec leurs références publiées au Journal officiel de l'Union européenne — et, lorsqu'aucune n'est appliquée, la description des solutions retenues pour satisfaire aux exigences.",
+      "source_texte": "https://artificialintelligenceact.eu/annex/4/",
+      "relu_le": "2026-12-01"
+    },
+    {
+      "exigence": "AIA-ANNEXIV-8",
+      "article": "11",
+      "paragraphe": null,
+      "point": "8",
+      "annexe": "IV",
+      "intitule": "Documentation technique — copie de la déclaration UE de conformité",
+      "roles": [
+        "provider"
+      ],
+      "categories": [
+        "annex_i_high_risk",
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_i_high_risk": "2028-08-02",
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [],
+      "besoin_de_preuve": "Que la documentation technique contient une copie de la déclaration UE de conformité visée à l'article 47.",
+      "source_texte": "https://artificialintelligenceact.eu/annex/4/",
+      "relu_le": "2026-12-01"
     }
   ],
   "limites": [

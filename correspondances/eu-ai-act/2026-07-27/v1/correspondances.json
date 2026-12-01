@@ -442,6 +442,125 @@
       "limites": [
         "🔴 C est la PREMIERE question a trancher pour tout profil, et elle est entierement hors de portee de la mesure. Un simulateur qui demanderait au prospect de declarer sa categorie lui demande donc de trancher ce point lui-meme -- et doit le DIRE."
       ]
+    },
+    {
+      "exigence": "AIA-ART23-3",
+      "statut": "candidate",
+      "couverture_du_besoin": "besoin_hors_portee_technique",
+      "capacites_candidates": [],
+      "ce_qui_manque": "Tout. Apposer un nom et une adresse sur un systeme, son emballage ou sa documentation est un acte MATERIEL. NeoMundi observe des reponses d IA en execution : aucune capacite ne touche au marquage d un produit, et aucun temoin ne pourrait en etablir une.",
+      "limites": [
+        "🔴 `hors_portee_technique` et non `non_couvert` : ce n est pas une capacite manquante, c est un objet etranger a la mesure. La distinction compte -- `non_couvert` invite a combler, `hors_portee` dit qu il n y a rien a combler ici."
+      ]
+    },
+    {
+      "exigence": "AIA-ART23-5",
+      "statut": "candidate",
+      "couverture_du_besoin": "besoin_non_couvert",
+      "capacites_candidates": [],
+      "ce_qui_manque": "La conservation decennale d un certificat d organisme notifie, des instructions d utilisation et de la declaration UE. Ce sont des documents que NeoMundi ne detient ni ne produit.",
+      "limites": [
+        "🔴 `CAP-CONSERVATION-ETABLIE` existe au registre et elle est DECLAREE SANS TEMOIN, donc non comptabilisee. Elle ne peut rien porter ici -- et c est exactement l endroit ou la tentation de la citer est la plus forte.",
+        "⚠ `non_couvert` et non `hors_portee` : une conservation documentaire horodatee est concevable dans la portee technique. Elle n existe simplement pas avec un temoin."
+      ]
+    },
+    {
+      "exigence": "AIA-ART23-6",
+      "statut": "candidate",
+      "couverture_du_besoin": "besoin_non_couvert",
+      "capacites_candidates": [],
+      "ce_qui_manque": "La documentation TECHNIQUE du systeme, qui appartient au fournisseur, et une procedure de reponse a demande motivee. Un dossier de preuves NeoMundi peut en etre une annexe, jamais la documentation elle-meme.",
+      "limites": [
+        "🔴 Faire passer une annexe pour le dossier serait la confusion la plus couteuse de tout le chantier : c est ce que l importateur remettrait a une autorite."
+      ]
+    },
+    {
+      "exigence": "AIA-ART24-1",
+      "statut": "candidate",
+      "couverture_du_besoin": "besoin_hors_portee_technique",
+      "capacites_candidates": [],
+      "ce_qui_manque": "Tout. Verifier un marquage CE, la presence d une declaration UE et des instructions d utilisation est un controle documentaire sur un produit physique, fait avant toute execution.",
+      "limites": [
+        "⚠ L obligation est ANTERIEURE a la mise en service : il n y a pas encore d execution a observer."
+      ]
+    },
+    {
+      "exigence": "AIA-ART24-6",
+      "statut": "candidate",
+      "couverture_du_besoin": "besoin_hors_portee_technique",
+      "capacites_candidates": [],
+      "ce_qui_manque": "La tracabilite des mises a disposition -- qui a recu quoi, quand, et dans quelles conditions -- et la preuve de la cooperation avec l autorite. C est une tracabilite commerciale.",
+      "limites": [
+        "⚠ NeoMundi trace des OBSERVATIONS, pas des livraisons. Les deux mots se ressemblent et ne designent pas la meme chose."
+      ]
+    },
+    {
+      "exigence": "AIA-ANNEXIV-1",
+      "statut": "candidate",
+      "couverture_du_besoin": "besoin_non_couvert",
+      "capacites_candidates": [],
+      "ce_qui_manque": "La description generale du systeme : finalite prevue, versions, materiel vise, interface fournie au deployeur, instructions d utilisation. C est une description de CONCEPTION, ecrite par le fournisseur.",
+      "limites": [
+        "🔴 Le contrat de mesure porte un `measurement_version`, mais c est la version de LA MESURE, pas celle du systeme mesure. Les confondre serait une erreur de lecture facile a faire, et elle fabriquerait une couverture."
+      ]
+    },
+    {
+      "exigence": "AIA-ANNEXIV-2A-2F",
+      "statut": "candidate",
+      "couverture_du_besoin": "besoin_hors_portee_technique",
+      "capacites_candidates": [],
+      "ce_qui_manque": "Methodes de developpement, specifications de conception, architecture logicielle, fiches de jeux d entrainement, evaluation des mesures de surveillance humaine. Tout cela precede l execution.",
+      "limites": [
+        "🔴 Ce qui precede l execution ne laisse aucune trace observable en execution. Le dossier n a rien a en dire, et le dire est plus utile que de produire une ligne vide."
+      ]
+    },
+    {
+      "exigence": "AIA-ANNEXIV-5",
+      "statut": "candidate",
+      "couverture_du_besoin": "besoin_non_couvert",
+      "capacites_candidates": [],
+      "ce_qui_manque": "La description du systeme de gestion des risques de l article 9 : son organisation, ses revues datees, ses responsables.",
+      "limites": [
+        "⚠ NeoMundi peut fournir des observations qui ALIMENTENT une analyse de risque ; il ne documente pas le systeme de gestion lui-meme. La nuance est celle entre une donnee et un dispositif."
+      ]
+    },
+    {
+      "exigence": "AIA-ANNEXIV-6",
+      "statut": "candidate",
+      "couverture_du_besoin": "besoin_partiellement_couvert",
+      "capacites_candidates": [
+        "CAP-PROV-VERSION-DE-MESURE",
+        "CAP-PROV-BORNE-TEMPORELLE",
+        "CAP-TRAC-EMPREINTE-D-OBSERVATION",
+        "CAP-STATION-CAMPAGNE-REPRENABLE"
+      ],
+      "ce_que_les_capacites_documentent": "Un releve date du comportement observe sur le perimetre declare, portant sa version de mesure et ses bornes temporelles -- ce qui permet de SITUER DANS LE TEMPS les changements de ce comportement.",
+      "ce_qui_manque": "Le journal des changements du fournisseur, qui seul dit ce qui a ete MODIFIE et quand. La mesure ne voit que des effets, et seulement ceux qui se manifestent dans les reponses observees.",
+      "limites": [
+        "🔴 Un changement OBSERVE n est pas un changement APPORTE. L exigence porte sur ce que le fournisseur a fait ; la mesure voit des effets. C est la seule des onze nouvelles exigences qui porte une contribution, et elle la porte avec cette reserve.",
+        "🔴 Un changement non observe est INVISIBLE : la mesure ne couvre que le perimetre instrumente, et le silence n etablit aucune stabilite.",
+        "⚠ `measurement_version` date le RELEVE, pas la modification."
+      ]
+    },
+    {
+      "exigence": "AIA-ANNEXIV-7",
+      "statut": "candidate",
+      "couverture_du_besoin": "besoin_hors_portee_technique",
+      "capacites_candidates": [],
+      "ce_qui_manque": "La liste des normes harmonisees appliquees, avec leurs references publiees au Journal officiel. C est une declaration du fournisseur, confrontee a un index de normes.",
+      "limites": [
+        "⚠ NeoMundi ne tient aucun index de normes, et n a aucune raison d en tenir un."
+      ]
+    },
+    {
+      "exigence": "AIA-ANNEXIV-8",
+      "statut": "candidate",
+      "couverture_du_besoin": "besoin_hors_portee_technique",
+      "capacites_candidates": [],
+      "ce_qui_manque": "La declaration UE de conformite, etablie et signee par le fournisseur.",
+      "limites": [
+        "🔴 C est l endroit du reglement ou la confusion serait la plus grave : un dossier de preuves NeoMundi n est PAS une declaration de conformite, et aucun de ses niveaux ne signifie « conforme »."
+      ]
     }
   ],
   "limites": [
@@ -451,5 +570,13 @@
     "⚠ Les capacites citees sont CANDIDATES : rien n etablit qu elles ont ete mobilisees sur un perimetre reel. La couverture DEMONTREE exige un dossier et des observations.",
     "⚠ Deux capacites utiles ne peuvent PAS etre citees faute de temoin au registre canonique : l ANALYSE des donnees de surveillance et la CONSERVATION. Leur absence de ce fichier est donc un fait, pas un oubli.",
     "⚠ La bibliotheque de datasets de NeoMundi n est pas inscrite au registre canonique : elle ne peut pas etre citee ici. Lacune du registre, nommee a l article 10."
-  ]
+  ],
+  "le_constat_de_l_extension_du_2026_12_01": "🔴 Le referentiel est passe de 30 a 41 exigences, et UNE SEULE des onze nouvelles porte une contribution de la mesure -- `AIA-ANNEXIV-6`, les changements au long du cycle de vie, et encore avec la reserve qu un changement OBSERVE n est pas un changement APPORTE. Les dix autres portent sur du marquage physique, la conservation de documents tiers, ou la CONCEPTION d un systeme. ⚠ Etendre un referentiel n etend donc PAS la couverture : les deux chiffres bougent dans des directions OPPOSEES, et c est exactement pourquoi couverture documentaire et capacite technique ne doivent jamais etre confondues.",
+  "statut_de_version": "active",
+  "referentiel_vise": {
+    "sha256": "e8e62443a90105b2bf25e4b1b6046e35e90ca1ca5caa68ed88281370d8293e5d",
+    "commit": "91dc62cf18c1c0d11f143ee61c7ff63f83259d23",
+    "exigences": 41,
+    "pourquoi": "🔴 Un rapprochement vise une VERSION de referentiel. Sans le dire, il peut couvrir 30 exigences alors que le referentiel en porte 41, et l ecart ne se voit qu au chargement."
+  }
 }

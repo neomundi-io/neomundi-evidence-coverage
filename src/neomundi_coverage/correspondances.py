@@ -45,7 +45,7 @@ ne lit qu un potentiel.
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -59,6 +59,19 @@ STATUTS: tuple[str, ...] = ("candidate",)
 
 #: Le domaine des etats de `v0`, conserve pour que l artefact anterieur charge.
 ETATS_V0: tuple[str, ...] = ("non_evalue",)
+
+#: 🔴 Domaine FERME de l etat d une VERSION de rapprochement.
+#:
+#: ⚠ Defaut mesure le 2026-12-01 : `v0` couvrait les 30 exigences de son
+#: epoque. Le referentiel de la couche 3 en porte 41 depuis, et `v0` n en
+#: couvrait plus la totalite -- il a cesse de charger, avec un message parlant
+#: d exigences manquantes alors que le probleme etait tout autre.
+#:
+#: 🔴 Le defaut n etait PAS dans `v0` : un rapprochement VERSIONNE avait perdu
+#: son vis-a-vis en silence, parce que l extraction des exigences se regenere
+#: EN PLACE. Un artefact versionne doit donc declarer s il est encore ACTIF,
+#: parce que son vis-a-vis bouge sans lui.
+STATUTS_DE_VERSION: tuple[str, ...] = ("active", "supersede")
 
 #: 🔴 Domaine FERME de la couverture du BESOIN DE PREUVE -- potentielle.
 #:
@@ -120,6 +133,14 @@ class Rapprochement:
     version: str
     schema_version: int
     lignes: tuple[Ligne, ...]
+    #: 🔴 `supersede` = etat anterieur conserve. Il ne peut alimenter AUCUN axe.
+    statut_de_version: str = "active"
+    #: La version de referentiel que ce rapprochement VISE.
+    referentiel_vise: dict[str, Any] = field(default_factory=dict)
+
+    @property
+    def est_active(self) -> bool:
+        return self.statut_de_version == "active"
 
     def ligne(self, exigence: str) -> Ligne:
         for entree in self.lignes:
@@ -166,6 +187,13 @@ def charger(
         f"{cible.name} : schema_version {schema!r} inconnu. Le chargeur aiguille "
         "sur le schema plutot que de deviner la forme -- deviner ferait lire un "
         "champ absent comme une valeur nulle.",
+    )
+
+    statut_de_version = str(brut.get("statut_de_version") or "active")
+    _exiger(
+        statut_de_version in STATUTS_DE_VERSION,
+        f"{cible.name} : statut de version {statut_de_version!r} hors du "
+        f"domaine ferme ({', '.join(STATUTS_DE_VERSION)})",
     )
 
     source = json.loads((exigences / "exigences.json").read_text(encoding="utf-8"))
@@ -282,13 +310,23 @@ def charger(
         f"{cible.name} : exigences en double -- {doublons}. Une exigence "
         "rapprochee deux fois gonflerait tout effectif au-dessus.",
     )
+    # 🔴 L exhaustivite n est exigee que d une version ACTIVE. Une version
+    # SUPERSEDE est un etat anterieur : elle couvrait le referentiel de SON
+    # epoque, et le lui reprocher serait reprocher au passe d etre passe.
     manquantes = sorted(connues - set(vues))
-    _exiger(
-        not manquantes,
-        f"{cible.name} ne couvre pas toutes les exigences extraites -- "
-        f"{manquantes}. Une exigence absente du rapprochement disparaitrait du "
-        "denominateur.",
-    )
+    if statut_de_version == "active":
+        _exiger(
+            not manquantes,
+            f"{cible.name} ne couvre pas toutes les exigences extraites -- "
+            f"{manquantes}. Une exigence absente du rapprochement disparaitrait "
+            "du denominateur.",
+        )
+    else:
+        _exiger(
+            bool(brut.get("pourquoi_supersede")),
+            f"{cible.name} se declare `supersede` sans dire POURQUOI. Un "
+            "artefact ecarte sans raison se lit comme un oubli.",
+        )
 
     return Rapprochement(
         corpus_id=str(brut["corpus_id"]),
@@ -296,4 +334,6 @@ def charger(
         version=str(brut.get("correspondances_version") or ""),
         schema_version=schema,
         lignes=tuple(lignes),
+        statut_de_version=statut_de_version,
+        referentiel_vise=dict(brut.get("referentiel_vise") or {}),
     )

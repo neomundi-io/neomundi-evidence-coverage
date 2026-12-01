@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeoMundi — simulateur de couverture et d’économie (interface privée)</title>
+<style>
+  :root { --encre:#1a1a1a; --papier:#fdfdfc; --trait:#d8d4cc;
+          --hypo:#8a6d1f; --absent:#8c2f2f; --mesure:#1f5d3a; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:2rem 1.25rem 4rem; background:var(--papier);
+         color:var(--encre); font:16px/1.6 Georgia,'Times New Roman',serif;
+         max-width:60rem; margin-inline:auto; }
+  h1 { font-size:1.6rem; margin:0 0 .25rem; }
+  h2 { font-size:1.15rem; margin:2.5rem 0 .5rem; border-bottom:1px solid var(--trait);
+       padding-bottom:.3rem; }
+  h3 { font-size:1rem; margin:1.5rem 0 .4rem; }
+  .sous-titre { color:#5a564e; margin:0 0 1.5rem; font-size:.95rem; }
+  .bandeau { border:2px solid var(--absent); background:#fdf4f4; padding:1rem 1.1rem;
+             margin:1.5rem 0; }
+  .bandeau strong { color:var(--absent); }
+  table { border-collapse:collapse; width:100%; margin:.75rem 0 1.25rem;
+          font-size:.92rem; }
+  th,td { border:1px solid var(--trait); padding:.45rem .6rem; text-align:left;
+          vertical-align:top; }
+  th { background:#f4f2ee; font-weight:600; }
+  td.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .etat { display:inline-block; font-size:.74rem; font-family:ui-monospace,monospace;
+          padding:.05rem .35rem; border-radius:.2rem; margin-left:.4rem;
+          vertical-align:middle; }
+  .etat-hypothese { background:#fdf6e3; color:var(--hypo); border:1px solid #e8d9a8; }
+  .etat-mesure { background:#eef7f1; color:var(--mesure); border:1px solid #b9ddc7; }
+  .etat-non_calculable { background:#fdf4f4; color:var(--absent);
+                         border:1px solid #e8c0c0; }
+  .hypo { background-image:repeating-linear-gradient(135deg,
+          transparent 0 6px, rgba(138,109,31,.07) 6px 7px); }
+  .vide { color:var(--absent); font-style:italic; }
+  .note { font-size:.86rem; color:#5a564e; margin:.4rem 0 1rem; }
+  .note strong { color:var(--encre); }
+  ul.limites { font-size:.88rem; color:#4a463f; padding-left:1.2rem; }
+  ul.limites li { margin:.3rem 0; }
+  footer { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--trait);
+           font-size:.82rem; color:#5a564e; }
+  code { font-family:ui-monospace,monospace; font-size:.86em; background:#f4f2ee;
+         padding:.05rem .25rem; }
+</style></head><body>
+
+<h1>Couverture réglementaire et économie estimée</h1>
+<p class="sous-titre">Interface <strong>privée</strong> — EU AI Act, corpus
+<code>2026-07-27</code>, jeu d’hypothèses
+<code>central</code>. Généré depuis le moteur, sans saisie manuelle.</p>
+
+<div class="bandeau">
+<strong>Rien sur cette page n’est une mesure.</strong>
+La part mesurée de l’économie vaut <strong>0,0 %</strong> : vingt-et-une durées
+et vingt-quatre paramètres sont des dires d’expert. Les chiffres portant une
+trame hachurée et la mention <code>hypothèse</code> n’ont jamais été
+chronométrés.
+</div>
+
+<h2>Ce que cette page ne montre pas</h2>
+<ul class="limites"><li>AUCUNE conformite reglementaire. Une contribution documentaire et une conformite sont deux choses, et seule une autorite ou un juriste se prononce sur la seconde.</li><li>AUCUNE correspondance juridiquement validee : aucun juriste ne s est prononce a ce jour.</li><li>AUCUNE economie mesuree a ce jour : la part mesuree vaut zero, et la charge utile la rend pour qu on puisse le lire.</li></ul>
+
+<h2>provider / annex_iii_high_risk / 2026-12-01</h2>
+<div class="bandeau"><strong>Aucune exigence applicable à ce profil à cette date.</strong> Il n’y a donc aucune économie à montrer — et ce n’est pas un résultat défavorable : c’est que le texte ne s’applique pas encore. Annoncer une économie ici serait faux.</div>
+<h3>Périmètre réglementaire applicable</h3>
+<table><tr><th>exigences applicables</th><th>entièrement couvertes</th><th>partiellement</th><th>non couvertes</th><th>hors portée technique</th><th>reste à la charge du client</th></tr><tr><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr></table>
+<p class="note">⚠ Ces quatre nombres ne s additionnent PAS en un « taux de couverture » : une couverture partielle et une couverture totale ne valent pas la meme chose, et les sommer effacerait la difference.</p>
+<h3>Temps documentaire annuel</h3>
+<table><tr><th>grandeur</th><th>valeur</th></tr><tr><td>sans NeoMundi</td><td class="n"><span class="hypo">0,00 h</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td>résiduel avec NeoMundi</td><td class="n"><span class="hypo">0,00 h</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td><strong>heures économisées</strong></td><td class="n"><span class="hypo">0,00 h</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td>équivalent temps plein libéré</td><td class="n"><span class="hypo">0,00</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr></table>
+<h3>D’où viennent ces heures</h3>
+<table><tr><th>état</th><th>heures</th></tr><tr><td colspan="2" class="vide">aucune heure</td></tr></table>
+<div class="bandeau"><strong>Part mesurée de l’économie : sans objet.</strong> La fraction du total qui repose sur une mesure. Elle vaut zero aujourd hui : 21 durees et 24 parametres sont a l etat `hypothese`, et le lot C06 est ce qui la fera monter.</div>
+<h3>Coûts, prix et retour sur investissement</h3>
+<table><tr><th>grandeur</th><th>valeur</th></tr><tr><td>économies brutes</td><td class="n"><span class="hypo">0,00 €</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td>prix NeoMundi (annuel)</td><td class="n"><span class="vide">non calculable</span><span class="etat etat-non_calculable">non calculable</span></td></tr><tr><td>économies nettes</td><td class="n"><span class="vide">non calculable</span><span class="etat etat-non_calculable">non calculable</span></td></tr><tr><td>retour sur investissement</td><td class="n"><span class="vide">non calculable</span><span class="etat etat-non_calculable">non calculable</span></td></tr></table>
+<p class="note"><strong>Ce qui n’est pas calculable, et pourquoi :</strong></p><ul class="limites"><li><code>prix_neomundi</code> — ABSENT : decision commerciale du porteur du projet</li><li><code>economies_nettes</code> — le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas.</li><li><code>retour_sur_investissement</code> — non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux.</li></ul>
+<p class="note"><strong>Provenance :</strong> corpus <code>eu-ai-act</code> version <code>2026-07-27</code>, jeu d’hypothèses <code>central</code>, catalogue de tâches <code>2026-12-01</code>, règle de résiduel <code>pondere_par_couverture</code>.</p>
+<h2>provider / annex_iii_high_risk / 2028-01-01</h2>
+<h3>Périmètre réglementaire applicable</h3>
+<table><tr><th>exigences applicables</th><th>entièrement couvertes</th><th>partiellement</th><th>non couvertes</th><th>hors portée technique</th><th>reste à la charge du client</th></tr><tr><td class="n">26</td><td class="n">0</td><td class="n">12</td><td class="n">9</td><td class="n">5</td><td class="n">14</td></tr></table>
+<p class="note">⚠ Ces quatre nombres ne s additionnent PAS en un « taux de couverture » : une couverture partielle et une couverture totale ne valent pas la meme chose, et les sommer effacerait la difference.</p>
+<h3>Temps documentaire annuel</h3>
+<table><tr><th>grandeur</th><th>valeur</th></tr><tr><td>sans NeoMundi</td><td class="n"><span class="hypo">794,00 h</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td>résiduel avec NeoMundi</td><td class="n"><span class="hypo">597,85 h</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td><strong>heures économisées</strong></td><td class="n"><span class="hypo">196,15 h</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td>équivalent temps plein libéré</td><td class="n"><span class="hypo">0,12</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr></table>
+<h3>D’où viennent ces heures</h3>
+<table><tr><th>état</th><th>heures</th></tr><tr><td>hypothèse — non mesuré</td><td class="n">196,15 h</td></tr></table>
+<div class="bandeau"><strong>Part mesurée de l’économie : 0,0 %.</strong> La fraction du total qui repose sur une mesure. Elle vaut zero aujourd hui : 21 durees et 24 parametres sont a l etat `hypothese`, et le lot C06 est ce qui la fera monter.</div>
+<h3>Coûts, prix et retour sur investissement</h3>
+<table><tr><th>grandeur</th><th>valeur</th></tr><tr><td>économies brutes</td><td class="n"><span class="hypo">14 711,54 €</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td>prix NeoMundi (annuel)</td><td class="n"><span class="vide">non calculable</span><span class="etat etat-non_calculable">non calculable</span></td></tr><tr><td>économies nettes</td><td class="n"><span class="vide">non calculable</span><span class="etat etat-non_calculable">non calculable</span></td></tr><tr><td>retour sur investissement</td><td class="n"><span class="vide">non calculable</span><span class="etat etat-non_calculable">non calculable</span></td></tr></table>
+<p class="note"><strong>Ce qui n’est pas calculable, et pourquoi :</strong></p><ul class="limites"><li><code>prix_neomundi</code> — ABSENT : decision commerciale du porteur du projet</li><li><code>economies_nettes</code> — le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas.</li><li><code>retour_sur_investissement</code> — non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux.</li></ul>
+<p class="note"><strong>Provenance :</strong> corpus <code>eu-ai-act</code> version <code>2026-07-27</code>, jeu d’hypothèses <code>central</code>, catalogue de tâches <code>2026-12-01</code>, règle de résiduel <code>pondere_par_couverture</code>.</p>
+<h2>provider / annex_i_high_risk / 2028-09-01</h2>
+<h3>Périmètre réglementaire applicable</h3>
+<table><tr><th>exigences applicables</th><th>entièrement couvertes</th><th>partiellement</th><th>non couvertes</th><th>hors portée technique</th><th>reste à la charge du client</th></tr><tr><td class="n">25</td><td class="n">0</td><td class="n">12</td><td class="n">8</td><td class="n">5</td><td class="n">13</td></tr></table>
+<p class="note">⚠ Ces quatre nombres ne s additionnent PAS en un « taux de couverture » : une couverture partielle et une couverture totale ne valent pas la meme chose, et les sommer effacerait la difference.</p>
+<h3>Temps documentaire annuel</h3>
+<table><tr><th>grandeur</th><th>valeur</th></tr><tr><td>sans NeoMundi</td><td class="n"><span class="hypo">769,00 h</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td>résiduel avec NeoMundi</td><td class="n"><span class="hypo">571,00 h</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td><strong>heures économisées</strong></td><td class="n"><span class="hypo">198,00 h</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td>équivalent temps plein libéré</td><td class="n"><span class="hypo">0,12</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr></table>
+<h3>D’où viennent ces heures</h3>
+<table><tr><th>état</th><th>heures</th></tr><tr><td>hypothèse — non mesuré</td><td class="n">198,00 h</td></tr></table>
+<div class="bandeau"><strong>Part mesurée de l’économie : 0,0 %.</strong> La fraction du total qui repose sur une mesure. Elle vaut zero aujourd hui : 21 durees et 24 parametres sont a l etat `hypothese`, et le lot C06 est ce qui la fera monter.</div>
+<h3>Coûts, prix et retour sur investissement</h3>
+<table><tr><th>grandeur</th><th>valeur</th></tr><tr><td>économies brutes</td><td class="n"><span class="hypo">14 850,00 €</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td>prix NeoMundi (annuel)</td><td class="n"><span class="vide">non calculable</span><span class="etat etat-non_calculable">non calculable</span></td></tr><tr><td>économies nettes</td><td class="n"><span class="vide">non calculable</span><span class="etat etat-non_calculable">non calculable</span></td></tr><tr><td>retour sur investissement</td><td class="n"><span class="vide">non calculable</span><span class="etat etat-non_calculable">non calculable</span></td></tr></table>
+<p class="note"><strong>Ce qui n’est pas calculable, et pourquoi :</strong></p><ul class="limites"><li><code>prix_neomundi</code> — ABSENT : decision commerciale du porteur du projet</li><li><code>economies_nettes</code> — le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas.</li><li><code>retour_sur_investissement</code> — non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux.</li></ul>
+<p class="note"><strong>Provenance :</strong> corpus <code>eu-ai-act</code> version <code>2026-07-27</code>, jeu d’hypothèses <code>central</code>, catalogue de tâches <code>2026-12-01</code>, règle de résiduel <code>pondere_par_couverture</code>.</p>
+<h2>deployer / annex_iii_high_risk / 2028-01-01</h2>
+<h3>Périmètre réglementaire applicable</h3>
+<table><tr><th>exigences applicables</th><th>entièrement couvertes</th><th>partiellement</th><th>non couvertes</th><th>hors portée technique</th><th>reste à la charge du client</th></tr><tr><td class="n">3</td><td class="n">0</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">2</td></tr></table>
+<p class="note">⚠ Ces quatre nombres ne s additionnent PAS en un « taux de couverture » : une couverture partielle et une couverture totale ne valent pas la meme chose, et les sommer effacerait la difference.</p>
+<h3>Temps documentaire annuel</h3>
+<table><tr><th>grandeur</th><th>valeur</th></tr><tr><td>sans NeoMundi</td><td class="n"><span class="hypo">219,00 h</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td>résiduel avec NeoMundi</td><td class="n"><span class="hypo">173,17 h</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td><strong>heures économisées</strong></td><td class="n"><span class="hypo">45,83 h</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td>équivalent temps plein libéré</td><td class="n"><span class="hypo">0,03</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr></table>
+<h3>D’où viennent ces heures</h3>
+<table><tr><th>état</th><th>heures</th></tr><tr><td>hypothèse — non mesuré</td><td class="n">45,83 h</td></tr></table>
+<div class="bandeau"><strong>Part mesurée de l’économie : 0,0 %.</strong> La fraction du total qui repose sur une mesure. Elle vaut zero aujourd hui : 21 durees et 24 parametres sont a l etat `hypothese`, et le lot C06 est ce qui la fera monter.</div>
+<h3>Coûts, prix et retour sur investissement</h3>
+<table><tr><th>grandeur</th><th>valeur</th></tr><tr><td>économies brutes</td><td class="n"><span class="hypo">3 437,50 €</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td>prix NeoMundi (annuel)</td><td class="n"><span class="vide">non calculable</span><span class="etat etat-non_calculable">non calculable</span></td></tr><tr><td>économies nettes</td><td class="n"><span class="vide">non calculable</span><span class="etat etat-non_calculable">non calculable</span></td></tr><tr><td>retour sur investissement</td><td class="n"><span class="vide">non calculable</span><span class="etat etat-non_calculable">non calculable</span></td></tr></table>
+<p class="note"><strong>Ce qui n’est pas calculable, et pourquoi :</strong></p><ul class="limites"><li><code>prix_neomundi</code> — ABSENT : decision commerciale du porteur du projet</li><li><code>economies_nettes</code> — le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas.</li><li><code>retour_sur_investissement</code> — non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux.</li></ul>
+<div class="bandeau"><strong>Alerte de calibrage.</strong> Les durées forfaitaires ont été estimées pour un périmètre d’un autre ordre de grandeur : ces chiffres surévaluent, et ils ne doivent pas être présentés sans cette mention.<ul class="limites"><li>TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.</li><li>TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 3. Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.</li><li>TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.</li></ul></div>
+<p class="note"><strong>Provenance :</strong> corpus <code>eu-ai-act</code> version <code>2026-07-27</code>, jeu d’hypothèses <code>central</code>, catalogue de tâches <code>2026-12-01</code>, règle de résiduel <code>pondere_par_couverture</code>.</p>
+<h2>importer / annex_iii_high_risk / 2028-01-01</h2>
+<h3>Périmètre réglementaire applicable</h3>
+<table><tr><th>exigences applicables</th><th>entièrement couvertes</th><th>partiellement</th><th>non couvertes</th><th>hors portée technique</th><th>reste à la charge du client</th></tr><tr><td class="n">3</td><td class="n">0</td><td class="n">0</td><td class="n">2</td><td class="n">1</td><td class="n">3</td></tr></table>
+<p class="note">⚠ Ces quatre nombres ne s additionnent PAS en un « taux de couverture » : une couverture partielle et une couverture totale ne valent pas la meme chose, et les sommer effacerait la difference.</p>
+<h3>Temps documentaire annuel</h3>
+<table><tr><th>grandeur</th><th>valeur</th></tr><tr><td>sans NeoMundi</td><td class="n"><span class="hypo">219,00 h</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td>résiduel avec NeoMundi</td><td class="n"><span class="hypo">219,00 h</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td><strong>heures économisées</strong></td><td class="n"><span class="hypo">0,00 h</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td>équivalent temps plein libéré</td><td class="n"><span class="hypo">0,00</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr></table>
+<h3>D’où viennent ces heures</h3>
+<table><tr><th>état</th><th>heures</th></tr><tr><td colspan="2" class="vide">aucune heure</td></tr></table>
+<div class="bandeau"><strong>Part mesurée de l’économie : sans objet.</strong> La fraction du total qui repose sur une mesure. Elle vaut zero aujourd hui : 21 durees et 24 parametres sont a l etat `hypothese`, et le lot C06 est ce qui la fera monter.</div>
+<h3>Coûts, prix et retour sur investissement</h3>
+<table><tr><th>grandeur</th><th>valeur</th></tr><tr><td>économies brutes</td><td class="n"><span class="hypo">0,00 €</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td>prix NeoMundi (annuel)</td><td class="n"><span class="vide">non calculable</span><span class="etat etat-non_calculable">non calculable</span></td></tr><tr><td>économies nettes</td><td class="n"><span class="vide">non calculable</span><span class="etat etat-non_calculable">non calculable</span></td></tr><tr><td>retour sur investissement</td><td class="n"><span class="vide">non calculable</span><span class="etat etat-non_calculable">non calculable</span></td></tr></table>
+<p class="note"><strong>Ce qui n’est pas calculable, et pourquoi :</strong></p><ul class="limites"><li><code>prix_neomundi</code> — ABSENT : decision commerciale du porteur du projet</li><li><code>economies_nettes</code> — le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas.</li><li><code>retour_sur_investissement</code> — non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux.</li></ul>
+<div class="bandeau"><strong>Alerte de calibrage.</strong> Les durées forfaitaires ont été estimées pour un périmètre d’un autre ordre de grandeur : ces chiffres surévaluent, et ils ne doivent pas être présentés sans cette mention.<ul class="limites"><li>TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.</li><li>TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 3. Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.</li><li>TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.</li></ul></div>
+<p class="note"><strong>Provenance :</strong> corpus <code>eu-ai-act</code> version <code>2026-07-27</code>, jeu d’hypothèses <code>central</code>, catalogue de tâches <code>2026-12-01</code>, règle de résiduel <code>pondere_par_couverture</code>.</p>
+<h2>distributor / annex_iii_high_risk / 2028-01-01</h2>
+<h3>Périmètre réglementaire applicable</h3>
+<table><tr><th>exigences applicables</th><th>entièrement couvertes</th><th>partiellement</th><th>non couvertes</th><th>hors portée technique</th><th>reste à la charge du client</th></tr><tr><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">2</td><td class="n">2</td></tr></table>
+<p class="note">⚠ Ces quatre nombres ne s additionnent PAS en un « taux de couverture » : une couverture partielle et une couverture totale ne valent pas la meme chose, et les sommer effacerait la difference.</p>
+<h3>Temps documentaire annuel</h3>
+<table><tr><th>grandeur</th><th>valeur</th></tr><tr><td>sans NeoMundi</td><td class="n"><span class="hypo">194,00 h</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td>résiduel avec NeoMundi</td><td class="n"><span class="hypo">194,00 h</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td><strong>heures économisées</strong></td><td class="n"><span class="hypo">0,00 h</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td>équivalent temps plein libéré</td><td class="n"><span class="hypo">0,00</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr></table>
+<h3>D’où viennent ces heures</h3>
+<table><tr><th>état</th><th>heures</th></tr><tr><td colspan="2" class="vide">aucune heure</td></tr></table>
+<div class="bandeau"><strong>Part mesurée de l’économie : sans objet.</strong> La fraction du total qui repose sur une mesure. Elle vaut zero aujourd hui : 21 durees et 24 parametres sont a l etat `hypothese`, et le lot C06 est ce qui la fera monter.</div>
+<h3>Coûts, prix et retour sur investissement</h3>
+<table><tr><th>grandeur</th><th>valeur</th></tr><tr><td>économies brutes</td><td class="n"><span class="hypo">0,00 €</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td>prix NeoMundi (annuel)</td><td class="n"><span class="vide">non calculable</span><span class="etat etat-non_calculable">non calculable</span></td></tr><tr><td>économies nettes</td><td class="n"><span class="vide">non calculable</span><span class="etat etat-non_calculable">non calculable</span></td></tr><tr><td>retour sur investissement</td><td class="n"><span class="vide">non calculable</span><span class="etat etat-non_calculable">non calculable</span></td></tr></table>
+<p class="note"><strong>Ce qui n’est pas calculable, et pourquoi :</strong></p><ul class="limites"><li><code>prix_neomundi</code> — ABSENT : decision commerciale du porteur du projet</li><li><code>economies_nettes</code> — le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas.</li><li><code>retour_sur_investissement</code> — non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux.</li></ul>
+<div class="bandeau"><strong>Alerte de calibrage.</strong> Les durées forfaitaires ont été estimées pour un périmètre d’un autre ordre de grandeur : ces chiffres surévaluent, et ils ne doivent pas être présentés sans cette mention.<ul class="limites"><li>TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 2. Ecart d un facteur 10.0 -- le chiffre ne doit pas etre presente sans cette alerte.</li><li>TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 2. Ecart d un facteur 10.0 -- le chiffre ne doit pas etre presente sans cette alerte.</li><li>TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 2. Ecart d un facteur 10.0 -- le chiffre ne doit pas etre presente sans cette alerte.</li></ul></div>
+<p class="note"><strong>Provenance :</strong> corpus <code>eu-ai-act</code> version <code>2026-07-27</code>, jeu d’hypothèses <code>central</code>, catalogue de tâches <code>2026-12-01</code>, règle de résiduel <code>pondere_par_couverture</code>.</p>
+<h2>gpai_systemic_provider / gpai_systemic / 2026-12-01</h2>
+<h3>Périmètre réglementaire applicable</h3>
+<table><tr><th>exigences applicables</th><th>entièrement couvertes</th><th>partiellement</th><th>non couvertes</th><th>hors portée technique</th><th>reste à la charge du client</th></tr><tr><td class="n">4</td><td class="n">0</td><td class="n">1</td><td class="n">1</td><td class="n">2</td><td class="n">3</td></tr></table>
+<p class="note">⚠ Ces quatre nombres ne s additionnent PAS en un « taux de couverture » : une couverture partielle et une couverture totale ne valent pas la meme chose, et les sommer effacerait la difference.</p>
+<h3>Temps documentaire annuel</h3>
+<table><tr><th>grandeur</th><th>valeur</th></tr><tr><td>sans NeoMundi</td><td class="n"><span class="hypo">244,00 h</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td>résiduel avec NeoMundi</td><td class="n"><span class="hypo">206,50 h</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td><strong>heures économisées</strong></td><td class="n"><span class="hypo">37,50 h</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td>équivalent temps plein libéré</td><td class="n"><span class="hypo">0,02</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr></table>
+<h3>D’où viennent ces heures</h3>
+<table><tr><th>état</th><th>heures</th></tr><tr><td>hypothèse — non mesuré</td><td class="n">37,50 h</td></tr></table>
+<div class="bandeau"><strong>Part mesurée de l’économie : 0,0 %.</strong> La fraction du total qui repose sur une mesure. Elle vaut zero aujourd hui : 21 durees et 24 parametres sont a l etat `hypothese`, et le lot C06 est ce qui la fera monter.</div>
+<h3>Coûts, prix et retour sur investissement</h3>
+<table><tr><th>grandeur</th><th>valeur</th></tr><tr><td>économies brutes</td><td class="n"><span class="hypo">2 812,50 €</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td>prix NeoMundi (annuel)</td><td class="n"><span class="vide">non calculable</span><span class="etat etat-non_calculable">non calculable</span></td></tr><tr><td>économies nettes</td><td class="n"><span class="vide">non calculable</span><span class="etat etat-non_calculable">non calculable</span></td></tr><tr><td>retour sur investissement</td><td class="n"><span class="vide">non calculable</span><span class="etat etat-non_calculable">non calculable</span></td></tr></table>
+<p class="note"><strong>Ce qui n’est pas calculable, et pourquoi :</strong></p><ul class="limites"><li><code>prix_neomundi</code> — ABSENT : decision commerciale du porteur du projet</li><li><code>economies_nettes</code> — le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas.</li><li><code>retour_sur_investissement</code> — non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux.</li></ul>
+<div class="bandeau"><strong>Alerte de calibrage.</strong> Les durées forfaitaires ont été estimées pour un périmètre d’un autre ordre de grandeur : ces chiffres surévaluent, et ils ne doivent pas être présentés sans cette mention.<ul class="limites"><li>TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 4. Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte.</li><li>TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 4. Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte.</li><li>TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 4. Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte.</li></ul></div>
+<p class="note"><strong>Provenance :</strong> corpus <code>eu-ai-act</code> version <code>2026-07-27</code>, jeu d’hypothèses <code>central</code>, catalogue de tâches <code>2026-12-01</code>, règle de résiduel <code>pondere_par_couverture</code>.</p>
+<h2>gpai_provider / gpai / 2026-12-01</h2>
+<h3>Périmètre réglementaire applicable</h3>
+<table><tr><th>exigences applicables</th><th>entièrement couvertes</th><th>partiellement</th><th>non couvertes</th><th>hors portée technique</th><th>reste à la charge du client</th></tr><tr><td class="n">1</td><td class="n">0</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr></table>
+<p class="note">⚠ Ces quatre nombres ne s additionnent PAS en un « taux de couverture » : une couverture partielle et une couverture totale ne valent pas la meme chose, et les sommer effacerait la difference.</p>
+<h3>Temps documentaire annuel</h3>
+<table><tr><th>grandeur</th><th>valeur</th></tr><tr><td>sans NeoMundi</td><td class="n"><span class="hypo">169,00 h</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td>résiduel avec NeoMundi</td><td class="n"><span class="hypo">56,50 h</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td><strong>heures économisées</strong></td><td class="n"><span class="hypo">112,50 h</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td>équivalent temps plein libéré</td><td class="n"><span class="hypo">0,07</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr></table>
+<h3>D’où viennent ces heures</h3>
+<table><tr><th>état</th><th>heures</th></tr><tr><td>hypothèse — non mesuré</td><td class="n">112,50 h</td></tr></table>
+<div class="bandeau"><strong>Part mesurée de l’économie : 0,0 %.</strong> La fraction du total qui repose sur une mesure. Elle vaut zero aujourd hui : 21 durees et 24 parametres sont a l etat `hypothese`, et le lot C06 est ce qui la fera monter.</div>
+<h3>Coûts, prix et retour sur investissement</h3>
+<table><tr><th>grandeur</th><th>valeur</th></tr><tr><td>économies brutes</td><td class="n"><span class="hypo">8 437,50 €</span><span class="etat etat-hypothese">hypothèse — non mesuré</span></td></tr><tr><td>prix NeoMundi (annuel)</td><td class="n"><span class="vide">non calculable</span><span class="etat etat-non_calculable">non calculable</span></td></tr><tr><td>économies nettes</td><td class="n"><span class="vide">non calculable</span><span class="etat etat-non_calculable">non calculable</span></td></tr><tr><td>retour sur investissement</td><td class="n"><span class="vide">non calculable</span><span class="etat etat-non_calculable">non calculable</span></td></tr></table>
+<p class="note"><strong>Ce qui n’est pas calculable, et pourquoi :</strong></p><ul class="limites"><li><code>prix_neomundi</code> — ABSENT : decision commerciale du porteur du projet</li><li><code>economies_nettes</code> — le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas.</li><li><code>retour_sur_investissement</code> — non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux.</li></ul>
+<div class="bandeau"><strong>Alerte de calibrage.</strong> Les durées forfaitaires ont été estimées pour un périmètre d’un autre ordre de grandeur : ces chiffres surévaluent, et ils ne doivent pas être présentés sans cette mention.<ul class="limites"><li>TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 1. Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte.</li><li>TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 1. Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte.</li><li>TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 1. Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte.</li></ul></div>
+<p class="note"><strong>Provenance :</strong> corpus <code>eu-ai-act</code> version <code>2026-07-27</code>, jeu d’hypothèses <code>central</code>, catalogue de tâches <code>2026-12-01</code>, règle de résiduel <code>pondere_par_couverture</code>.</p>
+
+<h2>Les limites du modèle</h2>
+<ul class="limites"><li>Etats : heures=hypothese, ETP=hypothese, euros=hypothese. Chaque sortie porte l etat des seules entrees qui la composent -- des heures mesurees multipliees par un taux suppose ne font PAS une economie mesuree.</li><li>Les sorties 8 et 9 sont non calculables tant que le prix n est pas fourni. C est un etat legitime, pas une panne.</li><li>Le cout d integration de premiere annee (12000.0 EUR) n est PAS soustrait des economies nettes : il ne vaut que la premiere annee, et le melanger a un calcul annuel recurrent fausserait les deux.</li><li>Une couverture partielle garde un residuel eleve a dessein. Quatorze exigences sur trente sont dans ce cas.</li><li>Regle de residuel par dossier appliquee : pondere_par_couverture. Sous `plus_defavorable`, les trois taches par dossier rendent zero des qu une seule exigence n est pas couverte -- donc toujours.</li></ul>
+
+<footer>
+<p><strong>Interface privée.</strong> Elle n’est pas exposée publiquement, et
+elle ne doit pas l’être sans validation : exposer ces chiffres aujourd’hui
+publierait une estimation dont aucune composante n’est mesurée.</p>
+<p>Généré par <code>scripts/rendre_simulateur.py</code> depuis la charge utile
+du moteur. Aucun chiffre n’est saisi à la main, et aucun total n’est écrit sans
+son état — la fonction qui écrit un nombre écrit son état dans la même balise.</p>
+</footer>
+</body></html>

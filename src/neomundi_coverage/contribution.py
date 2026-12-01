@@ -128,6 +128,18 @@ def contribution(perimetre: Perimetre, rapprochement: Rapprochement) -> Contribu
     sans ligne de rapprochement sortirait du denominateur, et le taux
     au-dessus monterait sans raison.
     """
+    # 🔴 Un rapprochement SUPERSEDE est un etat anterieur conserve. Il
+    # couvrait le referentiel de son epoque, et l employer aujourd hui
+    # calculerait un axe sur un denominateur perime -- sans rien signaler.
+    if not rapprochement.est_active:
+        msg = (
+            f"le rapprochement {rapprochement.version!r} se declare "
+            f"{rapprochement.statut_de_version!r} : il couvrait le referentiel "
+            "de son epoque, et l employer aujourd hui calculerait un axe sur un "
+            "denominateur perime. Il se conserve, il ne s emploie pas."
+        )
+        raise ContributionRefusee(msg)
+
     if rapprochement.schema_version < 2:
         msg = (
             f"le rapprochement {rapprochement.version!r} est en schema "
