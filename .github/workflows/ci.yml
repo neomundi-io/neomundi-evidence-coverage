@@ -450,6 +450,111 @@ jobs:
       - name: les resultats economiques se regenerent a l identique
         run: python scripts/simuler_economie.py --verifier
 
+      # 🔴 La file de travail adressee a la couche 3 se regenere a l identique,
+      # et ses deux perimetres se bouclent : total = instruits + a instruire.
+      - name: la file de travail de la couche 3 se regenere a l identique
+        run: python scripts/demander_au_referentiel.py --verifier
+
+      # 🔴 C06 : l artefact de mesure est valide, et sa PORTE anti-fuite a
+      # tenu. Le corpus MED est sous une licence qui interdit la publication
+      # de son texte -- un artefact de mesure, lui, doit pouvoir circuler.
+      - name: l artefact C06 est valide et ne porte AUCUN contenu de corpus
+        run: python scripts/chronometrer_machine.py --verifier
+
+      # 🔴 Le temps MACHINE reste trois ordres de grandeur sous le residuel
+      # suppose. Si cette etape rougissait, la conclusion du lot changerait :
+      # il faudrait alors mesurer la machine, et non la supervision.
+      - name: le temps machine reste un PLANCHER tres loin du residuel
+        run: |
+          python -c "
+          from pathlib import Path
+          from neomundi_coverage.experimentation import charger
+          p = charger(Path('experimentation/c06/2026-12-01'))
+          total = p.total_machine_s()
+          d = p.decomptes()
+          print('total machine     :', round(total, 3), 's')
+          print('par composante    :', d['par_composante'])
+          print('reste a mesurer   :', d['reste_a_mesurer'])
+          print('outils en echec   :', d['outils_en_echec'])
+          assert total < 5.0, 'le total machine a change d ordre de grandeur'
+          assert total < 180 / 100, (
+              'le temps machine doit rester inferieur de DEUX ordres de '
+              'grandeur au residuel suppose de 180 s -- sinon la conclusion '
+              'du lot change'
+          )
+          assert d['par_composante']['supervision'] == 0, (
+              'une mesure de SUPERVISION existe : mettre a jour le catalogue '
+              'des taches et cette etape, car le residuel devient mesurable'
+          )
+          assert d['reste_a_mesurer'] == 3, (
+              'un protocole qui ne dit plus ce qui lui manque se lit comme '
+              'complet'
+          )
+          "
+
+      # 🔴 La charge utile du simulateur : aucun total sans sa ventilation,
+      # aucune affirmation de conformite, et la PART MESUREE rendue.
+      - name: la charge utile du simulateur ventile tout et n affirme rien
+        run: |
+          python -c "
+          from datetime import date
+          from pathlib import Path
+          from neomundi_coverage.registre_capacites import charger as charger_registre
+          from neomundi_coverage.applicabilite import charger as charger_exigences
+          from neomundi_coverage.applicabilite import perimetre
+          from neomundi_coverage.correspondances import charger as charger_rap
+          from neomundi_coverage.contribution import contribution
+          from neomundi_coverage.economie import charger_catalogue, charger_jeux
+          from neomundi_coverage.economie import calculer
+          from neomundi_coverage.simulateur import charge_utile
+          r = charger_registre()
+          e = charger_exigences(Path('corpus/eu-ai-act/2026-07-27'))
+          x = charger_rap(
+              Path('correspondances/eu-ai-act/2026-07-27/v1'),
+              Path('corpus/eu-ai-act/2026-07-27'),
+              r,
+          )
+          cat = charger_catalogue(Path('economie/taches/2026-12-01'))
+          jeux = charger_jeux(Path('economie/hypotheses/2026-12-01'))
+          p = e.profil('provider', 'annex_iii_high_risk', date(2028, 1, 1))
+          c = contribution(perimetre(e, p), x)
+          cu = charge_utile(calculer(c, cat, jeux['central']), c).contenu
+          eco = cu['economies']
+          print('heures evitees :', eco['heures_evitees']['valeur'])
+          print('par etat       :', eco['par_etat'])
+          print('part mesuree   :', eco['part_mesuree'])
+          assert abs(sum(eco['par_etat'].values()) - eco['heures_evitees']['valeur']) < 0.05
+          assert eco['part_mesuree'] == 0.0, (
+              'la part mesuree n est plus nulle. Si C06 a produit des mesures, '
+              'cette etape doit etre MISE A JOUR avec la preuve -- pas supprimee.'
+          )
+          assert eco['etat_de_tete'] == 'hypothese'
+          assert not any('taux' in k for k in cu['couverture'])
+          assert cu['non_calculable']
+          "
+
+      # 🔴 Le contrat de valorisation declare DOUZE refus, et chacun est
+      # eprouve sur ce moteur. Un refus declare et non verifie serait une
+      # intention, pas un contrat.
+      - name: les douze refus du contrat de valorisation sont eprouves
+        run: |
+          python -c "
+          import json
+          from pathlib import Path
+          brut = json.loads(
+              Path('contrat-valorisation/neomundi.valorisation-1.contrat.json')
+              .read_text(encoding='utf-8')
+          )
+          refus = [r['id'] for r in brut['refus_obligatoires']]
+          source = Path('tests/test_contrat_valorisation.py').read_text(encoding='utf-8')
+          manquants = [
+              r for r in refus if 'def test_' + r.replace('-', '_') + '(' not in source
+          ]
+          print(len(refus), 'refus declares,', len(manquants), 'non eprouves')
+          assert not manquants, manquants
+          assert len(refus) == 12
+          "
+
       - name: ruff
         run: python -m ruff check .
 

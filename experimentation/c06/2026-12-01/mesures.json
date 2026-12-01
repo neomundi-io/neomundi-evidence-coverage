@@ -1,0 +1,123 @@
+{
+  "document": "mesures-c06",
+  "schema_version": 1,
+  "protocole_version": "2026-12-01",
+  "terrain": "MED -- 16 reponses classees incorrectes, 2026-11-07",
+  "ce_que_ce_fichier_est": "Le temps MACHINE de chaque outil de production documentaire assistee, median sur 5 repetitions, sur un terrain reel.",
+  "ce_que_ce_fichier_N_EST_PAS": [
+    "🔴 Ce n est PAS le temps residuel assiste. Le residuel vaut `machine + supervision`, et la supervision n est pas mesuree. Le temps machine est un PLANCHER du residuel.",
+    "🔴 Ce n est PAS le temps de reference manuel. Celui-la exige qu un humain produise la meme documentation a la main, chronometre.",
+    "⚠ AUCUN contenu du corpus n est ici : ni question, ni choix, ni etiquette de reference. Le jeu de donnees amont en interdit la publication, et le schema est ferme et type pour l empecher."
+  ],
+  "le_resultat_le_plus_UTILE_de_ce_lot": "🔴 La chaine automatisee entiere tourne en 0.617 s, contre 180 s de residuel SUPPOSE pour la seule verification -- un facteur d environ 292. Le residuel assiste est donc presque entierement de la SUPERVISION HUMAINE, pas du temps machine. ⚠ C est un resultat NEGATIF, et c est le plus utile : mesurer la machine ne dira presque rien de l economie, et le savoir evite de construire l instrument qui ne mesure pas ce qui compte.",
+  "terrain_mesure": {
+    "fichiers": 84,
+    "empreinte_sha256": "30fd8fb1b7a36d7d03f7108f99e7cb2ec70ff355b0085b259c1fa9c92fd42eba",
+    "archive_intacte": true
+  },
+  "machine": {
+    "plateforme": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.10",
+    "remarque": "⚠ Une duree machine depend de la MACHINE. Elle n est comparable qu a elle-meme, sur ce materiel, et doit etre rejouee ailleurs avant toute generalisation."
+  },
+  "total_machine_s": 0.617,
+  "mesures": [
+    {
+      "outil": "verifier_dossier.py",
+      "tache_assistee": "TACHE-VERIFICATION",
+      "bras": "assiste",
+      "composante": "machine",
+      "repetitions": 5,
+      "mediane_s": 0.124,
+      "min_s": 0.119,
+      "max_s": 0.404,
+      "code_de_retour": 1,
+      "code_stable": true,
+      "etat": "mesure",
+      "ce_qu_il_fait": "rejoue les controles d integrite du dossier",
+      "ce_qu_il_ne_fait_pas": "il n etablit ni l origine ni l heure d un evenement, et un humain doit encore lire les verdicts et decider"
+    },
+    {
+      "outil": "reconstituer.py",
+      "tache_assistee": "TACHE-COLLECTE",
+      "bras": "assiste",
+      "composante": "machine",
+      "repetitions": 5,
+      "mediane_s": 0.114,
+      "min_s": 0.105,
+      "max_s": 0.148,
+      "code_de_retour": 0,
+      "code_stable": true,
+      "etat": "mesure",
+      "ce_qu_il_fait": "reconstitue les cas depuis les registres sources",
+      "ce_qu_il_ne_fait_pas": "il ne collecte rien depuis l exterieur : les registres etaient deja la. La collecte amont reste entierement humaine"
+    },
+    {
+      "outil": "analyser_signaux.py",
+      "tache_assistee": "TACHE-STRUCTURATION",
+      "bras": "assiste",
+      "composante": "machine",
+      "repetitions": 5,
+      "mediane_s": 0.091,
+      "min_s": 0.083,
+      "max_s": 0.112,
+      "code_de_retour": 0,
+      "code_stable": true,
+      "etat": "mesure",
+      "ce_qu_il_fait": "produit les chiffres structures du rapport",
+      "ce_qu_il_ne_fait_pas": "il ne conclut rien -- il compte"
+    },
+    {
+      "outil": "diagnostic.py",
+      "tache_assistee": "TACHE-STRUCTURATION",
+      "bras": "assiste",
+      "composante": "machine",
+      "repetitions": 5,
+      "mediane_s": 0.109,
+      "min_s": 0.099,
+      "max_s": 0.162,
+      "code_de_retour": 0,
+      "code_stable": true,
+      "etat": "mesure",
+      "ce_qu_il_fait": "produit les chiffres du diagnostic des signaux",
+      "ce_qu_il_ne_fait_pas": "aucune interpretation"
+    },
+    {
+      "outil": "manifeste.py",
+      "tache_assistee": "TACHE-CONSOLIDATION",
+      "bras": "assiste",
+      "composante": "machine",
+      "repetitions": 5,
+      "mediane_s": 0.179,
+      "min_s": 0.163,
+      "max_s": 0.294,
+      "code_de_retour": 0,
+      "code_stable": true,
+      "etat": "mesure",
+      "ce_qu_il_fait": "calcule l empreinte de chaque fichier du dossier",
+      "ce_qu_il_ne_fait_pas": "une empreinte etablit l integrite d un etat, pas sa justesse ni la presentabilite du dossier"
+    }
+  ],
+  "reste_a_mesurer": [
+    {
+      "duree": "reference",
+      "bras": "manuel",
+      "pourquoi": "il faut qu un humain produise la MEME documentation a la main, chronometre, a qualite et perimetre equivalents. Aucun script ne peut le faire a sa place."
+    },
+    {
+      "duree": "residuel_total",
+      "bras": "assiste",
+      "pourquoi": "la composante SUPERVISION manque : lire la sortie des outils, arbitrer, corriger. Le temps machine est mesure, la supervision ne l est pas."
+    },
+    {
+      "duree": "residuel_partiel",
+      "bras": "assiste",
+      "pourquoi": "meme manque, et c est le cas le PLUS FREQUENT -- quatorze exigences sur trente sont partiellement couvertes."
+    }
+  ],
+  "limites": [
+    "🔴 Un seul terrain, un seul operateur, une seule machine. Une duree machine mesuree ici n est comparable qu a elle-meme.",
+    "⚠ `verifier_dossier.py` rend le code 1 sur ce terrain : le manifeste du dossier couvre 73 fichiers et 9 fichiers du sous-dossier de diagnostic ne sont pas inventories. Aucun fichier manquant, aucune empreinte divergente -- un inventaire incomplet. La duree reste valide ; le verdict du terrain, non.",
+    "⚠ Les cinq outils ne couvrent que quatre des sept taches du catalogue. `TACHE-MAINTENANCE`, `TACHE-PREPARATION-AUDIT` et `TACHE-PRESENTATION` n ont aucun outil sur ce terrain."
+  ]
+}

@@ -29,6 +29,7 @@ from neomundi_coverage.applicabilite import perimetre
 from neomundi_coverage.contribution import contribution
 from neomundi_coverage.correspondances import charger as charger_rapprochement
 from neomundi_coverage.economie import (
+    DUREES,
     ETATS,
     REGLES_PAR_DOSSIER,
     UNITES,
@@ -112,12 +113,22 @@ class _Ventilation:
 # --------------------------------------------------------------------------
 
 
-def test_le_catalogue_charge_et_ses_durees_sont_toutes_des_hypotheses(
+def test_le_catalogue_charge_et_ses_VINGT_ET_UNE_durees_sont_des_hypotheses(
     catalogue: Catalogue,
 ) -> None:
+    """🔴 Un etat PAR DUREE, et les 21 sont a `hypothese` a ce jour."""
     assert len(catalogue.taches) == 7
+    assert catalogue.schema_version == 2
     assert catalogue.etat_le_plus_faible == "hypothese"
-    assert {t.etat for t in catalogue.taches} == {"hypothese"}
+    assert catalogue.par_etat() == {
+        "hypothese": 21,
+        "extrapole": 0,
+        "mesure": 0,
+        "valide": 0,
+    }
+    # Chaque tache declare les TROIS durees, meme a etat identique.
+    for tache in catalogue.taches:
+        assert set(tache.etats) == set(DUREES)
 
 
 def test_a_EFFECTIF_EGAL_une_ventilation_differente_rend_des_heures_DIFFERENTES(
@@ -464,6 +475,8 @@ def test_la_ponderation_n_est_pas_une_MOYENNE_DES_SEULES_COUVERTES(
 
 def _catalogue_altere(tmp_path: Path, **patch: object) -> Path:
     brut = json.loads((TACHES / "taches.json").read_text(encoding="utf-8"))
+    if "etat_par_duree" in patch:
+        brut["taches"][0].pop("etat_par_duree", None)
     brut["taches"][0].update(patch)
     (tmp_path / "taches.json").write_text(
         json.dumps(brut, ensure_ascii=False), encoding="utf-8"
@@ -497,7 +510,50 @@ def test_une_UNITE_hors_du_domaine_ferme_est_REFUSEE(tmp_path: Path) -> None:
 
 
 def test_un_ETAT_de_duree_hors_du_domaine_ferme_est_REFUSE(tmp_path: Path) -> None:
-    altere = _catalogue_altere(tmp_path, etat_des_durees="estime")
+    altere = _catalogue_altere(
+        tmp_path,
+        etat_par_duree={
+            "reference": "estime",
+            "residuel_total": "hypothese",
+            "residuel_partiel": "hypothese",
+        },
+    )
+    with pytest.raises(EconomieRefusee, match="hors du domaine ferme"):
+        charger_catalogue(altere)
+
+
+def test_une_cle_du_SCHEMA_1_restee_dans_un_fichier_schema_2_est_REFUSEE(
+    tmp_path: Path,
+) -> None:
+    """🔴 Elle serait IGNOREE en silence -- elle declarerait un etat que
+    personne ne lit, comme un drapeau accepte et non branche."""
+    altere = _catalogue_altere(tmp_path, etat_des_durees="mesure")
+    with pytest.raises(EconomieRefusee, match="IGNOREE en silence"):
+        charger_catalogue(altere)
+
+
+def test_une_DUREE_manquante_dans_etat_par_duree_est_REFUSEE(
+    tmp_path: Path,
+) -> None:
+    altere = _catalogue_altere(
+        tmp_path, etat_par_duree={"reference": "mesure"}
+    )
+    with pytest.raises(EconomieRefusee, match="ne porte pas"):
+        charger_catalogue(altere)
+
+
+def test_une_DUREE_INCONNUE_dans_etat_par_duree_est_REFUSEE(
+    tmp_path: Path,
+) -> None:
+    altere = _catalogue_altere(
+        tmp_path,
+        etat_par_duree={
+            "reference": "mesure",
+            "residuel_total": "mesure",
+            "residuel_partiel": "mesure",
+            "residuel_inexistant": "valide",
+        },
+    )
     with pytest.raises(EconomieRefusee, match="hors du domaine ferme"):
         charger_catalogue(altere)
 
@@ -664,3 +720,200 @@ def test_le_moteur_ne_MET_A_L_ECHELLE_aucune_duree(
         "une duree par dossier mise a l echelle ne serait plus une duree par "
         "dossier -- et la loi d echelle serait inventee"
     )
+
+
+# --------------------------------------------------------------------------
+# La VENTILATION par etat -- ce que le simulateur doit distinguer
+# --------------------------------------------------------------------------
+
+
+def _catalogue_mixte(tmp_path: Path, *mesurees: str) -> Path:
+    """Un catalogue dont certaines taches portent des durees MESUREES.
+
+    ⚠ Il n invente aucune mesure : il construit le cas que C06 produira --
+    une partie du catalogue mesuree, le reste encore suppose -- pour verifier
+    que le moteur sait le DIRE.
+    """
+    brut = json.loads((TACHES / "taches.json").read_text(encoding="utf-8"))
+    for tache in brut["taches"]:
+        if tache["id"] in mesurees:
+            tache["etat_par_duree"] = dict.fromkeys(DUREES, "mesure")
+    (tmp_path / "taches.json").write_text(
+        json.dumps(brut, ensure_ascii=False), encoding="utf-8"
+    )
+    return tmp_path
+
+
+def test_un_catalogue_MIXTE_ventile_les_heures_et_la_somme_EGALE_le_total(
+    tmp_path: Path, jeux: dict[str, Jeu], contrib_annex_iii
+) -> None:
+    """🔴 LE contrôle du simulateur : « X mesurees, Y hypothetiques ».
+
+    Sans ventilation, un catalogue a moitie mesure rendrait `hypothese` pour
+    tout -- vrai, et inutilisable : un lecteur ne saurait pas quelle part de
+    l economie repose sur une mesure.
+    """
+    catalogue = charger_catalogue(
+        _catalogue_mixte(
+            tmp_path,
+            "TACHE-STRUCTURATION",
+            "TACHE-VERIFICATION",
+            "TACHE-PRESENTATION",
+        )
+    )
+    assert catalogue.par_etat() == {
+        "hypothese": 12,
+        "extrapole": 0,
+        "mesure": 9,
+        "valide": 0,
+    }
+
+    resultat = calculer(contrib_annex_iii, catalogue, jeux["central"])
+    ventilation = resultat.heures_evitees_par_etat
+    assert set(ventilation) == {"hypothese", "mesure"}
+    assert ventilation["mesure"] > 0
+    assert ventilation["hypothese"] > 0
+    # 🔴 La somme de la ventilation EGALE le total. C est la seule somme
+    # legitime ici : elle se verifie, elle ne s annonce pas.
+    assert sum(ventilation.values()) == pytest.approx(
+        resultat.heures_economisees.nombre, abs=0.05
+    )
+    # ⚠ Et l etat de TETE reste le plus FAIBLE, pas une moyenne ni le meilleur.
+    assert resultat.heures_economisees.etat == "hypothese"
+
+
+def test_la_ventilation_voyage_dans_le_RENDU_a_cote_du_total(
+    tmp_path: Path, jeux: dict[str, Jeu], contrib_annex_iii
+) -> None:
+    """Un total sans sa ventilation ne dit pas ce qu il est."""
+    catalogue = charger_catalogue(_catalogue_mixte(tmp_path, "TACHE-COLLECTE"))
+    rendu = calculer(contrib_annex_iii, catalogue, jeux["central"]).decomptes()
+    assert "5_heures_economisees_PAR_ETAT" in rendu
+    assert "3_temps_sans_neomundi_PAR_ETAT" in rendu
+    assert "4_temps_residuel_PAR_ETAT" in rendu
+    assert rendu["durees_du_catalogue_par_etat"] == {"hypothese": 18, "mesure": 3}
+
+
+def test_une_duree_MESUREE_seule_ne_rend_pas_la_SOUSTRACTION_mesuree(
+    tmp_path: Path, jeux: dict[str, Jeu], contrib_annex_iii
+) -> None:
+    """🔴 Une soustraction n est pas plus solide que son terme le plus faible.
+
+    Si la reference est chronometree mais que le residuel reste suppose,
+    l economie de cette tache n est PAS mesurée — et l inverse non plus.
+    """
+    brut = json.loads((TACHES / "taches.json").read_text(encoding="utf-8"))
+    for tache in brut["taches"]:
+        if tache["id"] == "TACHE-COLLECTE":
+            tache["etat_par_duree"] = {
+                "reference": "mesure",
+                "residuel_total": "hypothese",
+                "residuel_partiel": "hypothese",
+            }
+    (tmp_path / "taches.json").write_text(
+        json.dumps(brut, ensure_ascii=False), encoding="utf-8"
+    )
+    catalogue = charger_catalogue(tmp_path)
+    resultat = calculer(contrib_annex_iii, catalogue, jeux["central"])
+    collecte = next(
+        d for d in resultat.par_tache if d["tache"] == "TACHE-COLLECTE"
+    )
+    assert collecte["etat_par_duree"]["reference"] == "mesure"
+    assert collecte["etat"] == "hypothese", (
+        "une reference mesuree et un residuel suppose ne font pas une "
+        "economie mesuree"
+    )
+    # 🟢 Mais le temps de REFERENCE, lui, est bien mesuré pour cette tâche :
+    # la ventilation de l axe 3 le montre, et c est un gain réel.
+    assert resultat.temps_sans_neomundi_par_etat.get("mesure", 0) > 0
+
+
+def test_un_catalogue_ENTIEREMENT_mesure_rend_une_annonce_MESUREE(
+    tmp_path: Path, jeux: dict[str, Jeu], contrib_annex_iii
+) -> None:
+    """Le jour où C06 aura tout mesuré, l'annonce doit changer d'elle-même.
+
+    ⚠ Ce contrôle existe pour prouver que `mesure` est ATTEIGNABLE. Un état
+    que le moteur ne peut jamais produire serait du vocabulaire décoratif —
+    le défaut exact de la règle qui ne se déclenchait jamais.
+    """
+    brut = json.loads((TACHES / "taches.json").read_text(encoding="utf-8"))
+    for tache in brut["taches"]:
+        tache["etat_par_duree"] = dict.fromkeys(DUREES, "mesure")
+    (tmp_path / "taches.json").write_text(
+        json.dumps(brut, ensure_ascii=False), encoding="utf-8"
+    )
+    catalogue = charger_catalogue(tmp_path)
+    assert catalogue.etat_le_plus_faible == "mesure"
+    resultat = calculer(contrib_annex_iii, catalogue, jeux["central"])
+    assert set(resultat.heures_evitees_par_etat) == {"mesure"}
+    # ⚠ L annonce reste bornee par les PARAMETRES, qui sont des hypotheses :
+    # des heures mesurees multipliees par un taux suppose ne font pas une
+    # economie mesuree.
+    assert resultat.heures_economisees.etat == "mesure"
+    assert resultat.economies_brutes.etat == "hypothese", (
+        "des heures mesurees x un taux horaire suppose ne donnent pas une "
+        "economie brute mesuree"
+    )
+
+
+def test_le_schema_1_charge_encore_et_duplique_son_etat_unique(
+    tmp_path: Path,
+) -> None:
+    """⚠ L artefact anterieur reste lisible : un schema versionne se conserve."""
+    brut = json.loads((TACHES / "taches.json").read_text(encoding="utf-8"))
+    brut["schema_version"] = 1
+    for tache in brut["taches"]:
+        tache.pop("etat_par_duree")
+        tache["etat_des_durees"] = "hypothese"
+    (tmp_path / "taches.json").write_text(
+        json.dumps(brut, ensure_ascii=False), encoding="utf-8"
+    )
+    catalogue = charger_catalogue(tmp_path)
+    assert catalogue.schema_version == 1
+    assert catalogue.par_etat()["hypothese"] == 21
+
+
+def test_un_SCHEMA_inconnu_est_REFUSE(tmp_path: Path) -> None:
+    brut = json.loads((TACHES / "taches.json").read_text(encoding="utf-8"))
+    brut["schema_version"] = 3
+    (tmp_path / "taches.json").write_text(
+        json.dumps(brut, ensure_ascii=False), encoding="utf-8"
+    )
+    with pytest.raises(EconomieRefusee, match="schema_version"):
+        charger_catalogue(tmp_path)
+
+
+def test_un_parametre_NEUTRE_n_affaiblit_pas_l_etat_mais_un_parametre_ACTIF_oui(
+    tmp_path: Path, jeux: dict[str, Jeu], contrib_annex_iii
+) -> None:
+    """🔴 Un parametre n affaiblit un resultat que s il en CHANGE la valeur.
+
+    La mutualisation vaut 1,0 : element neutre. L inclure dans la chaine
+    rendrait `mesure` INATTEIGNABLE sur les heures -- il aurait fallu
+    « mesurer » une mutualisation. ⚠ Mais des qu elle s ecarte de 1,0, elle
+    change le nombre, donc son etat compte.
+    """
+    brut = json.loads((TACHES / "taches.json").read_text(encoding="utf-8"))
+    for tache in brut["taches"]:
+        tache["etat_par_duree"] = dict.fromkeys(DUREES, "mesure")
+    (tmp_path / "taches.json").write_text(
+        json.dumps(brut, ensure_ascii=False), encoding="utf-8"
+    )
+    catalogue = charger_catalogue(tmp_path)
+
+    neutre = calculer(contrib_annex_iii, catalogue, jeux["central"])
+    assert jeux["central"].valeur("mutualisation_entre_referentiels").nombre == 1.0
+    assert neutre.heures_economisees.etat == "mesure"
+
+    actif = calculer(
+        contrib_annex_iii,
+        catalogue,
+        _jeu_modifie(jeux["central"], "mutualisation_entre_referentiels", 0.8),
+    )
+    assert actif.heures_economisees.etat == "hypothese", (
+        "une mutualisation de 0,8 CHANGE le nombre : son etat doit compter"
+    )
+    assert actif.heures_economisees.nombre is not None
+    assert neutre.heures_economisees.nombre is not None
+    assert actif.heures_economisees.nombre < neutre.heures_economisees.nombre

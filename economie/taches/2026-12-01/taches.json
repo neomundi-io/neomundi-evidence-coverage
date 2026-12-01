@@ -1,6 +1,6 @@
 {
   "document": "catalogue-des-taches-documentaires",
-  "schema_version": 1,
+  "schema_version": 2,
   "catalogue_version": "2026-12-01",
   "ce_que_ce_fichier_est": "Le catalogue des TACHES DOCUMENTAIRES qu un operateur accomplit pour produire, tenir et presenter la preuve d une exigence. Chaque tache porte un temps de reference (sans NeoMundi), un temps residuel (avec), une frequence, et l ETAT de chacun de ces nombres.",
   "ce_que_ce_fichier_N_EST_PAS": [
@@ -29,12 +29,16 @@
       "temps_de_reference_h": 3.0,
       "temps_residuel_couverture_totale_h": 0.25,
       "temps_residuel_couverture_partielle_h": 1.5,
-      "etat_des_durees": "hypothese",
       "source": "dire d expert interne, non mesure. ⚠ Le protocole comparatif du lot C06 doit les remplacer par des mesures chronometrees.",
       "limites": [
         "⚠ La frequence de quatre par an suppose une revue trimestrielle. Un operateur soumis a une surveillance continue en ferait davantage.",
         "🔴 Le residuel de 0,25 h suppose que l observation est DEJA instrumentee. La mise en place de l instrumentation est un cout d integration, porte par le jeu d hypotheses, pas par cette tache."
-      ]
+      ],
+      "etat_par_duree": {
+        "reference": "hypothese",
+        "residuel_total": "hypothese",
+        "residuel_partiel": "hypothese"
+      }
     },
     {
       "id": "TACHE-STRUCTURATION",
@@ -45,12 +49,16 @@
       "temps_de_reference_h": 2.0,
       "temps_residuel_couverture_totale_h": 0.1,
       "temps_residuel_couverture_partielle_h": 1.0,
-      "etat_des_durees": "hypothese",
       "source": "dire d expert interne, non mesure",
       "limites": [
         "🟢 C est la tache ou l ecart est le plus net : la normalisation est exactement ce que le contrat RGC et l assemblage de dossier automatisent.",
         "⚠ Un element de preuve EXTERNE -- document, attestation humaine -- ne beneficie pas de cette automatisation."
-      ]
+      ],
+      "etat_par_duree": {
+        "reference": "hypothese",
+        "residuel_total": "hypothese",
+        "residuel_partiel": "hypothese"
+      }
     },
     {
       "id": "TACHE-VERIFICATION",
@@ -61,12 +69,16 @@
       "temps_de_reference_h": 1.5,
       "temps_residuel_couverture_totale_h": 0.05,
       "temps_residuel_couverture_partielle_h": 0.75,
-      "etat_des_durees": "hypothese",
       "source": "dire d expert interne, non mesure",
       "limites": [
         "🟢 Le residuel tres bas tient a la verification hors ligne sans cle : un tiers verifie lui-meme, ce qui retire la tache a l operateur.",
         "🔴 Il suppose que le verificateur DISTRIBUE fonctionne. `EVPACK-023` a montre qu une version publiee pouvait refuser des archives saines."
-      ]
+      ],
+      "etat_par_duree": {
+        "reference": "hypothese",
+        "residuel_total": "hypothese",
+        "residuel_partiel": "hypothese"
+      }
     },
     {
       "id": "TACHE-CONSOLIDATION",
@@ -77,14 +89,18 @@
       "temps_de_reference_h": 16.0,
       "temps_residuel_couverture_totale_h": 1.0,
       "temps_residuel_couverture_partielle_h": 4.0,
-      "etat_des_durees": "hypothese",
       "source": "dire d expert interne, non mesure",
       "limites": [
         "⚠ Tache PAR DOSSIER : elle ne croit pas avec le nombre d exigences, et son economie ne doit donc pas etre multipliee par ce nombre.",
         "🔴 Le residuel suppose que la generation est reproductible a l octet, ce qui est tenu -- mais le dimensionnement n est mesure que jusqu a 58 observations.",
         "🔴 Duree estimee pour un perimetre de VINGT exigences -- le cas du fournisseur de systeme a haut risque de l annexe III. Hors de cet ordre de grandeur, le moteur alerte, et le chiffre ne doit pas etre presente sans son alerte."
       ],
-      "calibre_pour_un_perimetre_de_exigences": 20
+      "calibre_pour_un_perimetre_de_exigences": 20,
+      "etat_par_duree": {
+        "reference": "hypothese",
+        "residuel_total": "hypothese",
+        "residuel_partiel": "hypothese"
+      }
     },
     {
       "id": "TACHE-MAINTENANCE",
@@ -95,12 +111,16 @@
       "temps_de_reference_h": 1.0,
       "temps_residuel_couverture_totale_h": 0.1,
       "temps_residuel_couverture_partielle_h": 0.5,
-      "etat_des_durees": "hypothese",
       "source": "dire d expert interne, non mesure",
       "limites": [
         "🔴 La maintenance inclut le suivi des EVOLUTIONS DU TEXTE. Aucune capacite NeoMundi ne surveille le Journal officiel : cette part reste entiere, et le residuel ne la couvre pas.",
         "⚠ Le reglement a change une fois en 2026 -- 2026/1744, six articles inseres et une annexe ajoutee. La frequence de deux par an est donc un plancher."
-      ]
+      ],
+      "etat_par_duree": {
+        "reference": "hypothese",
+        "residuel_total": "hypothese",
+        "residuel_partiel": "hypothese"
+      }
     },
     {
       "id": "TACHE-PREPARATION-AUDIT",
@@ -111,14 +131,18 @@
       "temps_de_reference_h": 24.0,
       "temps_residuel_couverture_totale_h": 4.0,
       "temps_residuel_couverture_partielle_h": 10.0,
-      "etat_des_durees": "hypothese",
       "source": "dire d expert interne, non mesure",
       "limites": [
         "🔴 Le residuel reste eleve a DESSEIN : un auditeur pose des questions qu aucun dossier ne prevoit, et y repondre est un travail humain irreductible.",
         "⚠ Un dossier verifiable par un tiers raccourcit la phase de CONTROLE, pas la phase d EXPLICATION.",
         "🔴 Duree estimee pour un perimetre de VINGT exigences -- le cas du fournisseur de systeme a haut risque de l annexe III. Hors de cet ordre de grandeur, le moteur alerte, et le chiffre ne doit pas etre presente sans son alerte."
       ],
-      "calibre_pour_un_perimetre_de_exigences": 20
+      "calibre_pour_un_perimetre_de_exigences": 20,
+      "etat_par_duree": {
+        "reference": "hypothese",
+        "residuel_total": "hypothese",
+        "residuel_partiel": "hypothese"
+      }
     },
     {
       "id": "TACHE-PRESENTATION",
@@ -129,22 +153,27 @@
       "temps_de_reference_h": 8.0,
       "temps_residuel_couverture_totale_h": 0.5,
       "temps_residuel_couverture_partielle_h": 2.0,
-      "etat_des_durees": "hypothese",
       "source": "dire d expert interne, non mesure",
       "limites": [
         "🟢 Les deux rapports PDF sortent de la generation, reproductibles a l octet.",
         "⚠ Le rendu exige des bibliotheques SYSTEME (pango, cairo) : sur un poste qui ne les a pas, le moteur REFUSE au lieu de se replier.",
         "🔴 Duree estimee pour un perimetre de VINGT exigences -- le cas du fournisseur de systeme a haut risque de l annexe III. Hors de cet ordre de grandeur, le moteur alerte, et le chiffre ne doit pas etre presente sans son alerte."
       ],
-      "calibre_pour_un_perimetre_de_exigences": 20
+      "calibre_pour_un_perimetre_de_exigences": 20,
+      "etat_par_duree": {
+        "reference": "hypothese",
+        "residuel_total": "hypothese",
+        "residuel_partiel": "hypothese"
+      }
     }
   ],
   "limites": [
-    "🔴 AUCUNE duree de ce catalogue n est mesuree. Sept taches, vingt-et-une durees, toutes a l etat `hypothese`. Le lot C06 doit les remplacer par un protocole comparatif chronometre -- manuel contre assiste, a qualite et perimetre equivalents.",
+    "🔴 AUCUNE duree de ce catalogue n est mesuree. Sept taches, vingt-et-une durees, toutes a l etat `hypothese` -- et desormais chacune porte SON etat, donc la bascule se fera duree par duree. Le lot C06 doit les remplacer par un protocole comparatif chronometre : manuel contre assiste, a qualite et perimetre equivalents.",
     "🔴 Les trois taches `par_dossier` sont calibrees pour VINGT exigences. Un perimetre tres inferieur -- un fournisseur de modele a usage general en porte UNE -- rend leur duree fausse par exces, et le moteur l alerte au lieu de le taire.",
     "🔴 Les taches sont celles de la production de PREUVE. Elles ne couvrent ni l analyse des risques, ni la redaction d un plan, ni la qualification juridique -- des travaux que NeoMundi ne touche pas et qui restent entiers.",
     "⚠ Le catalogue est INDEPENDANT du referentiel : les memes sept taches valent pour l EU AI Act, ISO/IEC 42001 ou une due diligence. C est ce qui permet la MUTUALISATION -- et c est aussi ce qui cree un risque de double comptage entre produits, que le moteur doit refuser.",
     "⚠ Aucun cout d integration ni d exploitation ne figure ici : ils appartiennent au jeu d hypotheses, parce qu ils dependent du client et non de la tache."
   ],
-  "pourquoi_les_taches_PAR_DOSSIER_portent_un_CALIBRAGE": "🔴 Une duree `par_dossier` ne varie pas avec la taille du perimetre -- c est sa definition. Mais elle a ete ESTIMEE pour un perimetre donne, et l appliquer a un perimetre tres different la rend fausse. Mesure : les trois taches par dossier portent 288 h de reference annuelle dans le scenario haut, IDENTIQUES pour un perimetre d UNE exigence et pour un perimetre de VINGT. Appliquees a une exigence unique, elles rendaient 200 h economisees -- plus que les vingt exigences d un fournisseur haut risque, et dans le sens qui FLATTE NeoMundi. Chaque tache par dossier declare donc le perimetre pour lequel sa duree a ete estimee, et le moteur ALERTE quand le perimetre reel s en ecarte d un facteur deux. ⚠ Le moteur ne met a l echelle AUCUNE duree : une loi d echelle inventee serait une seconde hypothese cachee derriere la premiere."
+  "pourquoi_les_taches_PAR_DOSSIER_portent_un_CALIBRAGE": "🔴 Une duree `par_dossier` ne varie pas avec la taille du perimetre -- c est sa definition. Mais elle a ete ESTIMEE pour un perimetre donne, et l appliquer a un perimetre tres different la rend fausse. Mesure : les trois taches par dossier portent 288 h de reference annuelle dans le scenario haut, IDENTIQUES pour un perimetre d UNE exigence et pour un perimetre de VINGT. Appliquees a une exigence unique, elles rendaient 200 h economisees -- plus que les vingt exigences d un fournisseur haut risque, et dans le sens qui FLATTE NeoMundi. Chaque tache par dossier declare donc le perimetre pour lequel sa duree a ete estimee, et le moteur ALERTE quand le perimetre reel s en ecarte d un facteur deux. ⚠ Le moteur ne met a l echelle AUCUNE duree : une loi d echelle inventee serait une seconde hypothese cachee derriere la premiere.",
+  "pourquoi_un_etat_PAR_DUREE": "🔴 Le schema 1 portait UN etat par tache (`etat_des_durees`). C etait un defaut : C06 mesure le temps de REFERENCE (production manuelle) et le temps RESIDUEL (production assistee) separement, et possiblement a des dates differentes. Un etat unique aurait force la mesure d une duree a attendre les deux autres -- donc a rester `hypothese` alors qu elle etait mesuree. Chaque duree porte desormais son propre etat, et le moteur ventile les heures par etat : le simulateur peut dire « X heures mesurees, Y heures hypothetiques » au lieu d un total indifferencie."
 }
