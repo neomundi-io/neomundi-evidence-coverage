@@ -8,12 +8,12 @@ tâches documentaires, modèle économique.
 > aux couches 1 à 3, et les y laisser est la seule raison pour laquelle ce
 > dépôt peut exister sans dupliquer quoi que ce soit.
 
-**État au 2026-12-01 : `C00` socle initialisé · `C01` corpus EU AI Act
-inventorié.** Le contrat avec la couche 3 est posé et **mesuré**, et le
-**dénominateur de l'exhaustivité existe** : 119 articles, 14 annexes, dérivés
-des octets officiels du Journal officiel. Aucun moteur de couverture ni modèle
-économique n'est encore construit, et **aucun état d'analyse n'est établi** —
-le numérateur reste à faire. Le plan, les décisions et les arbitrages vivent
+**État au 2026-12-01 : `C00` socle · `C01` corpus et axe 1.** Le contrat avec
+la couche 3 est posé et **mesuré**. Le corpus est inventorié sur les octets du
+Journal officiel — **119 articles, 14 annexes** — et le premier axe se calcule :
+🔴 **17 articles sur 119** portent au moins une exigence atomique extraite,
+**aucune** interprétation n'est relue par un juriste. L'axe 2 (contribution
+documentaire) et l'axe 3 (économie) ne sont **pas** construits. Le plan, les décisions et les arbitrages vivent
 dans `neomundi-io/neomundi-technical-architecture` — **pas ici**, parce qu'un
 plan recopié dans deux dépôts divergerait.
 
@@ -145,6 +145,52 @@ précisément discutable. Un test le verrouille.
 Il ne **recopie pas** le texte des articles non plus : une seconde copie du JO
 divergerait de la première. Les extraits d'amendement sont bornés, et la borne
 est annoncée.
+
+### 🔴 L'axe 1 aujourd'hui : **17 / 119**
+
+Le numérateur existe désormais, et il est bas.
+
+| | |
+|---|---|
+| articles portant **au moins une exigence atomique** extraite et sourcée | **17** |
+| articles du corpus versionné | **119** |
+| articles **non analysés** | **102** |
+| exigences atomiques | **30** |
+| interprétations **relues par un juriste** | 🔴 **0 sur 119** |
+
+⚠ **Trente exigences sur dix-sept articles ne font pas « 30 / 119 ».** L'axe 1
+compte des **articles** ; mélanger les unités gonflerait le numérateur de treize
+sans qu'un seul article de plus ait été lu. Un test le tient.
+
+🔴 **Et `exigences_extraites` ne veut pas dire « article entièrement analysé ».**
+Il veut dire qu'au moins une exigence en a été tirée. Un article peut porter dix
+obligations dont une seule est décomposée.
+
+🔴 **Un article `non_analyse` n'est pas un article hors périmètre.** La
+qualification « examiné, et sans contribution possible » appartient au lot `C03`,
+et le domaine d'états n'en porte **aucune** aujourd'hui — un vocabulaire qui
+prévoit des états vides laisse croire que le travail est partiellement fait.
+
+### Le jugement vit à part du texte
+
+`analyse.json` porte **notre** état d'avancement ; `articles.json` porte le
+**texte**. Les deux ne peuvent pas vivre dans le même fichier : inscrire notre
+avancement dans un artefact reproductible le rendrait **indiscutable**, alors
+qu'il est précisément discutable.
+
+```sh
+python scripts/rapprocher_analyse.py     --source /chemin/vers/neomundi-evidence-dossiers     --corpus corpus/eu-ai-act/2026-07-27
+```
+
+Opération **humaine** — la CI ne peut pas joindre le dépôt privé. `analyse.json`
+déclare donc sa provenance : commit source et sha256 du référentiel lu. ⚠ Sans
+source, le script rend **`3`** et jamais `0` : un `0` faute d'avoir pu lire
+signerait un accord jamais constaté.
+
+🔴 **Le piège que le chargement rend impossible.** Un état d'analyse réduit aux
+seuls articles analysés rendrait **17 / 17**, soit **100 %** — parfaitement
+cohérent avec lui-même, et parfaitement faux. La couverture du corpus est donc
+vérifiée **avant** tout décompte.
 
 ### Régénérer
 

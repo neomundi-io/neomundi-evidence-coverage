@@ -147,6 +147,33 @@ jobs:
           assert len(c.par_origine('acte_de_base')) == 113
           "
 
+      # 🔴 L AXE 1, AVEC SES DEUX TERMES. Un pourcentage se recopie, ses deux
+      # termes non : le journal doit porter le numerateur ET le denominateur,
+      # pour qu un lecteur de CI ne puisse pas en extraire un taux nu.
+      #
+      # ⚠ Les controles sont STRUCTURELS, pas des valeurs attendues. Figer le
+      # numerateur a 17 ferait rougir la CI au premier article analyse de plus,
+      # c est-a-dire a chaque progres. Ce qui est tenu, c est que le
+      # denominateur reste le corpus ENTIER et que les effectifs se conservent.
+      - name: l axe d exhaustivite se calcule, et ses deux termes sont visibles
+        run: |
+          python -c "
+          from pathlib import Path
+          from neomundi_coverage.corpus import charger as charger_corpus
+          from neomundi_coverage.exhaustivite import charger
+          racine = Path('corpus/eu-ai-act/2026-07-27')
+          a = charger(racine, charger_corpus(racine))
+          print('axe 1        :', a.articles.numerateur, '/', a.articles.denominateur)
+          print('par etat     :', a.par_etat)
+          print('exigences    :', a.exigences_atomiques)
+          print('relectures   :', a.revues_juridiques)
+          print('provenance   :', a.provenance['commit'][:12], a.provenance['status_du_referentiel'])
+          assert a.articles.denominateur == 119, a.articles.denominateur
+          assert a.articles.numerateur == a.par_etat['exigences_extraites']
+          assert sum(a.par_etat.values()) == a.articles.denominateur
+          assert a.articles.calculable
+          "
+
       - name: ruff
         run: python -m ruff check .
 

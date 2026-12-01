@@ -1,0 +1,797 @@
+{
+  "document": "etat-d-analyse-du-corpus",
+  "schema_version": 1,
+  "corpus_id": "eu-ai-act",
+  "corpus_version": "2026-07-27",
+  "ce_que_ce_fichier_est": "NOTRE jugement : quels articles du corpus portent au moins une exigence atomique extraite et sourcee. Ce n est PAS un fait du texte, et il ne vit donc pas dans articles.json, qui est reproductible depuis les octets du Journal officiel.",
+  "etats_declares": {
+    "exigences_extraites": "au moins une exigence atomique extraite et sourcee au paragraphe dans le referentiel de la couche 3",
+    "non_analyse": "pas encore examine"
+  },
+  "provenance": {
+    "depot": "neomundi-io/neomundi-evidence-dossiers",
+    "visibilite": "prive",
+    "ref": "origin/main",
+    "commit": "af5a6330aed129510fbd67a56d3c6ab7cd15b406",
+    "chemin": "referentials/eu-ai-act/2026-07-27/referential.yaml",
+    "octets": 21018,
+    "sha256": "fa53ead8d49da986a8bbe4bea86e4400d39be85199d16e3de568dadbf50de3cc",
+    "referential_version": "2026-07-27",
+    "status_du_referentiel": "proposed"
+  },
+  "decomptes": {
+    "articles_du_corpus": 119,
+    "articles_avec_exigences_extraites": 17,
+    "articles_non_analyses": 102,
+    "exigences_atomiques": 30
+  },
+  "articles": [
+    {
+      "numero": "1",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "2",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "3",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "4",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "4a",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "5",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "6",
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART6-1A-1C"
+      ],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "7",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "8",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "9",
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART9"
+      ],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "10",
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART10"
+      ],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "11",
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ANNEXIV-2G",
+        "AIA-ANNEXIV-3",
+        "AIA-ANNEXIV-4",
+        "AIA-ANNEXIV-9",
+        "AIA-ART11"
+      ],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "12",
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART12-1-2",
+        "AIA-ART12-3"
+      ],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "13",
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART13"
+      ],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "14",
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART14"
+      ],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "15",
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART15-1",
+        "AIA-ART15-3",
+        "AIA-ART15-4"
+      ],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "16",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "17",
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART17"
+      ],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "18",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "19",
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART19"
+      ],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "20",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "21",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "22",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "23",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "24",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "25",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "26",
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART26-5",
+        "AIA-ART26-6"
+      ],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "27",
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART27"
+      ],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "28",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "29",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "30",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "31",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "32",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "33",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "34",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "35",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "36",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "37",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "38",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "39",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "40",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "41",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "42",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "43",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "44",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "45",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "46",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "47",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "48",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "49",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "50",
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART50"
+      ],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "51",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "52",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "53",
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART53-1A"
+      ],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "54",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "55",
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART55-1A",
+        "AIA-ART55-1B",
+        "AIA-ART55-1C",
+        "AIA-ART55-1D"
+      ],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "56",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "57",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "58",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "59",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "60",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "60a",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "61",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "62",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "63",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "64",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "65",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "66",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "67",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "68",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "69",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "70",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "71",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "72",
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART72-1",
+        "AIA-ART72-2",
+        "AIA-ART72-3"
+      ],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "73",
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART73"
+      ],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "74",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "75",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "75a",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "75b",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "75c",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "75d",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "76",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "77",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "78",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "79",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "80",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "81",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "82",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "83",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "84",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "85",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "86",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "87",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "88",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "89",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "90",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "91",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "92",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "93",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "94",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "95",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "96",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "97",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "98",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "99",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "100",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "101",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "102",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "103",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "104",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "105",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "106",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "107",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "108",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "109",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "110",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "111",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "112",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    },
+    {
+      "numero": "113",
+      "etat_analyse": "non_analyse",
+      "exigences": [],
+      "revue_juridique": "not_reviewed"
+    }
+  ],
+  "limites": [
+    "🔴 `exigences_extraites` ne signifie PAS que l article est entierement analyse. Il signifie qu au moins une exigence en a ete tiree. Un article peut porter dix obligations dont une seule est decomposee, et cette ligne le dirait quand meme.",
+    "🔴 `revue_juridique: not_reviewed` sur TOUTES les lignes. Aucune interpretation n a ete relue par un juriste, et le referentiel lui-meme porte `status: proposed`.",
+    "🔴 Un article `non_analyse` n est PAS un article hors perimetre. La qualification « examine, et sans contribution possible » appartient au lot C03, et le domaine d etats n en porte aucun aujourd hui -- un vocabulaire qui prevoit des etats vides laisse croire que le travail est partiellement fait.",
+    "⚠ Les exigences tirees d une annexe sont rattachees a l article qui y renvoie, parce que c est ce que le referentiel declare. L axe d exhaustivite compte donc des ARTICLES, et un decompte d annexes analysees serait un troisieme denominateur, non calcule ici."
+  ]
+}
