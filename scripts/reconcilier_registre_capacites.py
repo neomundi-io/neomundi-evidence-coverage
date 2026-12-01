@@ -83,6 +83,66 @@ def _capacites(octets: bytes) -> tuple[set[str], set[str]]:
     return comptees, sans
 
 
+def _copier(depot: Path, ref: str, chemin_source: str | None) -> int:
+    """Ecrire la copie et sa provenance. 🔴 DECISION d operateur."""
+    fiche = json.loads((COPIE / "PROVENANCE.json").read_text(encoding="utf-8"))
+    chemin = chemin_source or str(fiche["artefact"]["chemin_source"])
+
+    acheve = subprocess.run(
+        ["git", "-C", str(depot), "rev-parse", ref],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if acheve.returncode != 0:
+        print(f"[NON TESTE] {ref} illisible dans {depot}. Rien n a ete ecrit.")
+        return 3
+    commit = acheve.stdout.strip()
+
+    octets = _octets_a_la_source(depot, ref, chemin)
+    if octets is None:
+        print(f"[NON TESTE] {chemin} illisible a {ref}. Rien n a ete ecrit.")
+        return 3
+
+    # 🔴 Ce que la recopie peut DETRUIRE, nomme avant d ecrire. Une capacite qui
+    # perd son temoin retire le fondement de toute correspondance qui s y
+    # appuyait, et c est le changement le moins visible d une comparaison
+    # d empreintes.
+    anciens = (COPIE / str(fiche["artefact"]["fichier"])).read_bytes()
+    comptees_avant, sans_avant = _capacites(anciens)
+    comptees_apres, sans_apres = _capacites(octets)
+    for intitule, ensemble in (
+        ("capacites AJOUTEES et comptabilisees", comptees_apres - comptees_avant),
+        (
+            "capacites RETIREES",
+            (comptees_avant | sans_avant) - (comptees_apres | sans_apres),
+        ),
+        (
+            "🔴 capacites qui PERDENT leur temoin (toute correspondance qui s y "
+            "appuyait devient sans fondement)",
+            sans_apres & comptees_avant,
+        ),
+        ("capacites qui GAGNENT un temoin", comptees_apres & sans_avant),
+    ):
+        if ensemble:
+            print(f"  {intitule} : {sorted(ensemble)}")
+
+    (COPIE / str(fiche["artefact"]["fichier"])).write_bytes(octets)
+    fiche["source"]["ref"] = ref
+    fiche["source"]["commit"] = commit
+    fiche["artefact"]["chemin_source"] = chemin
+    fiche["artefact"]["octets"] = len(octets)
+    fiche["artefact"]["sha256"] = _empreinte(octets)
+    fiche["copie_le"] = "2026-12-02"
+    with (COPIE / "PROVENANCE.json").open("w", encoding="utf-8", newline="\n") as flux:
+        flux.write(json.dumps(fiche, ensure_ascii=False, indent=2) + "\n")
+
+    print(f"[COPIE] {chemin} depuis {commit[:12]}")
+    print(f"  {_empreinte(octets)[:16]}  {len(octets)} octets")
+    print(f"  comptabilisees : {len(comptees_apres)}  sans temoin : {len(sans_apres)}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     analyseur = argparse.ArgumentParser(description=__doc__)
     analyseur.add_argument("--source", type=Path, required=True)
@@ -90,7 +150,32 @@ def main(argv: list[str] | None = None) -> int:
         "--ref", default=None,
         help="ref a comparer (defaut : le commit declare dans PROVENANCE.json)",
     )
+    analyseur.add_argument(
+        "--copier",
+        action="store_true",
+        help=(
+            "🔴 ECRIRE la copie et sa provenance. C est une DECISION d operateur : "
+            "le registre peut avoir bascule une capacite en `sans_temoin`, et ce "
+            "cas INVALIDE toute correspondance qui s y appuyait."
+        ),
+    )
+    analyseur.add_argument(
+        "--chemin-source",
+        default=None,
+        help=(
+            "le chemin de l artefact dans le depot source. ⚠ A donner quand la "
+            "VERSION du registre change : sans lui, la copie resterait sur "
+            "l ancienne version en silence."
+        ),
+    )
     arguments = analyseur.parse_args(argv)
+
+    if arguments.copier:
+        return _copier(
+            arguments.source,
+            arguments.ref or "origin/main",
+            arguments.chemin_source,
+        )
 
     fiche = json.loads((COPIE / "PROVENANCE.json").read_text(encoding="utf-8"))
     commit_declare = str(fiche["source"]["commit"])

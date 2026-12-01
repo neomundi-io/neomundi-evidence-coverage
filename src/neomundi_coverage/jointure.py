@@ -1,122 +1,100 @@
-"""P7 — la jointure topologie × capacite × exigence, et son raccord economique.
+"""P7 — la jointure exigence × capacite × voie × situation, et sa fourchette.
 
-## 🔴 La question a laquelle ce module repond, et aucune autre
+## 🔴 La question, et elle a change de forme
 
-> **Pour la topologie que mon client EXECUTE, quelles capacites documentaires
-> sont mobilisables, et a quel titre ?**
+La premiere version demandait : *« pour la TOPOLOGIE que mon client execute,
+quelles capacites sont mobilisables ? »*. Elle a produit une mesure qui
+l invalide.
 
-Jusqu ici, deux artefacts repondaient a une moitie chacun, et **rien ne les
-joignait** :
+> **Mesure du 2026-12-02 :** sur le profil de reference, **onze** exigences
+> contributives sur quinze etaient degradees par le proxy
+> `sensible_a_la_topologie`, alors qu **AUCUNE** exigence contributive ne depend
+> de la voie `connecteur`.
 
-| artefact | ce qu il sait | ce qu il ignore |
+🔴 **La topologie n etait donc pas la bonne variable.** Elle gouverne **une**
+source d observations parmi plusieurs. La question juste est :
+
+> **Pour la SITUATION de mon client -- quelles sources d observation existent
+> chez lui -- quelles capacites documentaires sont mobilisables, et laquelle
+> manque ?**
+
+## Le proxy est SUPPRIME, et remplace par une donnee declaree
+
+| | avant : `sensible_a_la_topologie` | apres : `voie_de_production` |
 |---|---|---|
-| les correspondances | exigence → `CAP-…` candidates | **ou** elles sont demontrees |
-| la matrice | topologie → `CAP-…`, avec son etat | quelle **exigence** cela concerne |
+| d ou vient la valeur | **devinee** | **declaree** au registre |
+| ce qu elle regarde | une capacite est liee a une topologie | ce qui PRODUIT la preuve |
+| exigences degradees a tort | **11** | **0** |
 
-🟢 **La cle de jointure est le `CAP-…`**, et elle existait deja dans les deux.
-Aucun identifiant n a ete cree pour ce lot.
+⚠ **La donnee ne manquait pas : elle etait NON STRUCTUREE.** Le champ
+`composant` du registre nomme le composant producteur des 41 capacites, en texte
+libre. Le registre `2026-12-02` la rend **fermee**.
 
-## 🔴 L INCOMPATIBILITE DE GRANULARITE, mesuree avant d etre contournee
+## Les cinq prerequis, et pourquoi deux sont DERIVES
 
-La premiere version de ce module prenait le **minimum sur toutes** les
-capacites candidates d une exigence. Mesure : les trois topologies eprouvees
-rendaient un resultat **identique**, et toutes les exigences tombaient a
-`hors_jointure`.
+Une voie dit *ce qui produit* la preuve. Un **prerequis** dit *ce qui doit
+exister chez le client*.
 
-🔴 **C est la contre-preuve du contrat de raccord qui echouait** : *« a
-exigences couvertes egales, un client executant une topologie `non_supporte`
-doit obtenir un taux DIFFERENT »*. Elle n etait pas satisfaite, et une regle qui
-se declenche toujours **n est pas de la prudence : c est du code mort habille en
-prudence**, qui sous-estime sans le dire.
+| prerequis | satisfait quand | derive ? |
+|---|---|---|
+| `observation_par_connecteur` | la source `connecteur` est disponible | non |
+| `observation_par_campagne` | la source `campagne` est disponible | non |
+| `observation_quelconque` | `connecteur` **OU** `campagne` | 🟢 **oui** |
+| `dossier_assemble` | source `dossier` **ET** une observation | 🟢 **oui** |
+| `aucun` | toujours | -- |
+| `impossible` | jamais -- la capacite est declaree sans temoin | -- |
 
-La cause, mesuree : **les deux artefacts ne sont pas au meme grain.**
+🔴 **`observation_quelconque` est le coeur de la correction.** Dix-huit
+capacites sur trente-sept en dependent, et elles se satisfont d une observation
+**quelle que soit son origine**. Le proxy les degradait des que le connecteur
+n observait pas, **meme avec une campagne Station en cours**.
 
-| | |
+## 🔴 L incertitude est une FOURCHETTE, jamais une decision cachee
+
+La disponibilite d une source est un fait d **engagement**, pas de code. Deux
+des trois ne sont pas derivables :
+
+| source | d ou vient son etat |
 |---|---|
-| capacites liees a une topologie par la matrice | **4** |
-| capacites citees par les correspondances | **25** |
-| exigences contributives dont la matrice lie TOUTES les capacites | **0** -- au mieux 2 sur 5 |
-| exigences contributives dont la matrice ne lie AUCUNE capacite | **4** |
+| `connecteur` | 🟢 **DERIVE de la matrice** : une topologie qui observe suffit |
+| `campagne` | 🔴 **DECLARE**. Rien dans le code ne sait si une campagne tourne |
+| `dossier` | 🔴 **DECLARE**. Rien ne sait si un dossier est assemble |
 
-⚠ Et ces quatre-la ne sont pas un oubli : `AIA-ANNEXIV-2G`, `AIA-ART15-4` et
-`AIA-ART55-1A` reposent sur les **campagnes Station**, `AIA-ART11` sur
-l **assemblage d un dossier Evidence**. Aucune ne passe par un connecteur, donc
-**aucune topologie de connecteur ne les gouverne**.
+Chacune porte donc trois etats : `disponible`, `indisponible`, **`inconnu`**.
 
-## 🔴 Ce que la topologie gouverne reellement : UN BIT
+Et `inconnu` ne se tranche pas en silence. Il produit **deux bornes**, toutes
+deux rendues :
 
-Elle ne gouverne pas l inventaire des capacites. Elle gouverne **l existence
-d observations** :
+| borne | ce qu elle fait de l inconnu | ce qu elle vaut |
+|---|---|---|
+| **plancher** | le traite comme **indisponible** | ce qui est **acquis** |
+| **plafond** | le traite comme **disponible** | ce qui est **au mieux** |
 
-> **`observations_possibles`** -- cette topologie produit-elle des observations
-> soumises ? Derive de la matrice, et de rien d autre : role `exerce`, niveau
-> `e2`, et au moins une phase citee.
+⚠ C est la discipline deja en service pour `file_de_travail` et
+`file_de_travail_elargie` : *« publier la seule etroite ferait paraitre le
+travail restant plus petit qu il n est »*. Ici, publier le seul plafond ferait
+paraitre la couverture plus grande qu elle n est acquise, et publier le seul
+plancher la ferait paraitre plus petite qu elle ne peut etre.
 
-Sans observation, il n y a rien a documenter pour une exigence qui en depend.
-Avec observation, la couverture declaree s applique.
+🔴 **Un resultat sans sa fourchette est donc refuse** : `decomptes()` rend
+TOUJOURS les deux.
 
-## ⚠ Et le PROXY, declare comme tel
+## Les deux lignes qui ne bougent JAMAIS
 
-Une exigence est dite **`sensible_a_la_topologie`** si et seulement si au moins
-une de ses capacites candidates est liee a une topologie par la matrice.
+1. 🔴 **`besoin_hors_portee_technique`** -- l element attendu est
+   organisationnel, procedural ou juridique. **Aucune** source ne l etablira, et
+   le degrader dirait *« pas encore »* la ou la verite est *« jamais par la
+   mesure »* ;
+2. 🔴 l **etat** des durees du catalogue. Un prerequis ne compose aucune heure :
+   c est le §3.1 du raccord PVE. La situation entre dans les heures par la
+   **ventilation de couverture**, et par nulle autre voie.
 
-🔴 **C est un PROXY, pas un fait.** Rien dans les correspondances ne declare de
-quelle **voie d observation** une contribution depend -- connecteur, campagne
-Station, ou assemblage de dossier. Cette donnee **manque**, et le proxy la
-remplace en attendant. Il est declare ici pour etre conteste, et la limite
-voyage avec chaque resultat.
+## Ce que ce module NE fait pas
 
-## La ventilation sous topologie, et les deux lignes qui ne bougent JAMAIS
-
-| cas | sous une topologie sans observation |
-|---|---|
-| exigence `sensible_a_la_topologie` | → `besoin_non_couvert` |
-| exigence **insensible** (aucune capacite liee) | 🔴 **inchangee** |
-| `besoin_hors_portee_technique` | 🔴 **inchangee, toujours** |
-
-🔴 **`besoin_hors_portee_technique` traverse sans etre touche.** Cet element
-attendu est organisationnel, procedural ou juridique : **aucune** mesure
-runtime ne peut l etablir, quelle que soit la topologie. Le degrader dirait
-*« nous ne le couvrons pas encore »* la ou la verite est *« rien de ce que nous
-mesurons ne pourra l etablir »*. Deux phrases differentes, et une seule est
-vraie.
-
-## 🔴 Ce que ce module NE fait pas
-
-- **il ne recalcule aucune heure.** Le moteur economique reste `economie.py`,
-  inchange. La topologie entre dans les heures **par la ventilation de
-  couverture**, qui est deja une entree du moteur -- et par nulle autre voie ;
-- **il ne mappe PAS un palier sur un etat de valorisation.** Les deux axes ne
-  mesurent pas la meme chose : un palier dit *si une capacite a ete exercee*,
-  un etat dit *comment une duree a ete obtenue*. 🔴 Les confondre serait
-  l erreur du §3.1 du raccord PVE -- *« un etat ne remonte que par les entrees
-  QUI COMPOSENT la sortie »* -- et un palier ne compose aucune heure ;
-- **il ne somme jamais sur les capacites.** `contribution.py` declare deja
-  `par_capacite_mobilisee` comme NON disjointe, donc **diagnostic** ;
+- **il ne recalcule aucune heure** -- `economie.py` reste inchange ;
+- **il ne somme jamais sur les capacites** -- `contribution.py` declare deja
+  `par_capacite_mobilisee` NON disjointe, donc diagnostic ;
 - **il ne rend aucun verdict de conformite.**
-
-## Les huit paliers, et pourquoi le dernier est VIDE
-
-| palier | condition | compte au minimum ? | apporte ? |
-|---|---|---|---|
-| `hors_perimetre_de_la_matrice` | liee a AUCUNE topologie | 🔴 **non** | non |
-| `hors_jointure` | liee ailleurs, mais pas a CETTE topologie | oui | non |
-| `protege` | la topologie REFUSE (role `protege`) | oui | non |
-| `theorique` | role `viserait` | oui | non |
-| `qualifie` | role `exerce`, niveau `e1` | oui | 🟢 oui |
-| `observe` | role `exerce`, niveau `e2` | oui | 🟢 oui |
-| `demontre_par_preuve` | `observe` + les trois facettes `demontre` | oui | 🟢 oui |
-| `verifiable_par_un_tiers` | + `verification_autonome` | oui | 🔴 **INATTEIGNABLE** |
-
-🔴 **Le premier est EXCLU du minimum**, et c est la correction centrale : une
-capacite de plateforme que la matrice ne lie a aucune topologie ne doit pas
-**affaiblir** le palier d une topologie. C est la lecon du §3.2 du raccord
-PVE -- *« un parametre neutre ne doit pas affaiblir un etat »*.
-
-🔴 **Le dernier est declare et VIDE, a dessein.** `EVPACK-040` gele l emission
-du contrat RGC. ⚠ Ne pas l ecrire rendrait la chaine muette sur sa propre borne
-superieure, et un lecteur prendrait `demontre_par_preuve` pour une
-opposabilite.
 """
 
 from __future__ import annotations
@@ -130,8 +108,77 @@ from .correspondances import Ligne, Rapprochement
 from .registre_capacites import RegistreConsomme
 from .topologies import MatriceConsommee, Topologie
 
-#: 🔴 Les huit paliers, du plus FAIBLE au plus FORT. L ORDRE compte : le palier
-#: d une exigence est le MINIMUM sur ses capacites LIEES a une topologie.
+# ---------------------------------------------------------------------------
+# Les sources, et leur tri-etat
+# ---------------------------------------------------------------------------
+
+#: Les sources d observation d un client. Domaine FERME.
+SOURCES: tuple[str, ...] = ("connecteur", "campagne", "dossier")
+
+#: 🔴 TROIS etats, et le troisieme est le plus important.
+#:
+#: ⚠ Sans `inconnu`, une source non renseignee serait traitee comme
+#: indisponible -- et un client dont on ignore les campagnes verrait sa
+#: couverture annoncee a zero. Un zero se lit comme un resultat.
+DISPONIBILITES: tuple[str, ...] = ("disponible", "indisponible", "inconnu")
+
+#: 🔴 La seule source DERIVABLE. Les deux autres sont des faits d engagement.
+SOURCE_DERIVEE: str = "connecteur"
+
+# ---------------------------------------------------------------------------
+# Les prerequis, et la table qui les relie aux voies du registre
+# ---------------------------------------------------------------------------
+
+#: Les prerequis, domaine FERME.
+PREREQUIS: tuple[str, ...] = (
+    "observation_par_connecteur",
+    "observation_par_campagne",
+    "observation_quelconque",
+    "dossier_assemble",
+    "aucun",
+    "impossible",
+)
+
+#: 🔴 LA TABLE, declaree. Les CLEFS sont les voies du registre canonique, et un
+#: controle exige qu elle les couvre TOUTES : une voie sans prerequis ferait
+#: deviner le consommateur, et c est le defaut que ce lot vient corriger.
+#:
+#: ⚠ Elle est ici et non dans le registre, a dessein : « ce qui doit exister
+#: chez un client » est une regle de ce moteur, pas un fait du registre. Le
+#: registre dit ce qui PRODUIT ; ce moteur dit ce que cela EXIGE.
+PREREQUIS_PAR_VOIE: dict[str, str] = {
+    "moteur_de_mesure": "observation_quelconque",
+    "connecteur": "observation_par_connecteur",
+    "campagne": "observation_par_campagne",
+    "assemblage_de_dossier": "dossier_assemble",
+    "verification_de_dossier": "dossier_assemble",
+    "surface_de_lecture": "observation_quelconque",
+    "exploitation_de_plateforme": "aucun",
+    "aucune": "impossible",
+}
+
+#: Les trois verdicts de satisfaction. 🔴 `inconnu` n est pas `non`.
+VERDICTS: tuple[str, ...] = ("non", "inconnu", "oui")
+
+#: Les deux bornes de la fourchette. 🔴 Les deux sont TOUJOURS rendues.
+BORNES: tuple[str, ...] = ("plancher", "plafond")
+
+#: 🔴 La couverture qui ne se degrade JAMAIS.
+COUVERTURE_INTOUCHABLE: str = "besoin_hors_portee_technique"
+
+#: La couverture vers laquelle une exigence degrade quand un prerequis manque.
+COUVERTURE_DEGRADEE: str = "besoin_non_couvert"
+
+# ---------------------------------------------------------------------------
+# Les paliers : le DIAGNOSTIC de force de demonstration, conserve
+# ---------------------------------------------------------------------------
+
+#: Les huit paliers, du plus FAIBLE au plus FORT.
+#:
+#: ⚠ Ils ne decident plus de la couverture -- c est le role des prerequis. Ils
+#: restent un DIAGNOSTIC : ils disent a quel point une capacite est demontree
+#: **sur l hote**, la ou le prerequis dit si elle est mobilisable **chez le
+#: client**. Deux questions, deux axes.
 PALIERS: tuple[str, ...] = (
     "hors_perimetre_de_la_matrice",
     "hors_jointure",
@@ -143,16 +190,11 @@ PALIERS: tuple[str, ...] = (
     "verifiable_par_un_tiers",
 )
 
-#: 🔴 Les paliers EXCLUS du minimum. Une capacite que la matrice ne lie a
-#: aucune topologie est une lacune de la MATRICE, pas une faiblesse de la
-#: topologie -- et un parametre neutre ne doit pas affaiblir un etat.
+#: 🔴 Exclu du minimum : une capacite que la matrice ne lie a aucune topologie
+#: est une lacune de la MATRICE, pas une faiblesse de la topologie.
 PALIERS_EXCLUS_DU_MINIMUM: tuple[str, ...] = ("hors_perimetre_de_la_matrice",)
 
-#: Les paliers qui apportent effectivement de la couverture documentaire.
-#:
-#: ⚠ `protege` n y est PAS, et c est le `REFUS-REFUS-COMPTE-COMME-COUVERTURE` :
-#: un refus demontre prouve que l instrument ne fabrique pas. C est precieux, et
-#: ce n est pas de la couverture.
+#: Les paliers qui temoignent d une mise en oeuvre.
 PALIERS_QUI_APPORTENT: tuple[str, ...] = (
     "qualifie",
     "observe",
@@ -160,24 +202,20 @@ PALIERS_QUI_APPORTENT: tuple[str, ...] = (
     "verifiable_par_un_tiers",
 )
 
-#: 🔴 Le palier gele par `EVPACK-040`. Declare pour que la borne superieure de
-#: la chaine se VOIE ; un controle verifie qu il reste vide.
+#: 🔴 Gele par `EVPACK-040`, et un controle verifie qu il reste vide.
 PALIER_GELE: str = "verifiable_par_un_tiers"
 
-#: Les trois facettes qu une preuve doit toutes porter pour qu une observation
-#: soit dite demontree par sa preuve.
+#: Les trois facettes qu une preuve doit toutes porter.
+#:
+#: 🔴 Un controle les confronte au schema COPIE de la matrice. Sans lui, un
+#: renommage de facette ferait lire `None` partout, toutes les topologies
+#: s arreteraient a `observe`, et la suite resterait VERTE -- la degradation
+#: silencieuse que ce depot a deja payee trois fois.
 FACETTES_DE_LA_PREUVE_PRODUITE: tuple[str, ...] = (
     "generation",
     "persistance",
     "relecture",
 )
-
-#: 🔴 La couverture qui ne se degrade JAMAIS sous une topologie.
-COUVERTURE_INTOUCHABLE: str = "besoin_hors_portee_technique"
-
-#: La couverture vers laquelle une exigence SENSIBLE degrade quand la topologie
-#: ne produit aucune observation.
-COUVERTURE_DEGRADEE: str = "besoin_non_couvert"
 
 
 class JointureRefusee(Exception):
@@ -189,101 +227,294 @@ def _exiger(condition: bool, message: str) -> None:
         raise JointureRefusee(message)
 
 
-def _comptent(paliers: list[str]) -> list[str]:
-    return [p for p in paliers if p not in PALIERS_EXCLUS_DU_MINIMUM]
+def _minimum_verdict(verdicts: list[str]) -> str:
+    """🔴 Le maillon faible. Les capacites d une exigence documentent ENSEMBLE."""
+    return min(verdicts, key=VERDICTS.index) if verdicts else "oui"
 
 
-def _minimum(paliers: list[str]) -> str:
-    return min(paliers, key=PALIERS.index)
+# ---------------------------------------------------------------------------
+# La situation du client
+# ---------------------------------------------------------------------------
 
 
-def _maximum(paliers: list[str]) -> str:
-    return max(paliers, key=PALIERS.index)
+@dataclass(frozen=True)
+class Situation:
+    """Ce qui EXISTE chez un client -- derive pour une source, declare pour deux.
+
+    🔴 Aucune valeur par defaut. Une situation implicite serait une hypothese
+    cachee, et c est exactement ce que la fourchette existe pour empecher.
+    """
+
+    libelle: str
+    sources: dict[str, str]
+    pourquoi: dict[str, str]
+    #: Les topologies dont la source `connecteur` a ete derivee, s il y en a.
+    topologies: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        manquantes = sorted(set(SOURCES) - set(self.sources))
+        _exiger(
+            not manquantes,
+            f"situation {self.libelle!r} : sources non renseignees {manquantes}. "
+            "🔴 Les trois sont exigees, `inconnu` compris : une source omise "
+            "serait traitee comme indisponible, et un client dont on ignore les "
+            "campagnes verrait sa couverture annoncee a zero.",
+        )
+        for source, etat in self.sources.items():
+            _exiger(
+                source in SOURCES,
+                f"source {source!r} hors du domaine ferme ({', '.join(SOURCES)})",
+            )
+            _exiger(
+                etat in DISPONIBILITES,
+                f"situation {self.libelle!r} : source {source!r} = {etat!r}, hors "
+                f"du domaine ferme ({', '.join(DISPONIBILITES)})",
+            )
+            _exiger(
+                bool(self.pourquoi.get(source, "").strip()),
+                f"situation {self.libelle!r} : source {source!r} sans motif. "
+                "⚠ Un etat d engagement sans motif ecrit ne se conteste pas.",
+            )
+
+    @property
+    def a_des_inconnues(self) -> bool:
+        return any(e == "inconnu" for e in self.sources.values())
+
+    @property
+    def inconnues(self) -> tuple[str, ...]:
+        return tuple(s for s in SOURCES if self.sources[s] == "inconnu")
+
+    def avec(self, borne: str) -> Situation:
+        """La situation vue sous une borne : l inconnu tranche dans un sens.
+
+        🔴 Ce n est PAS une decision sur le client : c est une borne de lecture,
+        et les deux sont toujours rendues ensemble.
+        """
+        _exiger(
+            borne in BORNES,
+            f"borne {borne!r} hors du domaine ferme ({', '.join(BORNES)})",
+        )
+        tranche = "indisponible" if borne == "plancher" else "disponible"
+        return Situation(
+            libelle=f"{self.libelle} [{borne}]",
+            sources={
+                s: (tranche if e == "inconnu" else e) for s, e in self.sources.items()
+            },
+            pourquoi={
+                s: (
+                    f"{self.pourquoi[s]} ⚠ INCONNU tranche en {tranche!r} par la "
+                    f"borne {borne!r}."
+                    if self.sources[s] == "inconnu"
+                    else self.pourquoi[s]
+                )
+                for s in self.sources
+            },
+            topologies=self.topologies,
+        )
+
+    @staticmethod
+    def depuis_topologies(
+        matrice: MatriceConsommee,
+        topologies: tuple[str, ...],
+        *,
+        campagne: str,
+        dossier: str,
+        libelle: str,
+        pourquoi_campagne: str,
+        pourquoi_dossier: str,
+    ) -> Situation:
+        """Deriver la source `connecteur` des topologies que le client cable.
+
+        🟢 **Plusieurs topologies**, et c est une correction : un client cable
+        ce qu il veut, et UNE topologie qui observe suffit a produire des
+        observations. La premiere version interrogeait une topologie a la fois,
+        ce qui sous-estimait tout deploiement reel.
+        """
+        _exiger(
+            bool(topologies),
+            "aucune topologie donnee. ⚠ Pour un client qui ne cable AUCUNE "
+            "integration, passer `connecteur='indisponible'` explicitement "
+            "plutot qu une liste vide : l absence de liste ne dit pas si "
+            "l integration manque ou si l information manque.",
+        )
+        retenues = tuple(matrice.topologie(t) for t in topologies)
+        observantes = tuple(t for t in retenues if observations_possibles(t)[0])
+        etat = "disponible" if observantes else "indisponible"
+        if observantes:
+            motif = (
+                f"🟢 DERIVE de la matrice : {len(observantes)} topologie(s) sur "
+                f"{len(retenues)} produisent des observations soumises -- "
+                f"{', '.join(t.identifiant for t in observantes)}."
+            )
+        else:
+            motif = (
+                f"🔴 DERIVE de la matrice : AUCUNE des {len(retenues)} topologies "
+                "cablees ne produit d observation soumise. "
+                + " ".join(
+                    f"{t.identifiant} : {observations_possibles(t)[1]}"
+                    for t in retenues
+                )
+            )
+        return Situation(
+            libelle=libelle,
+            sources={"connecteur": etat, "campagne": campagne, "dossier": dossier},
+            pourquoi={
+                "connecteur": motif,
+                "campagne": pourquoi_campagne,
+                "dossier": pourquoi_dossier,
+            },
+            topologies=tuple(t.identifiant for t in retenues),
+        )
+
+
+def satisfaction(prerequis: str, situation: Situation) -> tuple[str, str]:
+    """Le prerequis est-il satisfait ? `oui`, `non`, ou **`inconnu`**.
+
+    🔴 La propagation de `inconnu` est la regle centrale :
+
+    - un **OU** rend `oui` des qu une branche est `oui`, `inconnu` si aucune ne
+      l est et qu une au moins est `inconnu`, `non` sinon ;
+    - un **ET** rend `non` des qu une branche est `non`, `inconnu` si aucune ne
+      l est et qu une au moins est `inconnu`, `oui` sinon.
+
+    ⚠ L ordre compte : un OU dont une branche est connue vraie est vrai, meme
+    si l autre est inconnue. Traiter l inconnu comme bloquant aurait rendu
+    `observation_quelconque` inatteignable des qu une source est non
+    renseignee -- et une valeur inatteignable est du vocabulaire decoratif.
+    """
+    _exiger(
+        prerequis in PREREQUIS,
+        f"prerequis {prerequis!r} hors du domaine ferme ({', '.join(PREREQUIS)})",
+    )
+
+    def etat(source: str) -> str:
+        brut = situation.sources[source]
+        return {"disponible": "oui", "indisponible": "non", "inconnu": "inconnu"}[brut]
+
+    if prerequis == "aucun":
+        return "oui", "aucune source n est requise : la plateforme suffit"
+    if prerequis == "impossible":
+        return "non", (
+            "🔴 La capacite est declaree SANS TEMOIN au registre : rien ne la "
+            "produit, et aucune situation ne peut la rendre mobilisable."
+        )
+    if prerequis == "observation_par_connecteur":
+        return etat("connecteur"), (
+            f"source `connecteur` = {situation.sources['connecteur']!r}. "
+            f"{situation.pourquoi['connecteur']}"
+        )
+    if prerequis == "observation_par_campagne":
+        return etat("campagne"), (
+            f"source `campagne` = {situation.sources['campagne']!r}. "
+            f"{situation.pourquoi['campagne']}"
+        )
+
+    # observation_quelconque : connecteur OU campagne.
+    branches = [etat("connecteur"), etat("campagne")]
+    if "oui" in branches:
+        quelconque = "oui"
+    elif "inconnu" in branches:
+        quelconque = "inconnu"
+    else:
+        quelconque = "non"
+    motif_quelconque = (
+        "une observation suffit, QUELLE QUE SOIT son origine -- "
+        f"connecteur={situation.sources['connecteur']!r}, "
+        f"campagne={situation.sources['campagne']!r}"
+    )
+    if prerequis == "observation_quelconque":
+        return quelconque, motif_quelconque
+
+    # dossier_assemble : la source `dossier` ET une observation quelconque.
+    du_dossier = etat("dossier")
+    if "non" in (du_dossier, quelconque):
+        verdict = "non"
+    elif "inconnu" in (du_dossier, quelconque):
+        verdict = "inconnu"
+    else:
+        verdict = "oui"
+    return verdict, (
+        f"un dossier doit etre assemble (source `dossier` = "
+        f"{situation.sources['dossier']!r}) ET reposer sur des observations : "
+        f"{motif_quelconque}"
+    )
+
+
+# ---------------------------------------------------------------------------
+# Le palier : diagnostic de force de demonstration sur l hote
+# ---------------------------------------------------------------------------
 
 
 def observations_possibles(topologie: Topologie) -> tuple[bool, str]:
-    """🔴 LE BIT que la topologie gouverne : produit-elle des observations ?
+    """Cette topologie produit-elle des observations soumises ?
 
-    Entierement DERIVE de ce que la matrice declare. Rien n est juge ici.
-
-    ⚠ Une topologie `non_supporte` au niveau `e2` a un refus **eprouve sur un
-    appel reel** -- c est un fait solide, et il rend `False` : un refus ne
-    produit aucune observation.
+    Entierement DERIVE de ce que la matrice declare. ⚠ C est desormais la
+    derivation de la SOURCE `connecteur`, et plus un verdict sur la couverture.
     """
     if topologie.role != "exerce":
         return False, (
-            f"La topologie porte le role {topologie.role!r} : elle ne met aucune "
-            "capacite en oeuvre. Aucune observation n en sort."
+            f"role {topologie.role!r} : elle ne met aucune capacite en oeuvre."
         )
     if topologie.niveau_de_preuve != "e2":
         return False, (
-            f"Role `exerce`, mais niveau {topologie.niveau_de_preuve!r} : tenue "
-            "par des tests hors ligne, sans execution reelle contre la "
-            "production. Aucune observation soumise."
+            f"role `exerce` mais niveau {topologie.niveau_de_preuve!r} : tenue par "
+            "des tests hors ligne, sans execution reelle contre la production."
         )
     if not topologie.phases_citees:
-        return False, (
-            "Role `exerce` au niveau `e2`, mais AUCUNE phase citee. ⚠ La matrice "
-            "le refuserait au chargement ; si cela arrive ici, c est que la copie "
-            "et le schema ont divergé."
-        )
+        return False, "role `exerce` au niveau `e2` mais AUCUNE phase citee."
     return True, (
-        f"Role `exerce`, niveau `e2`, {len(topologie.phases_citees)} phase(s) "
-        "soumises citees et resolues a la source."
+        f"role `exerce`, niveau `e2`, {len(topologie.phases_citees)} phase(s) "
+        "soumises resolues a la source."
     )
 
 
 @dataclass(frozen=True)
 class Mobilisation:
-    """Le palier d UNE capacite sous UNE topologie, et pourquoi."""
+    """Une capacite d une exigence, sous une situation : voie, prerequis, verdict."""
 
     capacite: str
-    palier: str
+    voie: str
+    prerequis: str
+    verdict: str
     pourquoi: str
-    #: Les topologies -- toutes integrations confondues -- qui citent cette
-    #: capacite. ⚠ Informatif : le palier est celui de la topologie INTERROGEE.
-    citee_par: tuple[str, ...]
+    #: Le palier de demonstration sur l hote -- DIAGNOSTIC, pas decideur.
+    palier: str
+    pourquoi_le_palier: str
 
     @property
-    def apporte(self) -> bool:
-        return self.palier in PALIERS_QUI_APPORTENT
-
-    @property
-    def compte_au_minimum(self) -> bool:
-        return self.palier not in PALIERS_EXCLUS_DU_MINIMUM
+    def mobilisable(self) -> bool:
+        return self.verdict == "oui"
 
 
 @dataclass(frozen=True)
 class LigneJointe:
-    """Une exigence applicable, vue SOUS une topologie."""
+    """Une exigence applicable, vue sous une situation."""
 
     exigence: str
     couverture_declaree: str | None
     mobilisations: tuple[Mobilisation, ...]
-    #: 🔴 Le PROXY, declare : au moins une capacite candidate est liee a une
-    #: topologie par la matrice.
-    sensible_a_la_topologie: bool
-    #: Le MINIMUM sur les capacites LIEES. `hors_perimetre_de_la_matrice`
-    #: lorsqu aucune ne l est.
-    palier_atteint: str
-    #: Le MAXIMUM sur les memes, comme diagnostic : ce que la topologie apporte.
-    palier_le_plus_fort: str
-    couverture_sous_topologie: str | None
-    #: 🟢 Vrai quand la reventilation a change la couverture.
+    #: 🔴 Le MINIMUM des verdicts : les capacites documentent ENSEMBLE.
+    verdict: str
+    #: Les voies dont cette exigence depend -- DERIVE, jamais devine.
+    voies_requises: tuple[str, ...]
+    couverture_sous_situation: str | None
     degradee: bool
     pourquoi_la_ventilation: str
+    #: Le palier atteint -- diagnostic conserve.
+    palier_atteint: str
     ce_qui_manque: str
 
     @property
-    def apporte(self) -> bool:
-        return self.palier_atteint in PALIERS_QUI_APPORTENT
+    def mobilisable(self) -> bool:
+        return self.verdict == "oui"
 
 
 @dataclass(frozen=True)
 class Jointure:
-    """La jointure complete, pour un profil et une topologie."""
+    """La jointure sous UNE borne. 🔴 Jamais rendue seule -- voir `Fourchette`."""
 
-    topologie: Topologie
+    situation: Situation
+    borne: str
     profil: str
     corpus_id: str
     corpus_version: str
@@ -291,13 +522,9 @@ class Jointure:
     matrice_version: str
     matrice_commit: str
     registre_commit: str
-    observations: bool
-    pourquoi_les_observations: str
+    registre_version: str
     lignes: tuple[LigneJointe, ...]
-    #: Le rapprochement REVENTILE, pret pour `contribution()`. 🔴 Il n est
-    #: JAMAIS ecrit sur disque comme une correspondance : c est une VUE
-    #: conditionnee par une topologie, pas un referentiel.
-    rapprochement_sous_topologie: Rapprochement = field(repr=False)
+    rapprochement_sous_situation: Rapprochement = field(repr=False)
     limites: tuple[str, ...] = ()
 
     def ligne(self, exigence: str) -> LigneJointe:
@@ -307,255 +534,156 @@ class Jointure:
         msg = f"exigence {exigence!r} absente de la jointure"
         raise JointureRefusee(msg)
 
-    @property
-    def palier_de_la_chaine(self) -> str:
-        """Le palier le plus FORT atteint par une exigence qui apporte.
-
-        ⚠ Il ne dit rien du NOMBRE d exigences concernees : une chaine dont une
-        exigence atteint `observe` et trente restent sans capacite liee rendrait
-        `observe` ici. C est pourquoi `decomptes()` rend toujours la ventilation
-        a cote, et jamais ce palier seul.
-        """
-        apportees = [x.palier_atteint for x in self.lignes if x.apporte]
-        return _maximum(apportees) if apportees else "hors_perimetre_de_la_matrice"
-
     def decomptes(self) -> dict[str, Any]:
-        """Les effectifs, ventiles et jamais sommes entre axes."""
-        par_palier: dict[str, int] = dict.fromkeys(PALIERS, 0)
+        par_verdict = dict.fromkeys(VERDICTS, 0)
+        for ligne in self.lignes:
+            par_verdict[ligne.verdict] += 1
+
+        par_palier = dict.fromkeys(PALIERS, 0)
         for ligne in self.lignes:
             par_palier[ligne.palier_atteint] += 1
 
-        # ⚠ DIAGNOSTIC, et le nom le dit : une exigence tombe ici dans
-        # PLUSIEURS cases, parce qu elle cite plusieurs capacites. 🔴 Ce
-        # dictionnaire ne s additionne PAS avec `exigences_par_palier`, et un
-        # total melangeant les deux compterait des exigences plusieurs fois.
-        diagnostic: dict[str, int] = dict.fromkeys(PALIERS, 0)
+        # ⚠ DIAGNOSTIC : une exigence tombe dans PLUSIEURS cases, parce qu elle
+        # cite plusieurs capacites. 🔴 Ne s additionne PAS avec les effectifs
+        # d exigences.
+        diagnostic_voies: dict[str, int] = {}
         for ligne in self.lignes:
             for mobilisation in ligne.mobilisations:
-                diagnostic[mobilisation.palier] += 1
+                diagnostic_voies[mobilisation.voie] = (
+                    diagnostic_voies.get(mobilisation.voie, 0) + 1
+                )
 
         return {
-            "topologie": self.topologie.identifiant,
-            "integration": self.topologie.integration,
-            "etat_de_la_topologie": self.topologie.etat,
-            "niveau_de_preuve_de_la_topologie": self.topologie.niveau_de_preuve,
-            "role_de_la_topologie": self.topologie.role,
-            "observations_possibles": self.observations,
-            "pourquoi": self.pourquoi_les_observations,
+            "borne": self.borne,
+            "situation": self.situation.libelle,
+            "sources": dict(self.situation.sources),
+            "topologies": list(self.situation.topologies),
             "profil": self.profil,
             "exigences_applicables": len(self.lignes),
-            "exigences_sensibles_a_la_topologie": sum(
-                1 for x in self.lignes if x.sensible_a_la_topologie
-            ),
-            "exigences_qui_apportent": sum(1 for x in self.lignes if x.apporte),
-            "exigences_par_palier": par_palier,
-            "DIAGNOSTIC_couples_exigence_capacite_par_palier": diagnostic,
-            "exigences_degradees_par_la_topologie": [
-                x.exigence for x in self.lignes if x.degradee
-            ],
-            "palier_de_la_chaine": self.palier_de_la_chaine,
+            "exigences_par_verdict": par_verdict,
+            "exigences_mobilisables": par_verdict["oui"],
+            "exigences_degradees": [x.exigence for x in self.lignes if x.degradee],
+            "DIAGNOSTIC_exigences_par_palier": par_palier,
+            "DIAGNOSTIC_couples_exigence_capacite_par_voie": diagnostic_voies,
             "provenance": {
                 "corpus": f"{self.corpus_id}/{self.corpus_version}",
                 "correspondances": self.correspondances_version,
                 "matrice": self.matrice_version,
                 "matrice_commit": self.matrice_commit,
+                "registre": self.registre_version,
                 "registre_commit": self.registre_commit,
             },
         }
 
 
-def _palier_d_une_capacite(
-    capacite: str,
-    topologie: Topologie,
-    matrice: MatriceConsommee,
-) -> Mobilisation:
-    """Le palier d une capacite SOUS une topologie. Rien n est juge ici."""
-    citantes = tuple(sorted(t.identifiant for t in matrice.topologies_de(capacite)))
+@dataclass(frozen=True)
+class Fourchette:
+    """🔴 LES DEUX BORNES, et elles ne se rendent jamais l une sans l autre.
 
-    if not citantes:
-        return Mobilisation(
-            capacite=capacite,
-            palier="hors_perimetre_de_la_matrice",
-            pourquoi=(
-                "AUCUNE topologie de la matrice ne lie cette capacite. 🔴 Ce n est "
-                "pas une absence de capacite -- le registre la porte, avec ses "
-                "temoins. C est une lacune de la MATRICE : elle ne dit pas ou "
-                "cette capacite a ete demontree. ⚠ Donc elle est EXCLUE du "
-                "minimum : un parametre neutre ne doit pas affaiblir un etat."
+    ⚠ Publier le seul plafond ferait paraitre la couverture plus grande qu elle
+    n est **acquise** ; publier le seul plancher la ferait paraitre plus petite
+    qu elle ne peut **etre**. Les deux seraient faux, en sens opposes -- c est
+    la discipline deja en service pour `file_de_travail` et
+    `file_de_travail_elargie`.
+    """
+
+    situation: Situation
+    plancher: Jointure
+    plafond: Jointure
+
+    @property
+    def serree(self) -> bool:
+        """🟢 Vrai quand aucune source n est inconnue : les bornes coincident."""
+        return not self.situation.a_des_inconnues
+
+    def borne(self, nom: str) -> Jointure:
+        _exiger(
+            nom in BORNES,
+            f"borne {nom!r} hors du domaine ferme ({', '.join(BORNES)})",
+        )
+        return self.plancher if nom == "plancher" else self.plafond
+
+    def decomptes(self) -> dict[str, Any]:
+        bas = self.plancher.decomptes()
+        haut = self.plafond.decomptes()
+        if self.serree:
+            _exiger(
+                bas["exigences_mobilisables"] == haut["exigences_mobilisables"],
+                "les deux bornes divergent alors qu AUCUNE source n est inconnue : "
+                "la fourchette est fausse.",
+            )
+        return {
+            "situation": self.situation.libelle,
+            "sources": dict(self.situation.sources),
+            "sources_inconnues": list(self.situation.inconnues),
+            "fourchette_serree": self.serree,
+            "pourquoi": dict(self.situation.pourquoi),
+            "plancher": bas,
+            "plafond": haut,
+            "ecart_exigences_mobilisables": (
+                haut["exigences_mobilisables"] - bas["exigences_mobilisables"]
             ),
-            citee_par=(),
-        )
-
-    if capacite not in topologie.capacites:
-        return Mobilisation(
-            capacite=capacite,
-            palier="hors_jointure",
-            pourquoi=(
-                f"La topologie {topologie.identifiant} ne cite pas cette capacite, "
-                f"alors que {len(citantes)} autre(s) la cite(nt). ⚠ Une "
-                "qualification obtenue sur une topologie voisine ne s etend pas a "
-                "celle-ci -- c est le `REFUS-EXTRAPOLATION-DE-TOPOLOGIE`."
-            ),
-            citee_par=citantes,
-        )
-
-    if topologie.role == "protege":
-        return Mobilisation(
-            capacite=capacite,
-            palier="protege",
-            pourquoi=(
-                f"La topologie REFUSE, et son refus est {topologie.etat} au niveau "
-                f"{topologie.niveau_de_preuve}. ⚠ Un refus demontre prouve que "
-                "l instrument ne fabrique pas ; ce n est pas de la couverture."
-            ),
-            citee_par=citantes,
-        )
-    if topologie.role == "viserait":
-        return Mobilisation(
-            capacite=capacite,
-            palier="theorique",
-            pourquoi=(
-                "La topologie mettrait cette capacite en oeuvre si elle tournait. "
-                f"Son etat est {topologie.etat} : rien ne l a exercee."
-            ),
-            citee_par=citantes,
-        )
-
-    if topologie.niveau_de_preuve != "e2":
-        return Mobilisation(
-            capacite=capacite,
-            palier="qualifie",
-            pourquoi=(
-                "Exercee et tenue par des tests hors ligne (niveau "
-                f"{topologie.niveau_de_preuve}). ⚠ Aucune execution reelle contre "
-                "la production sur cette topologie."
-            ),
-            citee_par=citantes,
-        )
-
-    manquantes = [
-        facette
-        for facette in FACETTES_DE_LA_PREUVE_PRODUITE
-        if topologie.preuves.get(facette) != "demontre"
-    ]
-    if manquantes:
-        etats = ", ".join(f"{f}={topologie.preuves.get(f)}" for f in manquantes)
-        return Mobilisation(
-            capacite=capacite,
-            palier="observe",
-            pourquoi=(
-                "Exercee lors d une execution reelle contre la production "
-                f"({len(topologie.phases_citees)} phase(s) citees). 🔴 Mais la "
-                f"preuve n est pas complete : {etats}. Une observation n est "
-                "demontree par sa preuve que si elle est produite, persistee ET "
-                "relue."
-            ),
-            citee_par=citantes,
-        )
-
-    if topologie.preuves.get("verification_autonome") == "demontre":
-        return Mobilisation(
-            capacite=capacite,
-            palier=PALIER_GELE,
-            pourquoi=(
-                "Preuve produite, persistee, relue ET verifiable par un tiers sans "
-                "cle. 🔴 Ce palier est gele par `EVPACK-040` : s il est atteint, "
-                "c est que l emission du contrat RGC a reprise, et la chaine doit "
-                "etre requalifiee de bout en bout."
-            ),
-            citee_par=citantes,
-        )
-
-    return Mobilisation(
-        capacite=capacite,
-        palier="demontre_par_preuve",
-        pourquoi=(
-            "Exercee lors d une execution reelle, et sa preuve est produite, "
-            f"persistee et relue ({len(topologie.phases_citees)} phase(s) citees). "
-            "🔴 Cela n etablit PAS qu un tiers puisse la verifier sans cle : "
-            "`verification_autonome` vaut "
-            f"{topologie.preuves.get('verification_autonome')!r} -- `EVPACK-040`."
-        ),
-        citee_par=citantes,
-    )
+        }
 
 
-def _reventiler(
-    ligne: Ligne,
-    *,
-    sensible: bool,
-    observations: bool,
-) -> tuple[str | None, bool, str]:
-    """La couverture d une exigence SOUS une topologie, et pourquoi."""
-    declaree = ligne.couverture_du_besoin
-    if declaree is None:
-        return None, False, "aucune couverture declaree par les correspondances"
-    if declaree == COUVERTURE_INTOUCHABLE:
-        return declaree, False, (
-            "🔴 INTOUCHABLE : l element attendu est organisationnel, procedural "
-            "ou juridique. Aucune mesure runtime ne peut l etablir, quelle que "
-            "soit la topologie."
-        )
-    if not sensible:
-        return declaree, False, (
-            "⚠ INSENSIBLE a la topologie : la matrice ne lie AUCUNE de ses "
-            "capacites candidates a une topologie. Sa contribution repose sur une "
-            "voie d observation que la matrice ne decrit pas -- campagne Station, "
-            "assemblage de dossier. La jointure n en dit donc RIEN, ni en bien ni "
-            "en mal."
-        )
-    if observations:
-        return declaree, False, (
-            "🟢 La topologie produit des observations soumises : la couverture "
-            "declaree s applique, dans le perimetre que la topologie declare."
-        )
-    if declaree == COUVERTURE_DEGRADEE:
-        return declaree, False, (
-            "deja `besoin_non_couvert` : la topologie ne change rien"
-        )
-    return COUVERTURE_DEGRADEE, True, (
-        "🔴 DEGRADEE : l exigence est sensible a la topologie, et cette topologie "
-        "ne produit AUCUNE observation soumise. Sans observation, il n y a rien a "
-        "documenter."
-    )
+# ---------------------------------------------------------------------------
+# La porte de compatibilite
+# ---------------------------------------------------------------------------
 
 
 def verifier_la_compatibilite(
     matrice: MatriceConsommee,
     registre: RegistreConsomme,
 ) -> tuple[str, ...]:
-    """🔴 LA PORTE DE VERSION, et elle est plus subtile qu une egalite de commit.
+    """🔴 LA PORTE. Trois refus, et chacun ferme une facon reelle de se tromper."""
+    _exiger(
+        registre.voies_declarees,
+        f"le registre copie est au schema {registre.schema_version} et ne declare "
+        "AUCUNE voie de production. 🔴 La jointure devrait alors DEVINER la "
+        "dependance de chaque capacite -- c est le proxy qui degradait onze "
+        "exigences contributives sur quinze. Recopier une version qui declare "
+        "les voies.",
+    )
 
-    Les deux copies viennent du **meme depot prive**, et rien ne garantit
-    qu elles viennent du **meme commit** : la matrice a ete ajoutee apres le
-    registre, donc l ecart est normal.
+    # 🔴 LA TABLE COUVRE TOUTES LES VOIES. Une voie ajoutee au registre et
+    # absente d ici ferait lever au premier usage -- mieux qu un silence, mais
+    # le dire AVANT vaut mieux que lever au milieu.
+    orphelines = sorted(set(registre.voies.values()) - set(PREREQUIS_PAR_VOIE))
+    _exiger(
+        not orphelines,
+        f"le registre declare des voies sans prerequis dans ce moteur : "
+        f"{orphelines}. 🔴 Ajouter une ligne a `PREREQUIS_PAR_VOIE` est une "
+        "DECISION -- ce que la voie exige chez un client -- et ce moteur refuse "
+        "de la deviner.",
+    )
 
-    Ce qui n est PAS normal, et qui fait REFUSER :
-
-    1. une capacite citee par la matrice et **absente** du registre copie -- la
-       jointure porterait sur un identifiant qui n existe plus ;
-    2. une capacite citee par la matrice et **sans temoin** au registre -- la
-       matrice la presenterait comme exercee alors que le registre ne la
-       comptabilise pas.
-
-    Rend la liste des avertissements NON bloquants.
-    """
     citees = matrice.capacites_citees
     inconnues = sorted(citees - registre.toutes)
     _exiger(
         not inconnues,
         f"la matrice cite des capacites ABSENTES du registre copie : {inconnues}. "
         f"🔴 Incompatibilite de versions -- matrice a {matrice.commit_source[:12]}, "
-        f"registre a {registre.commit_source[:12]}. Reconcilier les deux copies "
-        "avant toute jointure : joindre sur un identifiant qui n existe plus "
-        "rendrait un resultat qui a l air d un resultat.",
+        f"registre a {registre.commit_source[:12]}.",
     )
     sans_temoin = sorted(citees & registre.sans_temoin)
     _exiger(
         not sans_temoin,
-        f"la matrice cite des capacites SANS TEMOIN au registre : {sans_temoin}. "
-        "🔴 Le registre ne les comptabilise pas : la matrice les presenterait "
-        "comme exercees alors que rien ne les temoigne.",
+        f"la matrice cite des capacites SANS TEMOIN au registre : {sans_temoin}.",
+    )
+
+    # 🔴 Les trois facettes de preuve existent-elles au schema COPIE ?
+    #
+    # Sans ce controle, un renommage ferait lire `None` partout : toutes les
+    # topologies s arreteraient a `observe`, et la suite resterait VERTE. C est
+    # la degradation silencieuse que ce depot a deja payee trois fois.
+    absentes = sorted(
+        set(FACETTES_DE_LA_PREUVE_PRODUITE) - set(matrice.domaines.facettes_de_preuve)
+    )
+    _exiger(
+        not absentes,
+        f"facettes de preuve absentes du schema copie de la matrice : {absentes}. "
+        "🔴 Un renommage ferait lire `None` partout, toutes les topologies "
+        "s arreteraient a `observe`, et rien ne rougirait.",
     )
 
     avertissements: list[str] = []
@@ -563,87 +691,207 @@ def verifier_la_compatibilite(
         avertissements.append(
             "⚠ Les deux copies viennent du MEME depot a des commits DIFFERENTS -- "
             f"matrice {matrice.commit_source[:12]}, registre "
-            f"{registre.commit_source[:12]}. Verifie : toutes les capacites citees "
-            "existent et portent un temoin. 🔴 Non verifiable d ici : que l un des "
-            "deux commits soit encore la tete du depot."
+            f"{registre.commit_source[:12]}."
         )
     non_liees = sorted(registre.comptabilisees - citees)
     if non_liees:
         avertissements.append(
-            f"🔴 {len(non_liees)} capacites comptabilisees au registre ne sont liees "
-            f"a AUCUNE topologie (sur {len(registre.comptabilisees)}). La matrice ne "
-            "dit donc rien de l endroit ou elles ont ete demontrees. ⚠ C est la "
-            "LACUNE CENTRALE de cette jointure, et elle est la raison pour laquelle "
-            "le proxy `sensible_a_la_topologie` existe."
+            f"⚠ {len(non_liees)} capacites comptabilisees ne sont liees a AUCUNE "
+            f"topologie (sur {len(registre.comptabilisees)}). 🟢 Ce n est PLUS une "
+            "lacune bloquante : leur voie de production dit desormais ce qu elles "
+            "exigent, et la matrice n a a decrire que la voie `connecteur`."
         )
     return tuple(avertissements)
 
 
-def joindre(
-    topologie_id: str,
+# ---------------------------------------------------------------------------
+# Le palier, inchange dans son esprit
+# ---------------------------------------------------------------------------
+
+
+def _palier(
+    capacite: str, topologies: tuple[Topologie, ...], matrice: MatriceConsommee
+) -> tuple[str, str]:
+    """Le palier le plus FORT atteint par cette capacite sur les topologies cablees.
+
+    🟢 Le maximum, et non le minimum : le client cable plusieurs topologies, et
+    la plus demontree des siennes est celle qui compte pour un diagnostic de
+    force.
+    """
+    citantes = tuple(sorted(t.identifiant for t in matrice.topologies_de(capacite)))
+    if not citantes:
+        return "hors_perimetre_de_la_matrice", (
+            "AUCUNE topologie de la matrice ne lie cette capacite. ⚠ Ce n est pas "
+            "une absence de capacite : sa voie de production dit ce qu elle "
+            "exige, et la matrice ne decrit que la voie `connecteur`."
+        )
+
+    candidats: list[tuple[str, str]] = []
+    for topologie in topologies:
+        if capacite not in topologie.capacites:
+            candidats.append(
+                (
+                    "hors_jointure",
+                    f"{topologie.identifiant} ne cite pas cette capacite "
+                    f"({len(citantes)} autre(s) la citent) -- "
+                    "`REFUS-EXTRAPOLATION-DE-TOPOLOGIE`.",
+                )
+            )
+        elif topologie.role == "protege":
+            candidats.append(
+                (
+                    "protege",
+                    f"{topologie.identifiant} REFUSE : un refus demontre prouve "
+                    "que l instrument ne fabrique pas, ce n est pas de la "
+                    "couverture.",
+                )
+            )
+        elif topologie.role == "viserait":
+            candidats.append(
+                ("theorique", f"{topologie.identifiant} : rien ne l a exercee.")
+            )
+        elif topologie.niveau_de_preuve != "e2":
+            candidats.append(
+                (
+                    "qualifie",
+                    f"{topologie.identifiant} : tenue par des tests hors ligne "
+                    f"(niveau {topologie.niveau_de_preuve}).",
+                )
+            )
+        else:
+            manquantes = [
+                f
+                for f in FACETTES_DE_LA_PREUVE_PRODUITE
+                if topologie.preuves.get(f) != "demontre"
+            ]
+            if manquantes:
+                etats = ", ".join(
+                    f"{f}={topologie.preuves.get(f)}" for f in manquantes
+                )
+                candidats.append(
+                    (
+                        "observe",
+                        f"{topologie.identifiant} : execution reelle, mais preuve "
+                        f"incomplete -- {etats}.",
+                    )
+                )
+            elif topologie.preuves.get("verification_autonome") == "demontre":
+                candidats.append(
+                    (
+                        PALIER_GELE,
+                        f"{topologie.identifiant} : verifiable par un tiers. 🔴 Ce "
+                        "palier est gele par `EVPACK-040`.",
+                    )
+                )
+            else:
+                candidats.append(
+                    (
+                        "demontre_par_preuve",
+                        f"{topologie.identifiant} : execution reelle, preuve "
+                        "produite, persistee et relue. 🔴 Pas verifiable par un "
+                        "tiers sans cle -- `EVPACK-040`.",
+                    )
+                )
+
+    retenu = max(candidats, key=lambda x: PALIERS.index(x[0]))
+    return retenu
+
+
+# ---------------------------------------------------------------------------
+# La jointure
+# ---------------------------------------------------------------------------
+
+
+def _reventiler(
+    ligne: Ligne, verdict: str, voies: tuple[str, ...]
+) -> tuple[str | None, bool, str]:
+    declaree = ligne.couverture_du_besoin
+    if declaree is None:
+        return None, False, "aucune couverture declaree par les correspondances"
+    if declaree == COUVERTURE_INTOUCHABLE:
+        return declaree, False, (
+            "🔴 INTOUCHABLE : l element attendu est organisationnel, procedural "
+            "ou juridique. Aucune source ne l etablira."
+        )
+    if verdict == "oui":
+        return declaree, False, (
+            "🟢 Toutes les voies requises sont satisfaites chez ce client : "
+            f"{', '.join(voies) or 'aucune'}."
+        )
+    if declaree == COUVERTURE_DEGRADEE:
+        return declaree, False, "deja `besoin_non_couvert` : la situation n y change rien"
+    return COUVERTURE_DEGRADEE, True, (
+        f"🔴 DEGRADEE : une voie requise n est pas satisfaite ({verdict}). Voies "
+        f"requises : {', '.join(voies)}."
+    )
+
+
+def _joindre_une_borne(
+    situation: Situation,
+    borne: str,
     perimetre: Perimetre,
     rapprochement: Rapprochement,
     matrice: MatriceConsommee,
     registre: RegistreConsomme,
+    topologies: tuple[Topologie, ...],
+    avertissements: tuple[str, ...],
 ) -> Jointure:
-    """Joindre un perimetre reglementaire a UNE topologie d execution.
-
-    🔴 Rien n est recalcule : les paliers sont DERIVES de ce que la matrice
-    declare, et la couverture reventilee est passee au moteur existant.
-    """
-    avertissements = verifier_la_compatibilite(matrice, registre)
-    topologie = matrice.topologie(topologie_id)
-    observations, pourquoi = observations_possibles(topologie)
-    liees = matrice.capacites_citees
-
-    _exiger(
-        rapprochement.est_active,
-        f"le rapprochement {rapprochement.version} n est pas actif "
-        f"({rapprochement.statut_de_version!r}). Joindre sur une version "
-        "superseded ferait lire un etat anterieur comme l etat courant.",
-    )
-    _exiger(
-        perimetre.corpus_id == rapprochement.corpus_id
-        and perimetre.corpus_version == rapprochement.corpus_version,
-        f"le perimetre porte {perimetre.corpus_id}/{perimetre.corpus_version} et "
-        f"le rapprochement {rapprochement.corpus_id}/"
-        f"{rapprochement.corpus_version}. Deux corpus differents ne se joignent "
-        "pas.",
-    )
-
+    tranchee = situation.avec(borne)
     lignes: list[LigneJointe] = []
-    lignes_reventilees: list[Ligne] = []
-    for ligne_applicable in perimetre.applicables:
-        ligne = rapprochement.ligne(ligne_applicable.exigence)
-        candidates = list(ligne.capacites_candidates)
+    reventilees: list[Ligne] = []
 
-        mobilisations = tuple(
-            _palier_d_une_capacite(capacite, topologie, matrice)
-            for capacite in candidates
-        )
-        sensible = bool(set(candidates) & liees)
-        comptent = _comptent([m.palier for m in mobilisations])
-        atteint = _minimum(comptent) if comptent else "hors_perimetre_de_la_matrice"
-        plus_fort = _maximum(comptent) if comptent else "hors_perimetre_de_la_matrice"
+    for applicable in perimetre.applicables:
+        ligne = rapprochement.ligne(applicable.exigence)
+        mobilisations: list[Mobilisation] = []
+        for capacite in ligne.capacites_candidates:
+            voie = registre.voie(capacite)
+            prerequis = PREREQUIS_PAR_VOIE[voie]
+            verdict, pourquoi = satisfaction(prerequis, tranchee)
+            palier, pourquoi_palier = _palier(capacite, topologies, matrice)
+            mobilisations.append(
+                Mobilisation(
+                    capacite=capacite,
+                    voie=voie,
+                    prerequis=prerequis,
+                    verdict=verdict,
+                    pourquoi=pourquoi,
+                    palier=palier,
+                    pourquoi_le_palier=pourquoi_palier,
+                )
+            )
 
+        verdict = _minimum_verdict([m.verdict for m in mobilisations])
+        voies_requises = tuple(sorted({m.voie for m in mobilisations}))
         couverture, degradee, pourquoi_ventilation = _reventiler(
-            ligne, sensible=sensible, observations=observations
+            ligne, verdict, voies_requises
         )
+
+        comptent = [
+            m.palier
+            for m in mobilisations
+            if m.palier not in PALIERS_EXCLUS_DU_MINIMUM
+        ]
+        palier_atteint = (
+            min(comptent, key=PALIERS.index)
+            if comptent
+            else "hors_perimetre_de_la_matrice"
+        )
+
         lignes.append(
             LigneJointe(
                 exigence=ligne.exigence,
                 couverture_declaree=ligne.couverture_du_besoin,
-                mobilisations=mobilisations,
-                sensible_a_la_topologie=sensible,
-                palier_atteint=atteint,
-                palier_le_plus_fort=plus_fort,
-                couverture_sous_topologie=couverture,
+                mobilisations=tuple(mobilisations),
+                verdict=verdict,
+                voies_requises=voies_requises,
+                couverture_sous_situation=couverture,
                 degradee=degradee,
                 pourquoi_la_ventilation=pourquoi_ventilation,
+                palier_atteint=palier_atteint,
                 ce_qui_manque=ligne.ce_qui_manque,
             )
         )
-        lignes_reventilees.append(
+        reventilees.append(
             Ligne(
                 exigence=ligne.exigence,
                 statut=ligne.statut,
@@ -654,42 +902,37 @@ def joindre(
             )
         )
 
-    # Les exigences NON applicables au profil restent telles quelles : la
-    # topologie ne les concerne pas, et les toucher changerait le denominateur.
     applicables = {x.exigence for x in perimetre.applicables}
     autres = tuple(x for x in rapprochement.lignes if x.exigence not in applicables)
 
-    sous_topologie = Rapprochement(
+    sous_situation = Rapprochement(
         corpus_id=rapprochement.corpus_id,
         corpus_version=rapprochement.corpus_version,
-        version=f"{rapprochement.version}+topologie:{topologie.identifiant}",
+        version=f"{rapprochement.version}+situation:{situation.libelle}/{borne}",
         schema_version=rapprochement.schema_version,
-        lignes=(*lignes_reventilees, *autres),
+        lignes=(*reventilees, *autres),
         statut_de_version=rapprochement.statut_de_version,
         referentiel_vise=dict(rapprochement.referentiel_vise),
     )
 
     limites = [
         "🔴 Aucun verdict de conformite. Une correspondance documente une "
-        "CONTRIBUTION, et un palier dit ou cette contribution a ete demontree.",
-        "🔴 `sensible_a_la_topologie` est un PROXY, pas un fait : rien dans les "
-        "correspondances ne declare de quelle voie d observation une contribution "
-        "depend -- connecteur, campagne Station, ou assemblage de dossier. Cette "
-        "donnee MANQUE, et le proxy la remplace en attendant.",
-        "⚠ `DIAGNOSTIC_couples_exigence_capacite_par_palier` ne s additionne PAS "
-        "avec `exigences_par_palier` : une exigence y tombe dans plusieurs cases.",
-        f"🔴 Le palier {PALIER_GELE!r} est gele par `EVPACK-040` et reste vide. La "
-        "chaine ne peut donc pas depasser `demontre_par_preuve`.",
-        "🔴 Un palier n est JAMAIS converti en etat de valorisation : un palier dit "
-        "si une capacite a ete exercee, un etat dit comment une duree a ete "
-        "obtenue. La topologie entre dans les heures par la VENTILATION, et par "
-        "nulle autre voie.",
+        "CONTRIBUTION.",
+        "🔴 Le verdict d une exigence est le MINIMUM sur ses capacites : elles "
+        "documentent ENSEMBLE, et le maillon faible decide.",
+        "🔴 Un prerequis ne compose AUCUNE heure. La situation entre dans les "
+        "heures par la VENTILATION de couverture, et par nulle autre voie.",
+        f"🔴 Le palier {PALIER_GELE!r} est gele par `EVPACK-040` et reste vide.",
+        "⚠ Les champs prefixes `DIAGNOSTIC_` ne s additionnent PAS avec les "
+        "effectifs d exigences : une exigence y tombe dans plusieurs cases.",
+        f"⚠ Cette borne ({borne}) ne se lit JAMAIS seule : voir la fourchette.",
         *avertissements,
         *matrice.limites,
     ]
 
     return Jointure(
-        topologie=topologie,
+        situation=tranchee,
+        borne=borne,
         profil=str(perimetre.profil),
         corpus_id=perimetre.corpus_id,
         corpus_version=perimetre.corpus_version,
@@ -697,40 +940,86 @@ def joindre(
         matrice_version=matrice.matrice_version,
         matrice_commit=matrice.commit_source,
         registre_commit=registre.commit_source,
-        observations=observations,
-        pourquoi_les_observations=pourquoi,
+        registre_version=registre.registre_version,
         lignes=tuple(lignes),
-        rapprochement_sous_topologie=sous_topologie,
+        rapprochement_sous_situation=sous_situation,
         limites=tuple(limites),
     )
 
 
-def contribution_sous_topologie(
-    jointure: Jointure,
+def joindre(
+    situation: Situation,
     perimetre: Perimetre,
-) -> Contribution:
-    """La contribution documentaire, REVENTILEE pour la topologie.
+    rapprochement: Rapprochement,
+    matrice: MatriceConsommee,
+    registre: RegistreConsomme,
+) -> Fourchette:
+    """Joindre un perimetre reglementaire a la SITUATION d un client.
 
-    🔴 C est le raccord au moteur existant, et il tient en une ligne : la
-    jointure produit un rapprochement conditionne par la topologie, et
-    `contribution()` -- inchange -- le ventile.
-
-    ⚠ Aucun calcul n est refait ici. Si `contribution()` change, ce raccord en
-    herite, et c est exactement ce qu on veut.
+    🔴 Rend une **fourchette**, jamais un nombre : si une source est inconnue,
+    les deux bornes divergent, et les deux sont rendues.
     """
-    return contribution(perimetre, jointure.rapprochement_sous_topologie)
+    avertissements = verifier_la_compatibilite(matrice, registre)
+    _exiger(
+        rapprochement.est_active,
+        f"le rapprochement {rapprochement.version} n est pas actif "
+        f"({rapprochement.statut_de_version!r}).",
+    )
+    _exiger(
+        perimetre.corpus_id == rapprochement.corpus_id
+        and perimetre.corpus_version == rapprochement.corpus_version,
+        f"le perimetre porte {perimetre.corpus_id}/{perimetre.corpus_version} et "
+        f"le rapprochement {rapprochement.corpus_id}/"
+        f"{rapprochement.corpus_version}. Deux corpus differents ne se joignent "
+        "pas.",
+    )
+    topologies = tuple(matrice.topologie(t) for t in situation.topologies)
+
+    return Fourchette(
+        situation=situation,
+        plancher=_joindre_une_borne(
+            situation,
+            "plancher",
+            perimetre,
+            rapprochement,
+            matrice,
+            registre,
+            topologies,
+            avertissements,
+        ),
+        plafond=_joindre_une_borne(
+            situation,
+            "plafond",
+            perimetre,
+            rapprochement,
+            matrice,
+            registre,
+            topologies,
+            avertissements,
+        ),
+    )
+
+
+def contribution_sous_situation(
+    fourchette: Fourchette,
+    perimetre: Perimetre,
+    borne: str,
+) -> Contribution:
+    """La contribution documentaire, REVENTILEE pour une borne de la fourchette.
+
+    🔴 Le raccord au moteur existant tient en une ligne : `contribution()` --
+    inchange -- ventile le rapprochement conditionne par la situation.
+    """
+    return contribution(
+        perimetre, fourchette.borne(borne).rapprochement_sous_situation
+    )
 
 
 def topologies_qui_observent(
     matrice: MatriceConsommee,
     integration: str | None = None,
 ) -> tuple[Topologie, ...]:
-    """Les topologies qui produisent effectivement des observations soumises.
-
-    ⚠ Utile a la question qu un pilote pose vraiment : *« j execute n8n, qu est-ce
-    qui est mesurable chez moi ? »* -- une integration porte plusieurs topologies,
-    et l auteur en cable celles qu il veut.
-    """
+    """Les topologies qui produisent effectivement des observations soumises."""
     candidates = (
         matrice.par_integration(integration) if integration else matrice.topologies
     )

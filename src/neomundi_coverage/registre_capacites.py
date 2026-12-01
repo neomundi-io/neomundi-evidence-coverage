@@ -33,12 +33,18 @@ from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 #: Racine de la copie du registre canonique.
 RACINE: Path = Path(__file__).resolve().parents[2] / "registre-capacites"
+
+#: 🔴 A partir de cette version du schema du registre, chaque capacite declare
+#: sa `voie_de_production`. En dessous, le dictionnaire des voies est VIDE et
+#: `voies_declarees` vaut `False` -- jamais un silence qui ressemble a « aucune
+#: voie ».
+SCHEMA_DECLARANT_LA_VOIE: int = 2
 
 
 class RegistreRefuse(Exception):
@@ -58,10 +64,52 @@ class RegistreConsomme:
     #: Les identifiants DECLARES et NON comptabilises -- les absences inscrites
     #: pour se voir. 🔴 Elles ne peuvent porter aucune correspondance.
     sans_temoin: frozenset[str]
+    #: La version du schema du registre copie.
+    schema_version: int = 1
+    #: 🔴 La VOIE DE PRODUCTION de chaque capacite -- ce qui doit EXISTER pour
+    #: que son temoin soit producible chez un client.
+    #:
+    #: ⚠ Vide quand le registre copie est anterieur au schema qui la declare. Et
+    #: un consommateur qui lirait « absente » comme « aucune voie » conclurait
+    #: qu aucune capacite n est producible : `voies_declarees` doit etre lu
+    #: AVANT d interpreter ce dictionnaire.
+    voies: dict[str, str] = field(default_factory=dict)
 
     @property
     def toutes(self) -> frozenset[str]:
         return self.comptabilisees | self.sans_temoin
+
+    @property
+    def voies_declarees(self) -> bool:
+        """🔴 Ce registre declare-t-il les voies de production ?
+
+        ⚠ A lire AVANT d interpreter une voie. Avant la consolidation du
+        2026-12-02, la jointure devinait a la place de cette donnee, et son
+        proxy sous-estimait ONZE exigences contributives sur quinze.
+        """
+        return self.schema_version >= SCHEMA_DECLARANT_LA_VOIE
+
+    def voie(self, capacite: str) -> str:
+        """La voie d une capacite, ou un refus qui NOMME ce qui manque."""
+        if not self.voies_declarees:
+            msg = (
+                f"le registre copie est au schema {self.schema_version} et ne "
+                f"declare AUCUNE voie de production. 🔴 Le lire comme si une "
+                f"capacite n en avait pas conclurait qu elle n est pas "
+                f"producible. Recopier une version >= {SCHEMA_DECLARANT_LA_VOIE}."
+            )
+            raise RegistreRefuse(msg)
+        if capacite not in self.voies:
+            msg = (
+                f"capacite {capacite!r} absente du registre copie "
+                f"({len(self.voies)} connues). Soit un renommage, soit une "
+                "invention."
+            )
+            raise RegistreRefuse(msg)
+        return self.voies[capacite]
+
+    def par_voie(self, voie: str) -> frozenset[str]:
+        return frozenset(c for c, v in self.voies.items() if v == voie)
 
 
 def _exiger(condition: bool, message: str) -> None:
@@ -104,8 +152,10 @@ def charger(racine: Path | None = None) -> RegistreConsomme:
     entrees = list(brut.get("capacites") or [])
     _exiger(bool(entrees), f"{cible.name} ne porte aucune capacite")
 
+    schema_version = int(brut.get("schema_version") or 1)
     comptabilisees: set[str] = set()
     sans_temoin: set[str] = set()
+    voies: dict[str, str] = {}
     for entree in entrees:
         identifiant = str(entree.get("id") or "")
         _exiger(bool(identifiant), f"{cible.name} : une capacite sans identifiant")
@@ -113,6 +163,20 @@ def charger(racine: Path | None = None) -> RegistreConsomme:
         # une capacite est comptee si et seulement si elle porte au moins un
         # temoin. La redefinir ici ferait diverger les deux lectures.
         (comptabilisees if entree.get("temoins") else sans_temoin).add(identifiant)
+
+        # 🔴 La voie de production, LUE et jamais deduite. Le domaine et le
+        # composant ne repondent pas : `govern-v3` porte trois voies, et deux
+        # capacites du meme domaine `evaluateurs` en ont deux differentes.
+        if schema_version >= SCHEMA_DECLARANT_LA_VOIE:
+            voie = entree.get("voie_de_production")
+            _exiger(
+                isinstance(voie, str) and bool(voie),
+                f"{identifiant} : le registre copie est au schema "
+                f"{schema_version} et ne declare pas sa voie de production. Un "
+                "consommateur devrait alors deviner, et c est exactement le "
+                "defaut que ce champ est venu corriger.",
+            )
+            voies[identifiant] = str(voie)
 
     _exiger(
         bool(comptabilisees),
@@ -126,4 +190,6 @@ def charger(racine: Path | None = None) -> RegistreConsomme:
         empreinte=obtenue,
         comptabilisees=frozenset(comptabilisees),
         sans_temoin=frozenset(sans_temoin),
+        schema_version=schema_version,
+        voies=voies,
     )

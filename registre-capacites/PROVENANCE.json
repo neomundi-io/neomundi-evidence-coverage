@@ -2,18 +2,18 @@
   "document": "provenance-du-registre-canonique-consomme",
   "schema_version": 1,
   "pourquoi": "La couche 4 CONSOMME le registre canonique des capacites ; elle ne le redefinit pas. La premiere version de ce lot le portait DANS ce depot, avec son chargeur et ses temoins : un futur produit ISO aurait du installer le moteur de couverture EU AI Act pour savoir ce que NeoMundi sait faire. La dependance allait a l envers.",
-  "copie_le": "2026-12-01",
+  "copie_le": "2026-12-02",
   "source": {
     "depot": "neomundi-io/neomundi-capability-registry",
     "visibilite": "prive",
-    "ref": "main",
-    "commit": "77557344dd13c119c7f10fd0d0807780f8d916ca"
+    "ref": "8c2d10e4ba0f720f859b0855d9cc32f1a27bed6f",
+    "commit": "8c2d10e4ba0f720f859b0855d9cc32f1a27bed6f"
   },
   "artefact": {
     "fichier": "capacites.json",
-    "chemin_source": "registre/neomundi/2026-12-01/capacites.json",
-    "octets": 80348,
-    "sha256": "ed4ecff787e6b91f730a1d75ccce849e901b68073686703137c11a33cf6d3127"
+    "chemin_source": "registre/neomundi/2026-12-02/capacites.json",
+    "octets": 85342,
+    "sha256": "46895e275b9fdbbc4d18ff8c408bd278686a0f38b491a71977d5e43e5465db71"
   },
   "ou_la_porte_est_tenue": "A LA SOURCE, une seule fois. La CI du depot du registre resout CHAQUE temoin -- contrat servi, cas de conformite, nom de test -- contre les index collectes sur dix composants. 🔴 La re-tenir ici obligerait a recopier ces index dans un moteur de couverture reglementaire, ce qui serait exactement la duplication que la separation vient de defaire.",
   "ce_que_cette_copie_garantit": [

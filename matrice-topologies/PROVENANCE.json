@@ -6,8 +6,8 @@
  "source": {
   "depot": "neomundi-io/neomundi-capability-registry",
   "visibilite": "prive",
-  "ref": "origin/main",
-  "commit": "4cf86f68901d62e2e96961e92ab53abcd860ef8a"
+  "ref": "8c2d10e4ba0f720f859b0855d9cc32f1a27bed6f",
+  "commit": "8c2d10e4ba0f720f859b0855d9cc32f1a27bed6f"
  },
  "ou_la_porte_est_tenue": "A LA SOURCE, une seule fois. La CI du depot de la matrice resout CHAQUE phase citee contre les octets du releve de qualification copie a l octet, et refuse une qualification E2 qui ne s adosse a aucune phase soumise.",
  "ce_que_cette_copie_garantit": [
@@ -39,8 +39,8 @@
    "fichier": "neomundi.topologies-raccord-1.contrat.json",
    "chemin_source": "contrats/neomundi.topologies-raccord-1.contrat.json",
    "ce_qu_il_tient": "les dix refus obligatoires, LUS et eprouves par le corpus de conformite",
-   "sha256": "03ec39911928f7478afa5f000ebbb4eb13dd1ac100b585d21b6246041eb8b1de",
-   "octets": 9534
+   "sha256": "5d21378375ccd780be065e941056e43546aa8a8fb6da2abb69911c093d5913ce",
+   "octets": 11365
   }
  ]
 }

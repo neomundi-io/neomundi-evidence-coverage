@@ -844,85 +844,100 @@ jobs:
           "
 
       # ======================================================================
-      # P7 — LA JOINTURE TOPOLOGIE x COUVERTURE x ECONOMIE
+      # P7 CONSOLIDEE — SITUATION x VOIE x PREREQUIS, ET LA FOURCHETTE
       # ======================================================================
 
-      # 🔴 La copie de la matrice est intacte, et ses domaines fermes sont LUS
-      # du schema copie -- jamais retapes. C est la lecon `EVPACK-028`, deja
-      # payee par le contrat L3 dans ce meme depot.
-      - name: la copie de la matrice des topologies est intacte et lisible
+      # 🔴 Les DEUX copies sont intactes, et la copie du registre declare
+      # desormais les VOIES DE PRODUCTION. Sans elles, la jointure devinerait --
+      # c est le proxy qui degradait onze exigences contributives sur quinze.
+      - name: les deux copies sont intactes, et le registre declare ses voies
         run: |
           python -c "
-          from neomundi_coverage.topologies import charger
-          m = charger()
-          print('matrice       :', m.matrice_version)
-          print('commit source :', m.commit_source[:12])
-          print('topologies    :', len(m.topologies))
-          print('integrations  :', len(m.integrations))
-          print('capacites liees :', sorted(m.capacites_citees))
-          assert len(m.topologies) >= 30, len(m.topologies)
-          assert len(m.integrations) >= 10, len(m.integrations)
-          assert len(m.empreintes) == 3, sorted(m.empreintes)
-          for domaine in (m.domaines.etats, m.domaines.roles, m.domaines.etats_de_preuve):
-              assert domaine, 'un domaine ferme est vide : il laisserait tout passer'
-          "
-
-      # 🔴 Et le controle qui empeche le retour du doublon. Deux matrices
-      # divergeraient, et le mot « canonique » perdrait son sens. C est le
-      # `REFUS-SECOND-CATALOGUE` du contrat de raccord, applique a nous-memes.
-      - name: aucune matrice de topologies ne revient dans ce depot
-        shell: bash
-        run: |
-          for interdit in topologies src/neomundi_coverage/matrice.py contrats; do
-            if [ -e "$interdit" ]; then
-              echo "::error::$interdit est revenu : la matrice des topologies est un actif TRANSVERSAL, elle vit dans neomundi-capability-registry"
-              exit 1
-            fi
-          done
-          echo "aucun doublon de matrice dans ce depot"
-
-      # 🔴 Une reconciliation sans source rend NON TESTE, jamais un accord.
-      - name: une reconciliation de la matrice sans source rend 3
-        shell: bash
-        run: |
-          set +e
-          python scripts/reconcilier_matrice_topologies.py --source /nulle-part
-          code=$?
-          set -e
-          echo "code de sortie : $code"
-          test "$code" -eq 3 || { echo "::error::attendu 3 (NON TESTE), obtenu $code"; exit 1; }
-
-      # 🔴 LA PORTE DE VERSION. Les deux copies viennent du MEME depot prive a
-      # des commits DIFFERENTS, et c est normal : la matrice a ete ajoutee
-      # apres le registre. Ce qui ne l est pas, c est une capacite citee par la
-      # matrice et absente du registre, ou sans temoin -- la jointure porterait
-      # alors sur un identifiant qui n existe plus.
-      - name: la matrice et le registre sont compatibles, et l ecart est NOMME
-        run: |
-          python -c "
-          from neomundi_coverage.jointure import verifier_la_compatibilite
           from neomundi_coverage.registre_capacites import charger as charger_registre
           from neomundi_coverage.topologies import charger as charger_matrice
           registre = charger_registre()
           matrice = charger_matrice()
-          avertissements = verifier_la_compatibilite(matrice, registre)
-          print('matrice  a', matrice.commit_source[:12])
-          print('registre a', registre.commit_source[:12])
-          for a in avertissements:
-              print(' -', a)
-          assert matrice.capacites_citees <= registre.toutes
-          assert not (matrice.capacites_citees & registre.sans_temoin)
-          assert any('LACUNE CENTRALE' in a for a in avertissements), avertissements
+          print('registre :', registre.registre_version, registre.commit_source[:12], 'schema', registre.schema_version)
+          print('matrice  :', matrice.matrice_version, matrice.commit_source[:12])
+          assert registre.voies_declarees, 'la copie du registre ne declare pas les voies'
+          assert set(registre.voies) == set(registre.toutes)
+          assert registre.par_voie('aucune') == registre.sans_temoin
+          for voie in sorted(set(registre.voies.values())):
+              print(f'  {voie:28} {len(registre.par_voie(voie))}')
+          assert len(matrice.topologies) >= 30
+          assert len(matrice.empreintes) == 3
+          # 🔴 La recopie ordonnee du 2026-12-01 a ete FAITE : les deux copies
+          # viennent du meme commit.
+          assert matrice.commit_source == registre.commit_source, (
+              matrice.commit_source, registre.commit_source
+          )
           "
 
-      # 🔴 LA CONTRE-PREUVE EXIGEE PAR LE CONTRAT DE RACCORD. « A exigences
-      # couvertes EGALES, un client executant une topologie `non_supporte` doit
-      # obtenir un resultat DIFFERENT. Si les deux sont identiques, le calcul
-      # ignore la topologie -- et il n a plus d objet. »
+      # 🔴 Aucun doublon de referentiel ne revient dans ce depot.
+      - name: aucune matrice ni registre ne revient dans ce depot
+        shell: bash
+        run: |
+          for interdit in topologies capacites temoins contrats src/neomundi_coverage/matrice.py; do
+            if [ -e "$interdit" ]; then
+              echo "::error::$interdit est revenu : la matrice et le registre sont des actifs TRANSVERSAUX"
+              exit 1
+            fi
+          done
+          echo "aucun doublon de referentiel dans ce depot"
+
+      # 🔴 Les deux reconciliations rendent NON TESTE sans source, jamais un
+      # accord. Et les DEUX portent un mode `--copier` : la recopie est une
+      # decision d operateur, pas un geste a refaire a la main.
+      - name: une reconciliation sans source rend 3, pour les deux copies
+        shell: bash
+        run: |
+          for script in reconcilier_matrice_topologies reconcilier_registre_capacites; do
+            set +e
+            python "scripts/$script.py" --source /nulle-part
+            code=$?
+            set -e
+            echo "$script -> $code"
+            test "$code" -eq 3 || { echo "::error::$script : attendu 3, obtenu $code"; exit 1; }
+            grep -q -- "--copier" "scripts/$script.py" || { echo "::error::$script sans mode --copier"; exit 1; }
+          done
+
+      # 🔴 LA PORTE DE COMPATIBILITE, et elle a GAGNE deux controles :
+      #   - le registre doit declarer ses voies ;
+      #   - la table `voie -> prerequis` doit les couvrir TOUTES ;
+      #   - les trois facettes de preuve doivent exister au schema COPIE.
       #
-      # ⚠ La premiere version du module ne la satisfaisait PAS : les trois
-      # topologies eprouvees rendaient le meme resultat.
-      - name: la contre-preuve du contrat de raccord est SATISFAITE
+      # ⚠ Ce dernier manquait avant la consolidation : un renommage coherent
+      # aurait fait lire `None` partout, toutes les topologies se seraient
+      # arretees a `observe`, et la suite serait restee VERTE.
+      - name: la porte de compatibilite tient, facettes de preuve comprises
+        run: |
+          python -c "
+          from neomundi_coverage.jointure import (
+              FACETTES_DE_LA_PREUVE_PRODUITE, PREREQUIS, PREREQUIS_PAR_VOIE,
+              verifier_la_compatibilite,
+          )
+          from neomundi_coverage.registre_capacites import charger as charger_registre
+          from neomundi_coverage.topologies import charger as charger_matrice
+          registre = charger_registre()
+          matrice = charger_matrice()
+          for a in verifier_la_compatibilite(matrice, registre):
+              print(' -', a)
+          assert set(registre.voies.values()) <= set(PREREQUIS_PAR_VOIE), (
+              set(registre.voies.values()) - set(PREREQUIS_PAR_VOIE)
+          )
+          assert set(PREREQUIS_PAR_VOIE.values()) <= set(PREREQUIS)
+          assert set(FACETTES_DE_LA_PREUVE_PRODUITE) <= set(matrice.domaines.facettes_de_preuve)
+          print('voies couvertes :', len(PREREQUIS_PAR_VOIE))
+          print('facettes confrontees au schema copie :', list(FACETTES_DE_LA_PREUVE_PRODUITE))
+          "
+
+      # 🔴 L AVANT / APRES, MESURE EN CI. C est la justification de la refonte,
+      # et elle ne doit pas pouvoir regresser en silence.
+      #
+      # Le proxy rendait 4,39 h pour un client sans connecteur mesurable. La
+      # verite depend de ses AUTRES sources : 14,75 h avec campagnes, 0,00 h
+      # sans rien. Le proxy se trompait dans les DEUX sens.
+      - name: le proxy sous-estimait de 70 pourcent, et ne pouvait jamais rendre zero
         run: |
           python -c "
           from datetime import date
@@ -930,7 +945,7 @@ jobs:
           from neomundi_coverage.applicabilite import charger as charger_exigences, perimetre
           from neomundi_coverage.correspondances import charger as charger_rap
           from neomundi_coverage.economie import calculer, charger_catalogue, charger_jeux
-          from neomundi_coverage.jointure import contribution_sous_topologie, joindre
+          from neomundi_coverage.jointure import Situation, contribution_sous_situation, joindre
           from neomundi_coverage.registre_capacites import charger as charger_registre
           from neomundi_coverage.topologies import charger as charger_matrice
           corpus = Path('corpus/eu-ai-act/2026-07-27')
@@ -941,59 +956,91 @@ jobs:
           catalogue = charger_catalogue(Path('economie/taches/2026-12-01'))
           jeu = charger_jeux(Path('economie/hypotheses/2026-12-01'))['prudent']
           perim = perimetre(exigences, exigences.profil('provider', 'annex_iii_high_risk', date(2028, 1, 1)))
-          mesures = {}
-          for topologie in ('TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR', 'TOPO-N8N-AI-AGENT-ET-SOUS-NOEUD'):
-              j = joindre(topologie, perim, rap, matrice, registre)
-              c = contribution_sous_topologie(j, perim)
-              r = calculer(c, catalogue, jeu)
-              mesures[topologie] = (j.observations, c.decomptes()['non_couvertes'], r.heures_economisees.nombre, r.heures_economisees.etat)
-              print(topologie, mesures[topologie])
-          observe = mesures['TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR']
-          refuse = mesures['TOPO-N8N-AI-AGENT-ET-SOUS-NOEUD']
-          assert observe[0] is True and refuse[0] is False
-          assert observe[2] != refuse[2], 'la topologie est ignoree par le calcul'
-          assert observe[2] > refuse[2]
-          assert refuse[1] > observe[1]
-          assert observe[3] == refuse[3], 'un palier a ete converti en etat de valorisation'
-          print('contre-preuve satisfaite, et l etat des heures est inchange')
+          refuse = 'TOPO-N8N-AI-AGENT-ET-SOUS-NOEUD'
+          observe = 'TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR'
+          def heures(topologies, campagne, dossier, borne):
+              s = Situation.depuis_topologies(
+                  matrice, topologies, campagne=campagne, dossier=dossier,
+                  libelle='ci', pourquoi_campagne='etape de CI', pourquoi_dossier='etape de CI',
+              )
+              f = joindre(s, perim, rap, matrice, registre)
+              return f, calculer(contribution_sous_situation(f, perim, borne), catalogue, jeu)
+          PROXY_OBSERVE, PROXY_REFUSE = 14.75, 4.39
+          f1, r1 = heures((refuse,), 'disponible', 'disponible', 'plancher')
+          f2, r2 = heures((refuse,), 'indisponible', 'indisponible', 'plancher')
+          f3, r3 = heures((observe,), 'inconnu', 'inconnu', 'plancher')
+          _, r4 = heures((observe,), 'inconnu', 'inconnu', 'plafond')
+          print('campagne seule, sans connecteur :', r1.heures_economisees.nombre, '(proxy :', PROXY_REFUSE, ')')
+          print('aucune source                   :', r2.heures_economisees.nombre, '(proxy :', PROXY_REFUSE, ')')
+          print('engagement non renseigne        :', r3.heures_economisees.nombre, '..', r4.heures_economisees.nombre)
+          assert f1.serree and f2.serree and not f3.serree
+          assert r1.heures_economisees.nombre > PROXY_REFUSE, 'la sous-estimation n est pas corrigee'
+          assert abs(r1.heures_economisees.nombre - PROXY_OBSERVE) < 0.01
+          assert r2.heures_economisees.nombre == 0.0, 'le proxy ne pouvait jamais rendre zero'
+          assert r3.heures_economisees.nombre < r4.heures_economisees.nombre, 'la fourchette est plate'
+          assert abs(r4.heures_economisees.nombre - PROXY_OBSERVE) < 0.01
+          # 🔴 Et l ETAT ne bouge dans aucun cas : un prerequis ne compose aucune heure.
+          etats = {r.heures_economisees.etat for r in (r1, r2, r3, r4)}
+          assert len(etats) == 1, etats
+          print('un seul etat sur les quatre cas :', etats)
           "
 
-      # 🔴 L ARTEFACT DE JOINTURE SE REGENERE A L IDENTIQUE, ou ce n est pas une
-      # mesure. Une duree, un parametre, une correspondance ou un etat de
-      # topologie qui change sans regeneration fait rougir ici.
+      # 🔴 LA FOURCHETTE NE SE REND JAMAIS A MOITIE, et une source inconnue ne
+      # se tranche pas en silence.
+      - name: aucune borne ne se rend seule, et l inconnu produit un ecart
+        run: |
+          python -c "
+          import json
+          from pathlib import Path
+          artefact = json.loads(Path('jointure/eu-ai-act/2026-12-02/jointure.json').read_text(encoding='utf-8'))
+          avec_inconnu = 0
+          for ligne in artefact['jointures']:
+              assert 'plancher' in ligne and 'plafond' in ligne, ligne['situation']
+              bas = ligne['plancher']['heures_economisees_h']
+              haut = ligne['plafond']['heures_economisees_h']
+              assert bas <= haut, (ligne['situation'], bas, haut)
+              if ligne['sources_inconnues']:
+                  avec_inconnu += 1
+                  assert not ligne['fourchette_serree'], ligne['situation']
+                  assert ligne['ecart_exigences_mobilisables'] > 0, ligne['situation']
+              else:
+                  assert ligne['fourchette_serree'], ligne['situation']
+                  assert ligne['ecart_exigences_mobilisables'] == 0, ligne['situation']
+              for source, motif in ligne['pourquoi_les_sources'].items():
+                  assert motif.strip(), (ligne['situation'], source)
+          print(len(artefact['jointures']), 'situations, dont', avec_inconnu, 'avec une source inconnue')
+          assert avec_inconnu >= 1, 'aucune situation a source inconnue : la fourchette n est pas exercee'
+          "
+
+      # 🔴 L ARTEFACT SE REGENERE A L IDENTIQUE, ou ce n est pas une mesure.
       - name: la jointure se regenere a l identique
         run: python scripts/joindre_topologies.py --verifier
 
-      # 🔴 `EVPACK-040`. Le palier le plus fort de la chaine reste VIDE sur
-      # toutes les topologies. Le jour ou l emission du contrat RGC reprend,
-      # cette etape doit etre MISE A JOUR avec la preuve -- pas supprimee.
+      # 🔴 `EVPACK-040`. Le palier le plus fort reste VIDE.
       - name: aucune topologie n atteint le palier gele par EVPACK-040
         run: |
           python -c "
           import json
           from pathlib import Path
           from neomundi_coverage.jointure import PALIER_GELE
-          artefact = json.loads(Path('jointure/eu-ai-act/2026-12-01/jointure.json').read_text(encoding='utf-8'))
+          artefact = json.loads(Path('jointure/eu-ai-act/2026-12-02/jointure.json').read_text(encoding='utf-8'))
           atteints = {}
           for ligne in artefact['jointures']:
-              for palier, effectif in ligne['exigences_par_palier'].items():
-                  atteints[palier] = atteints.get(palier, 0) + effectif
-          for palier, effectif in atteints.items():
-              print(palier, effectif)
+              for borne in ('plancher', 'plafond'):
+                  for palier, effectif in ligne[borne]['DIAGNOSTIC_exigences_par_palier'].items():
+                      atteints[palier] = atteints.get(palier, 0) + effectif
+          for palier, effectif in sorted(atteints.items()):
+              print(f'{palier:32} {effectif}')
           assert atteints[PALIER_GELE] == 0, 'palier gele atteint : EVPACK-040 a-t-il ete leve ?'
-          vides = sorted(p for p, n in atteints.items() if n == 0)
-          print('paliers a zero :', vides)
-          assert vides == ['observe', 'qualifie', PALIER_GELE], vides
           "
 
-      # 🔴 Aucun verdict de conformite ne sort de cette chaine, et aucun taux
-      # sans denominateur. Le controle lit l artefact PUBLIE, pas le code.
+      # 🔴 Aucun verdict de conformite, et aucun taux sans denominateur.
       - name: la jointure publiee ne promet aucune conformite
         run: |
           python -c "
           import json
           from pathlib import Path
-          chemin = Path('jointure/eu-ai-act/2026-12-01/jointure.json')
+          chemin = Path('jointure/eu-ai-act/2026-12-02/jointure.json')
           brut = chemin.read_text(encoding='utf-8')
           for interdit in ('conforme au reglement', 'conformite etablie', 'compliant'):
               assert interdit not in brut.lower(), interdit
@@ -1001,10 +1048,30 @@ jobs:
           assert any('verdict de conformite' in x for x in artefact['ce_que_ce_fichier_N_EST_PAS'])
           assert artefact['la_contre_preuve_du_contrat_de_raccord']['satisfaite'] is True
           for ligne in artefact['jointures']:
-              assert ligne['topologie'].startswith('TOPO-')
-              assert ligne['exigences_applicables'] >= 0
-              assert 'couverture_sous_topologie' in ligne
-          print(len(artefact['jointures']), 'jointures, chacune avec sa topologie et son denominateur')
+              assert ligne['exigences_applicables'] > 0
+              assert set(ligne['sources']) == {'connecteur', 'campagne', 'dossier'}
+          print(len(artefact['jointures']), 'situations, chacune avec ses trois sources et son denominateur')
+          "
+
+      # 🔴 LE MOTEUR ECONOMIQUE EST INCHANGE, mesure par l arbre syntaxique :
+      # il n importe ni la jointure, ni la matrice, ni le registre.
+      - name: le moteur economique n importe aucun module de la jointure
+        run: |
+          python -c "
+          import ast
+          from pathlib import Path
+          source = Path('src/neomundi_coverage/economie.py').read_text(encoding='utf-8')
+          arbre = ast.parse(source)
+          modules = set()
+          for noeud in ast.walk(arbre):
+              if isinstance(noeud, ast.ImportFrom):
+                  modules.add((noeud.module or '').lstrip('.'))
+              elif isinstance(noeud, ast.Import):
+                  modules.update(a.name for a in noeud.names)
+          print('importe :', sorted(modules))
+          for interdit in ('jointure', 'topologies', 'registre_capacites'):
+              assert interdit not in modules, interdit
+          print('le moteur economique ignore la jointure : la situation entre par la ventilation')
           "
 
       - name: ruff
