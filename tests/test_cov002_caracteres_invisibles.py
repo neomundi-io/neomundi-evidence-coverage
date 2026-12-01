@@ -140,3 +140,41 @@ def test_les_expressions_regulieres_du_constructeur_portent_de_vraies_limites() 
         "retirees a dessein, ce cas doit etre reecrit ; sinon elles ont ete "
         "mangees une seconde fois"
     )
+
+
+# --------------------------------------------------------------------------
+# 🔴 COV-003 — une antiquote dans un corps d'étape de CI est EXÉCUTÉE
+# --------------------------------------------------------------------------
+
+
+def test_aucune_ANTIQUOTE_dans_un_corps_d_etape_de_CI() -> None:
+    """🔴 Dans un `python -c "..."`, bash substitue les antiquotes AVANT Python.
+
+    Mesuré le 2026-12-01 : un commentaire Python portant « `supervision` est
+    devenue `humain_actif` » faisait exécuter par bash deux commandes
+    inexistantes, et le texte entre antiquotes **disparaissait**. L'étape
+    passait quand même, parce que le commentaire restait syntaxiquement valide.
+
+    ⚠ Elle passait par **chance**. Une antiquote encadrant un mot qui se trouve
+    être une commande l'exécuterait ; une substitution rendant un guillemet ou
+    un saut de ligne casserait la source Python.
+
+    🟢 La règle est donc : aucune antiquote dans un corps d'étape. Les guillemets
+    français « … » disent la même chose sans rien exécuter.
+    """
+    import yaml
+
+    racine = Path(__file__).resolve().parents[1]
+    fautifs: list[tuple[str, str]] = []
+    for chemin in sorted((racine / ".github" / "workflows").glob("*.yml")):
+        contenu = yaml.safe_load(chemin.read_text(encoding="utf-8"))
+        for travail in (contenu.get("jobs") or {}).values():
+            for etape in travail.get("steps") or []:
+                corps = etape.get("run") or ""
+                for ligne in corps.splitlines():
+                    if "`" in ligne:
+                        fautifs.append((etape.get("name", "(sans nom)"), ligne.strip()))
+    assert not fautifs, (
+        "antiquote(s) dans un corps d'étape — bash les substituerait :\n"
+        + "\n".join(f"  [{n}] {ligne}" for n, ligne in fautifs[:8])
+    )

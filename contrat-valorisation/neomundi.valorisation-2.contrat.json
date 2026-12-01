@@ -152,5 +152,21 @@
     "⚠ Un seul moteur l implemente a ce jour -- `neomundi-evidence-coverage`. Le Performance & Value Engine n existe pas encore comme depot. Le contrat est donc ECRIT mais pas encore EPROUVE par un second implementeur, et c est la seule epreuve qui compte pour un contrat partage.",
     "⚠ L ordre des six etats est un JUGEMENT, pas une mesure. Il est declare pour etre contestable, et le changer exigerait une version 3.",
     "⚠ Aucun champ de ce contrat n est une interface de programmation : il declare des INVARIANTS, pas des signatures. Deux moteurs conformes peuvent n avoir aucune ligne de code commune."
-  ]
+  ],
+  "migration_des_refus_depuis_la_v1": {
+    "pourquoi": "🔴 La v2 portait une table de migration pour les ETATS et AUCUNE pour les refus -- et un refus de la v1 avait disparu par son nom. Il avait ete GENERALISE, pas abandonne, mais rien dans l artefact ne le disait. Un refus peut donc s evaporer entre deux versions sans laisser de trace, et c est exactement le genre d absence qui ressemble a un succes.",
+    "regle": "Tout refus de la v1 doit se retrouver dans la v2 -- soit sous le meme identifiant, soit nomme ici comme GENERALISE par un refus plus large. ⚠ Aucun refus ne peut etre simplement supprime : un refus retire est une promesse retiree, et elle se declare.",
+    "table": {
+      "REFUS-ETAT-MESURE-SANS-MESURE": {
+        "devient": "REFUS-ETAT-SURCLASSE",
+        "nature": "generalise",
+        "pourquoi": "La v1 ne gardait que l etat `mesure`. Le domaine de six etats en compte deux au-dessus de `estime` -- `declare` et `extrapole` -- et chacun pouvait etre usurpe de la meme maniere. Le refus porte desormais sur TOUT surclassement, pas seulement sur celui de `mesure`."
+      }
+    },
+    "ajoutes_en_v2": {
+      "REFUS-SIMULE-PRESENTE-COMME-EXPERIMENTAL": "🔴 Le danger n est pas le modele : c est la presentation du modele.",
+      "REFUS-DOUBLE-COMPTAGE-DE-PREUVE": "🔴 Une capacite qui sert sept exigences ne fait economiser son gain qu UNE fois. ⚠ Et l effet va dans les DEUX sens : la reference baisse aussi, donc l economie nette doit etre CALCULEE, jamais supposee. Le refus porte sur le silence, pas sur le choix.",
+      "REFUS-ETAT-SURCLASSE": "Generalisation de REFUS-ETAT-MESURE-SANS-MESURE de la v1."
+    }
+  }
 }

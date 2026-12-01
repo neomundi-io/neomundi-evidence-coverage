@@ -403,9 +403,17 @@ jobs:
               )
               assert res.economies_nettes.nombre is None
               assert res.roi.nombre is None
-              assert res.heures_economisees.etat == 'hypothese', (
-                  'une sortie se declare mesuree. AUCUNE duree de ce catalogue '
-                  'n est chronometree a ce jour.'
+              # 🔴 La PROPRIETE, pas la chaine : l etat doit rester
+              # STRICTEMENT SOUS mesure. Exiger le mot 'hypothese' a casse
+              # cette etape au passage au domaine de six etats -- et le defaut
+              # etait dans le garde-fou, pas dans le moteur.
+              from neomundi_coverage.economie import ETATS
+              etat = res.heures_economisees.etat
+              assert ETATS.index(etat) < ETATS.index('mesure'), (
+                  f'une sortie se declare {etat!r}. AUCUNE duree de ce '
+                  'catalogue n est chronometree a ce jour. Si C06 a produit '
+                  'des mesures, cette etape doit etre MISE A JOUR avec la '
+                  'preuve -- pas supprimee.'
               )
           "
 
@@ -435,8 +443,8 @@ jobs:
           jeux = charger_jeux(Path('economie/hypotheses/2026-12-01'))
           pl = e.profil('provider', 'annex_iii_high_risk', date(2028, 1, 1))
           pe = e.profil('gpai_provider', 'gpai', date(2026, 12, 1))
-          a = calculer(contribution(perimetre(e, pl), x), cat, jeux['central'])
-          b = calculer(contribution(perimetre(e, pe), x), cat, jeux['central'])
+          a = calculer(contribution(perimetre(e, pl), x), cat, jeux['median'])
+          b = calculer(contribution(perimetre(e, pe), x), cat, jeux['median'])
           print('20 exigences :', len(a.alertes), '| 1 exigence :', len(b.alertes))
           assert a.alertes == (), 'alerte a tort sur un perimetre dans le calibrage'
           assert len(b.alertes) == 3, 'les trois taches par dossier doivent alerter'
@@ -482,7 +490,8 @@ jobs:
               'grandeur au residuel suppose de 180 s -- sinon la conclusion '
               'du lot change'
           )
-          # ⚠ `supervision` est devenue `humain_actif` : les composantes sont
+          # ⚠ « supervision » est devenue « humain_actif » : les composantes
+          # sont
           # passees de DEUX a TROIS, parce que le temps ECOULE ne coute rien et
           # decale une date -- deux effets opposes qu une seule composante
           # confondait.
@@ -522,7 +531,7 @@ jobs:
           jeux = charger_jeux(Path('economie/hypotheses/2026-12-01'))
           p = e.profil('provider', 'annex_iii_high_risk', date(2028, 1, 1))
           c = contribution(perimetre(e, p), x)
-          cu = charge_utile(calculer(c, cat, jeux['central']), c).contenu
+          cu = charge_utile(calculer(c, cat, jeux['median']), c).contenu
           eco = cu['economies']
           print('heures evitees :', eco['heures_evitees']['valeur'])
           print('par etat       :', eco['par_etat'])
@@ -532,7 +541,10 @@ jobs:
               'la part mesuree n est plus nulle. Si C06 a produit des mesures, '
               'cette etape doit etre MISE A JOUR avec la preuve -- pas supprimee.'
           )
-          assert eco['etat_de_tete'] == 'hypothese'
+          # 🔴 La PROPRIETE, pas la chaine -- meme lecon qu au-dessus.
+          from neomundi_coverage.economie import ETATS
+          tete = eco['etat_de_tete']
+          assert ETATS.index(tete) < ETATS.index('mesure'), tete
           assert not any('taux' in k for k in cu['couverture'])
           assert cu['non_calculable']
           "
@@ -540,23 +552,43 @@ jobs:
       # 🔴 Le contrat de valorisation declare DOUZE refus, et chacun est
       # eprouve sur ce moteur. Un refus declare et non verifie serait une
       # intention, pas un contrat.
-      - name: les douze refus du contrat de valorisation sont eprouves
+      # 🔴 Le contrat ACTIF est la v2. Chacun de ses refus doit porter un cas
+      # de test qui l eprouve -- un refus declare et non eprouve est une
+      # promesse sans preuve.
+      #
+      # ⚠ Et AUCUN refus de la v1 ne doit s etre perdu sans trace. Un l avait
+      # ete : REFUS-ETAT-MESURE-SANS-MESURE a ete GENERALISE en
+      # REFUS-ETAT-SURCLASSE, mais rien dans l artefact ne le disait. Un refus
+      # retire est une promesse retiree, et elle se declare.
+      - name: chaque refus du contrat ACTIF est eprouve, et aucun refus v1 n est perdu
         run: |
           python -c "
           import json
           from pathlib import Path
-          brut = json.loads(
-              Path('contrat-valorisation/neomundi.valorisation-1.contrat.json')
+          lire = lambda n: json.loads(
+              Path('contrat-valorisation/neomundi.valorisation-' + n + '.contrat.json')
               .read_text(encoding='utf-8')
           )
-          refus = [r['id'] for r in brut['refus_obligatoires']]
+          v1, v2 = lire('1'), lire('2')
+          refus = [r['id'] for r in v2['refus_obligatoires']]
           source = Path('tests/test_contrat_valorisation.py').read_text(encoding='utf-8')
           manquants = [
               r for r in refus if 'def test_' + r.replace('-', '_') + '(' not in source
           ]
-          print(len(refus), 'refus declares,', len(manquants), 'non eprouves')
+          print(len(refus), 'refus actifs,', len(manquants), 'non eprouves')
           assert not manquants, manquants
-          assert len(refus) == 12
+          assert len(refus) == 14
+          table = v2['migration_des_refus_depuis_la_v1']['table']
+          perdus = [
+              r['id'] for r in v1['refus_obligatoires']
+              if r['id'] not in refus and r['id'] not in table
+          ]
+          print('refus v1 perdus sans trace :', perdus)
+          assert not perdus, perdus
+          for ancien, bloc in table.items():
+              assert bloc['devient'] in refus, ancien
+              assert bloc['nature'] == 'generalise', ancien
+          print(len(table), 'refus v1 generalise(s), chacun vers un refus actif')
           "
 
       # 🔴 C07 : l interface PRIVEE se regenere a l identique. Un rendu qui

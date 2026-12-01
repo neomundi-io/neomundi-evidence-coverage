@@ -460,3 +460,70 @@ def test_REFUS_DOUBLE_COMPTAGE_DE_PREUVE(materiel, refus: dict) -> None:
                 jeux["median"], "granularite_de_preuve", "par_capacite_mobilisee"
             ),
         )
+
+
+def test_AUCUN_refus_de_la_v1_ne_se_perd_sans_trace() -> None:
+    """🔴 Un refus retiré est une promesse retirée, et elle se déclare.
+
+    La v2 portait une table de migration pour les ÉTATS et aucune pour les
+    refus — et `REFUS-ETAT-MESURE-SANS-MESURE` avait disparu par son nom. Il
+    avait été GÉNÉRALISÉ en `REFUS-ETAT-SURCLASSE`, pas abandonné, mais rien
+    dans l'artefact ne le disait.
+
+    ⚠ Un refus pouvait donc s'évaporer entre deux versions sans laisser de
+    trace : exactement le genre d'absence qui ressemble à un succès.
+    """
+    v1 = json.loads(
+        (RACINE / "contrat-valorisation" / "neomundi.valorisation-1.contrat.json")
+        .read_text(encoding="utf-8")
+    )
+    v2 = json.loads(
+        (RACINE / "contrat-valorisation" / "neomundi.valorisation-2.contrat.json")
+        .read_text(encoding="utf-8")
+    )
+    actifs = {r["id"] for r in v2["refus_obligatoires"]}
+    migration = v2["migration_des_refus_depuis_la_v1"]
+    table = migration["table"]
+
+    perdus = [
+        r["id"]
+        for r in v1["refus_obligatoires"]
+        if r["id"] not in actifs and r["id"] not in table
+    ]
+    assert not perdus, f"refus v1 perdus sans trace : {perdus}"
+
+    # 🔴 Un refus « généralisé » doit pointer vers un refus RÉELLEMENT actif —
+    # sinon la table serait une trace qui ne mène nulle part.
+    for ancien, bloc in table.items():
+        assert bloc["devient"] in actifs, f"{ancien} pointe vers un refus absent"
+        assert bloc["nature"] == "generalise"
+        assert len(bloc["pourquoi"]) > 80, f"{ancien} : la raison est trop courte"
+
+    assert "REFUS-ETAT-MESURE-SANS-MESURE" in table
+    assert table["REFUS-ETAT-MESURE-SANS-MESURE"]["devient"] == "REFUS-ETAT-SURCLASSE"
+    # ⚠ Et la table dit POURQUOI elle existe, pas seulement ce qu'elle contient.
+    assert "ressemble a un succes" in migration["pourquoi"]
+    assert "une promesse retiree" in migration["regle"]
+
+
+def test_les_refus_AJOUTES_en_v2_sont_declares_comme_tels() -> None:
+    """⚠ Trois refus naissent en v2 ; chacun dit ce qu'il garde."""
+    v2 = json.loads(
+        (RACINE / "contrat-valorisation" / "neomundi.valorisation-2.contrat.json")
+        .read_text(encoding="utf-8")
+    )
+    v1 = json.loads(
+        (RACINE / "contrat-valorisation" / "neomundi.valorisation-1.contrat.json")
+        .read_text(encoding="utf-8")
+    )
+    anciens = {r["id"] for r in v1["refus_obligatoires"]}
+    nouveaux = {
+        r["id"] for r in v2["refus_obligatoires"] if r["id"] not in anciens
+    }
+    declares = v2["migration_des_refus_depuis_la_v1"]["ajoutes_en_v2"]
+    assert nouveaux == set(declares), (nouveaux, set(declares))
+    assert len(nouveaux) == 3
+    # 🔴 Le refus central de ce lot.
+    assert "presentation du modele" in declares[
+        "REFUS-SIMULE-PRESENTE-COMME-EXPERIMENTAL"
+    ]
