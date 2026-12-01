@@ -482,11 +482,15 @@ jobs:
               'grandeur au residuel suppose de 180 s -- sinon la conclusion '
               'du lot change'
           )
-          assert d['par_composante']['supervision'] == 0, (
-              'une mesure de SUPERVISION existe : mettre a jour le catalogue '
+          # ⚠ `supervision` est devenue `humain_actif` : les composantes sont
+          # passees de DEUX a TROIS, parce que le temps ECOULE ne coute rien et
+          # decale une date -- deux effets opposes qu une seule composante
+          # confondait.
+          assert d['par_composante']['humain_actif'] == 0, (
+              'un temps humain ACTIF est mesure : mettre a jour le catalogue '
               'des taches et cette etape, car le residuel devient mesurable'
           )
-          assert d['reste_a_mesurer'] == 3, (
+          assert d['reste_a_mesurer'] == 4, (
               'un protocole qui ne dit plus ce qui lui manque se lit comme '
               'complet'
           )
@@ -553,6 +557,72 @@ jobs:
           print(len(refus), 'refus declares,', len(manquants), 'non eprouves')
           assert not manquants, manquants
           assert len(refus) == 12
+          "
+
+      # 🔴 C07 : l interface PRIVEE se regenere a l identique. Un rendu qui
+      # derive de la charge utile afficherait un chiffre que le moteur ne
+      # produit plus.
+      - name: l interface privee du simulateur se regenere a l identique
+        run: python scripts/rendre_simulateur.py --verifier
+
+      # 🔴 Et elle reste PRIVEE et AUTONOME : aucune ressource externe, aucun
+      # script, aucun serveur. ⚠ Le jour ou l exposition sera validee, c est
+      # une DECISION d architecture -- elle change toutes les proprietes de
+      # securite d un coup, et cette etape doit alors etre MISE A JOUR.
+      - name: l interface privee reste autonome et n affirme aucune conformite
+        run: |
+          python -c "
+          import re
+          from pathlib import Path
+          page = Path('simulateur/prive/index.html').read_text(encoding='utf-8')
+          print('taille :', len(page), 'caracteres')
+          externes = re.findall(r'(?:src|href)=\"(?!#)([^\"]+)\"', page)
+          assert not externes, f'ressources externes : {externes}'
+          assert '<script' not in page
+          assert 'http://' not in page and 'https://' not in page
+          import sys
+          sys.path.insert(0, 'scripts')
+          from rendre_simulateur import partie_affirmante
+          # 🔴 Sur la partie AFFIRMANTE seulement. Les blocs de denegation
+          # portent necessairement les mots interdits -- « AUCUNE conformite
+          # reglementaire » est une denegation, et la supprimer rendrait la
+          # page PIRE. Cette etape avait accuse la page a tort.
+          bas = partie_affirmante(page).lower()
+          for mot in ('conforme', 'compliant', 'conformite', 'conformité', 'certifi'):
+              assert mot not in bas, f'la page AFFIRME {mot}'
+          assert 'aucune conformite reglementaire' in page.lower(), (
+              'la denegation a disparu : la page a cesse de dire qu elle '
+              'n etablit aucune conformite'
+          )
+          assert 'Part mesurée de l’économie : 0,0 %' in page, (
+              'la part mesuree n est plus nulle. Si C06 a produit des mesures, '
+              'cette etape doit etre MISE A JOUR avec la preuve -- pas supprimee.'
+          )
+          assert page.count('class=\"etat etat-') >= 60
+          print('marques d etat :', page.count('class=\"etat etat-'))
+          print('page autonome, privee, et sans affirmation de conformite')
+          "
+
+      # 🔴 Les TROIS composantes de temps. `ecoule >= machine + humain_actif` :
+      # l ecart est l ATTENTE, qui ne coute aucune heure facturee et decale une
+      # date. Confondre les deux fausserait soit le cout, soit le delai.
+      - name: le temps FACTURE reste nul, et les trois composantes sont declarees
+        run: |
+          python -c "
+          from pathlib import Path
+          from neomundi_coverage.experimentation import charger, COMPOSANTES
+          p = charger(Path('experimentation/c06/2026-12-01'))
+          d = p.decomptes()
+          print('par composante :', d['par_composante'])
+          print('total facture  :', d['total_FACTURE_s'], 's')
+          assert COMPOSANTES == ('machine', 'humain_actif', 'ecoule')
+          assert d['total_FACTURE_s'] == 0, (
+              'un temps humain ACTIF est mesure. Si une seance C06 a eu lieu, '
+              'cette etape doit etre MISE A JOUR avec la grille -- pas supprimee.'
+          )
+          assert d['par_composante']['humain_actif'] == 0
+          assert d['par_composante']['ecoule'] == 0
+          assert d['reste_a_mesurer'] == 4
           "
 
       - name: ruff

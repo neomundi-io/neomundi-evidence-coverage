@@ -78,15 +78,45 @@ def test_le_temps_machine_est_un_PLANCHER_tres_loin_du_residuel_suppose() -> Non
     )
 
 
-def test_AUCUNE_mesure_de_SUPERVISION_n_existe_encore(brut: dict) -> None:
-    """⚠ Et le protocole le DIT, au lieu de le taire."""
+def test_AUCUN_temps_HUMAIN_n_est_encore_mesure(brut: dict) -> None:
+    """🔴 Et le total FACTURE vaut zero -- c est la seule reponse honnete.
+
+    ⚠ Le temps humain ACTIF est celui qu on paie. Le temps machine ne coute
+    rien, et le temps ECOULE ne coute rien non plus : il decale une date.
+    """
     protocole = charger(C06)
-    assert protocole.decomptes()["par_composante"]["supervision"] == 0
-    assert protocole.decomptes()["par_bras"]["manuel"] == 0
-    # Les trois durees du catalogue restent a mesurer, chacune avec sa raison.
-    assert len(protocole.reste_a_mesurer) == 3
+    decomptes = protocole.decomptes()
+    assert decomptes["par_composante"]["humain_actif"] == 0
+    assert decomptes["par_composante"]["ecoule"] == 0
+    assert decomptes["par_bras"]["manuel"] == 0
+    assert decomptes["total_FACTURE_s"] == 0, (
+        "aucun temps humain actif n est mesure : le total facture doit valoir "
+        "zero, et le dire est tout l interet du champ"
+    )
+    # Quatre manques declares, chacun nommant sa DUREE, son BRAS et sa
+    # COMPOSANTE -- et sa raison.
+    assert len(protocole.reste_a_mesurer) == 4
     assert {x["duree"] for x in protocole.reste_a_mesurer} == set(DUREES)
+    assert {x["composante"] for x in protocole.reste_a_mesurer} == {
+        "humain_actif",
+        "ecoule",
+    }
     assert all(x["pourquoi"] for x in protocole.reste_a_mesurer)
+
+
+def test_les_TROIS_composantes_sont_declarees_et_leur_RELATION_aussi(
+    brut: dict,
+) -> None:
+    """🔴 `ecoule >= machine + humain_actif`, toujours. L ecart est l ATTENTE.
+
+    ⚠ Deux composantes ne permettaient de calculer qu une des deux grandeurs --
+    le cout OU le delai, pas les deux.
+    """
+    trois = brut["les_TROIS_composantes"]
+    assert set(trois) >= {"machine", "humain_actif", "ecoule", "relation"}
+    assert "ecoule >= machine + humain_actif" in trois["relation"]
+    assert "PAIE" in trois["humain_actif"]
+    assert "DATE" in trois["ecoule"]
 
 
 def test_un_outil_en_ECHEC_est_NOMME_et_pas_tu(brut: dict) -> None:
@@ -178,10 +208,10 @@ def test_un_BRAS_inconnu_est_REFUSE(tmp_path: Path, brut: dict) -> None:
 
 
 def test_une_COMPOSANTE_inconnue_est_REFUSEE(tmp_path: Path, brut: dict) -> None:
-    altere = _altere(tmp_path, brut, composante="reseau")
+    altere = _altere(tmp_path, brut, composante="supervision")
     with pytest.raises(ExperimentationRefusee, match="hors du domaine ferme"):
         charger(altere)
-    assert COMPOSANTES == ("machine", "supervision")
+    assert COMPOSANTES == ("machine", "humain_actif", "ecoule")
 
 
 def test_un_ETAT_inconnu_est_REFUSE(tmp_path: Path, brut: dict) -> None:
@@ -235,7 +265,9 @@ def test_un_protocole_MUET_sur_ses_manques_est_REFUSE(
 
 def test_un_manque_SANS_RAISON_est_REFUSE(tmp_path: Path, brut: dict) -> None:
     copie = json.loads(json.dumps(brut))
-    copie["reste_a_mesurer"] = [{"duree": "reference", "bras": "manuel"}]
+    copie["reste_a_mesurer"] = [
+        {"duree": "reference", "bras": "manuel", "composante": "humain_actif"}
+    ]
     (tmp_path / "mesures.json").write_text(
         json.dumps(copie, ensure_ascii=False), encoding="utf-8"
     )
@@ -248,7 +280,12 @@ def test_un_manque_nommant_une_DUREE_INCONNUE_est_REFUSE(
 ) -> None:
     copie = json.loads(json.dumps(brut))
     copie["reste_a_mesurer"] = [
-        {"duree": "temps_de_trajet", "bras": "manuel", "pourquoi": "x"}
+        {
+            "duree": "temps_de_trajet",
+            "bras": "manuel",
+            "composante": "humain_actif",
+            "pourquoi": "x",
+        }
     ]
     (tmp_path / "mesures.json").write_text(
         json.dumps(copie, ensure_ascii=False), encoding="utf-8"

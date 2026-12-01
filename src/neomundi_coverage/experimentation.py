@@ -5,10 +5,12 @@
 | grandeur | qui la produit | etat qu elle peut atteindre |
 |---|---|---|
 | **temps machine** | un script, chronometre | 🟢 `mesure` -- fait |
-| **temps de supervision** | un humain qui lit et decide | 🔴 `hypothese` |
+| **temps humain actif** | un humain qui lit et decide | 🔴 `hypothese` |
+| **temps ecoule** | de bout en bout, attentes comprises | 🔴 `hypothese` |
 | **temps de reference manuel** | un humain documentant a la main | 🔴 `hypothese` |
 
-🔴 **`residuel_assiste = machine + supervision`.** Le temps machine est donc un
+🔴 **`residuel_assiste = machine + humain_actif`**, et `ecoule` les majore
+toutes deux sans rien couter : c est l attente. Le temps machine est donc un
 **plancher** du residuel, jamais le residuel. Les confondre surevaluerait
 l economie -- et de beaucoup : mesure sur MED, la chaine automatisee entiere
 tourne en **0,586 s**, contre **180 s** de residuel suppose pour la seule
@@ -60,12 +62,27 @@ from .economie import DUREES, ETATS
 #: memoire**.
 BRAS: tuple[str, ...] = ("manuel", "assiste")
 
-#: 🔴 Domaine FERME des composantes d une duree.
+#: 🔴 Domaine FERME des TROIS composantes d une duree.
 #:
-#: ⚠ `machine` et `supervision` s additionnent pour faire le residuel assiste.
-#: Les garder separees est ce qui empeche d annoncer un residuel `mesure` quand
-#: seule la machine l est.
-COMPOSANTES: tuple[str, ...] = ("machine", "supervision")
+#: ⚠ Deux ne suffisaient pas. Un chronometre de conformite mesure trois choses
+#: differentes, et les confondre fausse deux calculs distincts :
+#:
+#: | composante | ce qu elle mesure | ce qu elle sert a calculer |
+#: |---|---|---|
+#: | `machine` | le temps d execution d un outil | le plancher du residuel |
+#: | `humain_actif` | le temps ou un humain TRAVAILLE | 🔴 **le cout** -- c est lui qu on paie |
+#: | `ecoule` | le temps de bout en bout, attentes comprises | ⚠ le **delai de livraison** |
+#:
+#: 🔴 `ecoule >= machine + humain_actif`, toujours. L ecart est l ATTENTE :
+#: une reponse de fournisseur, une relecture, un rendez-vous. Elle ne coute
+#: aucune heure facturee et elle decale une date -- deux effets opposes.
+#:
+#: ⚠ Confondre `ecoule` et `humain_actif` surevaluerait le cout de tout ce qui
+#: attend. Confondre `humain_actif` et `machine` surevaluerait l economie.
+COMPOSANTES: tuple[str, ...] = ("machine", "humain_actif", "ecoule")
+
+#: Les composantes qui sont du TEMPS HUMAIN. 🔴 Seules celles-la se paient.
+COMPOSANTES_FACTUREES: tuple[str, ...] = ("humain_actif",)
 
 #: Les types de valeur autorises dans un enregistrement de mesure.
 #:
@@ -139,6 +156,23 @@ class Protocole:
     def par_tache(self, tache: str) -> tuple[Mesure, ...]:
         return tuple(m for m in self.mesures if m.tache_assistee == tache)
 
+    def total_par_composante(self, composante: str) -> float:
+        _exiger(
+            composante in COMPOSANTES,
+            f"composante {composante!r} hors du domaine ferme "
+            f"({', '.join(COMPOSANTES)})",
+        )
+        return sum(m.mediane_s for m in self.mesures if m.composante == composante)
+
+    def total_facture_s(self) -> float:
+        """🔴 Le seul total qui se paie : le temps humain ACTIF.
+
+        ⚠ Ni la machine ni l attente ne coutent une heure facturee.
+        """
+        return sum(
+            self.total_par_composante(c) for c in COMPOSANTES_FACTUREES
+        )
+
     def total_machine_s(self) -> float:
         return sum(
             m.mediane_s for m in self.mesures if m.composante == "machine"
@@ -157,6 +191,11 @@ class Protocole:
                 b: sum(1 for m in self.mesures if m.bras == b) for b in BRAS
             },
             "total_machine_s": round(self.total_machine_s(), 3),
+            "total_humain_actif_s": round(
+                self.total_par_composante("humain_actif"), 3
+            ),
+            "total_ecoule_s": round(self.total_par_composante("ecoule"), 3),
+            "total_FACTURE_s": round(self.total_facture_s(), 3),
             "reste_a_mesurer": len(self.reste_a_mesurer),
             # 🔴 Le ratio qui redirige le lot : le temps machine rapporte au
             # residuel suppose. Il dit si mesurer la machine en vaut la peine.
@@ -303,6 +342,17 @@ def charger(racine: Path) -> Protocole:
         "muet sur ses manques se lit comme complet.",
     )
     for manque in reste:
+        # ⚠ Un manque nomme desormais sa COMPOSANTE : dire « le residuel
+        # manque » sans dire laquelle des trois laisserait croire que le temps
+        # machine manque aussi, alors qu il est mesure.
+        _exiger(
+            manque.get("composante") in COMPOSANTES,
+            f"{cible.name} : un manque nomme la composante "
+            f"{manque.get('composante')!r}, hors du domaine ferme "
+            f"({', '.join(COMPOSANTES)}). Dire qu une duree manque sans dire "
+            "LAQUELLE de ses trois composantes manque laisse croire que les "
+            "trois manquent.",
+        )
         _exiger(
             manque.get("duree") in DUREES,
             f"{cible.name} : `reste_a_mesurer` nomme la duree "
