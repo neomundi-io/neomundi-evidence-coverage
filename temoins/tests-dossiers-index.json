@@ -1,0 +1,974 @@
+{
+  "document": "index-des-tests",
+  "schema_version": 1,
+  "depot": "neomundi-io/neomundi-evidence-dossiers",
+  "ce_que_ce_fichier_est": "Les NOMS des cas de test du depot, par fichier. Un nom etablit qu une propriete est nommee et surveillee ; qu elle PASSE est un fait d execution, qui vit dans un run de CI.",
+  "nombre_de_fichiers": 17,
+  "nombre_de_cas": 241,
+  "cas": [
+    {
+      "fichier": "tests/test_arbre_publie.py",
+      "nom": "test_tout_module_du_paquet_est_suivi_par_git"
+    },
+    {
+      "fichier": "tests/test_arbre_publie.py",
+      "nom": "test_le_marqueur_py_typed_est_suivi"
+    },
+    {
+      "fichier": "tests/test_arbre_publie.py",
+      "nom": "test_les_huit_couches_existent_et_s_importent"
+    },
+    {
+      "fichier": "tests/test_arbre_publie.py",
+      "nom": "test_aucune_couche_non_declaree"
+    },
+    {
+      "fichier": "tests/test_assemblage.py",
+      "nom": "test_deux_generations_donnent_la_meme_archive_a_l_octet"
+    },
+    {
+      "fichier": "tests/test_assemblage.py",
+      "nom": "test_une_archive_n_est_jamais_ecrasee"
+    },
+    {
+      "fichier": "tests/test_assemblage.py",
+      "nom": "test_le_manifeste_declare_le_contrat_de_completude"
+    },
+    {
+      "fichier": "tests/test_assemblage.py",
+      "nom": "test_un_item_hors_periode_est_RETENU_et_NOMME"
+    },
+    {
+      "fichier": "tests/test_assemblage.py",
+      "nom": "test_un_dossier_vide_met_tout_en_evidence_missing_ou_non_evaluable"
+    },
+    {
+      "fichier": "tests/test_assemblage.py",
+      "nom": "test_aucune_exigence_n_est_silencieusement_absente"
+    },
+    {
+      "fichier": "tests/test_assemblage.py",
+      "nom": "test_une_non_couverture_porte_toujours_une_raison"
+    },
+    {
+      "fichier": "tests/test_assemblage.py",
+      "nom": "test_le_referentiel_et_les_correspondances_sont_COPIES"
+    },
+    {
+      "fichier": "tests/test_assemblage.py",
+      "nom": "test_l_empreinte_du_referentiel_ne_depend_PAS_de_la_plateforme"
+    },
+    {
+      "fichier": "tests/test_assemblage.py",
+      "nom": "test_les_limites_sont_dans_l_archive_et_jamais_vides"
+    },
+    {
+      "fichier": "tests/test_assemblage.py",
+      "nom": "test_la_signature_dit_que_le_dossier_n_est_pas_signe"
+    },
+    {
+      "fichier": "tests/test_assemblage.py",
+      "nom": "test_un_referentiel_sans_source_est_REFUSE"
+    },
+    {
+      "fichier": "tests/test_assemblage.py",
+      "nom": "test_un_referentiel_a_identifiant_duplique_est_REFUSE"
+    },
+    {
+      "fichier": "tests/test_assemblage.py",
+      "nom": "test_des_correspondances_qui_visent_une_autre_version_sont_REFUSEES"
+    },
+    {
+      "fichier": "tests/test_assemblage.py",
+      "nom": "test_un_niveau_compliant_declare_est_REFUSE"
+    },
+    {
+      "fichier": "tests/test_assemblage.py",
+      "nom": "test_une_archive_de_schema_inconnu_est_REFUSEE"
+    },
+    {
+      "fichier": "tests/test_assemblage.py",
+      "nom": "test_le_langage_de_predicat_refuse_tout_ce_qui_n_est_pas_lui"
+    },
+    {
+      "fichier": "tests/test_assemblage.py",
+      "nom": "test_le_langage_de_predicat_evalue_ses_douze_formes"
+    },
+    {
+      "fichier": "tests/test_assemblage.py",
+      "nom": "test_d11_les_couches_ouvrables_ne_dependent_pas_des_fermees"
+    },
+    {
+      "fichier": "tests/test_assemblage.py",
+      "nom": "test_d11_aucun_nom_de_pilote_ni_chemin_de_machine_dans_les_couches_ouvrables"
+    },
+    {
+      "fichier": "tests/test_aucun_calcul_de_mesure.py",
+      "nom": "test_aucun_module_de_calcul_n_est_importe"
+    },
+    {
+      "fichier": "tests/test_aucun_calcul_de_mesure.py",
+      "nom": "test_aucune_agregation_statistique_n_est_appelee"
+    },
+    {
+      "fichier": "tests/test_aucun_calcul_de_mesure.py",
+      "nom": "test_aucun_verdict_de_verification_en_position_de_valeur"
+    },
+    {
+      "fichier": "tests/test_aucun_calcul_de_mesure.py",
+      "nom": "test_aucune_empreinte_d_archive_recalculee"
+    },
+    {
+      "fichier": "tests/test_code_en_ligne.py",
+      "nom": "test_une_paire_devient_du_code_un_solitaire_non"
+    },
+    {
+      "fichier": "tests/test_code_en_ligne.py",
+      "nom": "test_la_conversion_ne_traverse_PAS_un_retour_a_la_ligne"
+    },
+    {
+      "fichier": "tests/test_code_en_ligne.py",
+      "nom": "test_la_conversion_ne_produit_QUE_la_balise_code"
+    },
+    {
+      "fichier": "tests/test_code_en_ligne.py",
+      "nom": "test_un_nom_de_systeme_HOSTILE_ressort_INERTE"
+    },
+    {
+      "fichier": "tests/test_code_en_ligne.py",
+      "nom": "test_aucun_accent_grave_VISIBLE_dans_la_restitution_HTML"
+    },
+    {
+      "fichier": "tests/test_code_en_ligne.py",
+      "nom": "test_aucun_accent_grave_VISIBLE_dans_les_deux_rapports"
+    },
+    {
+      "fichier": "tests/test_code_en_ligne.py",
+      "nom": "test_le_code_est_bien_PRESENT_et_non_simplement_retire"
+    },
+    {
+      "fichier": "tests/test_contrat_servi.py",
+      "nom": "test_la_copie_est_identique_au_contrat_servi"
+    },
+    {
+      "fichier": "tests/test_contrat_servi.py",
+      "nom": "test_aucune_constante_n_est_retapee_dans_la_projection"
+    },
+    {
+      "fichier": "tests/test_contrat_servi.py",
+      "nom": "test_la_couverture_est_un_decompte_sur_les_cinq_signaux"
+    },
+    {
+      "fichier": "tests/test_contrat_servi.py",
+      "nom": "test_la_couverture_declaree_par_la_source_n_est_jamais_republiee"
+    },
+    {
+      "fichier": "tests/test_contrat_servi.py",
+      "nom": "test_chaque_signal_non_mesure_porte_la_forme_que_le_contrat_exige"
+    },
+    {
+      "fichier": "tests/test_contrat_servi.py",
+      "nom": "test_un_enregistrement_unique_n_etablit_rien_dans_le_temps"
+    },
+    {
+      "fichier": "tests/test_contrat_servi.py",
+      "nom": "test_aucun_trace_id_n_est_FABRIQUE"
+    },
+    {
+      "fichier": "tests/test_contrat_servi.py",
+      "nom": "test_tout_champ_omis_est_NOMME_avec_sa_raison"
+    },
+    {
+      "fichier": "tests/test_contrat_servi.py",
+      "nom": "test_le_systeme_vient_du_PERIMETRE_et_jamais_de_nous"
+    },
+    {
+      "fichier": "tests/test_contrat_servi.py",
+      "nom": "test_aucun_signal_mesure_impose_not_determinable"
+    },
+    {
+      "fichier": "tests/test_contrat_servi.py",
+      "nom": "test_un_signal_mesure_rend_la_classe_NON_SOURCABLE"
+    },
+    {
+      "fichier": "tests/test_contrat_servi.py",
+      "nom": "test_une_mesure_partielle_exige_une_revue_et_le_contrat_le_dit"
+    },
+    {
+      "fichier": "tests/test_contrat_servi.py",
+      "nom": "test_un_ecart_DECLARE_passe_et_un_ecart_SURPRISE_echoue"
+    },
+    {
+      "fichier": "tests/test_contrat_servi.py",
+      "nom": "test_la_limite_du_dossier_nomme_les_champs_et_leur_DECOMPTE"
+    },
+    {
+      "fichier": "tests/test_contrat_servi.py",
+      "nom": "test_la_classe_d_observation_n_est_pas_comptee_comme_un_signal"
+    },
+    {
+      "fichier": "tests/test_empreintes.py",
+      "nom": "test_les_trois_classes_sont_declarees_et_distinctes"
+    },
+    {
+      "fichier": "tests/test_empreintes.py",
+      "nom": "test_chaque_classe_publie_ce_qu_elle_etablit"
+    },
+    {
+      "fichier": "tests/test_empreintes.py",
+      "nom": "test_seule_la_preuve_atteste_une_origine"
+    },
+    {
+      "fichier": "tests/test_empreintes.py",
+      "nom": "test_une_empreinte_de_contexte_ne_peut_pas_tenir_la_place_d_un_document"
+    },
+    {
+      "fichier": "tests/test_empreintes.py",
+      "nom": "test_exiger_laisse_passer_la_bonne_classe"
+    },
+    {
+      "fichier": "tests/test_empreintes.py",
+      "nom": "test_le_document_est_le_sha256_des_octets_livres"
+    },
+    {
+      "fichier": "tests/test_empreintes.py",
+      "nom": "test_la_preuve_et_le_contexte_ne_sont_JAMAIS_recalcules"
+    },
+    {
+      "fichier": "tests/test_empreintes.py",
+      "nom": "test_une_valeur_non_conforme_est_refusee"
+    },
+    {
+      "fichier": "tests/test_empreintes.py",
+      "nom": "test_une_empreinte_sans_objet_nomme_est_refusee"
+    },
+    {
+      "fichier": "tests/test_empreintes.py",
+      "nom": "test_une_classe_inconnue_est_refusee_en_enumerant_les_classes"
+    },
+    {
+      "fichier": "tests/test_empreintes.py",
+      "nom": "test_la_charge_publiee_porte_la_classe_ET_sa_portee"
+    },
+    {
+      "fichier": "tests/test_empreintes.py",
+      "nom": "test_une_empreinte_est_immuable"
+    },
+    {
+      "fichier": "tests/test_evpack043_cause_de_l_absence.py",
+      "nom": "test_la_cause_est_lue_VERBATIM_depuis_l_export"
+    },
+    {
+      "fichier": "tests/test_evpack043_cause_de_l_absence.py",
+      "nom": "test_une_source_sans_cause_exploitable_n_invente_rien"
+    },
+    {
+      "fichier": "tests/test_evpack043_cause_de_l_absence.py",
+      "nom": "test_une_omission_d_integration_est_NOMMEE_avec_son_remede"
+    },
+    {
+      "fichier": "tests/test_evpack043_cause_de_l_absence.py",
+      "nom": "test_une_cause_INCONNUE_n_est_pas_imputee_au_client"
+    },
+    {
+      "fichier": "tests/test_evpack043_cause_de_l_absence.py",
+      "nom": "test_aucun_item_sans_cause_ne_produit_de_limite"
+    },
+    {
+      "fichier": "tests/test_evpack043_cause_de_l_absence.py",
+      "nom": "test_un_dossier_PUBLIE_la_limite_d_integration"
+    },
+    {
+      "fichier": "tests/test_evpack043_cause_de_l_absence.py",
+      "nom": "test_le_schema_DECLARE_le_champ_et_reste_ferme"
+    },
+    {
+      "fichier": "tests/test_file_import.py",
+      "nom": "test_lit_les_exports_et_declare_ses_limites"
+    },
+    {
+      "fichier": "tests/test_file_import.py",
+      "nom": "test_le_contenu_client_est_SOUSTRAIT"
+    },
+    {
+      "fichier": "tests/test_file_import.py",
+      "nom": "test_un_champ_hors_de_la_liste_blanche_n_entre_pas"
+    },
+    {
+      "fichier": "tests/test_file_import.py",
+      "nom": "test_un_export_sans_request_id_est_RETENU_et_NOMME"
+    },
+    {
+      "fichier": "tests/test_file_import.py",
+      "nom": "test_un_repertoire_vide_est_REFUSE"
+    },
+    {
+      "fichier": "tests/test_file_import.py",
+      "nom": "test_un_json_illisible_est_REFUSE"
+    },
+    {
+      "fichier": "tests/test_file_import.py",
+      "nom": "test_les_signaux_non_mesures_restent_None_apres_normalisation"
+    },
+    {
+      "fichier": "tests/test_file_import.py",
+      "nom": "test_le_modele_est_pseudonymise_de_facon_DETERMINISTE"
+    },
+    {
+      "fichier": "tests/test_integrite_preuve.py",
+      "nom": "test_a1_aucune_valeur_de_signal_sans_statut_measured"
+    },
+    {
+      "fichier": "tests/test_integrite_preuve.py",
+      "nom": "test_a1_bis_aucun_measured_sans_valeur"
+    },
+    {
+      "fichier": "tests/test_integrite_preuve.py",
+      "nom": "test_a1_ter_une_charge_contradictoire_est_REFUSEE"
+    },
+    {
+      "fichier": "tests/test_integrite_preuve.py",
+      "nom": "test_a2_une_absence_reste_une_absence_jamais_un_zero"
+    },
+    {
+      "fichier": "tests/test_integrite_preuve.py",
+      "nom": "test_a4_aucun_niveau_compliant_n_est_representable"
+    },
+    {
+      "fichier": "tests/test_integrite_preuve.py",
+      "nom": "test_a5_a6_aucun_contenu_client_ni_texte_de_raison"
+    },
+    {
+      "fichier": "tests/test_integrite_preuve.py",
+      "nom": "test_a7_aucun_chemin_de_machine_ni_secret"
+    },
+    {
+      "fichier": "tests/test_integrite_preuve.py",
+      "nom": "test_d10_toute_valeur_de_couverture_est_tracable_dans_le_json"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_le_referentiel_porte_27_clauses_et_38_controles"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_chaque_exigence_porte_sa_source_sa_date_et_son_attendu"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_le_referentiel_DECLARE_que_le_texte_n_a_pas_ete_consulte"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_le_referentiel_dit_que_ISO_42001_n_a_AUCUNE_categorie"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_le_role_declare_selectionne_vraiment_les_exigences"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_un_role_hors_du_vocabulaire_ISO_est_REFUSE"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_les_65_exigences_ont_TOUTES_une_entree"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_la_matrice_ISO_est_exactement_celle_annoncee"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_aucune_correspondance_ISO_ne_pretend_avoir_ete_relue"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_toute_non_couverture_ISO_nomme_sa_raison"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_toute_correspondance_PORTEUSE_nomme_ses_limites"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_les_refus_anti_confusion_sont_ECRITS"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_aucun_niveau_compliant_n_est_declarable_pour_ISO"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_le_SCHEMA_n_enferme_plus_le_vocabulaire_des_roles"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_le_SCHEMA_n_enferme_plus_le_vocabulaire_des_categories"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_le_SCHEMA_reste_CONTRAIGNANT_sur_la_forme"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_aucun_identifiant_ISO_n_est_EMPLOYE_par_le_moteur"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_un_dossier_ISO_est_conforme_a_son_schema"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_un_dossier_ISO_porte_les_65_lignes_de_couverture"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_un_dossier_ISO_ne_rend_JAMAIS_documented_by_measurement"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_un_perimetre_ISO_vide_met_les_porteuses_en_evidence_missing"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_un_dossier_ISO_est_DETERMINISTE_a_l_octet"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_la_restitution_HTML_ISO_ne_rend_aucun_verdict_de_conformite"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_NON_REGRESSION_le_referentiel_EU_porte_toujours_30_exigences"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_NON_REGRESSION_la_matrice_EU_est_inchangee"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_NON_REGRESSION_un_dossier_EU_est_toujours_conforme_a_son_schema"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_NON_REGRESSION_le_vocabulaire_EU_reste_REFUSE_par_le_referentiel_ISO"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_la_table_EU_garde_sa_prose_MOT_POUR_MOT"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_la_table_ISO_ne_cite_PAS_le_reglement_europeen"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_un_referentiel_SANS_profil_de_prose_est_REFUSE"
+    },
+    {
+      "fichier": "tests/test_iso42001_referentiel.py",
+      "nom": "test_la_grille_de_relecture_laisse_les_DECISIONS_vides"
+    },
+    {
+      "fichier": "tests/test_l2_referentiels.py",
+      "nom": "test_le_referentiel_porte_les_TRENTE_exigences_examinees"
+    },
+    {
+      "fichier": "tests/test_l2_referentiels.py",
+      "nom": "test_chaque_exigence_porte_sa_source_sa_date_et_son_attendu"
+    },
+    {
+      "fichier": "tests/test_l2_referentiels.py",
+      "nom": "test_le_referentiel_ne_porte_AUCUNE_correspondance_neomundi"
+    },
+    {
+      "fichier": "tests/test_l2_referentiels.py",
+      "nom": "test_la_repartition_est_EXACTEMENT_celle_de_la_matrice"
+    },
+    {
+      "fichier": "tests/test_l2_referentiels.py",
+      "nom": "test_aucune_exigence_n_est_SANS_correspondance"
+    },
+    {
+      "fichier": "tests/test_l2_referentiels.py",
+      "nom": "test_aucune_exigence_n_est_declaree_DOCUMENTEE"
+    },
+    {
+      "fichier": "tests/test_l2_referentiels.py",
+      "nom": "test_les_trente_correspondances_sont_NON_RELUES_a_ce_jour"
+    },
+    {
+      "fichier": "tests/test_l2_referentiels.py",
+      "nom": "test_le_dossier_PUBLIE_le_decompte_des_relectures"
+    },
+    {
+      "fichier": "tests/test_l2_referentiels.py",
+      "nom": "test_chaque_ligne_de_couverture_porte_SON_statut_de_relecture"
+    },
+    {
+      "fichier": "tests/test_l2_referentiels.py",
+      "nom": "test_une_pretention_de_relecture_SANS_PREUVE_est_refusee"
+    },
+    {
+      "fichier": "tests/test_l2_referentiels.py",
+      "nom": "test_un_statut_de_relecture_INCONNU_est_refuse"
+    },
+    {
+      "fichier": "tests/test_l2_referentiels.py",
+      "nom": "test_une_correspondance_SANS_declaration_est_refusee"
+    },
+    {
+      "fichier": "tests/test_l2_referentiels.py",
+      "nom": "test_une_relecture_DECLAREE_avec_ses_trois_champs_est_acceptee"
+    },
+    {
+      "fichier": "tests/test_l2_referentiels.py",
+      "nom": "test_un_referentiel_NON_reglementaire_produit_un_dossier_valide"
+    },
+    {
+      "fichier": "tests/test_l2_referentiels.py",
+      "nom": "test_le_moteur_ne_cite_AUCUN_identifiant_du_reglement"
+    },
+    {
+      "fichier": "tests/test_l2_referentiels.py",
+      "nom": "test_le_moteur_ne_cite_AUCUN_nom_de_PRODUIT"
+    },
+    {
+      "fichier": "tests/test_l2_referentiels.py",
+      "nom": "test_le_garde_fou_des_produits_DETECTE_une_infraction"
+    },
+    {
+      "fichier": "tests/test_l2_referentiels.py",
+      "nom": "test_un_perimetre_VIDE_met_tout_en_evidence_missing"
+    },
+    {
+      "fichier": "tests/test_l2_referentiels.py",
+      "nom": "test_un_predicat_faux_ne_donne_JAMAIS_not_covered"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_les_deux_chemins_sont_un_domaine_FERME"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_ni_les_deux_ni_aucun_chemin"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_le_chemin_par_identifiants_declare_une_exhaustivite_NON_ETABLIE"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_une_enumeration_qui_ECHOUE_n_est_pas_un_perimetre_vide"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_une_enumeration_qui_REUSSIT_SANS_RIEN_RENDRE_n_etablit_rien"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_un_total_declare_qui_DIVERGE_du_nombre_rendu_n_etablit_rien"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_une_enumeration_COHERENTE_declare_bien_le_perimetre"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_une_collecte_TRONQUEE_le_declare_et_nomme_le_nombre_ecarte"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_un_identifiant_DEMANDE_DEUX_FOIS_ne_produit_qu_un_item"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_une_collecte_REPRISE_rend_le_meme_perimetre"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_un_plafond_nul_est_refuse"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_un_404_est_NOMME_et_vaut_isolation_des_comptes"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_une_reponse_qui_porte_un_AUTRE_identifiant_est_ecartee"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_les_absences_de_RGC_ne_FAUSSENT_PAS_la_completude"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_une_conduite_RGC_inconnue_est_refusee"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_un_contrat_SERVI_est_porte_verbatim_et_l_item_est_signe"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_un_contrat_servi_CONTRADICTOIRE_est_REFUSE"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_la_cle_n_est_JAMAIS_dans_la_declaration"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_les_transformations_sont_DECLAREES_une_par_une"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_le_contenu_client_est_SOUSTRAIT_de_la_charge_retenue"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_le_systeme_du_PERIMETRE_gagne_sur_celui_de_la_source"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_la_trace_et_la_confiance_sont_LUES_la_ou_la_source_les_met"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_la_classe_d_observation_n_est_PAS_deduite_de_la_decision"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_aucun_export_exploitable_REFUSE_au_lieu_de_rendre_un_dossier_vide"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_une_observation_CONTRADICTOIRE_est_ecartee_sans_tuer_le_dossier"
+    },
+    {
+      "fichier": "tests/test_l3_adaptateur_api.py",
+      "nom": "test_aucune_valeur_n_est_CORRIGEE_pour_sauver_un_item"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_le_document_n_appelle_AUCUNE_ressource_externe"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_le_style_est_INTEGRE_et_le_document_tient_en_un_fichier"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_un_contenu_HOSTILE_ressort_INERTE"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_un_contenu_hostile_dans_une_LIMITE_ressort_inerte"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_aucun_attribut_ne_peut_etre_CASSE_par_une_valeur"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_aucun_lien_ne_sort_du_domaine_de_VERIFICATION"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_le_mot_CONFORME_n_apparait_que_pour_dire_qu_il_ne_s_applique_pas"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_aucun_pourcentage_de_CONFORMITE_n_est_affiche"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_une_absence_de_mesure_n_est_JAMAIS_un_resultat_favorable"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_zero_exigence_documentee_est_AFFICHE_et_explique"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_un_perimetre_NON_EXHAUSTIF_le_dit_AVANT_tout_decompte"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_une_collecte_TRONQUEE_est_dite_tronquee_avec_ses_nombres"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_une_exhaustivite_DECLAREE_n_est_pas_presentee_comme_prouvee"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_les_SIX_decomptes_sont_rendus_et_nommes"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_attendues_NON_ETABLI_n_est_pas_rendu_comme_un_zero"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_le_mot_VERIFIEES_n_est_pas_employe_pour_ce_que_le_moteur_signe"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_les_deux_INTEGRITES_sont_distinguees"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_l_empreinte_PUBLIEE_est_celle_du_membre_d_archive"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_les_controles_NON_TESTES_sont_affiches_comme_tels"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_les_instructions_de_verification_INDEPENDANTE_sont_completes"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_deux_rendus_du_meme_dossier_sont_identiques_a_l_octet"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_le_rendu_ne_porte_AUCUNE_horloge_ni_identifiant_de_machine"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_le_MEME_moteur_rend_un_referentiel_NON_reglementaire"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_le_module_de_rendu_ne_cite_AUCUN_referentiel"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_les_niveaux_rendus_sont_le_domaine_FERME_du_moteur"
+    },
+    {
+      "fichier": "tests/test_l4_restitution_html.py",
+      "nom": "test_le_document_est_mis_en_page_pour_l_IMPRESSION"
+    },
+    {
+      "fichier": "tests/test_le_dossier_valide_contre_son_schema.py",
+      "nom": "test_le_dossier_assemble_VALIDE_contre_son_schema"
+    },
+    {
+      "fichier": "tests/test_le_dossier_valide_contre_son_schema.py",
+      "nom": "test_le_schema_est_FERME_et_le_reste"
+    },
+    {
+      "fichier": "tests/test_le_dossier_valide_contre_son_schema.py",
+      "nom": "test_chaque_champ_PUBLIE_de_la_charge_est_DECLARE_au_schema"
+    },
+    {
+      "fichier": "tests/test_le_dossier_valide_contre_son_schema.py",
+      "nom": "test_le_decompte_des_NON_MESUREES_compte_vraiment"
+    },
+    {
+      "fichier": "tests/test_predicat_ferme.py",
+      "nom": "test_les_deux_ecritures_donnent_le_MEME_verdict"
+    },
+    {
+      "fichier": "tests/test_predicat_ferme.py",
+      "nom": "test_le_dialecte_ecrit_rend_bien_VRAI_quand_la_preuve_est_la"
+    },
+    {
+      "fichier": "tests/test_predicat_ferme.py",
+      "nom": "test_un_nom_qui_ne_designe_rien_est_REFUSE"
+    },
+    {
+      "fichier": "tests/test_predicat_ferme.py",
+      "nom": "test_le_refus_ENUMERE_ce_qui_est_accepte"
+    },
+    {
+      "fichier": "tests/test_predicat_ferme.py",
+      "nom": "test_le_refus_a_lieu_MEME_SUR_UN_DOSSIER_VIDE"
+    },
+    {
+      "fichier": "tests/test_predicat_ferme.py",
+      "nom": "test_une_FEUILLE_legitimement_nulle_n_est_PAS_refusee"
+    },
+    {
+      "fichier": "tests/test_predicat_ferme.py",
+      "nom": "test_une_absence_REELLE_reste_une_absence"
+    },
+    {
+      "fichier": "tests/test_predicat_ferme.py",
+      "nom": "test_les_domaines_fermes_couvrent_les_CINQ_signaux"
+    },
+    {
+      "fichier": "tests/test_predicat_ferme.py",
+      "nom": "test_l_alias_contract_contrat_est_DECLARE_et_ferme"
+    },
+    {
+      "fichier": "tests/test_predicat_ferme.py",
+      "nom": "test_un_chemin_SOURD_est_DIAGNOSTIQUE_a_defaut_de_pouvoir_etre_refuse"
+    },
+    {
+      "fichier": "tests/test_predicat_ferme.py",
+      "nom": "test_un_terme_faux_par_SEUIL_n_est_PAS_diagnostique_comme_sourd"
+    },
+    {
+      "fichier": "tests/test_predicat_ferme.py",
+      "nom": "test_le_diagnostic_se_tait_sur_un_perimetre_VIDE"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_sans_weasyprint_le_rendu_REFUSE_et_nomme_la_dependance"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_le_refus_n_est_PAS_un_repli_silencieux"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_le_cadre_passe_AVANT_tout_chiffre"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_aucun_pourcentage_de_CONFORMITE_n_est_affiche"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_le_mot_conforme_ne_sert_qu_a_NIER"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_un_dossier_sans_item_signe_le_DIT_et_se_declare_sans_valeur_de_preuve"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_le_zero_documente_est_affiche_et_EXPLIQUE"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_les_SIX_decomptes_sont_rendus_avec_la_phrase_qui_les_distingue"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_verifiables_et_non_VERIFIEES"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_seul_le_rapport_DETAILLE_descend_a_l_item"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_les_trois_classes_d_empreinte_sont_rendues_avec_ce_qu_elles_etablissent"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_le_PDF_est_declare_PROJECTION_du_JSON"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_les_polices_sont_EMBARQUEES_et_aucune_ressource_n_est_distante"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_la_palette_employee_est_EXACTEMENT_celle_de_la_charte"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_aucune_couleur_INTERDITE_par_la_charte"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_aucun_emoji_dans_le_STYLE_ni_dans_les_libelles_de_section"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_le_rendu_produit_un_VRAI_pdf"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_deux_rendus_du_MEME_dossier_sont_identiques_a_l_octet"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_le_rendu_ne_LAISSE_PAS_source_date_epoch_derriere_lui"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_une_annexe_entre_dans_checksums_et_son_empreinte_est_JUSTE"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_une_annexe_ne_peut_pas_ECRASER_un_membre_du_dossier"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_aucune_syntaxe_MARKDOWN_ne_fuit_du_GABARIT"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_aucun_EMOJI_ne_survit_au_rendu_meme_venant_des_DONNEES"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_le_TEXTE_survit_au_retrait_des_emoji"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_ISO_le_rendu_produit_un_VRAI_pdf"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_ISO_deux_rendus_du_MEME_dossier_sont_identiques_a_l_octet"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_ISO_le_gabarit_PDF_ne_rend_aucun_verdict_de_conformite"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_ISO_les_65_exigences_entrent_dans_le_rapport_DETAILLE"
+    },
+    {
+      "fichier": "tests/test_rapports_pdf.py",
+      "nom": "test_ISO_le_MANIFESTE_declare_les_annexes_qu_il_porte"
+    },
+    {
+      "fichier": "tests/test_responsabilite.py",
+      "nom": "test_chaque_famille_de_terme_impute_la_BONNE_partie"
+    },
+    {
+      "fichier": "tests/test_responsabilite.py",
+      "nom": "test_un_terme_INCONNU_n_est_impute_a_PERSONNE"
+    },
+    {
+      "fichier": "tests/test_responsabilite.py",
+      "nom": "test_l_emission_RGC_est_imputee_a_NEOMUNDI_et_pas_au_client"
+    },
+    {
+      "fichier": "tests/test_responsabilite.py",
+      "nom": "test_le_VOLUME_d_observations_n_est_PAS_impute_a_NeoMundi"
+    },
+    {
+      "fichier": "tests/test_responsabilite.py",
+      "nom": "test_un_signal_non_mesure_est_CONJOINT_et_la_raison_le_dit"
+    },
+    {
+      "fichier": "tests/test_responsabilite.py",
+      "nom": "test_imputer_ligne_relit_les_termes_PUBLIES_et_ne_les_recalcule_pas"
+    },
+    {
+      "fichier": "tests/test_responsabilite.py",
+      "nom": "test_une_ligne_sans_termes_publies_n_impute_RIEN"
+    },
+    {
+      "fichier": "tests/test_responsabilite.py",
+      "nom": "test_toutes_les_parties_ont_une_phrase_pour_un_humain"
+    },
+    {
+      "fichier": "tests/test_responsabilite.py",
+      "nom": "test_aucune_imputation_ne_promet_une_CONFORMITE"
+    }
+  ]
+}

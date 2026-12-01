@@ -1,0 +1,67 @@
+{
+  "document": "provenance-des-temoins",
+  "schema_version": 1,
+  "collecte_le": "2026-12-01",
+  "pourquoi": "La porte du lot C02 est : aucune capacite comptabilisee sans temoin tracable. Une porte declarative ne tient pas -- un temoin qui ne serait qu une chaine de caracteres ne pourrait pas etre verifie ici. Ces artefacts sont donc copies, et le chargeur du registre REFUSE une capacite dont le temoin ne resout pas.",
+  "sources": [
+    {
+      "role": "contrats_servis",
+      "depot": "neomundi-io/neomundi-evidence-dossiers",
+      "visibilite": "prive",
+      "ref": "origin/main",
+      "commit": "af5a6330aed129510fbd67a56d3c6ab7cd15b406",
+      "artefacts": [
+        {
+          "fichier": "rgc-0.1.0.servi.json",
+          "chemin_source": "schemas/_rgc-0.1.0.servi.json",
+          "octets": 42886,
+          "sha256": "7a4579e7c526114e08ddab44dd8d9d5b564f60cf68a4928183646480dbc13eb4"
+        },
+        {
+          "fichier": "govern-rest-1.0.servi.json",
+          "chemin_source": "schemas/_govern-rest-1.0.servi.json",
+          "octets": 20189,
+          "sha256": "8e27a9110298a9b9ff31d6379daefddb1f068fa0b17452ed7b65e341e16d84c3"
+        }
+      ]
+    },
+    {
+      "role": "index_de_conformite",
+      "depot": "neomundi-io/neomundi-evidence-public",
+      "visibilite": "prive",
+      "ref": "origin/main",
+      "commit": "d82f2064e6c28eaa000c9ea7b3b71aa6ac5e2616",
+      "artefacts": [
+        {
+          "fichier": "conformance-index.json",
+          "chemin_source": "conformance/expected/",
+          "octets": 19363,
+          "sha256": "8dc6566547df1d7b3fbab36b2b74757d03d1965feade6a9bb85f08717df79151",
+          "nombre_de_cas": 50
+        }
+      ]
+    },
+    {
+      "role": "index_des_tests_couche_3",
+      "depot": "neomundi-io/neomundi-evidence-dossiers",
+      "visibilite": "prive",
+      "ref": "origin/main",
+      "commit": "af5a6330aed129510fbd67a56d3c6ab7cd15b406",
+      "artefacts": [
+        {
+          "fichier": "tests-dossiers-index.json",
+          "chemin_source": "tests/test_*.py",
+          "octets": 32194,
+          "sha256": "83dc4a3fcd3f9dac551b8a6c16787408351973dea321f774bbdb81d619448925",
+          "nombre_de_cas": 241
+        }
+      ]
+    }
+  ],
+  "limites": [
+    "🔴 Ce sont des COPIES, pas des liens vifs. Les depots sources sont PRIVES et l organisation ne porte aucun secret inter-depots : la CI de ce depot ne peut PAS joindre les sources. La derive est donc possible, et elle est NOMMEE ici au lieu d etre supposee absente.",
+    "🔴 « servi » n est pas « publie ». Un contrat publie dans un depot peut differer de celui que l API rend -- c est `EVPACK-007`, ouvert. Ces copies viennent des fichiers que la couche 3 conserve comme SERVIS, et le sha256 de `govern-rest-1.0.servi.json` est l `ETag` releve en production le 2026-11-28.",
+    "⚠ L index de conformite etablit qu un cas EXISTE et ce qu il attend. Il n etablit PAS que le verificateur en service le passe : cela se lit dans une execution de CI du depot du verificateur, qui est un temoin d un autre type.",
+    "⚠ De meme pour l index des tests : un nom de cas etablit qu une propriete est NOMMEE et surveillee. Qu elle PASSE est un fait d execution. « La propriete est testee » et « le test est vert » ne sont pas la meme affirmation, et les confondre ferait passer une intention pour un resultat."
+  ]
+}

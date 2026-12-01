@@ -174,6 +174,68 @@ jobs:
           assert a.articles.calculable
           "
 
+      # 🔴 LA PORTE DU LOT C02, EXERCEE EN CI. Le chargeur resout CHAQUE temoin
+      # contre les artefacts copies sous `temoins/`. Un temoin qui ne resout
+      # pas fait lever -- et c est arrive pour de vrai : trois noms de test
+      # cites de memoire ont ete refuses en les nommant.
+      #
+      # ⚠ Les assertions portent sur des PROPRIETES, pas sur un total figé :
+      # le nombre de capacites augmentera, et figer 30 ferait rougir la CI a
+      # chaque capacite ajoutee. Ce qui est tenu, c est qu une capacite
+      # comptabilisee porte au moins un temoin, et qu aucune ne se declare
+      # `publie` -- rien ici n etablit ce qui vit sur un index public.
+      - name: le registre des capacites resout TOUS ses temoins
+        run: |
+          python -c "
+          from pathlib import Path
+          from neomundi_coverage.capacites import charger
+          r = charger(Path('capacites/neomundi/2026-12-01'))
+          temoins = sum(len(c.temoins) for c in r.comptabilisees)
+          print('declarees      :', r.total_declare)
+          print('comptabilisees :', len(r.comptabilisees))
+          print('sans temoin    :', len(r.sans_temoin), [c.identifiant for c in r.sans_temoin])
+          print('temoins resolus:', temoins)
+          for n in (1, 2, 3):
+              print('   couche', n, ':', len(r.par_couche(n)))
+          assert all(c.temoins for c in r.comptabilisees), 'une comptabilisee sans temoin'
+          assert all(not c.temoins for c in r.sans_temoin), 'une sans_temoin avec temoin'
+          assert r.total_declare == len(r.comptabilisees) + len(r.sans_temoin)
+          assert all(c.disponibilite != 'publie' for c in r.comptabilisees), 'une capacite se declare publiee'
+          assert all(c.statut == 'non_deploye' for c in r.sans_temoin), 'une absence non declaree non_deploye'
+          assert temoins >= 2 * len(r.comptabilisees) - 20, 'trop peu de temoins pour le nombre de capacites'
+          "
+
+      # 🔴 Le controle qui garde le controle precedent. Si `temoins/` etait
+      # vide, le resolveur n aurait rien a resoudre et le chargement passerait
+      # en ne mesurant RIEN -- une absence qui ressemble a un succes.
+      - name: les temoins copies sont bien PRESENTS et intacts
+        shell: bash
+        run: |
+          python -c "
+          import hashlib, json
+          from pathlib import Path
+          fiche = json.loads(Path('temoins/PROVENANCE.json').read_text(encoding='utf-8'))
+          n = 0
+          for source in fiche['sources']:
+              for artefact in source['artefacts']:
+                  octets = (Path('temoins') / artefact['fichier']).read_bytes()
+                  assert hashlib.sha256(octets).hexdigest() == artefact['sha256'], artefact['fichier']
+                  assert len(octets) == artefact['octets'], artefact['fichier']
+                  print(artefact['fichier'], artefact['octets'], 'octets', artefact['sha256'][:16])
+                  n += 1
+          assert n >= 4, f'seulement {n} temoin(s) collecte(s)'
+          "
+          # 🔴 Et le temoin le plus fort du registre, nomme explicitement :
+          # le sha256 du contrat `govern-rest` SERVI est l ETag releve en
+          # production le 2026-11-28.
+          python -c "
+          import hashlib
+          from pathlib import Path
+          e = hashlib.sha256(Path('temoins/govern-rest-1.0.servi.json').read_bytes()).hexdigest()
+          print('govern-rest servi :', e)
+          assert e.startswith('8e27a9110298a9b9'), e
+          "
+
       - name: ruff
         run: python -m ruff check .
 
