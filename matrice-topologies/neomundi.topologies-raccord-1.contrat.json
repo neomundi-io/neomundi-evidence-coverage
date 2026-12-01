@@ -1,0 +1,101 @@
+{
+ "document": "contrat-de-raccord-matrice-des-topologies-vers-un-moteur-de-couverture",
+ "contrat": "neomundi.topologies-raccord",
+ "version": 1,
+ "date": "2026-12-01",
+ "ce_que_ce_contrat_est": "Le noyau de raccord entre la MATRICE DES TOPOLOGIES et tout moteur qui en derive une couverture documentaire reglementaire -- `neomundi-evidence-coverage` aujourd hui, un produit ISO 42001 ou une due diligence demain. Il declare qui est l autorite, comment une copie se verifie, ce qu une topologie apporte a une couverture, et les dix refus obligatoires. 🔴 Il ne declare AUCUNE exigence, AUCUN referentiel et AUCUN taux.",
+ "pourquoi_un_contrat_et_pas_une_bibliotheque": "🔴 C est la meme raison que pour `neomundi.valorisation-1` : plusieurs moteurs vont consommer cette matrice, et leurs REFERENTIELS different. Une bibliotheque partagee ferait porter a la matrice les choix du moteur EU AI Act -- exactement l inversion de dependance que la decision d architecture du 2026-12-01 est venue defaire. Un CONTRAT partage les invariants sans partager les donnees, et un corpus de conformite le rend verifiable.",
+ "autorite": {
+  "regle": "🔴 La matrice est l AUTORITE sur l etat des topologies. Un moteur de couverture la CONSOMME ; il ne la redefinit pas, ne la complete pas et ne la corrige pas.",
+  "source": {
+   "depot": "neomundi-io/neomundi-capability-registry",
+   "artefact": "topologies/neomundi/<date>/topologies.json",
+   "contrat_de_forme": "contrats/neomundi.topologies-1.schema.json",
+   "ou_la_porte_est_tenue": "A LA SOURCE, une seule fois. Le chargeur de la matrice resout CHAQUE phase citee contre les octets du releve de qualification. 🔴 La re-tenir chez le consommateur obligerait a recopier les releves d execution de dix integrations dans un moteur reglementaire."
+  },
+  "sens_de_la_dependance": "le moteur DEPEND de la matrice ; la matrice ne connait AUCUN moteur, et un test le verrouille -- jamais l inverse."
+ },
+ "ce_qu_une_topologie_apporte_a_une_couverture": {
+  "regle": "🔴 Une topologie n apporte de la couverture QUE si son etat est `demontre`. Les trois autres etats apportent ZERO -- et chacun pour une raison differente, qui doit etre dite.",
+  "par_etat": {
+   "demontre": "apporte une CONTRIBUTION, au niveau de preuve declare et dans le perimetre declare. 🔴 Jamais au-dela du perimetre.",
+   "non_supporte": "apporte ZERO couverture. ⚠ Son refus demontre est une preuve d HONNETETE de l instrument, pas une preuve de couverture. Un dossier peut le CITER comme limite ; il ne peut pas le compter.",
+   "non_teste": "apporte ZERO, et compte au DENOMINATEUR. 🔴 Un inconnu compte comme non couvert, jamais comme couvert.",
+   "theorique": "apporte ZERO. Une capacite theorique est une intention."
+  },
+  "grain": "🔴 Le grain de la contribution est le COUPLE (exigence, topologie). Une exigence couverte pour une topologie n est PAS couverte pour une autre, et c est la raison d etre de cette matrice."
+ },
+ "denominateur": {
+  "regle": "🔴 Le denominateur reste celui du MOTEUR, et il est EXPLICITE. La matrice ne le fournit pas et ne le remplace pas.",
+  "pour_un_moteur_reglementaire": "les exigences APPLICABLES du referentiel, telles que le moteur les etablit -- jamais le nombre de topologies.",
+  "ce_que_la_matrice_fournit": "l etat de la topologie que le client EXECUTE, et rien d autre.",
+  "obligation_de_publication": "Tout taux publie declare son denominateur, ce qu il exclut, et la topologie a laquelle il s applique. ⚠ Un taux sans denominateur declare est un chiffre, pas une mesure.",
+  "contre_preuve_exigee": "🔴 A exigences couvertes EGALES, un client executant une topologie `non_supporte` doit obtenir un taux DIFFERENT d un client executant une topologie `demontre`. Si les deux taux sont identiques, le calcul ignore la topologie -- et il n a plus d objet."
+ },
+ "refus_obligatoires": [
+  {
+   "id": "REFUS-COUVERTURE-DOCUMENTAIRE-COMME-CONFORMITE",
+   "regle": "Une correspondance entre une topologie et une exigence documente une CONTRIBUTION. Elle n etablit JAMAIS une conformite.",
+   "pourquoi": "🔴 La conformite est un jugement juridique, rendu par une autorite ou un organisme, sur un systeme et un usage. Un referentiel technique ne la rend pas. Confondre les deux expose le client et nous."
+  },
+  {
+   "id": "REFUS-DENOMINATEUR-IMPLICITE",
+   "regle": "Tout taux de couverture publie son denominateur, ses exclusions et la topologie visee.",
+   "pourquoi": "⚠ Un pourcentage sans denominateur se lit comme un pourcentage du tout. C est la facon la plus discrete de gonfler une couverture."
+  },
+  {
+   "id": "REFUS-INCONNU-COMPTE-COMME-COUVERT",
+   "regle": "Une topologie `non_teste` compte au denominateur et JAMAIS au numerateur.",
+   "pourquoi": "🔴 C est le refus le plus facile a enfreindre sans le vouloir : une ligne vide dans un tableur se lit comme un succes. Une absence d epreuve n est ni un echec demontre ni une capacite acquise."
+  },
+  {
+   "id": "REFUS-EXTRAPOLATION-DE-TOPOLOGIE",
+   "regle": "Une contribution demontree sur une topologie ne couvre AUCUNE exigence pour une autre topologie de la meme integration.",
+   "pourquoi": "🔴 C est la raison d etre de la matrice. `n8n` est `e2` a son manifeste, et sa topologie IA la plus repandue -- l AI Agent avec son sous-noeud -- n est PAS mesurable. Lire le manifeste et conclure « n8n est couvert » est l erreur que tout ce chantier existe pour empecher."
+  },
+  {
+   "id": "REFUS-E2-COMME-VERIFIABILITE-AUTONOME",
+   "regle": "Un niveau `e2` n etablit jamais qu un tiers puisse verifier la mesure SANS cle.",
+   "pourquoi": "🔴 `EVPACK-040` gele l emission du contrat RGC. La facette `verification_autonome` de la matrice vaut `non_demontre` ou `non_teste` partout, jamais `demontre`. Un dossier qui promettrait une verification autonome sur ces observations promettrait ce qui n existe pas."
+  },
+  {
+   "id": "REFUS-REFUS-COMPTE-COMME-COUVERTURE",
+   "regle": "Une topologie `non_supporte` apporte zero couverture, meme quand son refus est demontre sur un appel reel.",
+   "pourquoi": "⚠ Un refus demontre prouve que l instrument ne fabrique pas. C est precieux, et ce n est pas de la couverture. Les compter reviendrait a crediter l honnetete comme du resultat."
+  },
+  {
+   "id": "REFUS-DOUBLE-COMPTAGE-DE-TOPOLOGIE",
+   "regle": "Deux topologies d une meme integration qui exercent la meme capacite n apportent pas deux fois la couverture de cette capacite.",
+   "pourquoi": "🔴 Le champ `references.role` de la matrice existe pour cela : `exerce`, `protege` et `viserait` ne s additionnent pas, et seul `exerce` apporte. Sommer les topologies plutot que les couples (exigence, topologie) gonfle mecaniquement."
+  },
+  {
+   "id": "REFUS-COUVERTURE-SANS-TOPOLOGIE-NOMMEE",
+   "regle": "Aucun enonce de couverture pour un client sans nommer la topologie que ce client EXECUTE.",
+   "pourquoi": "⚠ Sans la topologie, l enonce n a pas d adresse : il vaut pour un deploiement imaginaire. Et c est aussi le premier renseignement a demander a un pilote."
+  },
+  {
+   "id": "REFUS-SECOND-CATALOGUE",
+   "regle": "Un moteur consommateur ne REDECLARE aucune topologie, aucun etat et aucun niveau de preuve. Il copie, verifie et cite.",
+   "pourquoi": "🔴 Deux catalogues divergeraient, et le mot « canonique » perdrait son sens. C est la cinquieme regle de la decision d architecture du 2026-12-01, et une etape de CI l interdit deja dans la couche 4 pour le registre des capacites."
+  },
+  {
+   "id": "REFUS-LIEN-VIF-SUPPOSE",
+   "regle": "Une copie n est pas un lien vif. Le consommateur declare le commit source, verifie l empreinte avant interpretation, et NOMME la derive possible.",
+   "pourquoi": "🔴 Le depot source est PRIVE et l organisation ne porte aucun secret inter-depots : la CI du consommateur ne peut pas le joindre. La reconciliation est une operation HUMAINE, et la supposer automatique est la facon dont une copie devient orpheline."
+  }
+ ],
+ "comment_un_moteur_se_declare_CONFORME": [
+  "1. Copier `topologies.json` OCTET POUR OCTET, avec une fiche de provenance declarant depot, ref, commit, sha256 et octets -- la meme forme que `registre-capacites/PROVENANCE.json` de la couche 4.",
+  "2. Recalculer le sha256 AVANT toute interpretation. Resoudre d abord reviendrait a faire confiance a des octets dont on n a pas etabli qu ils sont les bons.",
+  "3. Copier le corpus de conformite et le faire passer. 🔴 Les dix refus sont LUS de ce contrat, pas retapes : un onzieme refus ajoute ici et non eprouve fait rougir le controle qui garde les controles.",
+  "4. Ne copier AUCUN etat ni niveau de preuve a la main. Les lire du fichier copie.",
+  "5. Publier, avec tout taux, son denominateur, ses exclusions et la topologie visee.",
+  "6. Et NE PAS re-tenir la porte des phases : elle est tenue a la source, une seule fois."
+ ],
+ "limites": [
+  "🔴 Ce contrat n a a ce jour AUCUN implementeur. La matrice existe, le contrat existe, et aucun moteur ne l a encore copie ni eprouve -- et c est la seule epreuve qui compte pour un contrat partage.",
+  "🔴 Il ne cree aucune correspondance entre une topologie et une exigence. Cette correspondance appartient au moteur, et elle reste a instruire.",
+  "⚠ Il ne dit pas comment un pilote declare la topologie qu il execute. C est un besoin PRODUIT, pas un invariant de contrat.",
+  "⚠ Et il ne resout pas `EVPACK-033` : une observation sans aucun controle tente publie un score parfait. Un moteur de couverture qui lirait ce score comme une mesure heriterait du defaut."
+ ]
+}

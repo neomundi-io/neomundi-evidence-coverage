@@ -19,3 +19,9 @@ corpus/**/sources/** -text -diff
 
 # 🔴 La copie du registre canonique est un artefact porteur d empreinte.
 registre-capacites/** -text -diff
+
+# 🔴 La copie de la matrice des topologies porte TROIS artefacts dont
+# l empreinte est declaree -- la matrice, son schema et son contrat de
+# raccord. Une conversion de fin de ligne changerait leur sha256 et rendrait
+# le controle faux SANS que rien ne rougisse. C est EVPACK-015.
+matrice-topologies/** -text -diff

@@ -1,0 +1,46 @@
+{
+ "document": "provenance-de-la-matrice-des-topologies-consommee",
+ "schema_version": 1,
+ "pourquoi": "La couche 4 CONSOMME la matrice des topologies ; elle ne la redefinit pas. 🔴 C est le `REFUS-SECOND-CATALOGUE` du contrat de raccord, applique a nous-memes : deux matrices divergeraient, et le mot « canonique » perdrait son sens. La porte des phases est tenue A LA SOURCE, une seule fois -- la re-tenir ici obligerait a recopier les releves d execution de dix integrations dans un moteur de couverture reglementaire.",
+ "copie_le": "2026-12-01",
+ "source": {
+  "depot": "neomundi-io/neomundi-capability-registry",
+  "visibilite": "prive",
+  "ref": "origin/main",
+  "commit": "4cf86f68901d62e2e96961e92ab53abcd860ef8a"
+ },
+ "ou_la_porte_est_tenue": "A LA SOURCE, une seule fois. La CI du depot de la matrice resout CHAQUE phase citee contre les octets du releve de qualification copie a l octet, et refuse une qualification E2 qui ne s adosse a aucune phase soumise.",
+ "ce_que_cette_copie_garantit": [
+  "🟢 que les octets sont ceux du commit cite -- sha256 recalcule AVANT toute interpretation",
+  "🟢 que les domaines fermes sont LUS du schema copie, jamais retapes ici -- c est la lecon `EVPACK-028`"
+ ],
+ "limites": [
+  "🔴 Ceci est une COPIE, pas un lien vif. Le depot source est PRIVE et l organisation ne porte aucun secret inter-depots : la CI de ce depot ne peut PAS le joindre. La derive est donc possible, et elle est NOMMEE ici au lieu d etre supposee absente.",
+  "🔴 Ce que cette copie n etablit PAS : que le commit cite soit encore la tete du depot de la matrice. La reconciliation est une operation HUMAINE, outillee par scripts/reconcilier_matrice_topologies.py.",
+  "🔴 Aucune phase n est re-resolue ici. Une phase cassee a la source ferait rougir la CI DU DEPOT DE LA MATRICE, pas celle-ci.",
+  "⚠ Le changement le plus grave est le moins visible : une topologie qui passe de `demontre` a `non_teste` retire le fondement de toute jointure qui s y appuyait. Le script de reconciliation le nomme separement."
+ ],
+ "artefacts": [
+  {
+   "fichier": "topologies.json",
+   "chemin_source": "topologies/neomundi/2026-12-01/topologies.json",
+   "ce_qu_il_tient": "la matrice elle-meme : 34 topologies, leur etat et leurs preuves",
+   "sha256": "7912f97c74dfbd10333e0e7ba9d7b7b9922768249e0d322dc18fcc9dab5807de",
+   "octets": 134584
+  },
+  {
+   "fichier": "neomundi.topologies-1.schema.json",
+   "chemin_source": "contrats/neomundi.topologies-1.schema.json",
+   "ce_qu_il_tient": "le contrat de FORME -- les domaines fermes sont lus ICI, jamais retapes",
+   "sha256": "549701c188db2cbb41d6474841d27439a4aa979de136a073f62d6fabbe97b209",
+   "octets": 10304
+  },
+  {
+   "fichier": "neomundi.topologies-raccord-1.contrat.json",
+   "chemin_source": "contrats/neomundi.topologies-raccord-1.contrat.json",
+   "ce_qu_il_tient": "les dix refus obligatoires, LUS et eprouves par le corpus de conformite",
+   "sha256": "03ec39911928f7478afa5f000ebbb4eb13dd1ac100b585d21b6246041eb8b1de",
+   "octets": 9534
+  }
+ ]
+}

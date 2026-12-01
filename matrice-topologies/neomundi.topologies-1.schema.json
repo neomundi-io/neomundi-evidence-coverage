@@ -1,0 +1,272 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://neomundi.io/contrats/neomundi.topologies-1.schema.json",
+ "title": "neomundi.topologies/1 -- matrice des topologies et capacites",
+ "description": "🔴 CE SCHEMA EST PUBLIE POUR LES CONSOMMATEURS ; LA PORTE EST LE CHARGEUR. Ce depot n a AUCUNE dependance d execution, et un test l interdit : il ne peut donc pas valider ce schema avec une bibliotheque. Les domaines fermes ci-dessous sont DERIVES de `src/neomundi_capacites/topologies.py`, et `tests/test_topologies.py::test_le_schema_publie_et_le_chargeur_declarent_les_MEMES_domaines` echoue si les deux divergent. ⚠ Un schema qui s ecarterait du chargeur serait pire qu absent : un consommateur le croirait.",
+ "ce_que_ce_schema_ne_dit_pas": [
+  "🔴 Il ne dit pas qu une phase citee EXISTE dans le releve. Seul le chargeur la resout contre les octets, et c est la porte qui empeche d extrapoler une qualification E2.",
+  "🔴 Il ne dit pas que l etat et le niveau de preuve s accordent. Les quatre refus de `_verifier_la_porte` ne sont pas exprimables en JSON Schema.",
+  "⚠ Il ne dit pas qu une capacite citee existe au registre. Le chargeur recoit la liste des capacites declarees et confronte."
+ ],
+ "type": "object",
+ "required": [
+  "document",
+  "schema_version",
+  "matrice_version",
+  "integrations",
+  "topologies",
+  "limites"
+ ],
+ "properties": {
+  "document": {"const": "matrice-des-topologies-et-capacites-neomundi"},
+  "schema_version": {"type": "integer", "const": 1},
+  "matrice_version": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+   "description": "Version par DATE, comme le registre. Une nouvelle version vit dans un nouveau repertoire ; l ancienne reste. 🔴 Migration : un changement incompatible incremente `schema_version` et le repertoire precedent n est JAMAIS reecrit -- les preuves ne se modifient pas retroactivement."
+  },
+  "integrations": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": ["slug", "hote", "runtime", "hote_verifie", "niveau_declare"],
+    "properties": {
+     "slug": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+     "hote": {"type": "string", "minLength": 1},
+     "runtime": {"enum": ["python", "node"]},
+     "hote_verifie": {
+      "type": "string",
+      "description": "🔴 CONFRONTE au manifeste collecte a chaque chargement : doit egaler `compatibility.target.verified`. Sans ce controle la matrice vieillirait en silence."
+     },
+     "niveau_declare": {
+      "enum": ["e0", "e1", "e2", "e3"],
+      "description": "🔴 CONFRONTE a `evidence.level` du manifeste collecte."
+     },
+     "paquet": {"type": "string"}
+    },
+    "additionalProperties": true
+   }
+  },
+  "topologies": {
+   "type": "array",
+   "minItems": 1,
+   "items": {"$ref": "#/$defs/topologie"}
+  },
+  "limites": {"type": "array", "items": {"type": "string"}}
+ },
+ "additionalProperties": true,
+ "$defs": {
+  "topologie": {
+   "type": "object",
+   "required": [
+    "id",
+    "libelle",
+    "integration",
+    "execution",
+    "versions",
+    "donnees",
+    "mesure",
+    "etat_de_qualification",
+    "preuves",
+    "limites",
+    "extensions",
+    "references"
+   ],
+   "not": {
+    "anyOf": [
+     {"required": ["sait_faire"]},
+     {"required": ["temoins"]},
+     {"required": ["donnees_exploitees"]},
+     {"required": ["preuves_produites"]},
+     {"required": ["automatisation"]},
+     {"required": ["qualification"]}
+    ]
+   },
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^TOPO-[A-Z0-9-]+$",
+     "description": "Identifiant STABLE. 🔴 Une topologie ne se renomme pas : un renommage est une NOUVELLE entree, et l ancienne est retiree avec `retire_le` et `remplace_par`. Un identifiant qui change casse toute citation externe."
+    },
+    "libelle": {"type": "string", "minLength": 1},
+    "integration": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "retire_le": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "remplace_par": {"type": "string", "pattern": "^TOPO-[A-Z0-9-]+$"},
+    "execution": {
+     "type": "object",
+     "required": ["architecture", "ou_tourne_le_code", "point_d_accroche", "runtime"],
+     "properties": {
+      "architecture": {"type": "string", "minLength": 1},
+      "ou_tourne_le_code": {"type": "string", "minLength": 1},
+      "point_d_accroche": {"type": "string", "minLength": 1},
+      "runtime": {"enum": ["python", "node"]}
+     },
+     "additionalProperties": true
+    },
+    "versions": {
+     "type": "object",
+     "required": ["version_de_mesure_servie", "environnement_de_l_epreuve"],
+     "additionalProperties": true
+    },
+    "donnees": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": ["champ", "origine", "provenance", "disponibilite", "unite"],
+      "properties": {
+       "champ": {"type": "string", "minLength": 1},
+       "origine": {
+        "enum": ["fournisseur", "hote", "appelant", "neomundi", "aucune"]
+       },
+       "provenance": {
+        "enum": [
+         "publiee_par_le_fournisseur",
+         "estimee_par_l_hote",
+         "declaree_par_l_appelant",
+         "derivee",
+         "absente"
+        ]
+       },
+       "disponibilite": {
+        "enum": ["toujours", "selon_la_route", "selon_la_configuration", "jamais"]
+       },
+       "unite": {"type": "string", "minLength": 1},
+       "note": {"type": "string"}
+      },
+      "additionalProperties": false
+     }
+    },
+    "mesure": {
+     "type": "object",
+     "required": ["mesure", "non_mesure", "refus_nommes"],
+     "properties": {
+      "mesure": {"type": "array", "items": {"type": "string"}},
+      "non_mesure": {"type": "array", "items": {"type": "string"}},
+      "refus_nommes": {"type": "array", "items": {"type": "string"}}
+     },
+     "additionalProperties": false
+    },
+    "etat_de_qualification": {
+     "type": "object",
+     "required": ["etat", "niveau_de_preuve", "perimetre", "ne_signifie_pas"],
+     "properties": {
+      "etat": {
+       "enum": ["demontre", "theorique", "non_supporte", "non_teste"],
+       "description": "⚠ `non_supporte` et `non_teste` ne sont PAS synonymes : le premier est une decision justifiee, le second un blanc."
+      },
+      "niveau_de_preuve": {
+       "enum": ["e0", "e1", "e2", "e3"],
+       "description": "Repris VERBATIM de `neomundi-integrations/tools/registry.py`. 🔴 `e3` est REFUSE par le chargeur : il exige un tiers, et aucune integration ne l a."
+      },
+      "perimetre": {"type": "string", "minLength": 1},
+      "ne_signifie_pas": {"type": "string", "minLength": 1}
+     },
+     "additionalProperties": false
+    },
+    "preuves": {
+     "type": "object",
+     "required": [
+      "generation",
+      "persistance",
+      "relecture",
+      "integrite",
+      "authenticite",
+      "verification_autonome"
+     ],
+     "properties": {
+      "generation": {"$ref": "#/$defs/etat_de_preuve"},
+      "persistance": {"$ref": "#/$defs/etat_de_preuve"},
+      "relecture": {"$ref": "#/$defs/etat_de_preuve"},
+      "integrite": {"$ref": "#/$defs/etat_de_preuve"},
+      "authenticite": {"$ref": "#/$defs/etat_de_preuve"},
+      "verification_autonome": {"$ref": "#/$defs/etat_de_preuve"},
+      "note": {"type": "string"}
+     },
+     "additionalProperties": false
+    },
+    "limites": {"type": "array", "items": {"type": "string"}},
+    "extensions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": ["quoi", "ce_qui_manque", "qualifiable_comment"],
+      "properties": {
+       "quoi": {"type": "string", "minLength": 1},
+       "ce_qui_manque": {"type": "string", "minLength": 1},
+       "qualifiable_comment": {
+        "type": "string",
+        "minLength": 1,
+        "description": "🔴 COMMENT la qualification s obtiendrait -- jamais une estimation de delai ni de charge. Le cadrage P0 interdit l estimation fabriquee."
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "references": {
+     "type": "object",
+     "required": ["role", "capacites"],
+     "properties": {
+      "role": {
+       "enum": ["exerce", "protege", "viserait"],
+       "description": "🔴 Lie a l etat par le chargeur : `exerce`→`demontre`, `protege`→`non_supporte`, `viserait`→`non_teste`/`theorique`."
+      },
+      "capacites": {
+       "type": "array",
+       "minItems": 1,
+       "items": {"type": "string", "pattern": "^CAP-[A-Z0-9-]+$"}
+      },
+      "temoin": {
+       "type": "object",
+       "required": ["fichier", "phases"],
+       "properties": {
+        "fichier": {"type": "string", "pattern": "^preuves/"},
+        "phases": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+       },
+       "additionalProperties": false
+      },
+      "tests": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": ["composant", "fichier", "nom"],
+        "properties": {
+         "composant": {"type": "string"},
+         "fichier": {"type": "string"},
+         "nom": {"type": "string"}
+        },
+        "additionalProperties": false
+       }
+      },
+      "lacune_d_index": {
+       "type": "object",
+       "required": ["composant", "fichier_attendu", "raison"],
+       "description": "⚠ Echappatoire pour un composant ABSENT de l index des temoins. 🟢 Elle se dissout toute seule : le chargeur verifie que le composant est VRAIMENT absent, et refuse le jour ou l index le porte.",
+       "properties": {
+        "composant": {"type": "string"},
+        "fichier_attendu": {"type": "string"},
+        "raison": {"type": "string", "minLength": 1}
+       },
+       "additionalProperties": false
+      },
+      "verification_rgc": {
+       "type": "object",
+       "description": "🔴 EXIGE quand `preuves.verification_autonome` vaut `demontre`. Aucune topologie ne le porte aujourd hui : `EVPACK-040` gele l emission du contrat RGC.",
+       "required": ["fichier"],
+       "properties": {
+        "fichier": {"type": "string", "pattern": "^preuves/"}
+       },
+       "additionalProperties": true
+      },
+      "documents": {"type": "array", "items": {"type": "string"}}
+     },
+     "additionalProperties": false
+    }
+   },
+   "additionalProperties": false
+  },
+  "etat_de_preuve": {
+   "enum": ["demontre", "non_demontre", "non_teste", "sans_objet"]
+  }
+ }
+}
