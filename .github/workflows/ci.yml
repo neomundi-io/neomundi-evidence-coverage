@@ -299,9 +299,9 @@ jobs:
         run: |
           python -c "
           from pathlib import Path
-          from neomundi_coverage.capacites import charger as charger_registre
+          from neomundi_coverage.registre_capacites import charger as charger_registre
           from neomundi_coverage.correspondances import charger
-          registre = charger_registre(Path('capacites/neomundi/2026-12-01'))
+          registre = charger_registre()
           x = charger(
               Path('correspondances/eu-ai-act/2026-07-27/v0'),
               Path('corpus/eu-ai-act/2026-07-27'),
