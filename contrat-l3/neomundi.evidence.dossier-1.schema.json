@@ -1,0 +1,609 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://neomundi.io/schemas/neomundi.evidence.dossier-1.schema.json",
+ "title": "NeoMundi Evidence Dossier / 1",
+ "description": "Le dossier de preuves techniques, en tant qu'OBJET NUMÉRIQUE DE RÉFÉRENCE. HTML, PDF et graphiques en sont des projections : toute valeur affichée doit être traçable vers un champ de ce document, et aucune restitution ne doit porter une information qui n'y figure pas. Ce schéma ne redéfinit RIEN de ce que RGC encode : un item de preuve EST un contrat RGC, enveloppé de sa provenance de lecture.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "dossier_id",
+  "genere_le",
+  "perimetre",
+  "referentiel",
+  "correspondances",
+  "items",
+  "observations",
+  "couverture",
+  "provenance",
+  "limites",
+  "signature"
+ ],
+ "properties": {
+  "schema": {
+   "const": "neomundi.evidence.dossier/1",
+   "description": "🔴 Doit être ajouté à `SCHEMAS_CONNUS` du vérificateur Evidence AU MÊME LOT que son premier usage. L'archive `station.export.campagne/4` a été refusée deux jours pour avoir manqué ce geste."
+  },
+  "dossier_id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9_][A-Za-z0-9._:-]{0,199}$",
+   "description": "Identifiant stable, choisi par le producteur. Jamais réutilisé pour un autre dossier."
+  },
+  "genere_le": {
+   "type": "string",
+   "format": "date-time",
+   "description": "DÉCLARÉ par le producteur. Aucune horloge de confiance n'intervient : ce n'est pas une preuve de date."
+  },
+  "perimetre": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "systeme",
+    "periode",
+    "selection"
+   ],
+   "description": "Ce que le dossier couvre, et rien d'autre.",
+   "properties": {
+    "systeme": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "nom",
+      "role",
+      "categorie",
+      "declare_non_verifie"
+     ],
+     "description": "🔴 DÉCLARÉ par l'utilisateur et NON VÉRIFIÉ. C'est cette déclaration qui sélectionne les exigences applicables : un dossier dont le périmètre réglementaire dépend d'une auto-déclaration doit le dire en première page.",
+     "properties": {
+      "nom": {
+       "type": "string",
+       "minLength": 1
+      },
+      "finalite_prevue": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "role": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 100,
+       "pattern": "^[a-z][a-z0-9_]*$",
+       "description": "🔴 Le domaine des rôles est FERMÉ, mais il est fermé PAR LE RÉFÉRENTIEL, et jamais ici. Ce champ portait l'énumération du règlement (UE) 2024/1689 — `provider`, `deployer`, `gpai_provider`… — c'est-à-dire le vocabulaire d'UN texte, inscrit dans le schéma du moteur. `referentials/loader.py` avait été corrigé pour lire le vocabulaire dans le fichier de référentiel ; la correction ne s'était PAS propagée jusqu'ici, et le schéma refusait donc tout référentiel employant d'autres mots. Mesuré le 2026-11-29 sur ISO/IEC 42001:2023, dont les rôles viennent d'ISO/IEC 22989 : le dossier sortait avec deux écarts de schéma. Le refus utile a lieu AVANT l'assemblage, dans `Referentiel.verifier_perimetre()`, qui énumère ce que le référentiel employé accepte. ⚠ Le motif reste contraignant : un rôle n'est pas une phrase libre."
+      },
+      "categorie": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 100,
+       "pattern": "^[a-z][a-z0-9_]*$",
+       "description": "🔴 Même raison que `role` ci-dessus : le domaine est fermé PAR LE RÉFÉRENTIEL. ⚠ Et tous les référentiels n'ont pas de catégories : ISO/IEC 42001 n'en définit AUCUNE, à la différence du règlement (UE) 2024/1689. Un référentiel qui n'en a pas besoin déclare quand même un vocabulaire — le moteur exige un axe de périmètre — et le dossier doit alors dire que cet axe n'a pas de valeur normative."
+      },
+      "declare_non_verifie": {
+       "const": true,
+       "description": "Invariant : ce bloc n'est jamais vérifié par le générateur. Le mettre à `false` serait affirmer une vérification qui n'a pas lieu."
+      }
+     }
+    },
+    "periode": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "debut",
+      "fin_exclue"
+     ],
+     "properties": {
+      "debut": {
+       "type": "string",
+       "format": "date-time"
+      },
+      "fin_exclue": {
+       "type": "string",
+       "format": "date-time"
+      }
+     }
+    },
+    "selection": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "adaptateur",
+      "criteres"
+     ],
+     "properties": {
+      "adaptateur": {
+       "enum": [
+        "station-archive",
+        "file-import",
+        "neomundi-api"
+       ]
+      },
+      "criteres": {
+       "type": "object"
+      }
+     }
+    }
+   }
+  },
+  "referentiel": {
+   "$ref": "#/$defs/reference_versionnee",
+   "description": "Le corpus d'exigences employé. 🔴 Une COPIE en est embarquée dans l'archive : un dossier dont le référentiel vit ailleurs n'est pas rejouable."
+  },
+  "correspondances": {
+   "$ref": "#/$defs/reference_versionnee",
+   "description": "Les règles exigence ↔ preuve employées. Versionnées INDÉPENDAMMENT du référentiel et du moteur."
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/item_de_preuve"
+   },
+   "description": "Les unités de preuve, dans l'ordre du temps. Peut être vide : un dossier sans observation est un dossier qui le DIT, pas une erreur."
+  },
+  "observations": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "attendues",
+    "attendues_source",
+    "collectees",
+    "verifiables",
+    "exclues",
+    "exclues_par_raison",
+    "manquantes",
+    "non_mesurees"
+   ],
+   "description": "EVPACK-039. Les six décomptes du périmètre, nommés un par un. `registre` du manifeste porte l'équation de complétude — ce qui est entré et ce qui est sorti ; ce bloc répond à l'autre question, celle qu'un auditeur pose : COMBIEN Y EN AVAIT-IL ? Les confondre est le défaut que ce chantier a rencontré le plus souvent.",
+   "properties": {
+    "attendues": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0,
+     "description": "Ce que la SOURCE déclare exister sur le périmètre. 🔴 `null` — et jamais `0` — quand rien ne permet de l'établir : « 0 attendues » affirmerait que la période est vide, ce qui est une affirmation de périmètre que rien ne soutient. C'est le cas dès que les identifiants ont été fournis par l'appelant, donc aujourd'hui en production (EVPACK-004)."
+    },
+    "attendues_source": {
+     "type": "string",
+     "description": "D'où vient `attendues`, ou pourquoi elle n'est pas établie."
+    },
+    "collectees": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Obtenues, retenues dans la période, et portées au dossier."
+    },
+    "verifiables": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Items porteurs d'un contrat RGC signé. 🔴 « vérifiables », PAS « vérifiées » : ce moteur ne vérifie rien par construction (D-11), et le décompte des signatures VALIDES appartient au vérificateur indépendant — il vit dans son rapport, pas ici. ⚠ Un dossier à `verifiables: 0` est honnête et sans valeur de preuve : l'émission du contrat est une étape explicite (EVPACK-040)."
+    },
+    "exclues": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Écartées pour une raison nommée — le total."
+    },
+    "exclues_par_raison": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "description": "Chaque raison d'exclusion et son nombre."
+    },
+    "manquantes": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Déclarées existantes et IMPOSSIBLES à obtenir — absentes du compte, ou hors du palier d'accès. Un sous-ensemble d'`exclues`."
+    },
+    "non_mesurees": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Obtenues, mais portant au moins un signal sans mesure. 🔴 Une absence de mesure n'est jamais un résultat favorable."
+    }
+   }
+  },
+  "couverture": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/couverture_exigence"
+   },
+   "description": "Une entrée par exigence du référentiel. 🔴 Aucune exigence ne doit être silencieusement absente."
+  },
+  "provenance": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "adaptateur",
+    "lu_le",
+    "contrats_resolus",
+    "etablit",
+    "n_etablit_pas"
+   ],
+   "description": "Ce que la source permet — et surtout ne permet pas — d'établir. Cette couche ne CALCULE rien : elle déclare.",
+   "properties": {
+    "adaptateur": {
+     "type": "string",
+     "minLength": 1
+    },
+    "lu_le": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "contrats_resolus": {
+     "type": "array",
+     "description": "Les contrats confrontés, et l'empreinte de ce qui a été SERVI — jamais d'une copie locale.",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "nom",
+       "resolu_par",
+       "sha256"
+      ],
+      "properties": {
+       "nom": {
+        "type": "string"
+       },
+       "resolu_par": {
+        "enum": [
+         "sonde",
+         "archive",
+         "absent"
+        ]
+       },
+       "url": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "sha256": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "pattern": "^[0-9a-f]{64}$"
+       },
+       "etag": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "L'`ETag` que la route a servi. Le contrat public est servi immuable : cette étiquette permet à un lecteur de confronter la version lue à celle qui est servie aujourd'hui, sans refaire l'empreinte."
+       },
+       "raison": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "etablit": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "n_etablit_pas": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": "🔴 Jamais vide. Une source qui n'énonce aucune limite n'a pas été examinée."
+    },
+    "collecte": {
+     "type": "object",
+     "additionalProperties": true,
+     "required": [
+      "chemin",
+      "exhaustivite",
+      "identifiants_vus",
+      "identifiants_collectes",
+      "transformations"
+     ],
+     "description": "🔴 Comment la collecte a eu lieu. Décision A-6 : deux chemins existent, et le dossier DÉCLARE lequel a servi — deux dossiers obtenus par deux chemins ne sont pas interchangeables. `exhaustivite` est la clef qui décide de la lecture : `declaree_par_la_route` (la route l'affirme), `non_etablie` (les identifiants ont été fournis — le dossier ne porte pas forcément tout), `tronquee` (un plafond a coupé, et le nombre écarté est nommé). ⚠ Absente pour une source de fichier, où le chemin EST le fichier.",
+     "properties": {
+      "chemin": {
+       "enum": [
+        "enumeration-audit-trail",
+        "identifiants-explicites"
+       ]
+      },
+      "exhaustivite": {
+       "enum": [
+        "declaree_par_la_route",
+        "non_etablie",
+        "tronquee"
+       ]
+      },
+      "identifiants_vus": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "identifiants_collectes": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "plafond_applique": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "transformations": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string",
+        "minLength": 1
+       },
+       "description": "Les transformations appliquées entre la route et l'item, nommées une par une. Un lecteur doit savoir ce qui a été fait à la charge sans lire le code."
+      },
+      "base_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "cle_empreinte": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "🔴 Empreinte TRONQUÉE de la clé employée — 12 caractères de son sha256. Elle distingue deux collectes sans révéler le secret, qui n'entre jamais dans un dossier."
+      },
+      "enumeration": {
+       "type": "object"
+      }
+     }
+    }
+   }
+  },
+  "limites": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "description": "🔴 Jamais vide, et inscrites DANS le dossier — pas dans une plaquette. Elles nomment les lectures erronées qu'un destinataire ferait sans elles."
+  },
+  "signature": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "dossier_signe",
+    "items_signes",
+    "items_total"
+   ],
+   "description": "L'état de signature, dit tel qu'il est.",
+   "properties": {
+    "dossier_signe": {
+     "const": false,
+     "description": "🔴 `false` en V1, et c'est un invariant de schéma, pas un défaut d'implémentation. La clé d'attestation d'archive Evidence est de statut `test` et éphémère (EVPACK-009) : signer avec elle montrerait une DÉCLARATION, pas une vérification d'identité. Les items, eux, sont signés individuellement par RGC avec une clé réelle."
+    },
+    "items_signes": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "items_total": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "verification_publique": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Le gabarit d'URL où un tiers vérifie un item SANS CLÉ ni compte."
+    }
+   }
+  }
+ },
+ "$defs": {
+  "reference_versionnee": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "version",
+    "statut",
+    "sha256"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "version": {
+     "type": "string",
+     "minLength": 1
+    },
+    "statut": {
+     "enum": [
+      "proposed",
+      "documented",
+      "superseded"
+     ],
+     "description": "⚠ `proposed` signifie NON RELU PAR UN JURISTE. Un dossier bâti sur un référentiel `proposed` ne doit pas être présenté comme opposable."
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "relecture_juridique": {
+     "type": "object",
+     "description": "Décompte des correspondances par statut de relecture juridique. Publié ICI pour qu'un lecteur sache, sans ouvrir le fichier de correspondances, combien d'entre elles engagent un juriste.",
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 0
+     }
+    }
+   }
+  },
+  "item_de_preuve": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "source",
+    "contrat",
+    "champs_requis_non_sources"
+   ],
+   "description": "🔴 `contrat` EST un contrat RGC, repris tel quel. Rien de ce qu'il encode — `signal_status` par signal, `measurement_status`, `measurement_coverage`, `limitations`, `temporal_boundary`, `advisory` — n'est redéfini ici.",
+   "properties": {
+    "source": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "adaptateur",
+      "lu_le",
+      "etablit",
+      "n_etablit_pas"
+     ],
+     "properties": {
+      "adaptateur": {
+       "type": "string",
+       "minLength": 1
+      },
+      "lu_le": {
+       "type": "string",
+       "format": "date-time"
+      },
+      "origine": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "etablit": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "n_etablit_pas": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string"
+       }
+      },
+      "causes_d_absence": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "string"
+       },
+       "description": "EVPACK-043. Signal -> cause MACHINE de son absence, telle que la source la declare (`unmeasured_signals` de l'export). 🔴 Le dossier disait QU'un signal manquait, jamais POURQUOI : un lecteur ne pouvait pas distinguer un instrument en panne d'un champ omis par l'integration. Les valeurs sont portees VERBATIM et ne sont pas interpretees ici ; la table fermee `CAUSES_D_INTEGRATION` du moteur dit seulement, pour les causes connues, qui peut agir."
+      }
+     }
+    },
+    "contrat": {
+     "type": "object",
+     "description": "Forme RGC. Validé contre le schéma SERVI à `/v1/rgc/schema` quand une sonde est possible ; sinon la provenance le déclare `absent` et la validation rend NON TESTÉ."
+    },
+    "rgc_emis": {
+     "type": "boolean",
+     "description": "Un contrat RGC SIGNÉ a-t-il été émis pour cette observation ? `false` ne veut pas dire « non signable » : il veut dire « non demandé »."
+    },
+    "rgc_verify_url": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "champs_requis_non_sources": {
+     "type": "array",
+     "description": "🔴 Les champs que le contrat RGC SERVI exige et que la source de cet item ne porte pas. Ils sont OMIS du contrat et NOMMÉS ici, avec leur raison. Un item dont cette liste n'est pas vide n'est pas un contrat RGC conforme — et le dire est le seul traitement honnête : fabriquer un `trace_id` ou décider d'une `observation_class` produirait un contrat conforme et faux.",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "champ",
+       "raison"
+      ],
+      "properties": {
+       "champ": {
+        "type": "string",
+        "minLength": 1
+       },
+       "raison": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    }
+   }
+  },
+  "couverture_exigence": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "exigence",
+    "niveau",
+    "limites",
+    "relecture_juridique"
+   ],
+   "properties": {
+    "exigence": {
+     "type": "string",
+     "minLength": 1
+    },
+    "niveau": {
+     "enum": [
+      "documented_by_measurement",
+      "partially_documented",
+      "evidence_missing",
+      "not_covered",
+      "not_assessable"
+     ],
+     "description": "🔴 Domaine FERMÉ, et il n'existe PAS de niveau `compliant`. Un niveau décrit NOTRE contribution de preuve, jamais l'état de conformité d'un tiers. ⚠ `evidence_missing` ≠ `not_covered` : l'exigence est dans le périmètre et la preuve manque — c'est l'état le plus utile au client, il dit quoi instrumenter."
+    },
+    "methode": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "preuve": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Les `request_id` des items qui portent la preuve. Vide quand le niveau ne s'appuie sur aucun item."
+    },
+    "limites": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "preuves_complementaires": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "raison": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Obligatoire en fait — non en schéma — pour `not_covered` et `not_assessable` : une non-couverture sans raison nommée n'est pas une non-couverture, c'est un silence."
+    },
+    "relecture_juridique": {
+     "enum": [
+      "not_reviewed",
+      "reviewed",
+      "reviewed_with_reservations",
+      "no_mapping_entry"
+     ],
+     "description": "🔴 Statut de relecture JURIDIQUE de la correspondance employée pour cette exigence. `not_reviewed` est une HYPOTHÈSE TECHNIQUE — utile, révisable, sans valeur juridique ; `reviewed` est une position qu'un juriste a prise. Les confondre ferait passer la première pour la seconde dans un document que des auditeurs lisent. `no_mapping_entry` : aucune correspondance n'existe pour cette exigence, et la ligne le dit plutôt que de se taire."
+    }
+   }
+  }
+ }
+}

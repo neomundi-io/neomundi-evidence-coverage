@@ -1,0 +1,86 @@
+# Couche 4 -- couverture reglementaire et impact economique.
+#
+# 🔴 AUCUNE dependance d execution. Pas une seule.
+#
+# Ce n est pas une coquetterie : la couche 4 ne lit ni YAML, ni base de
+# donnees, ni reseau. Elle consomme des SORTIES deja assemblees et validees par
+# la couche 3 -- un `dossier.json` -- et des parametres. `pyyaml` manque
+# VOLONTAIREMENT : son absence est ce qui rend impossible, et non simplement
+# interdit, de charger ici un referentiel ou une correspondance. Un test le
+# mesure par l arbre syntaxique, et l absence de dependance le double.
+[project]
+name = "neomundi-coverage"
+version = "0.0.1"
+description = "Couche 4 : applicabilite reglementaire, agregation de couverture, taches documentaires, modele economique. Ne mesure rien, ne verifie rien, n assemble aucun dossier."
+requires-python = ">=3.11"
+license = "LicenseRef-Proprietary"
+authors = [{ name = "NeoMundi" }]
+dependencies = []
+
+[project.optional-dependencies]
+# 🔴 Meme discipline que la couche 3 : sans `jsonschema`, une validation rend
+# NON TESTE **en nommant ce qui manque**, jamais un vert muet.
+validation = ["jsonschema>=4.21"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/neomundi_coverage"]
+
+# 🔴 Le contrat L3 voyage AVEC le paquet. Sans lui, `contrat_l3.charger()`
+# refuse, et le paquet installe serait inerte. C est la lecon d `EVPACK-025` :
+# un motif d ignorance non ancre a publie un depot sans sa couche
+# d assemblage, et la CI l a annonce comme un defaut de TYPAGE.
+[tool.hatch.build.targets.wheel.force-include]
+"contrat-l3" = "neomundi_coverage/contrat-l3"
+
+[dependency-groups]
+dev = ["jsonschema>=4.21", "mypy>=1.14", "pytest>=8.3", "pytest-cov>=6.0",
+       "ruff>=0.9", "types-jsonschema"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 96
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "SIM", "PTH", "RUF", "S", "T20"]
+# `RUF001-003` : les textes sont en francais, accents et tirets cadratins
+# compris. `N818` : les exceptions de cette couche portent le vocabulaire du
+# domaine -- `ContratRefuse`. Un REFUS n est pas une erreur technique : c est la
+# decision d un composant qui ne fabrique pas la donnee qui manque, et le nom le
+# dit. Un suffixe `Error` plat la perdrait.
+ignore = ["RUF001", "RUF002", "RUF003", "N818"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["neomundi_coverage"]
+
+[tool.ruff.lint.per-file-ignores]
+# Memes choix que `neomundi-evidence-dossiers`, a dessein : deux depots voisins
+# dont les regles de lint divergent produisent deux verdicts sur les memes
+# octets, et c est le defaut `EVPACK-026`.
+#
+# `N802` : les noms de test portent des MAJUSCULES a dessein --
+# `..._est_REFUSE`, `..._la_SOURCE_a_change`. Elles disent le verbe qui compte,
+# et un rapport de test se lit plus vite ainsi qu une phrase plate.
+# `S101` : un test sans `assert` ne mesure rien.
+# `S603`/`S607` : un cas construit un depot d epreuve en appelant `git` par
+# une LISTE d arguments, jamais par un shell.
+"tests/*" = ["S101", "S105", "PLR2004", "N802", "E501", "S603", "S607"]
+# 🔴 Un script de reconciliation RACONTE ce qu il constate : `T201` est sa
+# raison d etre. `S603`/`S607` : il appelle `git` par une liste d arguments,
+# jamais par un shell -- et la lecture seule de `git show` est tout ce qu il
+# fait.
+"scripts/*" = ["T201", "S603", "S607", "E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true

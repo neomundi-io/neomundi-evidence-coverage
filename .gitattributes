@@ -1,0 +1,13 @@
+# 🔴 EVPACK-015, paye dans `neomundi-evidence-dossiers` : `core.autocrlf=true`
+# du poste Windows a altere DIX fixtures gelees et reecrit un registre entier.
+# Un artefact porteur d empreinte ne survit pas a une conversion de fin de
+# ligne : son sha256 change, et le controle devient faux sans que rien ne
+# rougisse.
+#
+# Toute source et toute documentation en LF explicite.
+* text=auto eol=lf
+
+# 🔴 Les artefacts du CONTRAT L3 sont des COPIES a l octet, et leur empreinte
+# est declaree. Git ne doit JAMAIS y toucher.
+contrat-l3/** -text -diff
+tests/fixtures/** -text -diff

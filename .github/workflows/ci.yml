@@ -1,0 +1,105 @@
+# Portes de qualite de la couche 4.
+#
+# 🔴 Aucun de ces travaux n est pose en controle REQUIS de fusion, par
+# coherence avec `neomundi-evidence-dossiers` : ce depot ne pose pas de
+# nouvelle regle bloquante, il rend l etat visible.
+#
+# ⚠ `pytest tests` et non une liste de fichiers. La CI de l API a paye cette
+# lecon : une suite declaree fichier par fichier ne lance jamais un test qu on
+# oublie d y ajouter, et personne ne le voit.
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  qualite:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      # `[validation]` est installe A DESSEIN : sans `jsonschema`, une ligne de
+      # validation rendrait NON TESTE au lieu de FAIL -- un vert qui ne prouve
+      # rien. La CI doit eprouver le chemin OU la validation a lieu.
+      - name: installer
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[validation]"
+          # Versions EPINGLEES : un linter qui flotte rend la CI non
+          # reproductible, et le desaccord ne se voit qu une fois rouge.
+          python -m pip install "mypy==2.4.1" "ruff==0.17.6" pytest pytest-cov types-jsonschema
+
+      # 🔴 `pytest` AVANT les linters, a dessein. Un module absent de l arbre
+      # publie se lit comme un echec de test -- clair -- alors que mypy le
+      # signale comme un defaut de TYPAGE. Le controle qui dit le plus doit
+      # parler le premier. C est `EVPACK-025`, paye dans le depot voisin.
+      - name: pytest
+        run: python -m pytest tests -q
+
+      # 🔴 LE CONTROLE QUI GARDE LES CONTROLES. Les cas de non-reimplementation
+      # sont parametres sur les modules TROUVES sous `src/`. Si la decouverte
+      # rendait une liste vide, `pytest` resterait VERT en ne mesurant RIEN --
+      # une absence qui ressemble a un succes, le defaut que ce chantier traque
+      # partout ailleurs.
+      - name: les controles de non-reimplementation ont bien MESURE quelque chose
+        shell: bash
+        run: |
+          python -m pytest tests/test_aucune_reimplementation.py -q --collect-only \
+            | tee /tmp/collecte.txt
+          n=$(grep -c "test_aucun_module_ne_RETAPE_un_niveau_du_domaine_ferme\[" /tmp/collecte.txt || true)
+          echo "modules mesures : $n"
+          if [ "$n" -lt 2 ]; then
+            echo "::error::le controle de non-reimplementation ne porte que sur $n module(s)"
+            exit 1
+          fi
+
+      # 🔴 Le contrat L3 est lu, et la CI le DIT. Une empreinte qui ne
+      # correspondrait plus ferait refuser le chargement ; ici on exige en plus
+      # que le domaine lu soit NON VIDE et SANS verdict de conformite, et on
+      # imprime ce qui a ete lu pour qu un humain le voie dans le journal.
+      - name: le domaine ferme est lu dans le contrat L3, et il ne porte aucun verdict
+        run: |
+          python -c "
+          from neomundi_coverage.contrat_l3 import charger, NIVEAU_INTERDIT
+          c = charger()
+          print('commit source :', c.commit_source)
+          print('empreinte     :', c.empreinte_schema)
+          print('niveaux lus   :', ', '.join(c.niveaux))
+          assert len(c.niveaux) >= 2, 'domaine trop court pour agreger'
+          assert NIVEAU_INTERDIT not in c.niveaux, 'un verdict de conformite est entre dans le domaine'
+          "
+
+      # La reconciliation ne peut PAS joindre la source depuis la CI -- le
+      # depot voisin est prive et aucun secret inter-depots n existe. Ce qui est
+      # eprouve ici, c est qu elle le DECLARE : code 3, et non 0.
+      #
+      # 🔴 Un script qui rendrait 0 faute d avoir pu comparer serait pire
+      # qu absent : il signerait un accord qu il n a pas constate.
+      - name: une reconciliation sans source rend NON TESTE, jamais un accord
+        shell: bash
+        run: |
+          set +e
+          python scripts/reconcilier_contrat_l3.py --source /nulle-part
+          code=$?
+          set -e
+          echo "code de sortie : $code"
+          test "$code" -eq 3 || { echo "::error::attendu 3 (NON TESTE), obtenu $code"; exit 1; }
+
+      - name: ruff
+        run: python -m ruff check .
+
+      - name: mypy
+        run: python -m mypy src
