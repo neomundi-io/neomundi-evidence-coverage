@@ -625,6 +625,159 @@ jobs:
           assert d['reste_a_mesurer'] == 4
           "
 
+      # 🔴 LA SIMULATION PARAMETRIQUE. Six etats, trois scenarios, une
+      # deduplication de preuve -- et un calculateur qui ne fait PAS autorite.
+      - name: la simulation parametrique tient ses quatre proprietes
+        run: python -m pytest tests/test_simulation_parametrique.py -q
+
+      # 🔴 Un decompte de cas qui tomberait a zero rendrait l etape VERTE en ne
+      # mesurant rien. C est le meme garde-fou que pour la non-reimplementation.
+      - name: les controles de simulation ont bien MESURE quelque chose
+        shell: bash
+        run: |
+          n=$(python -m pytest tests/test_simulation_parametrique.py -q --collect-only \
+                | grep -c "^tests/test_simulation_parametrique.py::" || true)
+          echo "cas de simulation collectes : $n"
+          if [ "$n" -lt 25 ]; then
+            echo "::error::la suite de simulation ne porte que $n cas"
+            exit 1
+          fi
+
+      # 🔴 Le contrat de valorisation v2 est l AUTORITE du domaine des etats.
+      # Si le moteur et le contrat divergeaient, le moteur ne serait pas
+      # conforme a ce qu il declare implementer -- et personne ne le verrait.
+      - name: le contrat v2 et le moteur portent le MEME domaine ferme
+        run: |
+          python -c "
+          import json
+          from pathlib import Path
+          from neomundi_coverage.economie import ETATS
+          c = json.loads(Path('contrat-valorisation/neomundi.valorisation-2.contrat.json').read_text(encoding='utf-8'))
+          assert c['version'] == 2 and c['remplace'] == 1
+          assert tuple(c['etats']['domaine_ferme']) == ETATS, (
+              'le moteur et le contrat ne portent pas le meme domaine'
+          )
+          refus = {x['id'] for x in c['refus_obligatoires']}
+          print('etats  :', ETATS)
+          print('refus  :', len(refus))
+          for obligatoire in (
+              'REFUS-SIMULE-PRESENTE-COMME-EXPERIMENTAL',
+              'REFUS-DOUBLE-COMPTAGE-DE-PREUVE',
+              'REFUS-ETAT-SURCLASSE',
+          ):
+              assert obligatoire in refus, obligatoire
+          assert len(refus) >= 14
+          "
+
+      # 🔴 Trois listes de profils se desynchronisent toujours. Elles l avaient
+      # DEJA fait : `distributor` figurait dans les deux pages rendues et
+      # manquait a l artefact archive -- et c est l un des deux roles ou
+      # NeoMundi ne documente AUCUNE exigence. Le profil le moins flatteur
+      # etait celui sans contrepartie archivee.
+      - name: les trois artefacts couvrent le MEME ensemble de profils
+        run: |
+          python -c "
+          import json, re
+          from pathlib import Path
+          from neomundi_coverage.profils import PROFILS, cle, libelle
+          r = json.loads(Path('economie/resultats/2026-12-01/resultats.json').read_text(encoding='utf-8'))
+          assert {x['profil'] for x in r['resultats']} == {libelle(*p) for p in PROFILS}
+          assert len(r['resultats']) == len(PROFILS) * 3
+          page = Path('simulateur/prive/calculateur.html').read_text(encoding='utf-8')
+          D = json.loads(re.search(r'const D = (\{.*?\});\n', page, re.DOTALL).group(1))
+          assert {p['cle'] for p in D['profils']} == {cle(*p) for p in PROFILS}
+          print(len(PROFILS), 'profils, identiques dans les trois artefacts')
+          for nom in ('simuler_economie', 'rendre_simulateur', 'rendre_calculateur'):
+              s = Path(f'scripts/{nom}.py').read_text(encoding='utf-8')
+              assert 'PROFILS: tuple[tuple[str, str, date]' not in s, nom
+          print('aucune liste locale ne subsiste')
+          "
+
+      # 🔴 Aucun scenario ne doit FABRIQUER une economie la ou il n y a pas de
+      # couverture. Mesure : `importer` et `distributor` rendent 0,0 h dans les
+      # trois scenarios, alors que leur temps de reference varie bien.
+      - name: un profil SANS couverture rend zero dans les trois scenarios
+        run: |
+          python -c "
+          import json
+          from pathlib import Path
+          r = json.loads(Path('economie/resultats/2026-12-01/resultats.json').read_text(encoding='utf-8'))
+          for role in ('importer', 'distributor'):
+              lignes = [x for x in r['resultats'] if x['role'] == role]
+              assert len(lignes) == 3, role
+              gains = [x['5_heures_economisees_h']['valeur'] for x in lignes]
+              refs  = [x['3_temps_sans_neomundi_h']['valeur'] for x in lignes]
+              assert gains == [0.0, 0.0, 0.0], (role, gains)
+              assert len(set(refs)) == 3, (role, refs)
+              print(f'{role:12} gain 0,0 h dans les 3 scenarios ; references {refs}')
+          "
+
+      # 🔴 Le calculateur REIMPLEMENTE la formule en JavaScript. Deux
+      # implementations de la meme formule divergent, toujours -- et la
+      # divergence serait invisible : les deux rendraient un nombre plausible.
+      # ⚠ Node est present sur `ubuntu-latest`. Si le script rend 3 (NON
+      # TESTE), l etape ECHOUE : une absence de verification n est pas un
+      # accord.
+      - name: le calculateur CONCORDE avec le moteur sur les 24 couples
+        shell: bash
+        run: |
+          set +e
+          python scripts/verifier_calculateur.py
+          code=$?
+          set -e
+          echo "code de retour : $code"
+          if [ "$code" = "3" ]; then
+            echo "::error::NON TESTE -- Node absent. Une absence de verification n est pas un accord."
+            exit 1
+          fi
+          exit "$code"
+
+      # 🔴 Le calculateur est PRIVE par construction : aucun appel reseau,
+      # aucun stockage, aucune affirmation de conformite.
+      - name: le calculateur est autonome et n affirme aucune conformite
+        run: |
+          python -c "
+          from pathlib import Path
+          page = Path('simulateur/prive/calculateur.html').read_text(encoding='utf-8')
+          for interdit in ('http://', 'https://', 'fetch(', 'XMLHttpRequest',
+                           'localStorage', 'sessionStorage', 'import('):
+              assert interdit not in page, interdit
+          assert page.count('<script') == 1
+          assert 'ne fait pas autorit' in page
+          print(len(page), 'caracteres, zero ressource externe, un seul script')
+          "
+
+      # 🔴 L import des mesures reelles est eprouve AVANT que la donnee existe.
+      # ⚠ Eprouver un chemin d import APRES avoir recu les donnees, c est
+      # decouvrir ses defauts quand la donnee est rare et chere.
+      - name: le chemin d import d une grille remplie fonctionne
+        run: |
+          python -c "
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, 'scripts')
+          from importer_grille_c06 import importer
+          g = Path('tests/grilles/grille-synthetique-pour-eprouver-l-import.csv')
+          assert 'SYNTHETIQUE' in g.read_text(encoding='utf-8').splitlines()[0]
+          d = importer(g, 'grille SYNTHETIQUE -- aucune mesure reelle')
+          print('decomptes :', d['decomptes'])
+          assert d['decomptes']['lignes_retenues'] == 8
+          assert d['decomptes']['lignes_ecartees'] == 2
+          assert {m['etat'] for m in d['mesures']} == {'mesure', 'declare'}
+          print('chemin d import eprouve, sur une grille SYNTHETIQUE')
+          "
+
+      # 🔴 Les artefacts rendus doivent etre A JOUR de leur generateur. Un
+      # artefact perime se lit comme un resultat, et c est le defaut que ce
+      # chantier a deja paye avec un drapeau ignore en silence.
+      - name: les trois artefacts sont A JOUR de leur generateur
+        shell: bash
+        run: |
+          for s in simuler_economie rendre_simulateur rendre_calculateur; do
+            echo "--- $s --verifier"
+            python "scripts/$s.py" --verifier
+          done
+
       - name: ruff
         run: python -m ruff check .
 

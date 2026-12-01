@@ -41,7 +41,7 @@ def _pour(role: str, categorie: str, jour: date) -> ChargeUtile:
     )
     catalogue = charger_catalogue(RACINE / "economie" / "taches" / "2026-12-01")
     jeux = charger_jeux(RACINE / "economie" / "hypotheses" / "2026-12-01")
-    return charge_utile(calculer(contrib, catalogue, jeux["central"]), contrib)
+    return charge_utile(calculer(contrib, catalogue, jeux["median"]), contrib)
 
 
 @pytest.fixture(scope="module")
@@ -53,7 +53,7 @@ def test_la_charge_utile_s_assemble_et_porte_sa_provenance(payload: dict) -> Non
     assert payload["schema_version"] == 1
     provenance = payload["provenance"]
     assert provenance["corpus"] == "eu-ai-act"
-    assert provenance["jeu_d_hypotheses"] == "central"
+    assert provenance["jeu_d_hypotheses"] == "median"
     # 🔴 La regle de methode voyage avec le chiffre : sans elle, il n est pas
     # rejouable.
     assert provenance["regle_residuel_par_dossier"] == "pondere_par_couverture"
@@ -79,7 +79,11 @@ def test_la_PART_MESUREE_est_rendue_et_vaut_ZERO_aujourd_hui(payload: dict) -> N
     jour ou C06 mesurera, il montera de lui-meme.
     """
     assert payload["economies"]["part_mesuree"] == 0.0
-    assert payload["economies"]["etat_de_tete"] == "hypothese"
+    # 🔴 `simule` et non `estime` : la deduplication de preuve est un choix de
+    # MODELE, elle reduit l economie de 53 %, et son etat remonte jusqu a la
+    # tete. ⚠ C est exactement ce que le refus
+    # `REFUS-SIMULE-PRESENTE-COMME-EXPERIMENTAL` exige de rendre visible.
+    assert payload["economies"]["etat_de_tete"] == "simule"
 
 
 def test_les_QUATRE_couvertures_ne_sont_jamais_SOMMEES(payload: dict) -> None:

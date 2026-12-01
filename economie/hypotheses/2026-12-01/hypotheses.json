@@ -14,150 +14,223 @@
   "jeux": [
     {
       "id": "prudent",
-      "libelle": "Scenario prudent",
+      "libelle": "Scenario prudent -- le plus defavorable a l economie annoncee",
       "parametres": {
         "taux_horaire_charge_eur": {
           "valeur": 55.0,
-          "etat": "hypothese",
+          "etat": "estime",
           "source": "borne basse d un cout charge de profil conformite junior, supposition assumee -- aucune source publique citee"
         },
         "base_etp_heures_par_an": {
           "valeur": 1607,
-          "etat": "hypothese",
+          "etat": "estime",
           "source": "duree legale annuelle de reference en France (35 h hebdomadaires). ⚠ C est une base LEGALE, pas une mesure du temps effectivement travaille."
         },
         "cout_integration_premiere_annee_eur": {
           "valeur": 20000.0,
-          "etat": "hypothese",
+          "etat": "estime",
           "source": "borne haute supposee d une integration avec instrumentation a poser -- non mesure"
         },
         "cout_exploitation_annuel_eur": {
           "valeur": 6000.0,
-          "etat": "hypothese",
+          "etat": "estime",
           "source": "supposition assumee, non mesuree"
         },
         "prix_neomundi_annuel_eur": {
           "valeur": null,
-          "etat": "hypothese",
+          "etat": "estime",
           "source": "🔴 ABSENT. Decision commerciale du porteur du projet. Les sorties 8 et 9 sortent `non_calculable`."
         },
         "nombre_de_dossiers_par_an": {
           "valeur": 1,
-          "etat": "hypothese",
+          "etat": "estime",
           "source": "un dossier annuel, borne basse"
         },
         "mutualisation_entre_referentiels": {
           "valeur": 1.0,
-          "etat": "hypothese",
+          "etat": "estime",
           "source": "aucune mutualisation supposee : chaque referentiel paye son propre travail documentaire"
         },
         "regle_residuel_par_dossier": {
           "valeur": "pondere_par_couverture",
-          "etat": "hypothese",
+          "etat": "estime",
           "source": "Ponderation des residuels par les EFFECTIFS de chaque niveau de couverture, une exigence non couverte apportant le temps de reference entier. ⚠ La MEME valeur dans les trois jeux, a dessein : faire varier la REGLE entre scenarios melangerait deux choses -- l incertitude sur les parametres et le choix de methode. Pour comparer deux regles il faut deux resultats, pas deux scenarios. L alternative `plus_defavorable` reste disponible et testee."
+        },
+        "granularite_de_preuve": {
+          "valeur": "par_intersection_de_preuve",
+          "etat": "simule",
+          "source": "🔴 Choix de MODELE, identique dans les trois jeux -- faire varier une METHODE entre scenarios melangerait l incertitude sur les parametres et le choix de methode. `par_intersection_de_preuve` regroupe les exigences dont les ensembles de capacites s intersectent, par fermeture transitive. ⚠ C est la granularite la plus DEFAVORABLE a NeoMundi : elle trouve le plus de partage, donc elle reduit le plus l economie annoncee. Choisir `par_signature_de_preuve`, qui n en trouve presque aucun, aurait ete se flatter de 70 %."
+        },
+        "part_incrementale_sur_preuve_partagee": {
+          "valeur": 0.25,
+          "etat": "simule",
+          "source": "🔴 SIMULE : aucune mesure. Part du gain accordee a une exigence qui CITE une preuve deja produite, au lieu de la faire produire. 1,0 = aucune deduplication (le gain compte autant de fois qu il y a d exigences) ; 0,0 = deduplication totale (une seule exigence par groupe economise). ⚠ 0,25 suppose qu un quart du travail reste a faire pour rattacher une preuve existante a une seconde exigence -- la relire, la citer, verifier qu elle couvre bien le besoin."
+        },
+        "facteur_duree_de_reference": {
+          "valeur": 0.7,
+          "etat": "simule",
+          "source": "🔴 SIMULE : borne de modele, sans aucune source. Multiplie les durees de REFERENCE du catalogue -- combien de temps le travail manuel prend vraiment. ⚠ En dessous de 1,0 le travail manuel coute MOINS que suppose, donc l economie baisse."
+        },
+        "facteur_residuel": {
+          "valeur": 1.3,
+          "etat": "simule",
+          "source": "🔴 SIMULE : borne de modele, sans aucune source. Multiplie les durees RESIDUELLES -- combien de travail reste avec NeoMundi. ⚠ Au-dessus de 1,0 NeoMundi aide MOINS que suppose, donc l economie baisse. 🔴 Il varie en sens OPPOSE du facteur de reference : les faire varier dans le meme sens ne changerait que l echelle, pas le ratio -- et le ratio est ce qui compte."
         }
       }
     },
     {
-      "id": "central",
-      "libelle": "Scenario central",
+      "id": "median",
+      "libelle": "Scenario median -- le catalogue tel qu il est",
       "parametres": {
         "taux_horaire_charge_eur": {
           "valeur": 75.0,
-          "etat": "hypothese",
+          "etat": "estime",
           "source": "cout charge suppose d un profil conformite confirme -- supposition assumee"
         },
         "base_etp_heures_par_an": {
           "valeur": 1607,
-          "etat": "hypothese",
+          "etat": "estime",
           "source": "duree legale annuelle de reference en France"
         },
         "cout_integration_premiere_annee_eur": {
           "valeur": 12000.0,
-          "etat": "hypothese",
+          "etat": "estime",
           "source": "supposition assumee, non mesuree"
         },
         "cout_exploitation_annuel_eur": {
           "valeur": 4000.0,
-          "etat": "hypothese",
+          "etat": "estime",
           "source": "supposition assumee, non mesuree"
         },
         "prix_neomundi_annuel_eur": {
           "valeur": null,
-          "etat": "hypothese",
+          "etat": "estime",
           "source": "🔴 ABSENT. Decision commerciale du porteur du projet."
         },
         "nombre_de_dossiers_par_an": {
           "valeur": 2,
-          "etat": "hypothese",
+          "etat": "estime",
           "source": "deux dossiers annuels -- une revue semestrielle"
         },
         "mutualisation_entre_referentiels": {
           "valeur": 1.0,
-          "etat": "hypothese",
+          "etat": "estime",
           "source": "aucune mutualisation supposee. ⚠ Elle serait pourtant reelle : les sept taches sont les memes pour l EU AI Act et ISO/IEC 42001. La supposer a 1,0 SOUS-estime l economie, et c est le sens prudent."
         },
         "regle_residuel_par_dossier": {
           "valeur": "pondere_par_couverture",
-          "etat": "hypothese",
+          "etat": "estime",
           "source": "Ponderation des residuels par les EFFECTIFS de chaque niveau de couverture, une exigence non couverte apportant le temps de reference entier. ⚠ La MEME valeur dans les trois jeux, a dessein : faire varier la REGLE entre scenarios melangerait deux choses -- l incertitude sur les parametres et le choix de methode. Pour comparer deux regles il faut deux resultats, pas deux scenarios. L alternative `plus_defavorable` reste disponible et testee."
+        },
+        "granularite_de_preuve": {
+          "valeur": "par_intersection_de_preuve",
+          "etat": "simule",
+          "source": "🔴 Choix de MODELE, identique dans les trois jeux -- faire varier une METHODE entre scenarios melangerait l incertitude sur les parametres et le choix de methode. `par_intersection_de_preuve` regroupe les exigences dont les ensembles de capacites s intersectent, par fermeture transitive. ⚠ C est la granularite la plus DEFAVORABLE a NeoMundi : elle trouve le plus de partage, donc elle reduit le plus l economie annoncee. Choisir `par_signature_de_preuve`, qui n en trouve presque aucun, aurait ete se flatter de 70 %."
+        },
+        "part_incrementale_sur_preuve_partagee": {
+          "valeur": 0.25,
+          "etat": "simule",
+          "source": "🔴 SIMULE : aucune mesure. Part du gain accordee a une exigence qui CITE une preuve deja produite, au lieu de la faire produire. 1,0 = aucune deduplication (le gain compte autant de fois qu il y a d exigences) ; 0,0 = deduplication totale (une seule exigence par groupe economise). ⚠ 0,25 suppose qu un quart du travail reste a faire pour rattacher une preuve existante a une seconde exigence -- la relire, la citer, verifier qu elle couvre bien le besoin."
+        },
+        "facteur_duree_de_reference": {
+          "valeur": 1.0,
+          "etat": "simule",
+          "source": "🔴 SIMULE : borne de modele, sans aucune source. Multiplie les durees de REFERENCE du catalogue -- combien de temps le travail manuel prend vraiment. ⚠ En dessous de 1,0 le travail manuel coute MOINS que suppose, donc l economie baisse."
+        },
+        "facteur_residuel": {
+          "valeur": 1.0,
+          "etat": "simule",
+          "source": "🔴 SIMULE : borne de modele, sans aucune source. Multiplie les durees RESIDUELLES -- combien de travail reste avec NeoMundi. ⚠ Au-dessus de 1,0 NeoMundi aide MOINS que suppose, donc l economie baisse. 🔴 Il varie en sens OPPOSE du facteur de reference : les faire varier dans le meme sens ne changerait que l echelle, pas le ratio -- et le ratio est ce qui compte."
         }
       }
     },
     {
-      "id": "haut",
-      "libelle": "Scenario haut",
+      "id": "optimiste",
+      "libelle": "Scenario optimiste -- le plus favorable a l economie annoncee",
       "parametres": {
         "taux_horaire_charge_eur": {
           "valeur": 110.0,
-          "etat": "hypothese",
+          "etat": "estime",
           "source": "cout charge suppose d un profil senior ou d une prestation externe -- supposition assumee"
         },
         "base_etp_heures_par_an": {
           "valeur": 1607,
-          "etat": "hypothese",
+          "etat": "estime",
           "source": "duree legale annuelle de reference en France"
         },
         "cout_integration_premiere_annee_eur": {
           "valeur": 8000.0,
-          "etat": "hypothese",
+          "etat": "estime",
           "source": "borne basse supposee, instrumentation deja en place"
         },
         "cout_exploitation_annuel_eur": {
           "valeur": 3000.0,
-          "etat": "hypothese",
+          "etat": "estime",
           "source": "supposition assumee, non mesuree"
         },
         "prix_neomundi_annuel_eur": {
           "valeur": null,
-          "etat": "hypothese",
+          "etat": "estime",
           "source": "🔴 ABSENT. Decision commerciale du porteur du projet."
         },
         "nombre_de_dossiers_par_an": {
           "valeur": 4,
-          "etat": "hypothese",
+          "etat": "estime",
           "source": "quatre dossiers annuels -- une revue trimestrielle"
         },
         "mutualisation_entre_referentiels": {
           "valeur": 1.0,
-          "etat": "hypothese",
+          "etat": "estime",
           "source": "aucune mutualisation supposee, meme dans le scenario haut. 🔴 Une mutualisation declaree au-dela de 1,0 ferait compter DEUX FOIS la meme tache entre deux produits, et le moteur la refuse."
         },
         "regle_residuel_par_dossier": {
           "valeur": "pondere_par_couverture",
-          "etat": "hypothese",
+          "etat": "estime",
           "source": "Ponderation des residuels par les EFFECTIFS de chaque niveau de couverture, une exigence non couverte apportant le temps de reference entier. ⚠ La MEME valeur dans les trois jeux, a dessein : faire varier la REGLE entre scenarios melangerait deux choses -- l incertitude sur les parametres et le choix de methode. Pour comparer deux regles il faut deux resultats, pas deux scenarios. L alternative `plus_defavorable` reste disponible et testee."
+        },
+        "granularite_de_preuve": {
+          "valeur": "par_intersection_de_preuve",
+          "etat": "simule",
+          "source": "🔴 Choix de MODELE, identique dans les trois jeux -- faire varier une METHODE entre scenarios melangerait l incertitude sur les parametres et le choix de methode. `par_intersection_de_preuve` regroupe les exigences dont les ensembles de capacites s intersectent, par fermeture transitive. ⚠ C est la granularite la plus DEFAVORABLE a NeoMundi : elle trouve le plus de partage, donc elle reduit le plus l economie annoncee. Choisir `par_signature_de_preuve`, qui n en trouve presque aucun, aurait ete se flatter de 70 %."
+        },
+        "part_incrementale_sur_preuve_partagee": {
+          "valeur": 0.25,
+          "etat": "simule",
+          "source": "🔴 SIMULE : aucune mesure. Part du gain accordee a une exigence qui CITE une preuve deja produite, au lieu de la faire produire. 1,0 = aucune deduplication (le gain compte autant de fois qu il y a d exigences) ; 0,0 = deduplication totale (une seule exigence par groupe economise). ⚠ 0,25 suppose qu un quart du travail reste a faire pour rattacher une preuve existante a une seconde exigence -- la relire, la citer, verifier qu elle couvre bien le besoin."
+        },
+        "facteur_duree_de_reference": {
+          "valeur": 1.3,
+          "etat": "simule",
+          "source": "🔴 SIMULE : borne de modele, sans aucune source. Multiplie les durees de REFERENCE du catalogue -- combien de temps le travail manuel prend vraiment. ⚠ En dessous de 1,0 le travail manuel coute MOINS que suppose, donc l economie baisse."
+        },
+        "facteur_residuel": {
+          "valeur": 0.7,
+          "etat": "simule",
+          "source": "🔴 SIMULE : borne de modele, sans aucune source. Multiplie les durees RESIDUELLES -- combien de travail reste avec NeoMundi. ⚠ Au-dessus de 1,0 NeoMundi aide MOINS que suppose, donc l economie baisse. 🔴 Il varie en sens OPPOSE du facteur de reference : les faire varier dans le meme sens ne changerait que l echelle, pas le ratio -- et le ratio est ce qui compte."
         }
       }
     }
   ],
   "limites": [
+    "🔴 Les SIX parametres a l etat `simule` -- deux facteurs de duree, la granularite de preuve, la part incrementale -- sortent d un MODELE et d aucune source. Ils encadrent une ignorance. ⚠ Aucun rendu ne doit presenter un total sans eux.",
     "🔴 AUCUN parametre n est mesure. Vingt-et-un parametres, tous a l etat `hypothese`. Les taux horaires et les couts sont des SUPPOSITIONS ASSUMEES, sans source publique citee -- et un resultat les porte jusqu a sa derniere ligne.",
     "🔴 Le prix est ABSENT dans les trois jeux. Les economies nettes et le ROI sortent donc `non_calculable`, et c est un etat legitime, pas une panne.",
+    "🔴 `granularite_de_preuve` et `part_incrementale_sur_preuve_partagee` sont a l etat `simule` : deux choix de modele, sans aucune source. Leur effet conjoint sur l economie annoncee atteint 70 %, et aucun rendu ne doit montrer un total sans eux.",
+    "🔴 `part_incrementale_sur_preuve_partagee` est a l etat `simule` : c est un choix de modele, sans aucune source. C est le parametre le plus consequent du jeu apres les durees, et le premier a soumettre a un praticien.",
     "⚠ Les trois jeux ne font varier que le taux horaire, les couts et le nombre de dossiers. Ils ne font PAS varier les durees du catalogue de taches : un scenario sur les durees exigerait de mesurer d abord, pour savoir de quoi on s ecarte.",
     "⚠ La regle de residuel par dossier est la MEME dans les trois jeux (`pondere_par_couverture`), pour la meme raison que la base ETP : faire varier une METHODE entre scenarios ferait bouger le resultat sans qu aucune hypothese de cout ne change.",
     "⚠ La base ETP est la MEME dans les trois jeux. Ce n est pas un oubli : faire varier la base ferait varier le resultat ETP sans qu aucune heure economisee ne change, ce qui serait trompeur. Pour comparer deux bases, il faut deux resultats, pas deux scenarios.",
     "🔴 Un chiffre presente sans son scenario est le scenario HAUT, toujours. Le moteur cite donc le jeu employe dans chaque resultat."
   ],
-  "pourquoi_la_regle_par_dossier_est_un_parametre": "🔴 Trois des sept taches se font UNE fois par dossier, pour un perimetre qui melange des exigences couvertes et non couvertes. Il faut donc une regle, et elle ne peut pas etre implicite. La premiere version du moteur appliquait `plus_defavorable` EN DUR : les trois taches rendaient zero, 288 h de reference invisibles a toute economie dans le scenario haut -- parce qu il reste toujours au moins une exigence non couverte. Une regle qui ne peut JAMAIS se declencher n est pas de la prudence : elle sous-estime sans le dire. La regle est donc declaree ici, et l ecart entre les deux valeurs est mesure dans le document d architecture."
+  "pourquoi_la_regle_par_dossier_est_un_parametre": "🔴 Trois des sept taches se font UNE fois par dossier, pour un perimetre qui melange des exigences couvertes et non couvertes. Il faut donc une regle, et elle ne peut pas etre implicite. La premiere version du moteur appliquait `plus_defavorable` EN DUR : les trois taches rendaient zero, 288 h de reference invisibles a toute economie dans le scenario haut -- parce qu il reste toujours au moins une exigence non couverte. Une regle qui ne peut JAMAIS se declencher n est pas de la prudence : elle sous-estime sans le dire. La regle est donc declaree ici, et l ecart entre les deux valeurs est mesure dans le document d architecture.",
+  "pourquoi_une_deduplication_de_preuve": "🔴 Mesure : `CAP-MES-ABSENCE-PAR-SIGNAL` sert SEPT exigences du perimetre `provider / annexe III / 2028`. Le gain que NeoMundi procure en produisant cette preuve etait compte SEPT fois -- une fois par exigence qui la cite. ⚠ Et mon premier modele etait faux : j avais suppose que le partage se traitait en changeant l UNITE de travail (par capacite au lieu de par exigence). Mesure : 38 unites contre 26 -- une decomposition PLUS FINE, qui aurait augmente la charge au lieu de dedupliquer l economie. Le double comptage est dans l ECONOMIE, et il se corrige par un facteur incremental declare.",
+  "pourquoi_la_granularite_la_plus_DEFAVORABLE": "🔴 MESURE, profil `provider / annexe III / 2028`, scenario central, ecart entre les deux bornes du facteur incremental : `par_exigence` 0 %, `par_signature_de_preuve` -6,4 %, `par_intersection_de_preuve` -70,1 %. ⚠ UN SEUL choix de modele declare deplace l economie annoncee de 70 % -- c est le parametre le plus consequent de tout le modele, durees comprises. Retenir la granularite qui trouve peu de partage aurait gonfle l economie sans qu aucune heure ne change. ⚠ Et la borne retenue SUR-corrige probablement : la fermeture transitive traite sept exigences partageant UNE preuve sur cinq comme en partageant tout. Le reel est entre les deux bornes, et le mesurer exige des durees PAR PREUVE -- que C06 peut produire.",
+  "pourquoi_trois_scenarios_PARAMETRIQUES": "🔴 Les trois jeux ne faisaient varier que le taux horaire, les couts et le nombre de dossiers. Pour une simulation parametrique c est insuffisant : l incertitude DOMINANTE porte sur les durees, et elle n etait pas exprimee. Deux facteurs l expriment desormais, et ils varient en sens OPPOSE -- `facteur_duree_de_reference` et `facteur_residuel` -- parce que ce qui compte n est pas l echelle mais le RATIO : de combien NeoMundi reduit le travail. ⚠ Les deux sont a l etat `simule` : ils encadrent une ignorance, ils ne remplacent pas une mesure.",
+  "ce_qui_ne_varie_PAS_entre_scenarios": {
+    "base_etp_heures_par_an": "faire varier la base ferait bouger l ETP sans qu aucune heure ne change",
+    "regle_residuel_par_dossier": "c est une METHODE, pas un parametre",
+    "granularite_de_preuve": "c est une METHODE",
+    "part_incrementale_sur_preuve_partagee": "c est une METHODE",
+    "pourquoi": "🔴 Faire varier une METHODE entre scenarios melangerait deux choses : l incertitude sur les parametres et le choix de methode. Pour comparer deux methodes il faut deux resultats, pas deux scenarios."
+  }
 }

@@ -11,7 +11,7 @@
   "etats_fermes": {
     "mesure": "chronometre sur un cas reel, avec son protocole",
     "extrapole": "deduit d une mesure voisine, et le lien est declare",
-    "hypothese": "dire d expert, non mesure -- 🔴 l etat de TOUTES les durees de ce catalogue a ce jour",
+    "estime": "dire d expert, non mesure -- 🔴 l etat de TOUTES les durees de ce catalogue a ce jour",
     "valide": "confirme par un tiers independant"
   },
   "unites_fermees": {
@@ -35,9 +35,9 @@
         "🔴 Le residuel de 0,25 h suppose que l observation est DEJA instrumentee. La mise en place de l instrumentation est un cout d integration, porte par le jeu d hypotheses, pas par cette tache."
       ],
       "etat_par_duree": {
-        "reference": "hypothese",
-        "residuel_total": "hypothese",
-        "residuel_partiel": "hypothese"
+        "reference": "estime",
+        "residuel_total": "estime",
+        "residuel_partiel": "estime"
       }
     },
     {
@@ -55,9 +55,9 @@
         "⚠ Un element de preuve EXTERNE -- document, attestation humaine -- ne beneficie pas de cette automatisation."
       ],
       "etat_par_duree": {
-        "reference": "hypothese",
-        "residuel_total": "hypothese",
-        "residuel_partiel": "hypothese"
+        "reference": "estime",
+        "residuel_total": "estime",
+        "residuel_partiel": "estime"
       }
     },
     {
@@ -75,9 +75,9 @@
         "🔴 Il suppose que le verificateur DISTRIBUE fonctionne. `EVPACK-023` a montre qu une version publiee pouvait refuser des archives saines."
       ],
       "etat_par_duree": {
-        "reference": "hypothese",
-        "residuel_total": "hypothese",
-        "residuel_partiel": "hypothese"
+        "reference": "estime",
+        "residuel_total": "estime",
+        "residuel_partiel": "estime"
       }
     },
     {
@@ -97,9 +97,9 @@
       ],
       "calibre_pour_un_perimetre_de_exigences": 20,
       "etat_par_duree": {
-        "reference": "hypothese",
-        "residuel_total": "hypothese",
-        "residuel_partiel": "hypothese"
+        "reference": "estime",
+        "residuel_total": "estime",
+        "residuel_partiel": "estime"
       }
     },
     {
@@ -117,9 +117,9 @@
         "⚠ Le reglement a change une fois en 2026 -- 2026/1744, six articles inseres et une annexe ajoutee. La frequence de deux par an est donc un plancher."
       ],
       "etat_par_duree": {
-        "reference": "hypothese",
-        "residuel_total": "hypothese",
-        "residuel_partiel": "hypothese"
+        "reference": "estime",
+        "residuel_total": "estime",
+        "residuel_partiel": "estime"
       }
     },
     {
@@ -139,9 +139,9 @@
       ],
       "calibre_pour_un_perimetre_de_exigences": 20,
       "etat_par_duree": {
-        "reference": "hypothese",
-        "residuel_total": "hypothese",
-        "residuel_partiel": "hypothese"
+        "reference": "estime",
+        "residuel_total": "estime",
+        "residuel_partiel": "estime"
       }
     },
     {
@@ -161,9 +161,9 @@
       ],
       "calibre_pour_un_perimetre_de_exigences": 20,
       "etat_par_duree": {
-        "reference": "hypothese",
-        "residuel_total": "hypothese",
-        "residuel_partiel": "hypothese"
+        "reference": "estime",
+        "residuel_total": "estime",
+        "residuel_partiel": "estime"
       }
     }
   ],

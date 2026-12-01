@@ -41,12 +41,14 @@ from __future__ import annotations
 import argparse
 import html
 import sys
-from datetime import date
 from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[union-attr]
+
+from neomundi_coverage.profils import PROFILS  # noqa: E402
+from neomundi_coverage.profils import verifier as verifier_profils  # noqa: E402
 
 RACINE = Path(__file__).resolve().parents[1]
 CORPUS = RACINE / "corpus" / "eu-ai-act" / "2026-07-27"
@@ -55,17 +57,6 @@ TACHES = RACINE / "economie" / "taches" / "2026-12-01"
 HYPOTHESES = RACINE / "economie" / "hypotheses" / "2026-12-01"
 SORTIE = RACINE / "simulateur" / "prive" / "index.html"
 
-#: Les profils rendus. 🔴 La DATE fait partie du profil.
-PROFILS: tuple[tuple[str, str, date], ...] = (
-    ("provider", "annex_iii_high_risk", date(2026, 12, 1)),
-    ("provider", "annex_iii_high_risk", date(2028, 1, 1)),
-    ("provider", "annex_i_high_risk", date(2028, 9, 1)),
-    ("deployer", "annex_iii_high_risk", date(2028, 1, 1)),
-    ("importer", "annex_iii_high_risk", date(2028, 1, 1)),
-    ("distributor", "annex_iii_high_risk", date(2028, 1, 1)),
-    ("gpai_systemic_provider", "gpai_systemic", date(2026, 12, 1)),
-    ("gpai_provider", "gpai", date(2026, 12, 1)),
-)
 
 #: 🔴 Les blocs de la page dont la raison d etre est de DENIER.
 #:
@@ -87,10 +78,12 @@ BLOCS_DE_DENEGATION: tuple[str, ...] = (
 
 #: 🔴 Les libelles des etats, et aucun n est flatteur.
 LIBELLE_ETAT: dict[str, str] = {
-    "hypothese": "hypothèse — non mesuré",
+    "simule": "SIMULÉ — sorti d’un modèle, aucune source extérieure",
+    "estime": "estimé — dire d’expert interne, non mesuré",
+    "declare": "déclaré — affirmé par un tiers nommé, non vérifié",
     "extrapole": "extrapolé — déduit d’une mesure voisine",
-    "mesure": "mesuré",
-    "valide": "validé par un tiers",
+    "mesure": "mesuré — chronométré",
+    "valide": "validé par un tiers indépendant",
     "non_calculable": "non calculable",
 }
 
@@ -163,13 +156,13 @@ def nombre_et_etat(champ: dict[str, Any], unite: str = "") -> str:
     est dans la MEME balise que la valeur, et il ne peut pas en etre separe par
     une mise en forme.
     """
-    etat = str(champ.get("etat") or "hypothese")
+    etat = str(champ.get("etat") or "estime")
     marque = f'<span class="etat etat-{e(etat)}">{e(LIBELLE_ETAT.get(etat, etat))}</span>'
     valeur = champ.get("valeur")
     if valeur is None:
         return f'<span class="vide">non calculable</span>{marque}'
     rendu = f"{valeur:,.2f}".replace(",", " ").replace(".", ",")
-    trame = ' class="hypo"' if etat == "hypothese" else ""
+    trame = ' class="hypo"' if etat == "estime" else ""
     return f"<span{trame}>{e(rendu)}{e(unite)}</span>{marque}"
 
 
@@ -344,7 +337,7 @@ son état — la fonction qui écrit un nombre écrit son état dans la même ba
 
 def main() -> int:
     analyseur = argparse.ArgumentParser(description=__doc__)
-    analyseur.add_argument("--jeu", default="central")
+    analyseur.add_argument("--jeu", default="median")
     analyseur.add_argument("--verifier", action="store_true")
     arguments = analyseur.parse_args()
 
@@ -358,6 +351,9 @@ def main() -> int:
 
     registre = charger_registre()
     exigences = charger_exigences(CORPUS)
+    # 🔴 Un role mal orthographie rendrait un perimetre VIDE, donc une
+    # economie de zero -- et zero se lit comme un resultat.
+    verifier_profils(exigences.roles, exigences.categories)
     rapprochement = charger_rap(V1, CORPUS, registre)
     catalogue = charger_catalogue(TACHES)
     jeux = charger_jeux(HYPOTHESES)

@@ -27,9 +27,10 @@ et faux de construction -- c est pire qu un nombre visiblement absurde.
 | 8 | prix NeoMundi | 🔴 `non_calculable` -- entree absente |
 | 9 | economies nettes et ROI | 🔴 `non_calculable` -- depend de 8 |
 
-🔴 **Aucune sortie n est `mesure`.** Vingt-et-une durees et vingt-et-un
-parametres, tous a l etat `hypothese`. L etat le plus faible de la chaine
-remonte jusqu au resultat : c est la seule propagation honnete.
+🔴 **Aucune sortie n est `mesure`.** L etat le plus faible de la chaine
+remonte jusqu au resultat : c est la seule propagation honnete. ⚠ Et depuis
+la mise en simulation parametrique, l etat le plus faible possible est
+`simule` -- qui ne garantit qu une coherence interne de modele.
 
 ## Les pieges nommes, et comment ils sont tenus
 
@@ -50,12 +51,43 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from .contribution import Contribution
+from .contribution import GRANULARITES_DISJOINTES, Contribution
 
-#: 🔴 Les etats, du plus faible au plus fort. L ORDRE compte : le moteur prend
-#: le MINIMUM des etats de la chaine, et un `hypothese` quelque part rend tout
-#: le resultat `hypothese`.
-ETATS: tuple[str, ...] = ("hypothese", "extrapole", "mesure", "valide")
+#: 🔴 Les SIX etats du contrat `neomundi.valorisation-2`, du plus FAIBLE au
+#: plus FORT. L ORDRE compte : le moteur prend le MINIMUM des etats de la
+#: chaine, et un `simule` quelque part rend tout le resultat `simule`.
+#:
+#: | etat | ce qu il garantit |
+#: |---|---|
+#: | `simule` | 🔴 rien qu une coherence INTERNE de modele -- aucune source exterieure |
+#: | `estime` | un dire d expert INTERNE ; une personne en repond |
+#: | `declare` | un TIERS NOMME l affirme -- attribuable, donc CONTESTABLE |
+#: | `extrapole` | deduit d une mesure voisine, le lien declare |
+#: | `mesure` | chronometre, avec protocole et au moins trois repetitions |
+#: | `valide` | confirme par un tiers independant |
+#:
+#: ⚠ `declare` est AU-DESSUS de `estime` : une declaration attribuable peut
+#: etre confrontee a son auteur, un dire interne ne peut l etre qu a nous-memes.
+#: Ce n est pas une hierarchie de competence, c est une hierarchie de
+#: CONTESTABILITE -- et elle est declaree pour etre contestee.
+#:
+#: 🔴 La v1 du contrat portait quatre etats et `hypothese` a la place de
+#: `estime`. Un domaine ferme ne se modifie pas sans changer de version.
+ETATS: tuple[str, ...] = (
+    "simule",
+    "estime",
+    "declare",
+    "extrapole",
+    "mesure",
+    "valide",
+)
+
+#: 🔴 L etat qu aucun rendu ne peut presenter comme un resultat experimental.
+#:
+#: ⚠ Le danger n est pas le modele : c est la PRESENTATION du modele. Un chiffre
+#: sorti d un modele a l air d une mesure quand rien ne le distingue, et il a
+#: l air d autant plus solide que le modele est soigne.
+ETAT_SIMULE = "simule"
 
 #: Domaine FERME des unites de tache.
 UNITES: tuple[str, ...] = ("par_exigence", "par_dossier")
@@ -129,7 +161,7 @@ class Valeur:
 
     @staticmethod
     def non_calculable(raison: str) -> Valeur:
-        return Valeur(nombre=None, etat="hypothese", comment=raison)
+        return Valeur(nombre=None, etat=ETATS[0], comment=raison)
 
 
 @dataclass(frozen=True)
@@ -425,6 +457,12 @@ class Resultat:
     temps_residuel_par_etat: dict[str, float] = field(default_factory=dict)
     #: Combien de DUREES du catalogue dans chaque etat.
     durees_par_etat: dict[str, int] = field(default_factory=dict)
+    #: La granularite de preuve employee pour l imputation -- declaree.
+    granularite_de_preuve: str = "par_signature_de_preuve"
+    #: La part du gain accordee a une exigence qui CITE une preuve existante.
+    part_incrementale: float = 1.0
+    #: Combien d exigences ne sont pas la premiere de leur groupe de preuve.
+    exigences_partageant_une_preuve: int = 0
 
     def decomptes(self) -> dict[str, Any]:
         def rendu(valeur: Valeur) -> dict[str, Any]:
@@ -438,6 +476,9 @@ class Resultat:
             "profil": self.profil,
             "jeu_d_hypotheses": self.jeu,
             "regle_residuel_par_dossier": self.regle_par_dossier,
+            "granularite_de_preuve": self.granularite_de_preuve,
+            "part_incrementale_sur_preuve_partagee": self.part_incrementale,
+            "exigences_partageant_une_preuve": self.exigences_partageant_une_preuve,
             "catalogue_de_taches": self.catalogue,
             "1_exigences_applicables": self.exigences_applicables,
             "2_couverture_ventilee": {
@@ -493,12 +534,75 @@ def calculer(
         "pas etre implicite : appliquee en dur, `plus_defavorable` rendait zero "
         "sur les trois taches par dossier sans jamais le dire.",
     )
+    # 🔴 LA DEDUPLICATION DE PREUVE. Deux parametres declares, et le second
+    # borne a [0, 1].
+    #
+    # ⚠ Mon premier modele etait faux : j avais suppose que le partage se
+    # traitait en changeant l UNITE de travail (par capacite au lieu de par
+    # exigence). Mesure : 38 unites contre 26 -- une decomposition PLUS FINE,
+    # qui aurait AUGMENTE la charge au lieu de dedupliquer l economie.
+    #
+    # 🔴 Le double comptage est dans l ECONOMIE : `CAP-MES-ABSENCE-PAR-SIGNAL`
+    # sert SEPT exigences, et le gain de cette preuve-la etait compte sept fois.
+    granularite_brute = jeu.parametres.get("granularite_de_preuve") or {}
+    granularite = str(granularite_brute.get("valeur") or "")
+    _exiger(
+        granularite in GRANULARITES_DISJOINTES,
+        f"le jeu {jeu.identifiant!r} declare la granularite de preuve "
+        f"{granularite!r}, hors des granularites DISJOINTES "
+        f"({', '.join(GRANULARITES_DISJOINTES)}). 🔴 Une granularite non "
+        "disjointe place une exigence dans plusieurs groupes, et le facteur "
+        "incremental la compterait plusieurs fois -- le defaut meme qu il doit "
+        "corriger.",
+    )
+    part_incrementale = jeu.valeur("part_incrementale_sur_preuve_partagee")
+    _exiger(
+        part_incrementale.nombre is not None
+        and 0.0 <= float(part_incrementale.nombre) <= 1.0,
+        f"le jeu {jeu.identifiant!r} declare une part incrementale de "
+        f"{part_incrementale.nombre!r}, hors de [0, 1]. 🔴 Au-dela de 1,0 une "
+        "exigence qui CITE une preuve existante economiserait plus que celle "
+        "qui l a fait PRODUIRE.",
+    )
+    rangs = contribution_.rang_dans_son_groupe(granularite)
+    partagees = contribution_.exigences_partageant_une_preuve(granularite)
+    facteur_incremental = (
+        1.0
+        if part_incrementale.nombre is None
+        else float(part_incrementale.nombre)
+    )
+
     mutualisation = jeu.valeur("mutualisation_entre_referentiels")
     _exiger(
         mutualisation.nombre is not None and 0 < mutualisation.nombre <= 1.0,
         f"le jeu {jeu.identifiant!r} declare une mutualisation de "
         f"{mutualisation.nombre!r}. 🔴 Au-dela de 1,0 elle ferait compter DEUX "
         "FOIS la meme tache entre deux produits.",
+    )
+
+    # 🔴 Les deux facteurs de duree. Ils varient en sens OPPOSE entre
+    # scenarios : ce qui compte n est pas l echelle mais le RATIO -- de combien
+    # NeoMundi reduit le travail. Les faire varier dans le meme sens ne
+    # changerait que l echelle, et le ratio resterait identique.
+    facteur_reference = jeu.valeur("facteur_duree_de_reference")
+    facteur_residuel_duree = jeu.valeur("facteur_residuel")
+    for nom, valeur in (
+        ("facteur_duree_de_reference", facteur_reference),
+        ("facteur_residuel", facteur_residuel_duree),
+    ):
+        _exiger(
+            valeur.nombre is not None and float(valeur.nombre) > 0,
+            f"le jeu {jeu.identifiant!r} declare {nom} = {valeur.nombre!r}. "
+            "🔴 Un facteur nul ou negatif rendrait une duree nulle ou negative, "
+            "et une duree negative se lirait comme un gain.",
+        )
+    coef_reference = (
+        1.0 if facteur_reference.nombre is None else float(facteur_reference.nombre)
+    )
+    coef_residuel = (
+        1.0
+        if facteur_residuel_duree.nombre is None
+        else float(facteur_residuel_duree.nombre)
     )
 
     reference_totale = 0.0
@@ -513,19 +617,58 @@ def calculer(
     evitees_par_etat: dict[str, float] = dict.fromkeys(ETATS, 0.0)
 
     for tache in catalogue.taches:
+        # 🔴 Les durees du catalogue, mises a l echelle par les facteurs du
+        # scenario. ⚠ Le catalogue n est PAS modifie : il reste la source, et
+        # les facteurs sont des parametres du jeu.
+        reference_h = tache.reference_h * coef_reference
+        residuel_total_h = tache.residuel_total_h * coef_residuel
+        residuel_partiel_h = tache.residuel_partiel_h * coef_residuel
+        # ⚠ Un residuel mis a l echelle peut DEPASSER sa reference quand les
+        # deux facteurs divergent. Le moteur le BORNE, parce qu une economie
+        # negative se lirait comme un gain de signe oppose.
+        residuel_total_h = min(residuel_total_h, reference_h)
+        residuel_partiel_h = min(residuel_partiel_h, reference_h)
         if tache.unite == "par_exigence":
             # 🔴 TOUTES les exigences applicables comptent au temps de
             # reference : le client les traite, couvertes ou non.
             unites_reference = float(contribution_.denominateur)
-            residuel = (
-                compte["besoin_entierement_couvert"] * tache.residuel_total_h
-                + compte["besoin_partiellement_couvert"] * tache.residuel_partiel_h
-            )
+            # 🔴 LA DEDUPLICATION. Une exigence couverte qui n est PAS la
+            # premiere de son groupe de preuve ne fait pas PRODUIRE la preuve :
+            # elle la CITE. Son economie est donc reduite a la part
+            # incrementale declaree.
+            #
+            # ⚠ Le residuel MONTE quand on deduplique -- l economie baisse. Et
+            # c est la direction honnete : le gain d une preuve partagee ne se
+            # compte qu une fois.
+            # 🔴 `nombre or 1.0` traitait 0.0 comme FAUX : le reglage le plus
+            # PRUDENT (aucune economie pour une exigence qui cite une preuve
+            # existante) devenait silencieusement le plus GENEREUX. Mesure
+            # avant correction : part 0,0 rendait 196,15 h, exactement comme
+            # part 1,0.
+            #
+            # ⚠ C est le piege Python le plus courant sur un parametre dont
+            # ZERO est une valeur legitime -- et ici zero est la borne la plus
+            # defendable.
+            facteur = facteur_incremental
+            residuel = 0.0
+            for ligne in contribution_.lignes:
+                if ligne.couverture_du_besoin == "besoin_entierement_couvert":
+                    residuel_de_la_ligne = residuel_total_h
+                elif ligne.couverture_du_besoin == "besoin_partiellement_couvert":
+                    residuel_de_la_ligne = residuel_partiel_h
+                else:
+                    continue
+                if rangs.get(ligne.exigence, 0) > 0:
+                    # L economie est reduite : residuel = reference moins la
+                    # part incrementale du gain.
+                    gain = reference_h - residuel_de_la_ligne
+                    residuel_de_la_ligne = reference_h - gain * facteur
+                residuel += residuel_de_la_ligne
             # ⚠ Les non couvertes et les hors portee gardent le temps de
             # REFERENCE : aucune economie, et c est la conduite juste.
             residuel += (
                 compte["besoin_non_couvert"] + compte["besoin_hors_portee_technique"]
-            ) * tache.reference_h
+            ) * reference_h
         else:
             unites_reference = 1.0
             if contribution_.denominateur == 0:
@@ -538,28 +681,30 @@ def calculer(
                 # plus defavorable rend zero des qu UNE exigence n est pas
                 # couverte -- ce qui est le cas de tout perimetre reel.
                 if compte["besoin_non_couvert"] or compte["besoin_hors_portee_technique"]:
-                    residuel = tache.reference_h
+                    residuel = reference_h
                 elif compte["besoin_partiellement_couvert"]:
-                    residuel = tache.residuel_partiel_h
+                    residuel = residuel_partiel_h
                 else:
-                    residuel = tache.residuel_total_h
+                    residuel = residuel_total_h
             else:
                 # 🔴 Ponderation par les EFFECTIFS, residuel par residuel. Une
                 # exigence non couverte apporte le temps de REFERENCE entier :
                 # c est ce qui empeche la moyenne de flatter la couverture.
                 residuel = (
-                    compte["besoin_entierement_couvert"] * tache.residuel_total_h
-                    + compte["besoin_partiellement_couvert"] * tache.residuel_partiel_h
+                    compte["besoin_entierement_couvert"] * residuel_total_h
+                    + compte["besoin_partiellement_couvert"] * residuel_partiel_h
                     + (
                         compte["besoin_non_couvert"]
                         + compte["besoin_hors_portee_technique"]
                     )
-                    * tache.reference_h
+                    * reference_h
                 ) / contribution_.denominateur
 
         frequence = tache.frequence_par_an
         if tache.unite == "par_dossier":
-            frequence *= float(dossiers.nombre or 1)
+            # ⚠ `dossiers` est garde `> 0` plus haut ; on lit quand meme
+            # explicitement, parce qu un garde distant peut bouger.
+            frequence *= 1.0 if dossiers.nombre is None else float(dossiers.nombre)
             # 🔴 L alerte de calibrage. Elle ne corrige RIEN -- le moteur ne met
             # aucune duree a l echelle, parce qu une loi d echelle inventee
             # serait une seconde hypothese cachee derriere la premiere. Elle
@@ -575,7 +720,7 @@ def calculer(
                     "-- le chiffre ne doit pas etre presente sans cette alerte."
                 )
 
-        heures_reference = unites_reference * tache.reference_h * frequence
+        heures_reference = unites_reference * reference_h * frequence
         heures_residuelles = residuel * frequence
         reference_totale += heures_reference
         residuel_total += heures_residuelles
@@ -589,6 +734,27 @@ def calculer(
         if compte["besoin_partiellement_couvert"] or tache.unite == "par_dossier":
             employees.add("residuel_partiel")
         etat_de_la_tache = _minimum(*(tache.etat_de(d) for d in sorted(employees)))
+        # 🔴 La ventilation doit suivre la MEME chaine que l annonce. Sans
+        # cela, la tete disait `simule` et la ventilation attribuait tout a
+        # `estime` -- deux affirmations contradictoires dans le meme rendu, et
+        # la plus flatteuse etait la plus detaillee.
+        #
+        # ⚠ La deduplication ne touche que les taches PAR EXIGENCE : une tache
+        # par dossier ne depend pas du partage de preuve entre exigences.
+        if coef_reference != 1.0 or coef_residuel != 1.0:
+            etat_de_la_tache = _minimum(
+                etat_de_la_tache, facteur_reference.etat, facteur_residuel_duree.etat
+            )
+        if (
+            tache.unite == "par_exigence"
+            and partagees > 0
+            and facteur_incremental != 1.0
+        ):
+            etat_de_la_tache = _minimum(
+                etat_de_la_tache,
+                str(granularite_brute.get("etat") or ETATS[0]),
+                part_incrementale.etat,
+            )
 
         evitees_de_la_tache = heures_reference - heures_residuelles
         reference_par_etat[tache.etat_de("reference")] += heures_reference
@@ -631,13 +797,39 @@ def calculer(
     # ⚠ Des qu elle s ecarte de 1,0, elle entre dans la chaine : a 0,8 elle
     # change le nombre, donc son etat compte.
     etat_heures = catalogue.etat_le_plus_faible
-    if float(mutualisation.nombre or 1.0) != 1.0:
+    valeur_mutualisation = (
+        1.0 if mutualisation.nombre is None else float(mutualisation.nombre)
+    )
+    if valeur_mutualisation != 1.0:
         etat_heures = _minimum(etat_heures, mutualisation.etat)
+    # 🔴 LA DEDUPLICATION ENTRE DANS LA CHAINE quand elle change la valeur.
+    #
+    # ⚠ Defaut mesure : les deux parametres de deduplication sont a l etat
+    # `simule`, ils reduisaient l economie de 53 % -- et le resultat
+    # s annoncait `estime`. L entree la plus FAIBLE ne se propageait pas, et un
+    # chiffre sorti d un choix de MODELE se presentait comme un dire d expert.
+    #
+    # 🟢 Regle de l element neutre : la deduplication est l identite quand
+    # AUCUNE exigence ne partage de groupe, ou quand la part incrementale vaut
+    # 1,0. Dans ces deux cas elle ne change rien, donc elle n affaiblit rien.
+    if coef_reference != 1.0 or coef_residuel != 1.0:
+        # 🔴 Les facteurs de duree sont `simule`. Quand ils ne valent pas 1,0
+        # ils CHANGENT la valeur, donc ils affaiblissent l etat -- regle de
+        # l element neutre.
+        etat_heures = _minimum(
+            etat_heures, facteur_reference.etat, facteur_residuel_duree.etat
+        )
+    if partagees > 0 and facteur_incremental != 1.0:
+        etat_heures = _minimum(
+            etat_heures,
+            str(granularite_brute.get("etat") or ETATS[0]),
+            part_incrementale.etat,
+        )
     etat_etp = _minimum(etat_heures, jeu.valeur("base_etp_heures_par_an").etat)
     etat_euros = _minimum(etat_heures, jeu.valeur("taux_horaire_charge_eur").etat)
     etat_chaine = etat_euros
 
-    evitees = (reference_totale - residuel_total) * float(mutualisation.nombre or 1.0)
+    evitees = (reference_totale - residuel_total) * valeur_mutualisation
     taux = jeu.valeur("taux_horaire_charge_eur")
     base = jeu.valeur("base_etp_heures_par_an")
     prix = jeu.valeur("prix_neomundi_annuel_eur")
@@ -700,6 +892,12 @@ def calculer(
         jeu=jeu.identifiant,
         catalogue=catalogue.version,
         regle_par_dossier=regle,
+        granularite_de_preuve=granularite,
+        part_incrementale=(
+            1.0 if part_incrementale.nombre is None
+            else float(part_incrementale.nombre)
+        ),
+        exigences_partageant_une_preuve=partagees,
         exigences_applicables=contribution_.denominateur,
         entierement_couvertes=compte["besoin_entierement_couvert"],
         partiellement_couvertes=compte["besoin_partiellement_couvert"],
@@ -751,13 +949,18 @@ def calculer(
             "fausserait les deux.",
             "⚠ Une couverture partielle garde un residuel eleve a dessein. "
             "Quatorze exigences sur trente sont dans ce cas.",
+            f"🔴 Deduplication de preuve : granularite {granularite}, part "
+            f"incrementale {part_incrementale.nombre}. "
+            f"{partagees} exigence(s) ne sont PAS la premiere de leur groupe de "
+            "preuve -- leur economie etait comptee en double avant cette "
+            "correction.",
             f"⚠ Regle de residuel par dossier appliquee : {regle}. Sous "
             "`plus_defavorable`, les trois taches par dossier rendent zero des "
             "qu une seule exigence n est pas couverte -- donc toujours.",
         ),
         alertes=tuple(alertes),
         heures_evitees_par_etat={
-            k: round(v * float(mutualisation.nombre or 1.0), 2)
+            k: round(v * valeur_mutualisation, 2)
             for k, v in evitees_par_etat.items()
             if v
         },
