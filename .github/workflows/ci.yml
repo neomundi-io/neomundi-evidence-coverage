@@ -37,7 +37,7 @@ jobs:
       - name: installer
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -e ".[validation]"
+          python -m pip install -e ".[validation,controles]"
           # Versions EPINGLEES : un linter qui flotte rend la CI non
           # reproductible, et le desaccord ne se voit qu une fois rouge.
           python -m pip install "mypy==2.4.1" "ruff==0.17.6" pytest pytest-cov types-jsonschema
@@ -809,6 +809,19 @@ jobs:
             echo "--- $s --verifier"
             python "scripts/$s.py" --verifier
           done
+
+      # 🔴 COV-003 garde les corps d etape de la CI. S il etait SAUTE faute de
+      # `pyyaml`, la CI resterait verte en ne mesurant rien -- et c est
+      # exactement le defaut que ce depot traque partout ailleurs.
+      - name: le controle des antiquotes a bien TOURNE, pas ete saute
+        shell: bash
+        run: |
+          python -m pytest             "tests/test_cov002_caracteres_invisibles.py::test_aucune_ANTIQUOTE_dans_un_corps_d_etape_de_CI"             -q -rs | tee /tmp/antiquotes.txt
+          if grep -qi "skipped" /tmp/antiquotes.txt; then
+            echo "::error::le controle des antiquotes a ete SAUTE. Une absence de verification n est pas un accord."
+            exit 1
+          fi
+          grep -q "1 passed" /tmp/antiquotes.txt
 
       - name: ruff
         run: python -m ruff check .

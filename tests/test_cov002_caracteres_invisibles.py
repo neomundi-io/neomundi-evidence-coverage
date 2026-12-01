@@ -162,7 +162,16 @@ def test_aucune_ANTIQUOTE_dans_un_corps_d_etape_de_CI() -> None:
     🟢 La règle est donc : aucune antiquote dans un corps d'étape. Les guillemets
     français « … » disent la même chose sans rien exécuter.
     """
-    import yaml
+    # 🔴 Absent -> NON TESTE **en nommant ce qui manque**, jamais un vert
+    # muet. La CI installe `[controles]` a dessein, et une etape verifie
+    # que ce cas a bien TOURNE.
+    yaml = pytest.importorskip(
+        "yaml",
+        reason=(
+            "NON TESTE : `pyyaml` est absent, donc les corps d etape de la "
+            "CI n ont PAS ete eprouves. Installer `.[controles]`."
+        ),
+    )
 
     racine = Path(__file__).resolve().parents[1]
     fautifs: list[tuple[str, str]] = []
