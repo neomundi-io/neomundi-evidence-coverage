@@ -1,0 +1,163 @@
+{
+  "document": "jeux-d-hypotheses-economiques",
+  "schema_version": 1,
+  "hypotheses_version": "2026-12-01",
+  "ce_que_ce_fichier_est": "Les parametres economiques, en TROIS jeux versionnes -- prudent, central, haut. Chaque parametre porte sa valeur, son ETAT et sa SOURCE.",
+  "les_quatre_proprietes": {
+    "configurable": "🟢 tenue : aucune valeur n est dans le moteur. Il refuse de calculer sans un jeu passe a l appel.",
+    "sourcee": "🟢 tenue : chaque parametre porte une origine, y compris lorsqu elle est une supposition assumee.",
+    "versionnee": "🟢 tenue : un resultat cite l identifiant du jeu qui l a produit.",
+    "distinguee_du_resultat": "🟢 tenue : l etat `mesure` / `extrapole` / `hypothese` / `valide` voyage AVEC chaque nombre, pas avec le document."
+  },
+  "pourquoi_la_base_ETP_est_un_parametre": "🔴 Un ETP n est PAS une unite universelle. 1 607 h (France, duree legale), 1 820 h ou 2 080 h (usage anglo-saxon) donnent TROIS resultats differents pour les memes heures economisees. La base est donc declaree, versionnee, et citee avec le resultat. La figer dans le code transformerait un choix en loi de la nature.",
+  "pourquoi_le_prix_est_ABSENT": "🔴 Le prix de NeoMundi est la SEULE sortie qui ne depend d aucune mesure technique : il depend d une decision commerciale, qui appartient au porteur du projet. Il est donc `null` dans les trois jeux, et le moteur rend les economies nettes et le ROI `non_calculable`. ⚠ Un prix deduit d un cout d infrastructure, ou un « ordre de grandeur » invente pour que le ROI sorte, sont interdits. Tant qu il manque, le simulateur reste UTILISABLE : il rend les sorties 1 a 7.",
+  "jeux": [
+    {
+      "id": "prudent",
+      "libelle": "Scenario prudent",
+      "parametres": {
+        "taux_horaire_charge_eur": {
+          "valeur": 55.0,
+          "etat": "hypothese",
+          "source": "borne basse d un cout charge de profil conformite junior, supposition assumee -- aucune source publique citee"
+        },
+        "base_etp_heures_par_an": {
+          "valeur": 1607,
+          "etat": "hypothese",
+          "source": "duree legale annuelle de reference en France (35 h hebdomadaires). ⚠ C est une base LEGALE, pas une mesure du temps effectivement travaille."
+        },
+        "cout_integration_premiere_annee_eur": {
+          "valeur": 20000.0,
+          "etat": "hypothese",
+          "source": "borne haute supposee d une integration avec instrumentation a poser -- non mesure"
+        },
+        "cout_exploitation_annuel_eur": {
+          "valeur": 6000.0,
+          "etat": "hypothese",
+          "source": "supposition assumee, non mesuree"
+        },
+        "prix_neomundi_annuel_eur": {
+          "valeur": null,
+          "etat": "hypothese",
+          "source": "🔴 ABSENT. Decision commerciale du porteur du projet. Les sorties 8 et 9 sortent `non_calculable`."
+        },
+        "nombre_de_dossiers_par_an": {
+          "valeur": 1,
+          "etat": "hypothese",
+          "source": "un dossier annuel, borne basse"
+        },
+        "mutualisation_entre_referentiels": {
+          "valeur": 1.0,
+          "etat": "hypothese",
+          "source": "aucune mutualisation supposee : chaque referentiel paye son propre travail documentaire"
+        },
+        "regle_residuel_par_dossier": {
+          "valeur": "pondere_par_couverture",
+          "etat": "hypothese",
+          "source": "Ponderation des residuels par les EFFECTIFS de chaque niveau de couverture, une exigence non couverte apportant le temps de reference entier. ⚠ La MEME valeur dans les trois jeux, a dessein : faire varier la REGLE entre scenarios melangerait deux choses -- l incertitude sur les parametres et le choix de methode. Pour comparer deux regles il faut deux resultats, pas deux scenarios. L alternative `plus_defavorable` reste disponible et testee."
+        }
+      }
+    },
+    {
+      "id": "central",
+      "libelle": "Scenario central",
+      "parametres": {
+        "taux_horaire_charge_eur": {
+          "valeur": 75.0,
+          "etat": "hypothese",
+          "source": "cout charge suppose d un profil conformite confirme -- supposition assumee"
+        },
+        "base_etp_heures_par_an": {
+          "valeur": 1607,
+          "etat": "hypothese",
+          "source": "duree legale annuelle de reference en France"
+        },
+        "cout_integration_premiere_annee_eur": {
+          "valeur": 12000.0,
+          "etat": "hypothese",
+          "source": "supposition assumee, non mesuree"
+        },
+        "cout_exploitation_annuel_eur": {
+          "valeur": 4000.0,
+          "etat": "hypothese",
+          "source": "supposition assumee, non mesuree"
+        },
+        "prix_neomundi_annuel_eur": {
+          "valeur": null,
+          "etat": "hypothese",
+          "source": "🔴 ABSENT. Decision commerciale du porteur du projet."
+        },
+        "nombre_de_dossiers_par_an": {
+          "valeur": 2,
+          "etat": "hypothese",
+          "source": "deux dossiers annuels -- une revue semestrielle"
+        },
+        "mutualisation_entre_referentiels": {
+          "valeur": 1.0,
+          "etat": "hypothese",
+          "source": "aucune mutualisation supposee. ⚠ Elle serait pourtant reelle : les sept taches sont les memes pour l EU AI Act et ISO/IEC 42001. La supposer a 1,0 SOUS-estime l economie, et c est le sens prudent."
+        },
+        "regle_residuel_par_dossier": {
+          "valeur": "pondere_par_couverture",
+          "etat": "hypothese",
+          "source": "Ponderation des residuels par les EFFECTIFS de chaque niveau de couverture, une exigence non couverte apportant le temps de reference entier. ⚠ La MEME valeur dans les trois jeux, a dessein : faire varier la REGLE entre scenarios melangerait deux choses -- l incertitude sur les parametres et le choix de methode. Pour comparer deux regles il faut deux resultats, pas deux scenarios. L alternative `plus_defavorable` reste disponible et testee."
+        }
+      }
+    },
+    {
+      "id": "haut",
+      "libelle": "Scenario haut",
+      "parametres": {
+        "taux_horaire_charge_eur": {
+          "valeur": 110.0,
+          "etat": "hypothese",
+          "source": "cout charge suppose d un profil senior ou d une prestation externe -- supposition assumee"
+        },
+        "base_etp_heures_par_an": {
+          "valeur": 1607,
+          "etat": "hypothese",
+          "source": "duree legale annuelle de reference en France"
+        },
+        "cout_integration_premiere_annee_eur": {
+          "valeur": 8000.0,
+          "etat": "hypothese",
+          "source": "borne basse supposee, instrumentation deja en place"
+        },
+        "cout_exploitation_annuel_eur": {
+          "valeur": 3000.0,
+          "etat": "hypothese",
+          "source": "supposition assumee, non mesuree"
+        },
+        "prix_neomundi_annuel_eur": {
+          "valeur": null,
+          "etat": "hypothese",
+          "source": "🔴 ABSENT. Decision commerciale du porteur du projet."
+        },
+        "nombre_de_dossiers_par_an": {
+          "valeur": 4,
+          "etat": "hypothese",
+          "source": "quatre dossiers annuels -- une revue trimestrielle"
+        },
+        "mutualisation_entre_referentiels": {
+          "valeur": 1.0,
+          "etat": "hypothese",
+          "source": "aucune mutualisation supposee, meme dans le scenario haut. 🔴 Une mutualisation declaree au-dela de 1,0 ferait compter DEUX FOIS la meme tache entre deux produits, et le moteur la refuse."
+        },
+        "regle_residuel_par_dossier": {
+          "valeur": "pondere_par_couverture",
+          "etat": "hypothese",
+          "source": "Ponderation des residuels par les EFFECTIFS de chaque niveau de couverture, une exigence non couverte apportant le temps de reference entier. ⚠ La MEME valeur dans les trois jeux, a dessein : faire varier la REGLE entre scenarios melangerait deux choses -- l incertitude sur les parametres et le choix de methode. Pour comparer deux regles il faut deux resultats, pas deux scenarios. L alternative `plus_defavorable` reste disponible et testee."
+        }
+      }
+    }
+  ],
+  "limites": [
+    "🔴 AUCUN parametre n est mesure. Vingt-et-un parametres, tous a l etat `hypothese`. Les taux horaires et les couts sont des SUPPOSITIONS ASSUMEES, sans source publique citee -- et un resultat les porte jusqu a sa derniere ligne.",
+    "🔴 Le prix est ABSENT dans les trois jeux. Les economies nettes et le ROI sortent donc `non_calculable`, et c est un etat legitime, pas une panne.",
+    "⚠ Les trois jeux ne font varier que le taux horaire, les couts et le nombre de dossiers. Ils ne font PAS varier les durees du catalogue de taches : un scenario sur les durees exigerait de mesurer d abord, pour savoir de quoi on s ecarte.",
+    "⚠ La regle de residuel par dossier est la MEME dans les trois jeux (`pondere_par_couverture`), pour la meme raison que la base ETP : faire varier une METHODE entre scenarios ferait bouger le resultat sans qu aucune hypothese de cout ne change.",
+    "⚠ La base ETP est la MEME dans les trois jeux. Ce n est pas un oubli : faire varier la base ferait varier le resultat ETP sans qu aucune heure economisee ne change, ce qui serait trompeur. Pour comparer deux bases, il faut deux resultats, pas deux scenarios.",
+    "🔴 Un chiffre presente sans son scenario est le scenario HAUT, toujours. Le moteur cite donc le jeu employe dans chaque resultat."
+  ],
+  "pourquoi_la_regle_par_dossier_est_un_parametre": "🔴 Trois des sept taches se font UNE fois par dossier, pour un perimetre qui melange des exigences couvertes et non couvertes. Il faut donc une regle, et elle ne peut pas etre implicite. La premiere version du moteur appliquait `plus_defavorable` EN DUR : les trois taches rendaient zero, 288 h de reference invisibles a toute economie dans le scenario haut -- parce qu il reste toujours au moins une exigence non couverte. Une regle qui ne peut JAMAIS se declencher n est pas de la prudence : elle sous-estime sans le dire. La regle est donc declaree ici, et l ecart entre les deux valeurs est mesure dans le document d architecture."
+}
