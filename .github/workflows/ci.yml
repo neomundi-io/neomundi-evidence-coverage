@@ -236,6 +236,64 @@ jobs:
           assert e.startswith('8e27a9110298a9b9'), e
           "
 
+      # 🔴 L ANALYSE DE NIVEAU 2 EST REPRODUCTIBLE, ou elle n est pas une
+      # mesure. Meme discipline que l inventaire : regeneration depuis les
+      # octets du JO, et identite a l octet exigee.
+      - name: l analyse des dispositions se regenere a l identique
+        run: |
+          python scripts/analyser_dispositions.py \
+            --corpus corpus/eu-ai-act/2026-07-27 --verifier
+
+      # 🔴 LA CASCADE DES QUATRE NIVEAUX, avec ses quatre marches SEPAREES.
+      # Un niveau ne se deduit jamais d un autre, et le journal doit porter les
+      # quatre pour qu on ne puisse pas lire « 119 articles analyses » la ou le
+      # niveau 2 en compte 113 et le niveau 3 dix-sept.
+      #
+      # ⚠ Les assertions sont STRUCTURELLES. Figer `17` ferait rougir la CI au
+      # premier article interprete de plus -- c est-a-dire a chaque progres.
+      # Ce qui est tenu : le denominateur reste le corpus ENTIER, la validation
+      # juridique ne peut pas monter sans qu on le decide, et la file elargie
+      # contient la file plancher.
+      - name: la cascade des quatre niveaux, et les deux files de travail
+        run: |
+          python -c "
+          from pathlib import Path
+          from neomundi_coverage.niveaux import charger
+          c = charger(Path('corpus/eu-ai-act/2026-07-27'))
+          d = c.decomptes()
+          for cle, valeur in d.items():
+              print(f'{cle:48} {valeur}')
+          print('file plancher :', ', '.join(a.numero for a in c.file_de_travail))
+          assert d['denominateur'] == 119, d['denominateur']
+          assert d['niveau_1_inventaire'] == 119
+          assert d['niveau_2_analyse'] <= d['niveau_1_inventaire']
+          assert d['niveau_3_interpretation'] <= d['niveau_1_inventaire']
+          assert d['niveau_4_validation_juridique'] <= d['niveau_3_interpretation']
+          etroits = {a.numero for a in c.file_de_travail}
+          larges = {a.numero for a in c.file_de_travail_elargie}
+          assert etroits <= larges, 'la file elargie ne contient pas la file plancher'
+          "
+
+      # 🔴 Le controle qui empeche la confusion la plus couteuse : declarer une
+      # validation juridique que personne n a faite. Tant qu aucun juriste ne
+      # s est prononce, le niveau 4 DOIT valoir zero -- et le jour ou il
+      # changera, cette etape rougira, ce qui est exactement voulu : la montee
+      # du niveau 4 est une DECISION, pas un effet de bord.
+      - name: aucune validation juridique n est declaree
+        run: |
+          python -c "
+          from pathlib import Path
+          from neomundi_coverage.niveaux import charger
+          c = charger(Path('corpus/eu-ai-act/2026-07-27'))
+          n = c.numerateur('validation_juridique')
+          print('niveau 4 :', n, 'sur', c.denominateur)
+          assert n == 0, (
+              f'{n} article(s) se declarent valides juridiquement. Si une relecture '
+              'a bien eu lieu, cette etape doit etre MISE A JOUR avec la preuve de '
+              'la relecture -- pas supprimee.'
+          )
+          "
+
       - name: ruff
         run: python -m ruff check .
 

@@ -8,12 +8,21 @@ tâches documentaires, modèle économique.
 > aux couches 1 à 3, et les y laisser est la seule raison pour laquelle ce
 > dépôt peut exister sans dupliquer quoi que ce soit.
 
-**État au 2026-12-01 : `C00` socle · `C01` corpus et axe 1.** Le contrat avec
-la couche 3 est posé et **mesuré**. Le corpus est inventorié sur les octets du
-Journal officiel — **119 articles, 14 annexes** — et le premier axe se calcule :
-🔴 **17 articles sur 119** portent au moins une exigence atomique extraite,
-**aucune** interprétation n'est relue par un juriste. L'axe 2 (contribution
-documentaire) et l'axe 3 (économie) ne sont **pas** construits. Le plan, les décisions et les arbitrages vivent
+**État au 2026-12-01 : `C00` socle · `C01` corpus, axe 1 et analyse · `C02`
+registre des capacités.** Le corpus est inventorié sur les octets du Journal
+officiel — **119 articles, 14 annexes** — et la **cascade des quatre niveaux**
+se mesure :
+
+| niveau | effectif |
+|---|---|
+| 1 — inventaire | **119** / 119 |
+| 2 — analyse *(mécanique, reproductible)* | **113** / 119 |
+| 3 — interprétation *(exigences atomiques tirées)* | **17** / 119 |
+| 4 — **validation juridique** | 🔴 **0** / 119 |
+
+Le registre des capacités porte **32 capacités déclarées, 30 comptabilisées**
+sur **50 témoins résolus**, et deux absences inscrites pour se voir. L'axe 2
+(contribution documentaire) et l'axe 3 (économie) ne sont **pas** construits. Le plan, les décisions et les arbitrages vivent
 dans `neomundi-io/neomundi-technical-architecture` — **pas ici**, parce qu'un
 plan recopié dans deux dépôts divergerait.
 
