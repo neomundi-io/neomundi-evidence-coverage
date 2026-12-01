@@ -670,7 +670,7 @@ jobs:
           n=$(python -m pytest tests/test_simulation_parametrique.py -q --collect-only \
                 | grep -c "^tests/test_simulation_parametrique.py::" || true)
           echo "cas de simulation collectes : $n"
-          if [ "$n" -lt 25 ]; then
+          if [ "$n" -lt 30 ]; then
             echo "::error::la suite de simulation ne porte que $n cas"
             exit 1
           fi
@@ -822,6 +822,26 @@ jobs:
             exit 1
           fi
           grep -q "1 passed" /tmp/antiquotes.txt
+
+      # 🔴 La page de LECTURE ne montre jamais un scenario sans sa fourchette.
+      # Elle annoncait 93,03 h et ne nommait ni `prudent` ni `optimiste` --
+      # zero occurrence des deux -- alors que l etendue honnete va de 14,75 h a
+      # 233,43 h. Un seul nombre se lit comme bien plus solide qu il n est.
+      - name: la page de lecture montre les TROIS scenarios et leur ecart
+        run: |
+          python -c "
+          from pathlib import Path
+          from neomundi_coverage.profils import PROFILS
+          page = Path('simulateur/prive/index.html').read_text(encoding='utf-8')
+          for s in ('prudent', 'median', 'optimiste'):
+              n = page.count(s)
+              assert n >= len(PROFILS), (s, n)
+          assert page.count('trois scénarios') == len(PROFILS)
+          assert '14,75' in page and '233,43' in page
+          assert page.count('zéro dans les trois') == 3
+          assert page.count('l’apparence d’une mesure') == len(PROFILS)
+          print(len(PROFILS), 'fiches, chacune avec ses trois scenarios et son ecart')
+          "
 
       - name: ruff
         run: python -m ruff check .
