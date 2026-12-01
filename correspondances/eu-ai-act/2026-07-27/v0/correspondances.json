@@ -1,0 +1,235 @@
+{
+  "document": "squelette-des-correspondances",
+  "schema_version": 1,
+  "corpus_id": "eu-ai-act",
+  "corpus_version": "2026-07-27",
+  "correspondances_version": "v0",
+  "ce_que_ce_fichier_est": "La STRUCTURE du rapprochement exigence ↔ capacite, et rien d autre. Toutes les lignes sont `non_evalue` et aucune ne porte de capacite candidate : preparer n est pas presumer.",
+  "etats_declares": {
+    "non_evalue": "le rapprochement n a pas ete instruit. 🔴 C est le SEUL etat declare a ce jour : un vocabulaire qui prevoirait des etats vides -- « couvert », « partiellement couvert » -- laisserait croire que le travail est commence."
+  },
+  "ce_que_ce_fichier_NE_porte_PAS": [
+    "🔴 Aucun niveau de couverture. Les cinq niveaux (`documented_by_measurement`, `partially_documented`, `evidence_missing`, `not_covered`, `not_assessable`) appartiennent a la couche 3, qui les calcule sur des OBSERVATIONS. Les ecrire ici serait trancher la couverture sans l avoir instruite, et le chargeur les refuse.",
+    "🔴 Aucun verdict de conformite, et il n en existe pas de niveau.",
+    "⚠ Aucune exigence des 102 articles non interpretes. Ce squelette ne porte que les trente exigences deja tirees : son denominateur est celui de l INTERPRETATION faite, pas celui du reglement."
+  ],
+  "decomptes": {
+    "lignes": 30,
+    "etats": {
+      "non_evalue": 30
+    },
+    "capacites_candidates_citees": 0
+  },
+  "correspondances": [
+    {
+      "exigence": "AIA-ART6-1A-1C",
+      "article": "6",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART9",
+      "article": "9",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART10",
+      "article": "10",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ANNEXIV-2G",
+      "article": "11",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ANNEXIV-3",
+      "article": "11",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ANNEXIV-4",
+      "article": "11",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ANNEXIV-9",
+      "article": "11",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART11",
+      "article": "11",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART12-1-2",
+      "article": "12",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART12-3",
+      "article": "12",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART13",
+      "article": "13",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART14",
+      "article": "14",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART15-1",
+      "article": "15",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART15-3",
+      "article": "15",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART15-4",
+      "article": "15",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART17",
+      "article": "17",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART19",
+      "article": "19",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART26-5",
+      "article": "26",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART26-6",
+      "article": "26",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART27",
+      "article": "27",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART50",
+      "article": "50",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART53-1A",
+      "article": "53",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART55-1A",
+      "article": "55",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART55-1B",
+      "article": "55",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART55-1C",
+      "article": "55",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART55-1D",
+      "article": "55",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART72-1",
+      "article": "72",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART72-2",
+      "article": "72",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART72-3",
+      "article": "72",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    },
+    {
+      "exigence": "AIA-ART73",
+      "article": "73",
+      "capacites_candidates": [],
+      "etat": "non_evalue",
+      "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
+    }
+  ]
+}

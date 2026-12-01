@@ -174,6 +174,152 @@ jobs:
           assert a.articles.calculable
           "
 
+      # 🔴 LE REGISTRE DES CAPACITES EST CONSOMME, ET JAMAIS REDEFINI ICI.
+      #
+      # La premiere version de ce lot le portait DANS ce depot, avec son
+      # chargeur et ses temoins. C etait un defaut d architecture : un futur
+      # produit ISO aurait du installer le moteur de couverture EU AI Act pour
+      # savoir ce que NeoMundi sait faire. La dependance allait a l envers.
+      #
+      # ⚠ La PORTE -- aucune capacite comptabilisee sans temoin resolvable --
+      # est tenue A LA SOURCE, par la CI de `neomundi-capability-registry`. Ici
+      # on verifie que la copie est intacte, et rien de plus.
+      - name: la copie du registre canonique est intacte et lisible
+        run: |
+          python -c "
+          from neomundi_coverage.registre_capacites import charger
+          r = charger()
+          print('registre      :', r.registre_version)
+          print('commit source :', r.commit_source[:12])
+          print('empreinte     :', r.empreinte[:16])
+          print('comptabilisees:', len(r.comptabilisees))
+          print('sans temoin   :', sorted(r.sans_temoin))
+          assert len(r.comptabilisees) >= 30, len(r.comptabilisees)
+          assert len(r.sans_temoin) >= 4, len(r.sans_temoin)
+          assert not (r.comptabilisees & r.sans_temoin)
+          attendues = {
+              'CAP-API-ENUMERER-UNE-PERIODE',
+              'CAP-ANALYSER-LES-DONNEES-DE-SURVEILLANCE',
+              'CAP-CONSERVATION-ETABLIE',
+          }
+          assert attendues <= r.sans_temoin, attendues - r.sans_temoin
+          "
+
+      # 🔴 Et le controle qui empeche le retour du doublon. Deux registres
+      # divergeraient, et le mot « canonique » perdrait son sens.
+      - name: aucun registre de capacites ne revient dans ce depot
+        shell: bash
+        run: |
+          for interdit in capacites temoins src/neomundi_coverage/capacites.py; do
+            if [ -e "$interdit" ]; then
+              echo "::error::$interdit est revenu : le registre des capacites est un actif TRANSVERSAL, il vit dans neomundi-capability-registry"
+              exit 1
+            fi
+          done
+          echo "aucun doublon de registre dans ce depot"
+
+      # 🔴 Une reconciliation sans source rend NON TESTE, jamais un accord.
+      - name: une reconciliation du registre sans source rend 3
+        shell: bash
+        run: |
+          set +e
+          python scripts/reconcilier_registre_capacites.py --source /nulle-part
+          code=$?
+          set -e
+          echo "code de sortie : $code"
+          test "$code" -eq 3 || { echo "::error::attendu 3 (NON TESTE), obtenu $code"; exit 1; }
+
+      # 🔴 L ANALYSE DE NIVEAU 2 EST REPRODUCTIBLE, ou elle n est pas une
+      # mesure. Meme discipline que l inventaire : regeneration depuis les
+      # octets du JO, et identite a l octet exigee.
+      - name: l analyse des dispositions se regenere a l identique
+        run: |
+          python scripts/analyser_dispositions.py \
+            --corpus corpus/eu-ai-act/2026-07-27 --verifier
+
+      # 🔴 LA CASCADE DES QUATRE NIVEAUX, avec ses quatre marches SEPAREES.
+      # Un niveau ne se deduit jamais d un autre, et le journal doit porter les
+      # quatre pour qu on ne puisse pas lire « 119 articles analyses » la ou le
+      # niveau 2 en compte 113 et le niveau 3 dix-sept.
+      #
+      # ⚠ Les assertions sont STRUCTURELLES. Figer `17` ferait rougir la CI au
+      # premier article interprete de plus -- c est-a-dire a chaque progres.
+      # Ce qui est tenu : le denominateur reste le corpus ENTIER, la validation
+      # juridique ne peut pas monter sans qu on le decide, et la file elargie
+      # contient la file plancher.
+      - name: la cascade des quatre niveaux, et les deux files de travail
+        run: |
+          python -c "
+          from pathlib import Path
+          from neomundi_coverage.niveaux import charger
+          c = charger(Path('corpus/eu-ai-act/2026-07-27'))
+          d = c.decomptes()
+          for cle, valeur in d.items():
+              print(f'{cle:48} {valeur}')
+          print('file plancher :', ', '.join(a.numero for a in c.file_de_travail))
+          assert d['denominateur'] == 119, d['denominateur']
+          assert d['niveau_1_inventaire'] == 119
+          assert d['niveau_2_analyse'] <= d['niveau_1_inventaire']
+          assert d['niveau_3_interpretation'] <= d['niveau_1_inventaire']
+          assert d['niveau_4_validation_juridique'] <= d['niveau_3_interpretation']
+          etroits = {a.numero for a in c.file_de_travail}
+          larges = {a.numero for a in c.file_de_travail_elargie}
+          assert etroits <= larges, 'la file elargie ne contient pas la file plancher'
+          "
+
+      # 🔴 Le controle qui empeche la confusion la plus couteuse : declarer une
+      # validation juridique que personne n a faite. Tant qu aucun juriste ne
+      # s est prononce, le niveau 4 DOIT valoir zero -- et le jour ou il
+      # changera, cette etape rougira, ce qui est exactement voulu : la montee
+      # du niveau 4 est une DECISION, pas un effet de bord.
+      - name: aucune validation juridique n est declaree
+        run: |
+          python -c "
+          from pathlib import Path
+          from neomundi_coverage.niveaux import charger
+          c = charger(Path('corpus/eu-ai-act/2026-07-27'))
+          n = c.numerateur('validation_juridique')
+          print('niveau 4 :', n, 'sur', c.denominateur)
+          assert n == 0, (
+              f'{n} article(s) se declarent valides juridiquement. Si une relecture '
+              'a bien eu lieu, cette etape doit etre MISE A JOUR avec la preuve de '
+              'la relecture -- pas supprimee.'
+          )
+          "
+
+      # 🔴 PREPARER N EST PAS PRESUMER. Le squelette des correspondances est
+      # charge, et le chargeur refuse tout ce qui ressemblerait a une
+      # couverture -- sous quelque cle que ce soit, parce que le controle porte
+      # sur la ligne entiere et non sur une cle attendue.
+      #
+      # ⚠ L assertion « numerateur == 0 » rougira le jour ou C03 instruira la
+      # premiere correspondance. C est VOULU : instruire une correspondance est
+      # une decision, et elle doit se voir passer cette porte.
+      - name: le rapprochement ne presume AUCUNE couverture
+        run: |
+          python -c "
+          from pathlib import Path
+          from neomundi_coverage.registre_capacites import charger as charger_registre
+          from neomundi_coverage.correspondances import charger
+          registre = charger_registre()
+          x = charger(
+              Path('correspondances/eu-ai-act/2026-07-27/v0'),
+              Path('corpus/eu-ai-act/2026-07-27'),
+              registre,
+          )
+          a = x.axe_2
+          print('axe 2        :', a.numerateur, '/', a.denominateur)
+          print('candidates   :', sum(len(l.capacites_candidates) for l in x.lignes))
+          print('etats        :', sorted({l.etat for l in x.lignes}))
+          assert a.numerateur == 0, (
+              f'{a.numerateur} correspondance(s) instruite(s). Si C03 a commence, '
+              'cette etape doit etre MISE A JOUR avec la preuve de la relecture '
+              'juridique -- pas supprimee.'
+          )
+          assert a.denominateur == len(x.lignes)
+          assert sum(len(l.capacites_candidates) for l in x.lignes) == 0
+          "
+
       - name: ruff
         run: python -m ruff check .
 

@@ -1,0 +1,28 @@
+{
+  "document": "provenance-du-registre-canonique-consomme",
+  "schema_version": 1,
+  "pourquoi": "La couche 4 CONSOMME le registre canonique des capacites ; elle ne le redefinit pas. La premiere version de ce lot le portait DANS ce depot, avec son chargeur et ses temoins : un futur produit ISO aurait du installer le moteur de couverture EU AI Act pour savoir ce que NeoMundi sait faire. La dependance allait a l envers.",
+  "copie_le": "2026-12-01",
+  "source": {
+    "depot": "neomundi-io/neomundi-capability-registry",
+    "visibilite": "prive",
+    "ref": "main",
+    "commit": "77557344dd13c119c7f10fd0d0807780f8d916ca"
+  },
+  "artefact": {
+    "fichier": "capacites.json",
+    "chemin_source": "registre/neomundi/2026-12-01/capacites.json",
+    "octets": 80348,
+    "sha256": "ed4ecff787e6b91f730a1d75ccce849e901b68073686703137c11a33cf6d3127"
+  },
+  "ou_la_porte_est_tenue": "A LA SOURCE, une seule fois. La CI du depot du registre resout CHAQUE temoin -- contrat servi, cas de conformite, nom de test -- contre les index collectes sur dix composants. 🔴 La re-tenir ici obligerait a recopier ces index dans un moteur de couverture reglementaire, ce qui serait exactement la duplication que la separation vient de defaire.",
+  "ce_que_cette_copie_garantit": [
+    "🟢 que les octets sont ceux du commit cite -- sha256 recalcule avant toute interpretation",
+    "🟢 que la regle de comptabilisation est celle du registre : une capacite compte si et seulement si elle porte au moins un temoin"
+  ],
+  "limites": [
+    "🔴 Ceci est une COPIE, pas un lien vif. Le depot source est PRIVE et l organisation ne porte aucun secret inter-depots : la CI de ce depot ne peut PAS le joindre. La derive est donc possible, et elle est NOMMEE ici au lieu d etre supposee absente.",
+    "🔴 Ce que cette copie n etablit PAS : que le commit cite soit encore la tete du depot du registre. La reconciliation est une operation HUMAINE, outillee par scripts/reconcilier_registre_capacites.py.",
+    "⚠ Aucun temoin n est re-resolu ici. Un temoin casse a la source ferait rougir la CI DU REGISTRE, pas celle-ci."
+  ]
+}

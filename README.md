@@ -8,12 +8,31 @@ tâches documentaires, modèle économique.
 > aux couches 1 à 3, et les y laisser est la seule raison pour laquelle ce
 > dépôt peut exister sans dupliquer quoi que ce soit.
 
-**État au 2026-12-01 : `C00` socle · `C01` corpus et axe 1.** Le contrat avec
-la couche 3 est posé et **mesuré**. Le corpus est inventorié sur les octets du
-Journal officiel — **119 articles, 14 annexes** — et le premier axe se calcule :
-🔴 **17 articles sur 119** portent au moins une exigence atomique extraite,
-**aucune** interprétation n'est relue par un juriste. L'axe 2 (contribution
-documentaire) et l'axe 3 (économie) ne sont **pas** construits. Le plan, les décisions et les arbitrages vivent
+**État au 2026-12-01 : `C00` socle · `C01` corpus, axe 1 et analyse · `C02`
+registre des capacités.** Le corpus est inventorié sur les octets du Journal
+officiel — **119 articles, 14 annexes** — et la **cascade des quatre niveaux**
+se mesure :
+
+| niveau | effectif |
+|---|---|
+| 1 — inventaire | **119** / 119 |
+| 2 — analyse *(mécanique, reproductible)* | **113** / 119 |
+| 3 — interprétation *(exigences atomiques tirées)* | **17** / 119 |
+| 4 — **validation juridique** | 🔴 **0** / 119 |
+
+🔴 **Le registre des capacités a quitté ce dépôt.** Il est devenu un **actif
+transversal** dans `neomundi-io/neomundi-capability-registry` — **41 capacités
+déclarées, 37 comptabilisées, 90 témoins résolus, 13 domaines**. Ce dépôt le
+**consomme** par une copie à empreinte déclarée, et un test interdit son retour
+ici. Le rapprochement exigence ↔ capacité est **préparé sans rien présumer** :
+🔴 **axe 2 = 0 / 30**, zéro capacité candidate. L'axe 3 (économie) n'est **pas**
+construit — sa spécification est consignée dans le document directeur.
+
+🔴 **Deux files de travail, et la première est un plancher.** 44 articles
+nomment un opérateur, 33 d'entre eux ne sont pas interprétés. Mais les
+articles **10 à 15** — cœur des exigences haut risque — ne nomment **aucun**
+opérateur : le règlement y écrit *« High-risk AI systems shall… »* et c'est
+l'article 16 qui attribue. La file élargie compte donc **77** articles. Le plan, les décisions et les arbitrages vivent
 dans `neomundi-io/neomundi-technical-architecture` — **pas ici**, parce qu'un
 plan recopié dans deux dépôts divergerait.
 
@@ -26,6 +45,7 @@ plan recopié dans deux dépôts divergerait.
 | 1 — métrologie | API NeoMundi, évaluateurs | mesurer un signal, servir un contrat |
 | 2 — Evidence | `neomundi-evidence*` | intégrité, authenticité, vérification sans clé |
 | 3 — Dossiers | `neomundi-evidence-dossiers` | **référentiels**, **correspondances**, normalisation, assemblage |
+| — *transversal* | **`neomundi-capability-registry`** | 🔴 le **registre canonique des capacités**, indépendant de tout référentiel |
 | **4 — Coverage** | **ce dépôt** | applicabilité par profil, agrégation d'un corpus **entier**, tâches documentaires, économie |
 | 5 — produits | — | EU AI Act, ISO 42001, due diligence, AI QA |
 | 6 — exposition | `neomundi-io-site` | démonstrations, calculateurs, packs téléchargeables |
@@ -202,13 +222,40 @@ python scripts/construire_corpus.py --corpus corpus/eu-ai-act/2026-07-27 --verif
 `--verifier` n'écrit rien : il régénère en mémoire et compare. La CI l'exige
 identique — **un corpus reproductible, ou ce n'est pas une mesure**.
 
-## 5. Aucune dépendance d'exécution
+## 5. Le registre des capacités est **consommé**, pas défini ici
+
+🔴 **Une correction d'architecture, et pas un détail de rangement.** La première
+version de ce lot portait le registre des capacités **dans ce dépôt**, avec son
+chargeur et ses témoins. Un futur produit ISO, un agent DevRel ou un calculateur
+commercial auraient dû installer **le moteur de couverture EU AI Act** pour
+savoir ce que NeoMundi sait faire. **La dépendance allait à l'envers.**
+
+| où vit quoi | |
+|---|---|
+| la liste des capacités, les témoins, **la porte** | `neomundi-capability-registry` |
+| la résolution de **chaque** témoin | la CI **de ce dépôt-là**, une fois |
+| la vérification que notre copie est intacte | **ici** |
+
+⚠ Ce dépôt ne re-résout **aucun** témoin. La re-tenir ici obligerait à recopier
+les index de témoins de dix composants dans un moteur de couverture
+réglementaire — exactement la duplication que la séparation vient de défaire.
+
+```sh
+python scripts/reconcilier_registre_capacites.py     --source /chemin/vers/neomundi-capability-registry
+```
+
+🔴 Le script détaille **quelles capacités ont bougé, et dans quel sens** — en
+particulier celles qui **perdent leur témoin** : toute correspondance qui s'y
+appuyait devient sans fondement, et c'est le changement le plus grave et le
+moins visible dans une simple comparaison d'empreintes.
+
+## 6. Aucune dépendance d'exécution
 
 Pas une seule, et c'est structurel : sans `pyyaml`, charger ici un référentiel
 ou une correspondance est **impossible**, pas seulement interdit. Le test par
 arbre syntaxique le double.
 
-## 6. Développement
+## 7. Développement
 
 ```sh
 python -m pip install -e ".[validation]"
@@ -218,7 +265,7 @@ python -m ruff check .
 python -m mypy src
 ```
 
-## 7. Défauts
+## 8. Défauts
 
 | id | sujet | état |
 |---|---|---|
