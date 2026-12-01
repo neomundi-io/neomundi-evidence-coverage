@@ -1,0 +1,666 @@
+"""Les controles du moteur economique -- C05.
+
+🔴 Chaque controle mesure une **propriete**, jamais une formule. Un garde-fou
+qui exige une formule casse a la premiere reecriture legitime et finit desarme
+-- trois des miens ont crie a tort ce jour-la pour cette raison exacte.
+
+## Les cinq proprietes que ce module tient
+
+1. **aucune heure ne derive d un pourcentage** -- la contre-preuve est qu un
+   perimetre a effectif egal mais ventilation differente rend des heures
+   differentes ;
+2. **le prix absent rend `non_calculable`**, jamais zero ni l infini ;
+3. **la base ETP vient du jeu**, et la faire varier ne bouge AUCUNE heure ;
+4. **l etat le plus faible de la chaine remonte** jusqu au resultat ;
+5. **aucune regle de methode n est implicite** -- et aucune n est du code mort.
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import replace
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+from neomundi_coverage.applicabilite import charger as charger_exigences
+from neomundi_coverage.applicabilite import perimetre
+from neomundi_coverage.contribution import contribution
+from neomundi_coverage.correspondances import charger as charger_rapprochement
+from neomundi_coverage.economie import (
+    ETATS,
+    REGLES_PAR_DOSSIER,
+    UNITES,
+    Catalogue,
+    EconomieRefusee,
+    Jeu,
+    calculer,
+    charger_catalogue,
+    charger_jeux,
+)
+from neomundi_coverage.registre_capacites import charger as charger_registre
+
+RACINE = Path(__file__).resolve().parents[1]
+CORPUS = RACINE / "corpus" / "eu-ai-act" / "2026-07-27"
+V1 = RACINE / "correspondances" / "eu-ai-act" / "2026-07-27" / "v1"
+TACHES = RACINE / "economie" / "taches" / "2026-12-01"
+HYPOTHESES = RACINE / "economie" / "hypotheses" / "2026-12-01"
+
+
+@pytest.fixture(scope="module")
+def catalogue() -> Catalogue:
+    return charger_catalogue(TACHES)
+
+
+@pytest.fixture(scope="module")
+def jeux() -> dict[str, Jeu]:
+    return charger_jeux(HYPOTHESES)
+
+
+@pytest.fixture(scope="module")
+def contrib_annex_iii():
+    registre = charger_registre()
+    exigences = charger_exigences(CORPUS)
+    rapprochement = charger_rapprochement(V1, CORPUS, registre)
+    profil = exigences.profil("provider", "annex_iii_high_risk", date(2028, 1, 1))
+    return contribution(perimetre(exigences, profil), rapprochement)
+
+
+@pytest.fixture(scope="module")
+def contrib_importateur():
+    """Un profil dont AUCUNE exigence n est applicable."""
+    registre = charger_registre()
+    exigences = charger_exigences(CORPUS)
+    rapprochement = charger_rapprochement(V1, CORPUS, registre)
+    profil = exigences.profil("importer", "annex_iii_high_risk", date(2028, 1, 1))
+    return contribution(perimetre(exigences, profil), rapprochement)
+
+
+def _jeu_modifie(jeu: Jeu, nom: str, valeur: object) -> Jeu:
+    parametres = {k: dict(v) for k, v in jeu.parametres.items()}
+    parametres.setdefault(nom, {"etat": "hypothese", "source": "test"})
+    parametres[nom]["valeur"] = valeur
+    return replace(jeu, parametres=parametres)
+
+
+class _Ventilation:
+    """Une contribution factice, pour eprouver le moteur sur un cas construit.
+
+    ⚠ Elle n invente aucune donnee : elle sert a verifier une PROPRIETE du
+    calcul sur un perimetre choisi, et aucun de ses chiffres ne sort du module
+    de test.
+    """
+
+    def __init__(self, profil: str, **compte: int) -> None:
+        self.profil = profil
+        self._compte = {
+            "besoin_entierement_couvert": 0,
+            "besoin_partiellement_couvert": 0,
+            "besoin_non_couvert": 0,
+            "besoin_hors_portee_technique": 0,
+            **compte,
+        }
+        self.denominateur = sum(self._compte.values())
+
+    def par_couverture(self) -> dict[str, int]:
+        return dict(self._compte)
+
+
+# --------------------------------------------------------------------------
+# Propriete 1 -- aucune heure ne derive d un pourcentage de couverture
+# --------------------------------------------------------------------------
+
+
+def test_le_catalogue_charge_et_ses_durees_sont_toutes_des_hypotheses(
+    catalogue: Catalogue,
+) -> None:
+    assert len(catalogue.taches) == 7
+    assert catalogue.etat_le_plus_faible == "hypothese"
+    assert {t.etat for t in catalogue.taches} == {"hypothese"}
+
+
+def test_a_EFFECTIF_EGAL_une_ventilation_differente_rend_des_heures_DIFFERENTES(
+    catalogue: Catalogue, jeux: dict[str, Jeu], contrib_annex_iii
+) -> None:
+    """🔴 LA contre-preuve du « pourcentage converti en heures ».
+
+    Si les heures derivaient d un taux de couverture, deux perimetres de meme
+    EFFECTIF couvert rendraient les memes heures. Ici, deplacer une exigence de
+    `partiellement` vers `entierement` -- a nombre total de couvertes identique
+    -- doit faire BOUGER les heures, parce que le residuel n est pas le meme.
+    """
+    reel = contrib_annex_iii.par_couverture()
+    deplacee = _Ventilation(
+        "test / une-exigence-deplacee",
+        besoin_entierement_couvert=reel["besoin_entierement_couvert"] + 1,
+        besoin_partiellement_couvert=reel["besoin_partiellement_couvert"] - 1,
+        besoin_non_couvert=reel["besoin_non_couvert"],
+        besoin_hors_portee_technique=reel["besoin_hors_portee_technique"],
+    )
+    assert deplacee.denominateur == contrib_annex_iii.denominateur
+
+    avant = calculer(contrib_annex_iii, catalogue, jeux["central"])
+    apres = calculer(deplacee, catalogue, jeux["central"])  # type: ignore[arg-type]
+    assert avant.heures_economisees.nombre is not None
+    assert apres.heures_economisees.nombre is not None
+    # Et dans le bon SENS : une couverture totale economise davantage.
+    assert apres.heures_economisees.nombre > avant.heures_economisees.nombre
+
+
+def test_un_perimetre_VIDE_ne_rend_AUCUNE_heure_economisee(
+    catalogue: Catalogue, jeux: dict[str, Jeu], contrib_importateur
+) -> None:
+    """Zero exigence applicable -> zero heure, et pas une division par zero."""
+    resultat = calculer(contrib_importateur, catalogue, jeux["central"])
+    assert resultat.exigences_applicables == 0
+    assert resultat.temps_sans_neomundi.nombre == 0
+    assert resultat.heures_economisees.nombre == 0
+    assert resultat.etp_libere.nombre == 0
+
+
+def test_une_exigence_NON_COUVERTE_garde_son_temps_de_REFERENCE(
+    catalogue: Catalogue, jeux: dict[str, Jeu]
+) -> None:
+    """Aucune economie sur ce que NeoMundi ne documente pas."""
+    tout_non_couvert = _Ventilation("test / tout-non-couvert", besoin_non_couvert=10)
+    resultat = calculer(tout_non_couvert, catalogue, jeux["central"])  # type: ignore[arg-type]
+    assert resultat.heures_economisees.nombre == 0
+    assert resultat.temps_residuel.nombre == resultat.temps_sans_neomundi.nombre
+    assert resultat.temps_sans_neomundi.nombre not in (None, 0)
+
+
+def test_une_tache_PAR_DOSSIER_n_est_pas_multipliee_par_le_nombre_d_exigences(
+    catalogue: Catalogue, jeux: dict[str, Jeu], contrib_annex_iii
+) -> None:
+    """⚠ L erreur vaudrait un facteur VINGT sur trois taches sur sept."""
+    resultat = calculer(contrib_annex_iii, catalogue, jeux["prudent"])
+    assert jeux["prudent"].valeur("nombre_de_dossiers_par_an").nombre == 1
+    par_tache = {d["tache"]: d for d in resultat.par_tache}
+    consolidation = next(t for t in catalogue.taches if t.unite == "par_dossier")
+    attendu = consolidation.reference_h * consolidation.frequence_par_an
+    assert par_tache[consolidation.identifiant]["heures_de_reference"] == pytest.approx(
+        attendu
+    )
+    # Vingt exigences applicables : si l unite etait mal honoree, la reference
+    # serait vingt fois plus grande.
+    assert resultat.exigences_applicables == 20
+    assert par_tache[consolidation.identifiant]["heures_de_reference"] < attendu * 20
+
+
+def test_le_moteur_ne_consomme_AUCUN_taux_de_l_axe_1() -> None:
+    """🔴 Propriete de DEPENDANCE : l axe 1 ne doit pas entrer dans une heure.
+
+    L exhaustivite de l analyse (17/119 articles) n a aucun rapport avec le
+    temps qu une tache prend. Les melanger ferait varier l economie quand on
+    analyse un article de plus -- ce qui serait absurde.
+    """
+    source = (RACINE / "src" / "neomundi_coverage" / "economie.py").read_text(
+        encoding="utf-8"
+    )
+    corps = "\n".join(
+        x for x in source.splitlines() if not x.lstrip().startswith(("#", '"', "|"))
+    )
+    assert "exhaustivite" not in corps
+    assert "Axe" not in corps
+    assert ".taux" not in corps
+
+
+# --------------------------------------------------------------------------
+# Propriete 2 -- le prix absent rend `non_calculable`
+# --------------------------------------------------------------------------
+
+
+def test_sans_prix_les_economies_nettes_et_le_ROI_sont_NON_CALCULABLES(
+    catalogue: Catalogue, jeux: dict[str, Jeu], contrib_annex_iii
+) -> None:
+    """🔴 Jamais zero, jamais l infini : absent."""
+    for nom, jeu in jeux.items():
+        resultat = calculer(contrib_annex_iii, catalogue, jeu)
+        assert jeu.valeur("prix_neomundi_annuel_eur").nombre is None, nom
+        assert resultat.prix_neomundi.nombre is None, nom
+        assert resultat.economies_nettes.nombre is None, nom
+        assert resultat.roi.nombre is None, nom
+        assert resultat.decomptes()["9_roi"]["etat"] == "non_calculable", nom
+        # Mais les sorties 1 a 7 RESTENT utilisables : le simulateur fonctionne
+        # sans le prix.
+        assert resultat.heures_economisees.nombre is not None, nom
+        assert resultat.economies_brutes.nombre is not None, nom
+
+
+def test_avec_un_prix_le_ROI_se_calcule_et_peut_etre_NEGATIF(
+    catalogue: Catalogue, jeux: dict[str, Jeu], contrib_annex_iii
+) -> None:
+    """Un prix fourni doit pouvoir rendre un ROI DEFAVORABLE.
+
+    ⚠ Un moteur qui ne sait rendre qu un ROI positif est un argumentaire, pas
+    un calcul.
+    """
+    cher = _jeu_modifie(jeux["prudent"], "prix_neomundi_annuel_eur", 500_000.0)
+    resultat = calculer(contrib_annex_iii, catalogue, cher)
+    assert resultat.economies_nettes.nombre is not None
+    assert resultat.economies_nettes.nombre < 0
+    assert resultat.roi.nombre is not None
+    assert resultat.roi.nombre < 0
+
+
+def test_un_cout_incremental_NUL_ne_rend_pas_un_ROI_infini(
+    catalogue: Catalogue, jeux: dict[str, Jeu], contrib_annex_iii
+) -> None:
+    gratuit = _jeu_modifie(jeux["prudent"], "prix_neomundi_annuel_eur", 0.0)
+    gratuit = _jeu_modifie(gratuit, "cout_exploitation_annuel_eur", 0.0)
+    resultat = calculer(contrib_annex_iii, catalogue, gratuit)
+    assert resultat.roi.nombre is None
+    assert "non defini" in resultat.roi.comment
+
+
+def test_le_cout_d_integration_de_PREMIERE_ANNEE_n_est_pas_mele_a_l_annuel(
+    catalogue: Catalogue, jeux: dict[str, Jeu], contrib_annex_iii
+) -> None:
+    """⚠ Melanger un cout unique a un calcul recurrent fausserait les deux."""
+    resultat = calculer(
+        contrib_annex_iii,
+        catalogue,
+        _jeu_modifie(jeux["prudent"], "prix_neomundi_annuel_eur", 10_000.0),
+    )
+    exploitation = jeux["prudent"].valeur("cout_exploitation_annuel_eur").nombre
+    assert exploitation
+    attendu = (resultat.economies_brutes.nombre or 0) - 10_000.0 - exploitation
+    assert resultat.economies_nettes.nombre == pytest.approx(attendu)
+    # Et l absence est DITE, pas tue.
+    assert any("integration" in x for x in resultat.limites)
+
+
+# --------------------------------------------------------------------------
+# Propriete 3 -- la base ETP vient du jeu, et ne bouge aucune heure
+# --------------------------------------------------------------------------
+
+
+def test_changer_la_base_ETP_bouge_l_ETP_et_AUCUNE_heure(
+    catalogue: Catalogue, jeux: dict[str, Jeu], contrib_annex_iii
+) -> None:
+    """🔴 1 607, 1 820, 2 080 : trois resultats pour les MEMES heures."""
+    resultats = {
+        base: calculer(
+            contrib_annex_iii,
+            catalogue,
+            _jeu_modifie(jeux["central"], "base_etp_heures_par_an", base),
+        )
+        for base in (1607, 1820, 2080)
+    }
+    heures = {r.heures_economisees.nombre for r in resultats.values()}
+    etp = {r.etp_libere.nombre for r in resultats.values()}
+    assert len(heures) == 1, "une base ETP ne doit faire bouger AUCUNE heure"
+    assert len(etp) == 3, "trois bases doivent rendre trois ETP distincts"
+    # Et le resultat CITE la base employee, pour qu il ne se lise pas seul.
+    assert "1607" in resultats[1607].etp_libere.comment.replace(" ", "")
+
+
+def test_les_trois_jeux_portent_la_MEME_base_ETP(jeux: dict[str, Jeu]) -> None:
+    """⚠ Faire varier la base entre scenarios serait trompeur."""
+    bases = {j.valeur("base_etp_heures_par_an").nombre for j in jeux.values()}
+    assert bases == {1607.0}
+
+
+def test_le_moteur_ne_comble_AUCUN_parametre_absent(
+    catalogue: Catalogue, jeux: dict[str, Jeu], contrib_annex_iii
+) -> None:
+    """Un defaut raisonnable finit par etre lu comme une mesure."""
+    ampute = replace(
+        jeux["central"],
+        parametres={
+            k: v
+            for k, v in jeux["central"].parametres.items()
+            if k != "taux_horaire_charge_eur"
+        },
+    )
+    with pytest.raises(EconomieRefusee, match="ne porte pas le parametre"):
+        calculer(contrib_annex_iii, catalogue, ampute)
+
+
+# --------------------------------------------------------------------------
+# Propriete 4 -- l etat le plus faible remonte
+# --------------------------------------------------------------------------
+
+
+def test_AUCUNE_sortie_ne_se_declare_MESUREE(
+    catalogue: Catalogue, jeux: dict[str, Jeu], contrib_annex_iii
+) -> None:
+    """🔴 Vingt-et-une durees et vingt-quatre parametres, zero mesure."""
+    for jeu in jeux.values():
+        rendu = calculer(contrib_annex_iii, catalogue, jeu).decomptes()
+        etats = {
+            v["etat"] for v in rendu.values() if isinstance(v, dict) and "etat" in v
+        }
+        assert etats <= {"hypothese", "non_calculable"}, etats
+
+
+def test_un_seul_parametre_HYPOTHESE_suffit_a_rendre_tout_le_resultat_HYPOTHESE(
+    catalogue: Catalogue, jeux: dict[str, Jeu], contrib_annex_iii
+) -> None:
+    """Le minimum de la chaine, pas le maximum ni une moyenne."""
+    optimiste = jeux["central"]
+    for nom in ("taux_horaire_charge_eur", "base_etp_heures_par_an"):
+        parametres = {k: dict(v) for k, v in optimiste.parametres.items()}
+        parametres[nom]["etat"] = "valide"
+        optimiste = replace(optimiste, parametres=parametres)
+    resultat = calculer(contrib_annex_iii, catalogue, optimiste)
+    # Les DUREES restent des hypotheses : le resultat ne peut pas etre valide.
+    assert catalogue.etat_le_plus_faible == "hypothese"
+    assert resultat.heures_economisees.etat == "hypothese"
+    assert resultat.economies_brutes.etat == "hypothese"
+
+
+def test_les_etats_sont_ordonnes_du_plus_FAIBLE_au_plus_FORT() -> None:
+    """⚠ L ordre n est pas decoratif : le moteur prend le minimum DESSUS."""
+    assert ETATS.index("hypothese") < ETATS.index("extrapole")
+    assert ETATS.index("extrapole") < ETATS.index("mesure")
+    assert ETATS.index("mesure") < ETATS.index("valide")
+
+
+# --------------------------------------------------------------------------
+# Propriete 5 -- aucune regle implicite, et aucune regle morte
+# --------------------------------------------------------------------------
+
+
+def test_une_regle_par_dossier_INCONNUE_ou_ABSENTE_est_REFUSEE(
+    catalogue: Catalogue, jeux: dict[str, Jeu], contrib_annex_iii
+) -> None:
+    for valeur in ("moyenne", "", None):
+        with pytest.raises(EconomieRefusee, match="regle par dossier"):
+            calculer(
+                contrib_annex_iii,
+                catalogue,
+                _jeu_modifie(jeux["central"], "regle_residuel_par_dossier", valeur),
+            )
+
+
+def test_la_regle_PLUS_DEFAVORABLE_rend_ZERO_sur_les_taches_par_dossier(
+    catalogue: Catalogue, jeux: dict[str, Jeu], contrib_annex_iii
+) -> None:
+    """🔴 Le defaut que ce module a PORTE, inscrit comme controle.
+
+    Sous `plus_defavorable`, les trois taches par dossier rendent exactement
+    zero des qu une seule exigence n est pas couverte -- donc sur tout perimetre
+    reel. Ce controle existe pour que la regle ne redevienne jamais implicite :
+    si quelqu un la remet en dur, il verra ici ce qu elle coute.
+    """
+    defavorable = calculer(
+        contrib_annex_iii,
+        catalogue,
+        _jeu_modifie(jeux["haut"], "regle_residuel_par_dossier", "plus_defavorable"),
+    )
+    par_dossier = [d for d in defavorable.par_tache if d["unite"] == "par_dossier"]
+    assert len(par_dossier) == 3
+    assert all(d["heures_evitees"] == 0 for d in par_dossier)
+    assert sum(d["heures_de_reference"] for d in par_dossier) == 288.0
+
+
+def test_les_deux_regles_rendent_des_resultats_DIFFERENTS(
+    catalogue: Catalogue, jeux: dict[str, Jeu], contrib_annex_iii
+) -> None:
+    """Aucune des deux n est du code mort, et l ecart est MESURE."""
+    resultats = {
+        regle: calculer(
+            contrib_annex_iii,
+            catalogue,
+            _jeu_modifie(jeux["haut"], "regle_residuel_par_dossier", regle),
+        ).heures_economisees.nombre
+        for regle in REGLES_PAR_DOSSIER
+    }
+    assert resultats["plus_defavorable"] == 137.5
+    assert resultats["pondere_par_couverture"] == 247.5
+    assert set(REGLES_PAR_DOSSIER) == {"plus_defavorable", "pondere_par_couverture"}
+
+
+def test_la_regle_appliquee_est_CITEE_dans_le_resultat(
+    catalogue: Catalogue, jeux: dict[str, Jeu], contrib_annex_iii
+) -> None:
+    rendu = calculer(contrib_annex_iii, catalogue, jeux["central"]).decomptes()
+    assert rendu["regle_residuel_par_dossier"] == "pondere_par_couverture"
+    assert rendu["jeu_d_hypotheses"] == "central"
+
+
+def test_les_trois_jeux_portent_la_MEME_regle_par_dossier(jeux: dict[str, Jeu]) -> None:
+    """⚠ Faire varier une METHODE entre scenarios melangerait deux choses."""
+    regles = {
+        str(j.parametres["regle_residuel_par_dossier"]["valeur"]) for j in jeux.values()
+    }
+    assert len(regles) == 1
+
+
+def test_la_ponderation_n_est_pas_une_MOYENNE_DES_SEULES_COUVERTES(
+    catalogue: Catalogue, jeux: dict[str, Jeu]
+) -> None:
+    """🔴 Le denominateur est le perimetre APPLICABLE, pas les couvertes.
+
+    Si la ponderation divisait par le nombre de couvertes, ajouter des exigences
+    NON couvertes ne changerait rien -- et le dossier paraitrait aussi
+    economique avec dix exigences non couvertes qu avec zero.
+    """
+    sans = _Ventilation("test / sans-non-couvertes", besoin_entierement_couvert=10)
+    avec = _Ventilation(
+        "test / avec-non-couvertes",
+        besoin_entierement_couvert=10,
+        besoin_non_couvert=10,
+    )
+    gains = []
+    for ventilation in (sans, avec):
+        resultat = calculer(ventilation, catalogue, jeux["central"])  # type: ignore[arg-type]
+        gains.append(
+            sum(
+                d["heures_evitees"]
+                for d in resultat.par_tache
+                if d["unite"] == "par_dossier"
+            )
+        )
+    assert gains[1] < gains[0]
+
+
+# --------------------------------------------------------------------------
+# Ce que le chargeur refuse
+# --------------------------------------------------------------------------
+
+
+def _catalogue_altere(tmp_path: Path, **patch: object) -> Path:
+    brut = json.loads((TACHES / "taches.json").read_text(encoding="utf-8"))
+    brut["taches"][0].update(patch)
+    (tmp_path / "taches.json").write_text(
+        json.dumps(brut, ensure_ascii=False), encoding="utf-8"
+    )
+    return tmp_path
+
+
+def test_un_residuel_SUPERIEUR_a_la_reference_est_REFUSE(tmp_path: Path) -> None:
+    """Il rendrait une economie NEGATIVE, lue comme un gain de signe oppose."""
+    altere = _catalogue_altere(tmp_path, temps_residuel_couverture_partielle_h=99.0)
+    with pytest.raises(EconomieRefusee, match="economie negative"):
+        charger_catalogue(altere)
+
+
+def test_un_residuel_PARTIEL_inferieur_au_TOTAL_est_REFUSE(tmp_path: Path) -> None:
+    """Une couverture partielle ne peut pas economiser plus qu une totale."""
+    altere = _catalogue_altere(
+        tmp_path,
+        temps_residuel_couverture_totale_h=2.0,
+        temps_residuel_couverture_partielle_h=0.5,
+    )
+    with pytest.raises(EconomieRefusee, match="partielle ne peut pas"):
+        charger_catalogue(altere)
+
+
+def test_une_UNITE_hors_du_domaine_ferme_est_REFUSEE(tmp_path: Path) -> None:
+    altere = _catalogue_altere(tmp_path, unite="par_article")
+    with pytest.raises(EconomieRefusee, match="hors du domaine ferme"):
+        charger_catalogue(altere)
+    assert UNITES == ("par_exigence", "par_dossier")
+
+
+def test_un_ETAT_de_duree_hors_du_domaine_ferme_est_REFUSE(tmp_path: Path) -> None:
+    altere = _catalogue_altere(tmp_path, etat_des_durees="estime")
+    with pytest.raises(EconomieRefusee, match="hors du domaine ferme"):
+        charger_catalogue(altere)
+
+
+def test_une_MUTUALISATION_au_dela_de_1_est_REFUSEE(
+    catalogue: Catalogue, jeux: dict[str, Jeu], contrib_annex_iii
+) -> None:
+    """🔴 Elle ferait compter DEUX FOIS la meme tache entre deux produits."""
+    for valeur in (1.5, 2.0, 0.0, -1.0):
+        with pytest.raises(EconomieRefusee, match="mutualisation"):
+            calculer(
+                contrib_annex_iii,
+                catalogue,
+                _jeu_modifie(
+                    jeux["central"], "mutualisation_entre_referentiels", valeur
+                ),
+            )
+
+
+def test_un_nombre_de_dossiers_NUL_est_REFUSE(
+    catalogue: Catalogue, jeux: dict[str, Jeu], contrib_annex_iii
+) -> None:
+    with pytest.raises(EconomieRefusee, match="dossiers"):
+        calculer(
+            contrib_annex_iii,
+            catalogue,
+            _jeu_modifie(jeux["central"], "nombre_de_dossiers_par_an", 0),
+        )
+
+
+def test_une_tache_en_DOUBLE_est_REFUSEE(tmp_path: Path) -> None:
+    brut = json.loads((TACHES / "taches.json").read_text(encoding="utf-8"))
+    brut["taches"].append(dict(brut["taches"][0]))
+    (tmp_path / "taches.json").write_text(
+        json.dumps(brut, ensure_ascii=False), encoding="utf-8"
+    )
+    with pytest.raises(EconomieRefusee, match="en double"):
+        charger_catalogue(tmp_path)
+
+
+# --------------------------------------------------------------------------
+# Le vocabulaire : aucune sortie ne parle de conformite
+# --------------------------------------------------------------------------
+
+
+def test_le_moteur_economique_ne_porte_AUCUN_niveau_de_la_couche_3(
+    catalogue: Catalogue, jeux: dict[str, Jeu], contrib_annex_iii
+) -> None:
+    """🔴 Une economie n est pas une conformite, et pas davantage une mesure."""
+    from neomundi_coverage.contrat_l3 import charger as charger_contrat
+
+    rendu = json.dumps(
+        calculer(contrib_annex_iii, catalogue, jeux["central"]).decomptes(),
+        ensure_ascii=False,
+    )
+    for niveau in charger_contrat().niveaux:
+        assert niveau not in rendu
+    for mot in ("conforme", "compliant", "conformite"):
+        assert mot not in rendu.lower()
+
+
+def test_la_couverture_est_VENTILEE_et_jamais_SOMMEE(
+    catalogue: Catalogue, jeux: dict[str, Jeu], contrib_annex_iii
+) -> None:
+    rendu = calculer(contrib_annex_iii, catalogue, jeux["central"]).decomptes()
+    ventilation = rendu["2_couverture_ventilee"]
+    assert set(ventilation) == {
+        "entierement_couvertes",
+        "partiellement_couvertes",
+        "non_couvertes",
+        "hors_portee_technique",
+    }
+    # Aucune cle ne porte un total des deux contributives.
+    assert not any("couvertes_total" in k for k in ventilation)
+    assert ventilation["entierement_couvertes"] == 0
+    assert ventilation["partiellement_couvertes"] == 11
+
+
+# --------------------------------------------------------------------------
+# Le calibrage des taches par dossier
+# --------------------------------------------------------------------------
+
+
+def test_une_tache_PAR_DOSSIER_sans_calibrage_declare_est_REFUSEE(
+    tmp_path: Path,
+) -> None:
+    """🔴 Sans le dire, une duree s applique a un perimetre vingt fois plus petit."""
+    brut = json.loads((TACHES / "taches.json").read_text(encoding="utf-8"))
+    for tache in brut["taches"]:
+        if tache["unite"] == "par_dossier":
+            tache.pop("calibre_pour_un_perimetre_de_exigences", None)
+    (tmp_path / "taches.json").write_text(
+        json.dumps(brut, ensure_ascii=False), encoding="utf-8"
+    )
+    with pytest.raises(EconomieRefusee, match="sans calibrage declare"):
+        charger_catalogue(tmp_path)
+
+
+def test_les_trois_taches_PAR_DOSSIER_declarent_leur_calibrage(
+    catalogue: Catalogue,
+) -> None:
+    par_dossier = [t for t in catalogue.taches if t.unite == "par_dossier"]
+    assert len(par_dossier) == 3
+    assert {t.calibrage_exigences for t in par_dossier} == {20}
+    # Et les taches PAR EXIGENCE n en portent aucun : elles n en ont pas besoin.
+    assert all(
+        t.calibrage_exigences is None
+        for t in catalogue.taches
+        if t.unite == "par_exigence"
+    )
+
+
+def test_un_perimetre_LOIN_du_calibrage_declenche_une_ALERTE(
+    catalogue: Catalogue, jeux: dict[str, Jeu]
+) -> None:
+    """🔴 Le defaut mesure : 288 h identiques pour UNE exigence et pour VINGT.
+
+    Un fournisseur de modele a usage general porte UNE exigence, et les durees
+    par dossier ont ete estimees pour VINGT. Sans alerte, il sortait 212,5 h
+    economisees -- presque autant qu un fournisseur haut risque avec vingt
+    exigences, et dans le sens qui FLATTE NeoMundi.
+    """
+    une_seule = _Ventilation("test / une-exigence", besoin_partiellement_couvert=1)
+    resultat = calculer(une_seule, catalogue, jeux["haut"])  # type: ignore[arg-type]
+    assert len(resultat.alertes) == 3
+    assert all("facteur 20.0" in x for x in resultat.alertes)
+    assert all("ne doit pas etre presente" in x for x in resultat.alertes)
+    # L alerte voyage dans l artefact rendu.
+    assert len(resultat.decomptes()["alertes"]) == 3
+
+
+def test_un_perimetre_DANS_le_calibrage_ne_declenche_AUCUNE_alerte(
+    catalogue: Catalogue, jeux: dict[str, Jeu], contrib_annex_iii
+) -> None:
+    """⚠ Une alerte qui crie toujours finit desarmee -- j en ai desarme trois."""
+    resultat = calculer(contrib_annex_iii, catalogue, jeux["haut"])
+    assert resultat.exigences_applicables == 20
+    assert resultat.alertes == ()
+
+
+def test_le_moteur_ne_MET_A_L_ECHELLE_aucune_duree(
+    catalogue: Catalogue, jeux: dict[str, Jeu]
+) -> None:
+    """🔴 L alerte SIGNALE, elle ne CORRIGE pas.
+
+    Mettre la duree a l echelle du perimetre inventerait une loi d echelle --
+    une seconde hypothese cachee derriere la premiere. La reference par dossier
+    doit donc rester IDENTIQUE quel que soit le perimetre.
+    """
+    references = []
+    for effectif in (1, 5, 20):
+        ventilation = _Ventilation(
+            f"test / {effectif}", besoin_partiellement_couvert=effectif
+        )
+        resultat = calculer(ventilation, catalogue, jeux["central"])  # type: ignore[arg-type]
+        references.append(
+            sum(
+                d["heures_de_reference"]
+                for d in resultat.par_tache
+                if d["unite"] == "par_dossier"
+            )
+        )
+    assert len(set(references)) == 1, (
+        "une duree par dossier mise a l echelle ne serait plus une duree par "
+        "dossier -- et la loi d echelle serait inventee"
+    )

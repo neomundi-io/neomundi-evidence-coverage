@@ -1,0 +1,2771 @@
+{
+  "document": "resultats-economiques",
+  "schema_version": 1,
+  "resultats_version": "2026-12-01",
+  "ce_que_ce_fichier_est": "Les neuf sorties du moteur economique, pour sept profils x trois jeux d hypotheses. Chaque nombre porte son ETAT.",
+  "ce_que_ce_fichier_N_EST_PAS": [
+    "🔴 Ce n est PAS un devis, ni une promesse. AUCUNE duree et AUCUN parametre de cette chaine n est mesure : tout est a l etat `hypothese`, et le lot C06 doit les remplacer par des mesures.",
+    "🔴 Ce n est PAS un taux de conformite. Une economie documentaire ne dit rien de la conformite reglementaire d un systeme.",
+    "⚠ Les sorties 8 et 9 -- prix, economies nettes, ROI -- sont `non_calculable` : le prix est une decision commerciale absente."
+  ],
+  "provenance": {
+    "corpus": "2026-07-27",
+    "correspondances": "v1",
+    "catalogue_de_taches": "2026-12-01",
+    "registre_de_capacites": "2026-12-01",
+    "registre_de_capacites_commit": "77557344dd13c119c7f10fd0d0807780f8d916ca",
+    "registre_de_capacites_empreinte": "ed4ecff787e6b91f730a1d75ccce849e901b68073686703137c11a33cf6d3127"
+  },
+  "resultats": [
+    {
+      "profil": "provider / annex_iii_high_risk / 2026-12-01",
+      "jeu_d_hypotheses": "prudent",
+      "regle_residuel_par_dossier": "pondere_par_couverture",
+      "catalogue_de_taches": "2026-12-01",
+      "1_exigences_applicables": 0,
+      "2_couverture_ventilee": {
+        "entierement_couvertes": 0,
+        "partiellement_couvertes": 0,
+        "non_couvertes": 0,
+        "hors_portee_technique": 0
+      },
+      "3_temps_sans_neomundi_h": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "somme, tache par tache, des durees de reference x frequence"
+      },
+      "4_temps_residuel_h": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
+      },
+      "5_heures_economisees_h": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
+      },
+      "6_etp_libere": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
+      },
+      "7_economies_brutes_eur": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "heures evitees x taux horaire charge (55.0 EUR)"
+      },
+      "8_prix_neomundi_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 ABSENT : decision commerciale du porteur du projet"
+      },
+      "9_economies_nettes_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas."
+      },
+      "9_roi": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux."
+      },
+      "alertes": [],
+      "role": "provider",
+      "categorie": "annex_iii_high_risk",
+      "date_d_evaluation": "2026-12-01",
+      "detail_par_tache": [
+        {
+          "tache": "TACHE-COLLECTE",
+          "famille": "collecter",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-STRUCTURATION",
+          "famille": "structurer",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-VERIFICATION",
+          "famille": "verifier",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-CONSOLIDATION",
+          "famille": "consolider",
+          "unite": "par_dossier",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-MAINTENANCE",
+          "famille": "maintenir",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PREPARATION-AUDIT",
+          "famille": "preparer_audit",
+          "unite": "par_dossier",
+          "frequence_par_an": 1.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PRESENTATION",
+          "famille": "presenter",
+          "unite": "par_dossier",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        }
+      ]
+    },
+    {
+      "profil": "provider / annex_iii_high_risk / 2026-12-01",
+      "jeu_d_hypotheses": "central",
+      "regle_residuel_par_dossier": "pondere_par_couverture",
+      "catalogue_de_taches": "2026-12-01",
+      "1_exigences_applicables": 0,
+      "2_couverture_ventilee": {
+        "entierement_couvertes": 0,
+        "partiellement_couvertes": 0,
+        "non_couvertes": 0,
+        "hors_portee_technique": 0
+      },
+      "3_temps_sans_neomundi_h": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "somme, tache par tache, des durees de reference x frequence"
+      },
+      "4_temps_residuel_h": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
+      },
+      "5_heures_economisees_h": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
+      },
+      "6_etp_libere": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
+      },
+      "7_economies_brutes_eur": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "heures evitees x taux horaire charge (75.0 EUR)"
+      },
+      "8_prix_neomundi_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 ABSENT : decision commerciale du porteur du projet"
+      },
+      "9_economies_nettes_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas."
+      },
+      "9_roi": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux."
+      },
+      "alertes": [],
+      "role": "provider",
+      "categorie": "annex_iii_high_risk",
+      "date_d_evaluation": "2026-12-01",
+      "detail_par_tache": [
+        {
+          "tache": "TACHE-COLLECTE",
+          "famille": "collecter",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-STRUCTURATION",
+          "famille": "structurer",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-VERIFICATION",
+          "famille": "verifier",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-CONSOLIDATION",
+          "famille": "consolider",
+          "unite": "par_dossier",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-MAINTENANCE",
+          "famille": "maintenir",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PREPARATION-AUDIT",
+          "famille": "preparer_audit",
+          "unite": "par_dossier",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PRESENTATION",
+          "famille": "presenter",
+          "unite": "par_dossier",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        }
+      ]
+    },
+    {
+      "profil": "provider / annex_iii_high_risk / 2026-12-01",
+      "jeu_d_hypotheses": "haut",
+      "regle_residuel_par_dossier": "pondere_par_couverture",
+      "catalogue_de_taches": "2026-12-01",
+      "1_exigences_applicables": 0,
+      "2_couverture_ventilee": {
+        "entierement_couvertes": 0,
+        "partiellement_couvertes": 0,
+        "non_couvertes": 0,
+        "hors_portee_technique": 0
+      },
+      "3_temps_sans_neomundi_h": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "somme, tache par tache, des durees de reference x frequence"
+      },
+      "4_temps_residuel_h": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
+      },
+      "5_heures_economisees_h": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
+      },
+      "6_etp_libere": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
+      },
+      "7_economies_brutes_eur": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "heures evitees x taux horaire charge (110.0 EUR)"
+      },
+      "8_prix_neomundi_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 ABSENT : decision commerciale du porteur du projet"
+      },
+      "9_economies_nettes_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas."
+      },
+      "9_roi": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux."
+      },
+      "alertes": [],
+      "role": "provider",
+      "categorie": "annex_iii_high_risk",
+      "date_d_evaluation": "2026-12-01",
+      "detail_par_tache": [
+        {
+          "tache": "TACHE-COLLECTE",
+          "famille": "collecter",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-STRUCTURATION",
+          "famille": "structurer",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-VERIFICATION",
+          "famille": "verifier",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-CONSOLIDATION",
+          "famille": "consolider",
+          "unite": "par_dossier",
+          "frequence_par_an": 8.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-MAINTENANCE",
+          "famille": "maintenir",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PREPARATION-AUDIT",
+          "famille": "preparer_audit",
+          "unite": "par_dossier",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PRESENTATION",
+          "famille": "presenter",
+          "unite": "par_dossier",
+          "frequence_par_an": 8.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        }
+      ]
+    },
+    {
+      "profil": "provider / annex_iii_high_risk / 2028-01-01",
+      "jeu_d_hypotheses": "prudent",
+      "regle_residuel_par_dossier": "pondere_par_couverture",
+      "catalogue_de_taches": "2026-12-01",
+      "1_exigences_applicables": 20,
+      "2_couverture_ventilee": {
+        "entierement_couvertes": 0,
+        "partiellement_couvertes": 11,
+        "non_couvertes": 7,
+        "hors_portee_technique": 2
+      },
+      "3_temps_sans_neomundi_h": {
+        "valeur": 572.0,
+        "etat": "hypothese",
+        "comment": "somme, tache par tache, des durees de reference x frequence"
+      },
+      "4_temps_residuel_h": {
+        "valeur": 407.0,
+        "etat": "hypothese",
+        "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
+      },
+      "5_heures_economisees_h": {
+        "valeur": 165.0,
+        "etat": "hypothese",
+        "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
+      },
+      "6_etp_libere": {
+        "valeur": 0.103,
+        "etat": "hypothese",
+        "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
+      },
+      "7_economies_brutes_eur": {
+        "valeur": 9075.0,
+        "etat": "hypothese",
+        "comment": "heures evitees x taux horaire charge (55.0 EUR)"
+      },
+      "8_prix_neomundi_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 ABSENT : decision commerciale du porteur du projet"
+      },
+      "9_economies_nettes_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas."
+      },
+      "9_roi": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux."
+      },
+      "alertes": [],
+      "role": "provider",
+      "categorie": "annex_iii_high_risk",
+      "date_d_evaluation": "2028-01-01",
+      "detail_par_tache": [
+        {
+          "tache": "TACHE-COLLECTE",
+          "famille": "collecter",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 240.0,
+          "heures_residuelles": 174.0,
+          "heures_evitees": 66.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-STRUCTURATION",
+          "famille": "structurer",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 160.0,
+          "heures_residuelles": 116.0,
+          "heures_evitees": 44.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-VERIFICATION",
+          "famille": "verifier",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 60.0,
+          "heures_residuelles": 43.5,
+          "heures_evitees": 16.5,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-CONSOLIDATION",
+          "famille": "consolider",
+          "unite": "par_dossier",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 32.0,
+          "heures_residuelles": 18.8,
+          "heures_evitees": 13.2,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-MAINTENANCE",
+          "famille": "maintenir",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 40.0,
+          "heures_residuelles": 29.0,
+          "heures_evitees": 11.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PREPARATION-AUDIT",
+          "famille": "preparer_audit",
+          "unite": "par_dossier",
+          "frequence_par_an": 1.0,
+          "heures_de_reference": 24.0,
+          "heures_residuelles": 16.3,
+          "heures_evitees": 7.7,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PRESENTATION",
+          "famille": "presenter",
+          "unite": "par_dossier",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 16.0,
+          "heures_residuelles": 9.4,
+          "heures_evitees": 6.6,
+          "etat": "hypothese"
+        }
+      ]
+    },
+    {
+      "profil": "provider / annex_iii_high_risk / 2028-01-01",
+      "jeu_d_hypotheses": "central",
+      "regle_residuel_par_dossier": "pondere_par_couverture",
+      "catalogue_de_taches": "2026-12-01",
+      "1_exigences_applicables": 20,
+      "2_couverture_ventilee": {
+        "entierement_couvertes": 0,
+        "partiellement_couvertes": 11,
+        "non_couvertes": 7,
+        "hors_portee_technique": 2
+      },
+      "3_temps_sans_neomundi_h": {
+        "valeur": 644.0,
+        "etat": "hypothese",
+        "comment": "somme, tache par tache, des durees de reference x frequence"
+      },
+      "4_temps_residuel_h": {
+        "valeur": 451.5,
+        "etat": "hypothese",
+        "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
+      },
+      "5_heures_economisees_h": {
+        "valeur": 192.5,
+        "etat": "hypothese",
+        "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
+      },
+      "6_etp_libere": {
+        "valeur": 0.12,
+        "etat": "hypothese",
+        "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
+      },
+      "7_economies_brutes_eur": {
+        "valeur": 14437.5,
+        "etat": "hypothese",
+        "comment": "heures evitees x taux horaire charge (75.0 EUR)"
+      },
+      "8_prix_neomundi_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 ABSENT : decision commerciale du porteur du projet"
+      },
+      "9_economies_nettes_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas."
+      },
+      "9_roi": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux."
+      },
+      "alertes": [],
+      "role": "provider",
+      "categorie": "annex_iii_high_risk",
+      "date_d_evaluation": "2028-01-01",
+      "detail_par_tache": [
+        {
+          "tache": "TACHE-COLLECTE",
+          "famille": "collecter",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 240.0,
+          "heures_residuelles": 174.0,
+          "heures_evitees": 66.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-STRUCTURATION",
+          "famille": "structurer",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 160.0,
+          "heures_residuelles": 116.0,
+          "heures_evitees": 44.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-VERIFICATION",
+          "famille": "verifier",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 60.0,
+          "heures_residuelles": 43.5,
+          "heures_evitees": 16.5,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-CONSOLIDATION",
+          "famille": "consolider",
+          "unite": "par_dossier",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 64.0,
+          "heures_residuelles": 37.6,
+          "heures_evitees": 26.4,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-MAINTENANCE",
+          "famille": "maintenir",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 40.0,
+          "heures_residuelles": 29.0,
+          "heures_evitees": 11.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PREPARATION-AUDIT",
+          "famille": "preparer_audit",
+          "unite": "par_dossier",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 48.0,
+          "heures_residuelles": 32.6,
+          "heures_evitees": 15.4,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PRESENTATION",
+          "famille": "presenter",
+          "unite": "par_dossier",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 32.0,
+          "heures_residuelles": 18.8,
+          "heures_evitees": 13.2,
+          "etat": "hypothese"
+        }
+      ]
+    },
+    {
+      "profil": "provider / annex_iii_high_risk / 2028-01-01",
+      "jeu_d_hypotheses": "haut",
+      "regle_residuel_par_dossier": "pondere_par_couverture",
+      "catalogue_de_taches": "2026-12-01",
+      "1_exigences_applicables": 20,
+      "2_couverture_ventilee": {
+        "entierement_couvertes": 0,
+        "partiellement_couvertes": 11,
+        "non_couvertes": 7,
+        "hors_portee_technique": 2
+      },
+      "3_temps_sans_neomundi_h": {
+        "valeur": 788.0,
+        "etat": "hypothese",
+        "comment": "somme, tache par tache, des durees de reference x frequence"
+      },
+      "4_temps_residuel_h": {
+        "valeur": 540.5,
+        "etat": "hypothese",
+        "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
+      },
+      "5_heures_economisees_h": {
+        "valeur": 247.5,
+        "etat": "hypothese",
+        "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
+      },
+      "6_etp_libere": {
+        "valeur": 0.154,
+        "etat": "hypothese",
+        "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
+      },
+      "7_economies_brutes_eur": {
+        "valeur": 27225.0,
+        "etat": "hypothese",
+        "comment": "heures evitees x taux horaire charge (110.0 EUR)"
+      },
+      "8_prix_neomundi_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 ABSENT : decision commerciale du porteur du projet"
+      },
+      "9_economies_nettes_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas."
+      },
+      "9_roi": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux."
+      },
+      "alertes": [],
+      "role": "provider",
+      "categorie": "annex_iii_high_risk",
+      "date_d_evaluation": "2028-01-01",
+      "detail_par_tache": [
+        {
+          "tache": "TACHE-COLLECTE",
+          "famille": "collecter",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 240.0,
+          "heures_residuelles": 174.0,
+          "heures_evitees": 66.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-STRUCTURATION",
+          "famille": "structurer",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 160.0,
+          "heures_residuelles": 116.0,
+          "heures_evitees": 44.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-VERIFICATION",
+          "famille": "verifier",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 60.0,
+          "heures_residuelles": 43.5,
+          "heures_evitees": 16.5,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-CONSOLIDATION",
+          "famille": "consolider",
+          "unite": "par_dossier",
+          "frequence_par_an": 8.0,
+          "heures_de_reference": 128.0,
+          "heures_residuelles": 75.2,
+          "heures_evitees": 52.8,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-MAINTENANCE",
+          "famille": "maintenir",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 40.0,
+          "heures_residuelles": 29.0,
+          "heures_evitees": 11.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PREPARATION-AUDIT",
+          "famille": "preparer_audit",
+          "unite": "par_dossier",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 96.0,
+          "heures_residuelles": 65.2,
+          "heures_evitees": 30.8,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PRESENTATION",
+          "famille": "presenter",
+          "unite": "par_dossier",
+          "frequence_par_an": 8.0,
+          "heures_de_reference": 64.0,
+          "heures_residuelles": 37.6,
+          "heures_evitees": 26.4,
+          "etat": "hypothese"
+        }
+      ]
+    },
+    {
+      "profil": "provider / annex_i_high_risk / 2028-09-01",
+      "jeu_d_hypotheses": "prudent",
+      "regle_residuel_par_dossier": "pondere_par_couverture",
+      "catalogue_de_taches": "2026-12-01",
+      "1_exigences_applicables": 19,
+      "2_couverture_ventilee": {
+        "entierement_couvertes": 0,
+        "partiellement_couvertes": 11,
+        "non_couvertes": 6,
+        "hors_portee_technique": 2
+      },
+      "3_temps_sans_neomundi_h": {
+        "valeur": 547.0,
+        "etat": "hypothese",
+        "comment": "somme, tache par tache, des durees de reference x frequence"
+      },
+      "4_temps_residuel_h": {
+        "valeur": 380.55,
+        "etat": "hypothese",
+        "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
+      },
+      "5_heures_economisees_h": {
+        "valeur": 166.45,
+        "etat": "hypothese",
+        "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
+      },
+      "6_etp_libere": {
+        "valeur": 0.104,
+        "etat": "hypothese",
+        "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
+      },
+      "7_economies_brutes_eur": {
+        "valeur": 9154.61,
+        "etat": "hypothese",
+        "comment": "heures evitees x taux horaire charge (55.0 EUR)"
+      },
+      "8_prix_neomundi_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 ABSENT : decision commerciale du porteur du projet"
+      },
+      "9_economies_nettes_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas."
+      },
+      "9_roi": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux."
+      },
+      "alertes": [],
+      "role": "provider",
+      "categorie": "annex_i_high_risk",
+      "date_d_evaluation": "2028-09-01",
+      "detail_par_tache": [
+        {
+          "tache": "TACHE-COLLECTE",
+          "famille": "collecter",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 228.0,
+          "heures_residuelles": 162.0,
+          "heures_evitees": 66.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-STRUCTURATION",
+          "famille": "structurer",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 152.0,
+          "heures_residuelles": 108.0,
+          "heures_evitees": 44.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-VERIFICATION",
+          "famille": "verifier",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 57.0,
+          "heures_residuelles": 40.5,
+          "heures_evitees": 16.5,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-CONSOLIDATION",
+          "famille": "consolider",
+          "unite": "par_dossier",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 32.0,
+          "heures_residuelles": 18.11,
+          "heures_evitees": 13.89,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-MAINTENANCE",
+          "famille": "maintenir",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 38.0,
+          "heures_residuelles": 27.0,
+          "heures_evitees": 11.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PREPARATION-AUDIT",
+          "famille": "preparer_audit",
+          "unite": "par_dossier",
+          "frequence_par_an": 1.0,
+          "heures_de_reference": 24.0,
+          "heures_residuelles": 15.89,
+          "heures_evitees": 8.11,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PRESENTATION",
+          "famille": "presenter",
+          "unite": "par_dossier",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 16.0,
+          "heures_residuelles": 9.05,
+          "heures_evitees": 6.95,
+          "etat": "hypothese"
+        }
+      ]
+    },
+    {
+      "profil": "provider / annex_i_high_risk / 2028-09-01",
+      "jeu_d_hypotheses": "central",
+      "regle_residuel_par_dossier": "pondere_par_couverture",
+      "catalogue_de_taches": "2026-12-01",
+      "1_exigences_applicables": 19,
+      "2_couverture_ventilee": {
+        "entierement_couvertes": 0,
+        "partiellement_couvertes": 11,
+        "non_couvertes": 6,
+        "hors_portee_technique": 2
+      },
+      "3_temps_sans_neomundi_h": {
+        "valeur": 619.0,
+        "etat": "hypothese",
+        "comment": "somme, tache par tache, des durees de reference x frequence"
+      },
+      "4_temps_residuel_h": {
+        "valeur": 423.61,
+        "etat": "hypothese",
+        "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
+      },
+      "5_heures_economisees_h": {
+        "valeur": 195.39,
+        "etat": "hypothese",
+        "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
+      },
+      "6_etp_libere": {
+        "valeur": 0.122,
+        "etat": "hypothese",
+        "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
+      },
+      "7_economies_brutes_eur": {
+        "valeur": 14654.61,
+        "etat": "hypothese",
+        "comment": "heures evitees x taux horaire charge (75.0 EUR)"
+      },
+      "8_prix_neomundi_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 ABSENT : decision commerciale du porteur du projet"
+      },
+      "9_economies_nettes_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas."
+      },
+      "9_roi": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux."
+      },
+      "alertes": [],
+      "role": "provider",
+      "categorie": "annex_i_high_risk",
+      "date_d_evaluation": "2028-09-01",
+      "detail_par_tache": [
+        {
+          "tache": "TACHE-COLLECTE",
+          "famille": "collecter",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 228.0,
+          "heures_residuelles": 162.0,
+          "heures_evitees": 66.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-STRUCTURATION",
+          "famille": "structurer",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 152.0,
+          "heures_residuelles": 108.0,
+          "heures_evitees": 44.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-VERIFICATION",
+          "famille": "verifier",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 57.0,
+          "heures_residuelles": 40.5,
+          "heures_evitees": 16.5,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-CONSOLIDATION",
+          "famille": "consolider",
+          "unite": "par_dossier",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 64.0,
+          "heures_residuelles": 36.21,
+          "heures_evitees": 27.79,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-MAINTENANCE",
+          "famille": "maintenir",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 38.0,
+          "heures_residuelles": 27.0,
+          "heures_evitees": 11.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PREPARATION-AUDIT",
+          "famille": "preparer_audit",
+          "unite": "par_dossier",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 48.0,
+          "heures_residuelles": 31.79,
+          "heures_evitees": 16.21,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PRESENTATION",
+          "famille": "presenter",
+          "unite": "par_dossier",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 32.0,
+          "heures_residuelles": 18.11,
+          "heures_evitees": 13.89,
+          "etat": "hypothese"
+        }
+      ]
+    },
+    {
+      "profil": "provider / annex_i_high_risk / 2028-09-01",
+      "jeu_d_hypotheses": "haut",
+      "regle_residuel_par_dossier": "pondere_par_couverture",
+      "catalogue_de_taches": "2026-12-01",
+      "1_exigences_applicables": 19,
+      "2_couverture_ventilee": {
+        "entierement_couvertes": 0,
+        "partiellement_couvertes": 11,
+        "non_couvertes": 6,
+        "hors_portee_technique": 2
+      },
+      "3_temps_sans_neomundi_h": {
+        "valeur": 763.0,
+        "etat": "hypothese",
+        "comment": "somme, tache par tache, des durees de reference x frequence"
+      },
+      "4_temps_residuel_h": {
+        "valeur": 509.71,
+        "etat": "hypothese",
+        "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
+      },
+      "5_heures_economisees_h": {
+        "valeur": 253.29,
+        "etat": "hypothese",
+        "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
+      },
+      "6_etp_libere": {
+        "valeur": 0.158,
+        "etat": "hypothese",
+        "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
+      },
+      "7_economies_brutes_eur": {
+        "valeur": 27861.84,
+        "etat": "hypothese",
+        "comment": "heures evitees x taux horaire charge (110.0 EUR)"
+      },
+      "8_prix_neomundi_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 ABSENT : decision commerciale du porteur du projet"
+      },
+      "9_economies_nettes_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas."
+      },
+      "9_roi": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux."
+      },
+      "alertes": [],
+      "role": "provider",
+      "categorie": "annex_i_high_risk",
+      "date_d_evaluation": "2028-09-01",
+      "detail_par_tache": [
+        {
+          "tache": "TACHE-COLLECTE",
+          "famille": "collecter",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 228.0,
+          "heures_residuelles": 162.0,
+          "heures_evitees": 66.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-STRUCTURATION",
+          "famille": "structurer",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 152.0,
+          "heures_residuelles": 108.0,
+          "heures_evitees": 44.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-VERIFICATION",
+          "famille": "verifier",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 57.0,
+          "heures_residuelles": 40.5,
+          "heures_evitees": 16.5,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-CONSOLIDATION",
+          "famille": "consolider",
+          "unite": "par_dossier",
+          "frequence_par_an": 8.0,
+          "heures_de_reference": 128.0,
+          "heures_residuelles": 72.42,
+          "heures_evitees": 55.58,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-MAINTENANCE",
+          "famille": "maintenir",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 38.0,
+          "heures_residuelles": 27.0,
+          "heures_evitees": 11.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PREPARATION-AUDIT",
+          "famille": "preparer_audit",
+          "unite": "par_dossier",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 96.0,
+          "heures_residuelles": 63.58,
+          "heures_evitees": 32.42,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PRESENTATION",
+          "famille": "presenter",
+          "unite": "par_dossier",
+          "frequence_par_an": 8.0,
+          "heures_de_reference": 64.0,
+          "heures_residuelles": 36.21,
+          "heures_evitees": 27.79,
+          "etat": "hypothese"
+        }
+      ]
+    },
+    {
+      "profil": "deployer / annex_iii_high_risk / 2028-01-01",
+      "jeu_d_hypotheses": "prudent",
+      "regle_residuel_par_dossier": "pondere_par_couverture",
+      "catalogue_de_taches": "2026-12-01",
+      "1_exigences_applicables": 3,
+      "2_couverture_ventilee": {
+        "entierement_couvertes": 0,
+        "partiellement_couvertes": 1,
+        "non_couvertes": 1,
+        "hors_portee_technique": 1
+      },
+      "3_temps_sans_neomundi_h": {
+        "valeur": 147.0,
+        "etat": "hypothese",
+        "comment": "somme, tache par tache, des durees de reference x frequence"
+      },
+      "4_temps_residuel_h": {
+        "valeur": 117.83,
+        "etat": "hypothese",
+        "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
+      },
+      "5_heures_economisees_h": {
+        "valeur": 29.17,
+        "etat": "hypothese",
+        "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
+      },
+      "6_etp_libere": {
+        "valeur": 0.018,
+        "etat": "hypothese",
+        "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
+      },
+      "7_economies_brutes_eur": {
+        "valeur": 1604.17,
+        "etat": "hypothese",
+        "comment": "heures evitees x taux horaire charge (55.0 EUR)"
+      },
+      "8_prix_neomundi_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 ABSENT : decision commerciale du porteur du projet"
+      },
+      "9_economies_nettes_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas."
+      },
+      "9_roi": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux."
+      },
+      "alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte."
+      ],
+      "role": "deployer",
+      "categorie": "annex_iii_high_risk",
+      "date_d_evaluation": "2028-01-01",
+      "detail_par_tache": [
+        {
+          "tache": "TACHE-COLLECTE",
+          "famille": "collecter",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 36.0,
+          "heures_residuelles": 30.0,
+          "heures_evitees": 6.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-STRUCTURATION",
+          "famille": "structurer",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 24.0,
+          "heures_residuelles": 20.0,
+          "heures_evitees": 4.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-VERIFICATION",
+          "famille": "verifier",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 9.0,
+          "heures_residuelles": 7.5,
+          "heures_evitees": 1.5,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-CONSOLIDATION",
+          "famille": "consolider",
+          "unite": "par_dossier",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 32.0,
+          "heures_residuelles": 24.0,
+          "heures_evitees": 8.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-MAINTENANCE",
+          "famille": "maintenir",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 6.0,
+          "heures_residuelles": 5.0,
+          "heures_evitees": 1.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PREPARATION-AUDIT",
+          "famille": "preparer_audit",
+          "unite": "par_dossier",
+          "frequence_par_an": 1.0,
+          "heures_de_reference": 24.0,
+          "heures_residuelles": 19.33,
+          "heures_evitees": 4.67,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PRESENTATION",
+          "famille": "presenter",
+          "unite": "par_dossier",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 16.0,
+          "heures_residuelles": 12.0,
+          "heures_evitees": 4.0,
+          "etat": "hypothese"
+        }
+      ]
+    },
+    {
+      "profil": "deployer / annex_iii_high_risk / 2028-01-01",
+      "jeu_d_hypotheses": "central",
+      "regle_residuel_par_dossier": "pondere_par_couverture",
+      "catalogue_de_taches": "2026-12-01",
+      "1_exigences_applicables": 3,
+      "2_couverture_ventilee": {
+        "entierement_couvertes": 0,
+        "partiellement_couvertes": 1,
+        "non_couvertes": 1,
+        "hors_portee_technique": 1
+      },
+      "3_temps_sans_neomundi_h": {
+        "valeur": 219.0,
+        "etat": "hypothese",
+        "comment": "somme, tache par tache, des durees de reference x frequence"
+      },
+      "4_temps_residuel_h": {
+        "valeur": 173.17,
+        "etat": "hypothese",
+        "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
+      },
+      "5_heures_economisees_h": {
+        "valeur": 45.83,
+        "etat": "hypothese",
+        "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
+      },
+      "6_etp_libere": {
+        "valeur": 0.029,
+        "etat": "hypothese",
+        "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
+      },
+      "7_economies_brutes_eur": {
+        "valeur": 3437.5,
+        "etat": "hypothese",
+        "comment": "heures evitees x taux horaire charge (75.0 EUR)"
+      },
+      "8_prix_neomundi_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 ABSENT : decision commerciale du porteur du projet"
+      },
+      "9_economies_nettes_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas."
+      },
+      "9_roi": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux."
+      },
+      "alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte."
+      ],
+      "role": "deployer",
+      "categorie": "annex_iii_high_risk",
+      "date_d_evaluation": "2028-01-01",
+      "detail_par_tache": [
+        {
+          "tache": "TACHE-COLLECTE",
+          "famille": "collecter",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 36.0,
+          "heures_residuelles": 30.0,
+          "heures_evitees": 6.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-STRUCTURATION",
+          "famille": "structurer",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 24.0,
+          "heures_residuelles": 20.0,
+          "heures_evitees": 4.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-VERIFICATION",
+          "famille": "verifier",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 9.0,
+          "heures_residuelles": 7.5,
+          "heures_evitees": 1.5,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-CONSOLIDATION",
+          "famille": "consolider",
+          "unite": "par_dossier",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 64.0,
+          "heures_residuelles": 48.0,
+          "heures_evitees": 16.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-MAINTENANCE",
+          "famille": "maintenir",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 6.0,
+          "heures_residuelles": 5.0,
+          "heures_evitees": 1.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PREPARATION-AUDIT",
+          "famille": "preparer_audit",
+          "unite": "par_dossier",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 48.0,
+          "heures_residuelles": 38.67,
+          "heures_evitees": 9.33,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PRESENTATION",
+          "famille": "presenter",
+          "unite": "par_dossier",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 32.0,
+          "heures_residuelles": 24.0,
+          "heures_evitees": 8.0,
+          "etat": "hypothese"
+        }
+      ]
+    },
+    {
+      "profil": "deployer / annex_iii_high_risk / 2028-01-01",
+      "jeu_d_hypotheses": "haut",
+      "regle_residuel_par_dossier": "pondere_par_couverture",
+      "catalogue_de_taches": "2026-12-01",
+      "1_exigences_applicables": 3,
+      "2_couverture_ventilee": {
+        "entierement_couvertes": 0,
+        "partiellement_couvertes": 1,
+        "non_couvertes": 1,
+        "hors_portee_technique": 1
+      },
+      "3_temps_sans_neomundi_h": {
+        "valeur": 363.0,
+        "etat": "hypothese",
+        "comment": "somme, tache par tache, des durees de reference x frequence"
+      },
+      "4_temps_residuel_h": {
+        "valeur": 283.83,
+        "etat": "hypothese",
+        "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
+      },
+      "5_heures_economisees_h": {
+        "valeur": 79.17,
+        "etat": "hypothese",
+        "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
+      },
+      "6_etp_libere": {
+        "valeur": 0.049,
+        "etat": "hypothese",
+        "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
+      },
+      "7_economies_brutes_eur": {
+        "valeur": 8708.33,
+        "etat": "hypothese",
+        "comment": "heures evitees x taux horaire charge (110.0 EUR)"
+      },
+      "8_prix_neomundi_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 ABSENT : decision commerciale du porteur du projet"
+      },
+      "9_economies_nettes_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas."
+      },
+      "9_roi": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux."
+      },
+      "alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte."
+      ],
+      "role": "deployer",
+      "categorie": "annex_iii_high_risk",
+      "date_d_evaluation": "2028-01-01",
+      "detail_par_tache": [
+        {
+          "tache": "TACHE-COLLECTE",
+          "famille": "collecter",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 36.0,
+          "heures_residuelles": 30.0,
+          "heures_evitees": 6.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-STRUCTURATION",
+          "famille": "structurer",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 24.0,
+          "heures_residuelles": 20.0,
+          "heures_evitees": 4.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-VERIFICATION",
+          "famille": "verifier",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 9.0,
+          "heures_residuelles": 7.5,
+          "heures_evitees": 1.5,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-CONSOLIDATION",
+          "famille": "consolider",
+          "unite": "par_dossier",
+          "frequence_par_an": 8.0,
+          "heures_de_reference": 128.0,
+          "heures_residuelles": 96.0,
+          "heures_evitees": 32.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-MAINTENANCE",
+          "famille": "maintenir",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 6.0,
+          "heures_residuelles": 5.0,
+          "heures_evitees": 1.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PREPARATION-AUDIT",
+          "famille": "preparer_audit",
+          "unite": "par_dossier",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 96.0,
+          "heures_residuelles": 77.33,
+          "heures_evitees": 18.67,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PRESENTATION",
+          "famille": "presenter",
+          "unite": "par_dossier",
+          "frequence_par_an": 8.0,
+          "heures_de_reference": 64.0,
+          "heures_residuelles": 48.0,
+          "heures_evitees": 16.0,
+          "etat": "hypothese"
+        }
+      ]
+    },
+    {
+      "profil": "gpai_systemic_provider / gpai_systemic / 2026-12-01",
+      "jeu_d_hypotheses": "prudent",
+      "regle_residuel_par_dossier": "pondere_par_couverture",
+      "catalogue_de_taches": "2026-12-01",
+      "1_exigences_applicables": 4,
+      "2_couverture_ventilee": {
+        "entierement_couvertes": 0,
+        "partiellement_couvertes": 1,
+        "non_couvertes": 1,
+        "hors_portee_technique": 2
+      },
+      "3_temps_sans_neomundi_h": {
+        "valeur": 172.0,
+        "etat": "hypothese",
+        "comment": "somme, tache par tache, des durees de reference x frequence"
+      },
+      "4_temps_residuel_h": {
+        "valeur": 147.0,
+        "etat": "hypothese",
+        "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
+      },
+      "5_heures_economisees_h": {
+        "valeur": 25.0,
+        "etat": "hypothese",
+        "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
+      },
+      "6_etp_libere": {
+        "valeur": 0.016,
+        "etat": "hypothese",
+        "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
+      },
+      "7_economies_brutes_eur": {
+        "valeur": 1375.0,
+        "etat": "hypothese",
+        "comment": "heures evitees x taux horaire charge (55.0 EUR)"
+      },
+      "8_prix_neomundi_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 ABSENT : decision commerciale du porteur du projet"
+      },
+      "9_economies_nettes_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas."
+      },
+      "9_roi": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux."
+      },
+      "alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte."
+      ],
+      "role": "gpai_systemic_provider",
+      "categorie": "gpai_systemic",
+      "date_d_evaluation": "2026-12-01",
+      "detail_par_tache": [
+        {
+          "tache": "TACHE-COLLECTE",
+          "famille": "collecter",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 48.0,
+          "heures_residuelles": 42.0,
+          "heures_evitees": 6.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-STRUCTURATION",
+          "famille": "structurer",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 32.0,
+          "heures_residuelles": 28.0,
+          "heures_evitees": 4.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-VERIFICATION",
+          "famille": "verifier",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 12.0,
+          "heures_residuelles": 10.5,
+          "heures_evitees": 1.5,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-CONSOLIDATION",
+          "famille": "consolider",
+          "unite": "par_dossier",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 32.0,
+          "heures_residuelles": 26.0,
+          "heures_evitees": 6.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-MAINTENANCE",
+          "famille": "maintenir",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 8.0,
+          "heures_residuelles": 7.0,
+          "heures_evitees": 1.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PREPARATION-AUDIT",
+          "famille": "preparer_audit",
+          "unite": "par_dossier",
+          "frequence_par_an": 1.0,
+          "heures_de_reference": 24.0,
+          "heures_residuelles": 20.5,
+          "heures_evitees": 3.5,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PRESENTATION",
+          "famille": "presenter",
+          "unite": "par_dossier",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 16.0,
+          "heures_residuelles": 13.0,
+          "heures_evitees": 3.0,
+          "etat": "hypothese"
+        }
+      ]
+    },
+    {
+      "profil": "gpai_systemic_provider / gpai_systemic / 2026-12-01",
+      "jeu_d_hypotheses": "central",
+      "regle_residuel_par_dossier": "pondere_par_couverture",
+      "catalogue_de_taches": "2026-12-01",
+      "1_exigences_applicables": 4,
+      "2_couverture_ventilee": {
+        "entierement_couvertes": 0,
+        "partiellement_couvertes": 1,
+        "non_couvertes": 1,
+        "hors_portee_technique": 2
+      },
+      "3_temps_sans_neomundi_h": {
+        "valeur": 244.0,
+        "etat": "hypothese",
+        "comment": "somme, tache par tache, des durees de reference x frequence"
+      },
+      "4_temps_residuel_h": {
+        "valeur": 206.5,
+        "etat": "hypothese",
+        "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
+      },
+      "5_heures_economisees_h": {
+        "valeur": 37.5,
+        "etat": "hypothese",
+        "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
+      },
+      "6_etp_libere": {
+        "valeur": 0.023,
+        "etat": "hypothese",
+        "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
+      },
+      "7_economies_brutes_eur": {
+        "valeur": 2812.5,
+        "etat": "hypothese",
+        "comment": "heures evitees x taux horaire charge (75.0 EUR)"
+      },
+      "8_prix_neomundi_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 ABSENT : decision commerciale du porteur du projet"
+      },
+      "9_economies_nettes_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas."
+      },
+      "9_roi": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux."
+      },
+      "alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte."
+      ],
+      "role": "gpai_systemic_provider",
+      "categorie": "gpai_systemic",
+      "date_d_evaluation": "2026-12-01",
+      "detail_par_tache": [
+        {
+          "tache": "TACHE-COLLECTE",
+          "famille": "collecter",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 48.0,
+          "heures_residuelles": 42.0,
+          "heures_evitees": 6.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-STRUCTURATION",
+          "famille": "structurer",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 32.0,
+          "heures_residuelles": 28.0,
+          "heures_evitees": 4.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-VERIFICATION",
+          "famille": "verifier",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 12.0,
+          "heures_residuelles": 10.5,
+          "heures_evitees": 1.5,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-CONSOLIDATION",
+          "famille": "consolider",
+          "unite": "par_dossier",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 64.0,
+          "heures_residuelles": 52.0,
+          "heures_evitees": 12.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-MAINTENANCE",
+          "famille": "maintenir",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 8.0,
+          "heures_residuelles": 7.0,
+          "heures_evitees": 1.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PREPARATION-AUDIT",
+          "famille": "preparer_audit",
+          "unite": "par_dossier",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 48.0,
+          "heures_residuelles": 41.0,
+          "heures_evitees": 7.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PRESENTATION",
+          "famille": "presenter",
+          "unite": "par_dossier",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 32.0,
+          "heures_residuelles": 26.0,
+          "heures_evitees": 6.0,
+          "etat": "hypothese"
+        }
+      ]
+    },
+    {
+      "profil": "gpai_systemic_provider / gpai_systemic / 2026-12-01",
+      "jeu_d_hypotheses": "haut",
+      "regle_residuel_par_dossier": "pondere_par_couverture",
+      "catalogue_de_taches": "2026-12-01",
+      "1_exigences_applicables": 4,
+      "2_couverture_ventilee": {
+        "entierement_couvertes": 0,
+        "partiellement_couvertes": 1,
+        "non_couvertes": 1,
+        "hors_portee_technique": 2
+      },
+      "3_temps_sans_neomundi_h": {
+        "valeur": 388.0,
+        "etat": "hypothese",
+        "comment": "somme, tache par tache, des durees de reference x frequence"
+      },
+      "4_temps_residuel_h": {
+        "valeur": 325.5,
+        "etat": "hypothese",
+        "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
+      },
+      "5_heures_economisees_h": {
+        "valeur": 62.5,
+        "etat": "hypothese",
+        "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
+      },
+      "6_etp_libere": {
+        "valeur": 0.039,
+        "etat": "hypothese",
+        "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
+      },
+      "7_economies_brutes_eur": {
+        "valeur": 6875.0,
+        "etat": "hypothese",
+        "comment": "heures evitees x taux horaire charge (110.0 EUR)"
+      },
+      "8_prix_neomundi_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 ABSENT : decision commerciale du porteur du projet"
+      },
+      "9_economies_nettes_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas."
+      },
+      "9_roi": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux."
+      },
+      "alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte."
+      ],
+      "role": "gpai_systemic_provider",
+      "categorie": "gpai_systemic",
+      "date_d_evaluation": "2026-12-01",
+      "detail_par_tache": [
+        {
+          "tache": "TACHE-COLLECTE",
+          "famille": "collecter",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 48.0,
+          "heures_residuelles": 42.0,
+          "heures_evitees": 6.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-STRUCTURATION",
+          "famille": "structurer",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 32.0,
+          "heures_residuelles": 28.0,
+          "heures_evitees": 4.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-VERIFICATION",
+          "famille": "verifier",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 12.0,
+          "heures_residuelles": 10.5,
+          "heures_evitees": 1.5,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-CONSOLIDATION",
+          "famille": "consolider",
+          "unite": "par_dossier",
+          "frequence_par_an": 8.0,
+          "heures_de_reference": 128.0,
+          "heures_residuelles": 104.0,
+          "heures_evitees": 24.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-MAINTENANCE",
+          "famille": "maintenir",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 8.0,
+          "heures_residuelles": 7.0,
+          "heures_evitees": 1.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PREPARATION-AUDIT",
+          "famille": "preparer_audit",
+          "unite": "par_dossier",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 96.0,
+          "heures_residuelles": 82.0,
+          "heures_evitees": 14.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PRESENTATION",
+          "famille": "presenter",
+          "unite": "par_dossier",
+          "frequence_par_an": 8.0,
+          "heures_de_reference": 64.0,
+          "heures_residuelles": 52.0,
+          "heures_evitees": 12.0,
+          "etat": "hypothese"
+        }
+      ]
+    },
+    {
+      "profil": "gpai_provider / gpai / 2026-12-01",
+      "jeu_d_hypotheses": "prudent",
+      "regle_residuel_par_dossier": "pondere_par_couverture",
+      "catalogue_de_taches": "2026-12-01",
+      "1_exigences_applicables": 1,
+      "2_couverture_ventilee": {
+        "entierement_couvertes": 0,
+        "partiellement_couvertes": 1,
+        "non_couvertes": 0,
+        "hors_portee_technique": 0
+      },
+      "3_temps_sans_neomundi_h": {
+        "valeur": 97.0,
+        "etat": "hypothese",
+        "comment": "somme, tache par tache, des durees de reference x frequence"
+      },
+      "4_temps_residuel_h": {
+        "valeur": 34.5,
+        "etat": "hypothese",
+        "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
+      },
+      "5_heures_economisees_h": {
+        "valeur": 62.5,
+        "etat": "hypothese",
+        "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
+      },
+      "6_etp_libere": {
+        "valeur": 0.039,
+        "etat": "hypothese",
+        "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
+      },
+      "7_economies_brutes_eur": {
+        "valeur": 3437.5,
+        "etat": "hypothese",
+        "comment": "heures evitees x taux horaire charge (55.0 EUR)"
+      },
+      "8_prix_neomundi_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 ABSENT : decision commerciale du porteur du projet"
+      },
+      "9_economies_nettes_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas."
+      },
+      "9_roi": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux."
+      },
+      "alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte."
+      ],
+      "role": "gpai_provider",
+      "categorie": "gpai",
+      "date_d_evaluation": "2026-12-01",
+      "detail_par_tache": [
+        {
+          "tache": "TACHE-COLLECTE",
+          "famille": "collecter",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 12.0,
+          "heures_residuelles": 6.0,
+          "heures_evitees": 6.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-STRUCTURATION",
+          "famille": "structurer",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 8.0,
+          "heures_residuelles": 4.0,
+          "heures_evitees": 4.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-VERIFICATION",
+          "famille": "verifier",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 3.0,
+          "heures_residuelles": 1.5,
+          "heures_evitees": 1.5,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-CONSOLIDATION",
+          "famille": "consolider",
+          "unite": "par_dossier",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 32.0,
+          "heures_residuelles": 8.0,
+          "heures_evitees": 24.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-MAINTENANCE",
+          "famille": "maintenir",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 2.0,
+          "heures_residuelles": 1.0,
+          "heures_evitees": 1.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PREPARATION-AUDIT",
+          "famille": "preparer_audit",
+          "unite": "par_dossier",
+          "frequence_par_an": 1.0,
+          "heures_de_reference": 24.0,
+          "heures_residuelles": 10.0,
+          "heures_evitees": 14.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PRESENTATION",
+          "famille": "presenter",
+          "unite": "par_dossier",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 16.0,
+          "heures_residuelles": 4.0,
+          "heures_evitees": 12.0,
+          "etat": "hypothese"
+        }
+      ]
+    },
+    {
+      "profil": "gpai_provider / gpai / 2026-12-01",
+      "jeu_d_hypotheses": "central",
+      "regle_residuel_par_dossier": "pondere_par_couverture",
+      "catalogue_de_taches": "2026-12-01",
+      "1_exigences_applicables": 1,
+      "2_couverture_ventilee": {
+        "entierement_couvertes": 0,
+        "partiellement_couvertes": 1,
+        "non_couvertes": 0,
+        "hors_portee_technique": 0
+      },
+      "3_temps_sans_neomundi_h": {
+        "valeur": 169.0,
+        "etat": "hypothese",
+        "comment": "somme, tache par tache, des durees de reference x frequence"
+      },
+      "4_temps_residuel_h": {
+        "valeur": 56.5,
+        "etat": "hypothese",
+        "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
+      },
+      "5_heures_economisees_h": {
+        "valeur": 112.5,
+        "etat": "hypothese",
+        "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
+      },
+      "6_etp_libere": {
+        "valeur": 0.07,
+        "etat": "hypothese",
+        "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
+      },
+      "7_economies_brutes_eur": {
+        "valeur": 8437.5,
+        "etat": "hypothese",
+        "comment": "heures evitees x taux horaire charge (75.0 EUR)"
+      },
+      "8_prix_neomundi_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 ABSENT : decision commerciale du porteur du projet"
+      },
+      "9_economies_nettes_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas."
+      },
+      "9_roi": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux."
+      },
+      "alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte."
+      ],
+      "role": "gpai_provider",
+      "categorie": "gpai",
+      "date_d_evaluation": "2026-12-01",
+      "detail_par_tache": [
+        {
+          "tache": "TACHE-COLLECTE",
+          "famille": "collecter",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 12.0,
+          "heures_residuelles": 6.0,
+          "heures_evitees": 6.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-STRUCTURATION",
+          "famille": "structurer",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 8.0,
+          "heures_residuelles": 4.0,
+          "heures_evitees": 4.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-VERIFICATION",
+          "famille": "verifier",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 3.0,
+          "heures_residuelles": 1.5,
+          "heures_evitees": 1.5,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-CONSOLIDATION",
+          "famille": "consolider",
+          "unite": "par_dossier",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 64.0,
+          "heures_residuelles": 16.0,
+          "heures_evitees": 48.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-MAINTENANCE",
+          "famille": "maintenir",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 2.0,
+          "heures_residuelles": 1.0,
+          "heures_evitees": 1.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PREPARATION-AUDIT",
+          "famille": "preparer_audit",
+          "unite": "par_dossier",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 48.0,
+          "heures_residuelles": 20.0,
+          "heures_evitees": 28.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PRESENTATION",
+          "famille": "presenter",
+          "unite": "par_dossier",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 32.0,
+          "heures_residuelles": 8.0,
+          "heures_evitees": 24.0,
+          "etat": "hypothese"
+        }
+      ]
+    },
+    {
+      "profil": "gpai_provider / gpai / 2026-12-01",
+      "jeu_d_hypotheses": "haut",
+      "regle_residuel_par_dossier": "pondere_par_couverture",
+      "catalogue_de_taches": "2026-12-01",
+      "1_exigences_applicables": 1,
+      "2_couverture_ventilee": {
+        "entierement_couvertes": 0,
+        "partiellement_couvertes": 1,
+        "non_couvertes": 0,
+        "hors_portee_technique": 0
+      },
+      "3_temps_sans_neomundi_h": {
+        "valeur": 313.0,
+        "etat": "hypothese",
+        "comment": "somme, tache par tache, des durees de reference x frequence"
+      },
+      "4_temps_residuel_h": {
+        "valeur": 100.5,
+        "etat": "hypothese",
+        "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
+      },
+      "5_heures_economisees_h": {
+        "valeur": 212.5,
+        "etat": "hypothese",
+        "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
+      },
+      "6_etp_libere": {
+        "valeur": 0.132,
+        "etat": "hypothese",
+        "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
+      },
+      "7_economies_brutes_eur": {
+        "valeur": 23375.0,
+        "etat": "hypothese",
+        "comment": "heures evitees x taux horaire charge (110.0 EUR)"
+      },
+      "8_prix_neomundi_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 ABSENT : decision commerciale du porteur du projet"
+      },
+      "9_economies_nettes_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas."
+      },
+      "9_roi": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux."
+      },
+      "alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte."
+      ],
+      "role": "gpai_provider",
+      "categorie": "gpai",
+      "date_d_evaluation": "2026-12-01",
+      "detail_par_tache": [
+        {
+          "tache": "TACHE-COLLECTE",
+          "famille": "collecter",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 12.0,
+          "heures_residuelles": 6.0,
+          "heures_evitees": 6.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-STRUCTURATION",
+          "famille": "structurer",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 8.0,
+          "heures_residuelles": 4.0,
+          "heures_evitees": 4.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-VERIFICATION",
+          "famille": "verifier",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 3.0,
+          "heures_residuelles": 1.5,
+          "heures_evitees": 1.5,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-CONSOLIDATION",
+          "famille": "consolider",
+          "unite": "par_dossier",
+          "frequence_par_an": 8.0,
+          "heures_de_reference": 128.0,
+          "heures_residuelles": 32.0,
+          "heures_evitees": 96.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-MAINTENANCE",
+          "famille": "maintenir",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 2.0,
+          "heures_residuelles": 1.0,
+          "heures_evitees": 1.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PREPARATION-AUDIT",
+          "famille": "preparer_audit",
+          "unite": "par_dossier",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 96.0,
+          "heures_residuelles": 40.0,
+          "heures_evitees": 56.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PRESENTATION",
+          "famille": "presenter",
+          "unite": "par_dossier",
+          "frequence_par_an": 8.0,
+          "heures_de_reference": 64.0,
+          "heures_residuelles": 16.0,
+          "heures_evitees": 48.0,
+          "etat": "hypothese"
+        }
+      ]
+    },
+    {
+      "profil": "importer / annex_iii_high_risk / 2028-01-01",
+      "jeu_d_hypotheses": "prudent",
+      "regle_residuel_par_dossier": "pondere_par_couverture",
+      "catalogue_de_taches": "2026-12-01",
+      "1_exigences_applicables": 0,
+      "2_couverture_ventilee": {
+        "entierement_couvertes": 0,
+        "partiellement_couvertes": 0,
+        "non_couvertes": 0,
+        "hors_portee_technique": 0
+      },
+      "3_temps_sans_neomundi_h": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "somme, tache par tache, des durees de reference x frequence"
+      },
+      "4_temps_residuel_h": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
+      },
+      "5_heures_economisees_h": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
+      },
+      "6_etp_libere": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
+      },
+      "7_economies_brutes_eur": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "heures evitees x taux horaire charge (55.0 EUR)"
+      },
+      "8_prix_neomundi_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 ABSENT : decision commerciale du porteur du projet"
+      },
+      "9_economies_nettes_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas."
+      },
+      "9_roi": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux."
+      },
+      "alertes": [],
+      "role": "importer",
+      "categorie": "annex_iii_high_risk",
+      "date_d_evaluation": "2028-01-01",
+      "detail_par_tache": [
+        {
+          "tache": "TACHE-COLLECTE",
+          "famille": "collecter",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-STRUCTURATION",
+          "famille": "structurer",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-VERIFICATION",
+          "famille": "verifier",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-CONSOLIDATION",
+          "famille": "consolider",
+          "unite": "par_dossier",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-MAINTENANCE",
+          "famille": "maintenir",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PREPARATION-AUDIT",
+          "famille": "preparer_audit",
+          "unite": "par_dossier",
+          "frequence_par_an": 1.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PRESENTATION",
+          "famille": "presenter",
+          "unite": "par_dossier",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        }
+      ]
+    },
+    {
+      "profil": "importer / annex_iii_high_risk / 2028-01-01",
+      "jeu_d_hypotheses": "central",
+      "regle_residuel_par_dossier": "pondere_par_couverture",
+      "catalogue_de_taches": "2026-12-01",
+      "1_exigences_applicables": 0,
+      "2_couverture_ventilee": {
+        "entierement_couvertes": 0,
+        "partiellement_couvertes": 0,
+        "non_couvertes": 0,
+        "hors_portee_technique": 0
+      },
+      "3_temps_sans_neomundi_h": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "somme, tache par tache, des durees de reference x frequence"
+      },
+      "4_temps_residuel_h": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
+      },
+      "5_heures_economisees_h": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
+      },
+      "6_etp_libere": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
+      },
+      "7_economies_brutes_eur": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "heures evitees x taux horaire charge (75.0 EUR)"
+      },
+      "8_prix_neomundi_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 ABSENT : decision commerciale du porteur du projet"
+      },
+      "9_economies_nettes_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas."
+      },
+      "9_roi": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux."
+      },
+      "alertes": [],
+      "role": "importer",
+      "categorie": "annex_iii_high_risk",
+      "date_d_evaluation": "2028-01-01",
+      "detail_par_tache": [
+        {
+          "tache": "TACHE-COLLECTE",
+          "famille": "collecter",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-STRUCTURATION",
+          "famille": "structurer",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-VERIFICATION",
+          "famille": "verifier",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-CONSOLIDATION",
+          "famille": "consolider",
+          "unite": "par_dossier",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-MAINTENANCE",
+          "famille": "maintenir",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PREPARATION-AUDIT",
+          "famille": "preparer_audit",
+          "unite": "par_dossier",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PRESENTATION",
+          "famille": "presenter",
+          "unite": "par_dossier",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        }
+      ]
+    },
+    {
+      "profil": "importer / annex_iii_high_risk / 2028-01-01",
+      "jeu_d_hypotheses": "haut",
+      "regle_residuel_par_dossier": "pondere_par_couverture",
+      "catalogue_de_taches": "2026-12-01",
+      "1_exigences_applicables": 0,
+      "2_couverture_ventilee": {
+        "entierement_couvertes": 0,
+        "partiellement_couvertes": 0,
+        "non_couvertes": 0,
+        "hors_portee_technique": 0
+      },
+      "3_temps_sans_neomundi_h": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "somme, tache par tache, des durees de reference x frequence"
+      },
+      "4_temps_residuel_h": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
+      },
+      "5_heures_economisees_h": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
+      },
+      "6_etp_libere": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
+      },
+      "7_economies_brutes_eur": {
+        "valeur": 0.0,
+        "etat": "hypothese",
+        "comment": "heures evitees x taux horaire charge (110.0 EUR)"
+      },
+      "8_prix_neomundi_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 ABSENT : decision commerciale du porteur du projet"
+      },
+      "9_economies_nettes_eur": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 le prix de NeoMundi est absent du jeu d hypotheses. Il est une ENTREE, decision commerciale du porteur du projet, et le moteur ne l invente pas."
+      },
+      "9_roi": {
+        "valeur": null,
+        "etat": "non_calculable",
+        "comment": "🔴 non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux."
+      },
+      "alertes": [],
+      "role": "importer",
+      "categorie": "annex_iii_high_risk",
+      "date_d_evaluation": "2028-01-01",
+      "detail_par_tache": [
+        {
+          "tache": "TACHE-COLLECTE",
+          "famille": "collecter",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-STRUCTURATION",
+          "famille": "structurer",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-VERIFICATION",
+          "famille": "verifier",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-CONSOLIDATION",
+          "famille": "consolider",
+          "unite": "par_dossier",
+          "frequence_par_an": 8.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-MAINTENANCE",
+          "famille": "maintenir",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PREPARATION-AUDIT",
+          "famille": "preparer_audit",
+          "unite": "par_dossier",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        },
+        {
+          "tache": "TACHE-PRESENTATION",
+          "famille": "presenter",
+          "unite": "par_dossier",
+          "frequence_par_an": 8.0,
+          "heures_de_reference": 0.0,
+          "heures_residuelles": 0.0,
+          "heures_evitees": 0.0,
+          "etat": "hypothese"
+        }
+      ]
+    }
+  ],
+  "limites": [
+    "🔴 Le profil `provider / annex_iii_high_risk` au 2026-12-01 rend ZERO exigence applicable, donc zero economie. Ce n est pas un defaut du moteur : les obligations arrivent au 2027-12-02. Une economie annoncee a ce profil aujourd hui serait fausse.",
+    "⚠ Les trois jeux ne font varier que les couts et le nombre de dossiers. Les DUREES, qui portent l essentiel de l incertitude, sont identiques dans les trois.",
+    "🔴 Les resultats portant une ALERTE de calibrage ne doivent pas etre presentes sans elle. Les trois taches `par_dossier` sont calibrees pour vingt exigences ; un profil qui en porte une ou trois sort un chiffre surevalue, et l alerte le dit."
+  ]
+}

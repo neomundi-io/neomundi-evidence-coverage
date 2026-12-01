@@ -287,38 +287,168 @@ jobs:
           )
           "
 
-      # 🔴 PREPARER N EST PAS PRESUMER. Le squelette des correspondances est
-      # charge, et le chargeur refuse tout ce qui ressemblerait a une
-      # couverture -- sous quelque cle que ce soit, parce que le controle porte
-      # sur la ligne entiere et non sur une cle attendue.
-      #
-      # ⚠ L assertion « numerateur == 0 » rougira le jour ou C03 instruira la
-      # premiere correspondance. C est VOULU : instruire une correspondance est
-      # une decision, et elle doit se voir passer cette porte.
-      - name: le rapprochement ne presume AUCUNE couverture
+      # 🔴 PREPARER N EST PAS PRESUMER -- et C03/C04 ont instruit. Cette etape
+      # portait l assertion « numerateur == 0 » avec sa propre consigne : « le
+      # jour ou C03 instruira la premiere correspondance, cette etape doit etre
+      # MISE A JOUR, pas supprimee ». Ce jour est arrive, et elle est mise a
+      # jour -- le v0 reste controle comme etat anterieur, le v1 est controle
+      # sur ce qu il doit tenir.
+      - name: v0 reste l etat anterieur et ne presume AUCUNE couverture
         run: |
           python -c "
           from pathlib import Path
           from neomundi_coverage.registre_capacites import charger as charger_registre
           from neomundi_coverage.correspondances import charger
-          registre = charger_registre()
           x = charger(
               Path('correspondances/eu-ai-act/2026-07-27/v0'),
               Path('corpus/eu-ai-act/2026-07-27'),
-              registre,
+              charger_registre(),
           )
-          a = x.axe_2
-          print('axe 2        :', a.numerateur, '/', a.denominateur)
-          print('candidates   :', sum(len(l.capacites_candidates) for l in x.lignes))
-          print('etats        :', sorted({l.etat for l in x.lignes}))
-          assert a.numerateur == 0, (
-              f'{a.numerateur} correspondance(s) instruite(s). Si C03 a commence, '
-              'cette etape doit etre MISE A JOUR avec la preuve de la relecture '
-              'juridique -- pas supprimee.'
-          )
-          assert a.denominateur == len(x.lignes)
+          print('v0 : schema', x.schema_version, '|', len(x.lignes), 'lignes')
+          assert x.schema_version == 1
           assert sum(len(l.capacites_candidates) for l in x.lignes) == 0
+          assert all(l.couverture_du_besoin is None for l in x.lignes)
           "
+
+      # 🔴 LE controle le plus important du depot : aucune exigence ne doit voir
+      # son besoin de preuve declare ENTIEREMENT couvert. Le jour ou l une le
+      # sera, cette etape rougira -- et c est voulu : passer une exigence a
+      # « entierement couvert » est une DECISION, pas un effet de bord d une
+      # capacite ajoutee au registre.
+      - name: aucun besoin de preuve n est declare ENTIEREMENT couvert
+        run: |
+          python -c "
+          from pathlib import Path
+          from neomundi_coverage.registre_capacites import charger as charger_registre
+          from neomundi_coverage.correspondances import charger, STATUTS
+          x = charger(
+              Path('correspondances/eu-ai-act/2026-07-27/v1'),
+              Path('corpus/eu-ai-act/2026-07-27'),
+              charger_registre(),
+          )
+          d = x.decomptes()
+          print(d['par_couverture'])
+          assert d['par_couverture']['besoin_entierement_couvert'] == 0, (
+              'une exigence se declare entierement couverte. Si c est une '
+              'decision instruite, cette etape doit etre MISE A JOUR avec la '
+              'preuve de l instruction -- pas supprimee.'
+          )
+          assert STATUTS == ('candidate',), (
+              'le vocabulaire des statuts s est elargi. Aucune valeur ne doit '
+              'signifier valide juridiquement tant qu aucun juriste ne s est '
+              'prononce.'
+          )
+          assert {l.statut for l in x.lignes} == {'candidate'}
+          "
+
+      # 🔴 Le registre canonique est CONSOMME, et la porte des temoins tient :
+      # aucune capacite sans temoin ne peut etre citee par une correspondance.
+      - name: le registre canonique est consomme et sa porte tient
+        run: |
+          python -c "
+          from pathlib import Path
+          from neomundi_coverage.registre_capacites import charger as charger_registre
+          from neomundi_coverage.correspondances import charger
+          r = charger_registre()
+          x = charger(
+              Path('correspondances/eu-ai-act/2026-07-27/v1'),
+              Path('corpus/eu-ai-act/2026-07-27'),
+              r,
+          )
+          citees = {c for l in x.lignes for c in l.capacites_candidates}
+          print(len(citees), 'citees sur', len(r.comptabilisees), 'comptabilisees')
+          assert citees, 'aucune capacite citee : le registre ne serait pas consomme'
+          assert citees <= r.comptabilisees
+          assert not (citees & r.sans_temoin), (
+              'une capacite SANS TEMOIN est citee par une correspondance'
+          )
+          assert len(r.sans_temoin) == 4, (
+              'le nombre d absences declarees a change. Une absence qui disparait '
+              'sans temoin ajoute est une absence COMBLEE, pas resolue.'
+          )
+          "
+
+      # 🔴 Le moteur economique : le prix est ABSENT, donc les economies nettes
+      # et le ROI sont non calculables. Le jour ou un prix sera fourni, cette
+      # etape rougira -- et c est voulu : un prix est une decision commerciale.
+      - name: sans prix, le ROI reste NON CALCULABLE
+        run: |
+          python -c "
+          from datetime import date
+          from pathlib import Path
+          from neomundi_coverage.registre_capacites import charger as charger_registre
+          from neomundi_coverage.applicabilite import charger as charger_exigences
+          from neomundi_coverage.applicabilite import perimetre
+          from neomundi_coverage.correspondances import charger as charger_rap
+          from neomundi_coverage.contribution import contribution
+          from neomundi_coverage.economie import charger_catalogue, charger_jeux
+          from neomundi_coverage.economie import calculer
+          r = charger_registre()
+          e = charger_exigences(Path('corpus/eu-ai-act/2026-07-27'))
+          x = charger_rap(
+              Path('correspondances/eu-ai-act/2026-07-27/v1'),
+              Path('corpus/eu-ai-act/2026-07-27'),
+              r,
+          )
+          cat = charger_catalogue(Path('economie/taches/2026-12-01'))
+          jeux = charger_jeux(Path('economie/hypotheses/2026-12-01'))
+          p = e.profil('provider', 'annex_iii_high_risk', date(2028, 1, 1))
+          c = contribution(perimetre(e, p), x)
+          for nom, jeu in jeux.items():
+              res = calculer(c, cat, jeu)
+              print(nom, res.heures_economisees.nombre, 'h', res.etp_libere.nombre, 'ETP')
+              assert res.prix_neomundi.nombre is None, (
+                  'un jeu porte un prix. Si le porteur du projet l a decide, '
+                  'cette etape doit etre MISE A JOUR -- pas supprimee.'
+              )
+              assert res.economies_nettes.nombre is None
+              assert res.roi.nombre is None
+              assert res.heures_economisees.etat == 'hypothese', (
+                  'une sortie se declare mesuree. AUCUNE duree de ce catalogue '
+                  'n est chronometree a ce jour.'
+              )
+          "
+
+      # 🔴 L alerte de calibrage tient : un perimetre de UNE exigence la
+      # declenche, un perimetre de VINGT ne la declenche pas. ⚠ Une alerte qui
+      # crie toujours finit desarmee -- j en ai desarme trois ce jour-la.
+      - name: l alerte de calibrage se declenche, et pas a tort
+        run: |
+          python -c "
+          from datetime import date
+          from pathlib import Path
+          from neomundi_coverage.registre_capacites import charger as charger_registre
+          from neomundi_coverage.applicabilite import charger as charger_exigences
+          from neomundi_coverage.applicabilite import perimetre
+          from neomundi_coverage.correspondances import charger as charger_rap
+          from neomundi_coverage.contribution import contribution
+          from neomundi_coverage.economie import charger_catalogue, charger_jeux
+          from neomundi_coverage.economie import calculer
+          r = charger_registre()
+          e = charger_exigences(Path('corpus/eu-ai-act/2026-07-27'))
+          x = charger_rap(
+              Path('correspondances/eu-ai-act/2026-07-27/v1'),
+              Path('corpus/eu-ai-act/2026-07-27'),
+              r,
+          )
+          cat = charger_catalogue(Path('economie/taches/2026-12-01'))
+          jeux = charger_jeux(Path('economie/hypotheses/2026-12-01'))
+          pl = e.profil('provider', 'annex_iii_high_risk', date(2028, 1, 1))
+          pe = e.profil('gpai_provider', 'gpai', date(2026, 12, 1))
+          a = calculer(contribution(perimetre(e, pl), x), cat, jeux['central'])
+          b = calculer(contribution(perimetre(e, pe), x), cat, jeux['central'])
+          print('20 exigences :', len(a.alertes), '| 1 exigence :', len(b.alertes))
+          assert a.alertes == (), 'alerte a tort sur un perimetre dans le calibrage'
+          assert len(b.alertes) == 3, 'les trois taches par dossier doivent alerter'
+          "
+
+      # 🔴 Le controle qui attrape une DERIVE SILENCIEUSE : une duree ou un
+      # parametre change sans que les resultats archives soient regeneres. Il a
+      # deja servi -- un drapeau `--verifier` silencieusement ignore avait fait
+      # reecrire l artefact avec une duree de test, et seule cette comparaison
+      # l a dit.
+      - name: les resultats economiques se regenerent a l identique
+        run: python scripts/simuler_economie.py --verifier
 
       - name: ruff
         run: python -m ruff check .
