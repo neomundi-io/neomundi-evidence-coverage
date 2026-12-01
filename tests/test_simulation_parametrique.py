@@ -654,3 +654,63 @@ def test_un_profil_SANS_couverture_rend_zero_dans_les_TROIS_scenarios() -> None:
         assert residuels == references, (
             f"{role} : le résiduel devrait égaler la référence sans couverture"
         )
+
+
+# --------------------------------------------------------------------------
+# 8 · 🔴 La page de lecture ne montre JAMAIS un scénario sans sa fourchette
+# --------------------------------------------------------------------------
+
+
+def test_la_page_de_lecture_montre_les_TROIS_scenarios() -> None:
+    """🔴 Défaut de PRÉSENTATION, pas de modèle.
+
+    La page annonçait **93,03 h** et ne nommait jamais `prudent` ni
+    `optimiste` : zéro occurrence des deux, alors que l'étendue honnête va de
+    **14,75 h à 233,43 h** — un facteur 16. ⚠ Un seul nombre se lit comme bien
+    plus solide qu'il n'est, et c'est exactement ce que
+    `REFUS-SIMULE-PRESENTE-COMME-EXPERIMENTAL` garde.
+    """
+    page = (RACINE / "simulateur" / "prive" / "index.html").read_text(
+        encoding="utf-8"
+    )
+    from neomundi_coverage.profils import PROFILS
+
+    for scenario in ("prudent", "median", "optimiste"):
+        assert page.count(scenario) >= len(PROFILS), (
+            f"{scenario} n'apparaît pas sur les {len(PROFILS)} fiches"
+        )
+    assert page.count("trois scénarios") == len(PROFILS)
+    # Les deux bornes du profil de référence sont bien écrites.
+    assert "14,75" in page
+    assert "233,43" in page
+    # 🔴 Et la page dit POURQUOI l'écart est l'information.
+    assert page.count("l’apparence d’une mesure") == len(PROFILS)
+    assert "l’écart entre les scénarios est l’information" in page
+
+
+def test_le_nom_du_scenario_affiche_n_est_PAS_un_repli_ecrit_en_dur() -> None:
+    """⚠ Mon premier jet écrivait « médian » en repli : un `--jeu prudent`
+    aurait rendu une page annonçant le mauvais scénario.
+
+    Contre-épreuve faite — avec `--jeu prudent`, les 8 fiches disent bien
+    `prudent` et aucune ne dit `median`.
+    """
+    source = (RACINE / "scripts" / "rendre_simulateur.py").read_text(
+        encoding="utf-8"
+    )
+    assert 'payload.get("jeu_affiche"' not in source
+    assert 'contenu["jeu_affiche"] = arguments.jeu' in source
+
+
+def test_un_profil_a_economie_NULLE_le_dit_sans_ambiguite() -> None:
+    """🟢 Trois profils rendent zéro dans les trois scénarios, et la page dit
+    que ce n'est PAS un défaut du modèle.
+
+    ⚠ Un « 0,0 h » nu se lirait comme une panne. Ici il se lit comme ce qu'il
+    est : sans couverture, il n'y a rien à économiser.
+    """
+    page = (RACINE / "simulateur" / "prive" / "index.html").read_text(
+        encoding="utf-8"
+    )
+    assert page.count("zéro dans les trois") == 3
+    assert "aucun scénario ne doit en fabriquer" in page

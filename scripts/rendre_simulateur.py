@@ -239,6 +239,47 @@ def fiche(payload: dict[str, Any]) -> str:
         + "</div>"
     )
 
+    # 🔴 La FOURCHETTE. Elle vient AVANT les euros, parce qu un lecteur qui a
+    # vu un montant ne relit pas l incertitude des heures qui le composent.
+    fourchette = payload.get("fourchette") or {}
+    if fourchette:
+        valeurs = [
+            v["heures"] for v in fourchette.values() if v["heures"] is not None
+        ]
+        lignes_f = "".join(
+            '<tr><td>{}</td><td class="n">{}</td></tr>'.format(
+                e(nom),
+                nombre_et_etat(
+                    {"valeur": v["heures"], "etat": v["etat"]}, " h"
+                ),
+            )
+            for nom, v in fourchette.items()
+        )
+        morceaux.append("<h3>La même économie dans les trois scénarios</h3>")
+        morceaux.append(
+            "<table><tr><th>scénario</th><th>heures évitées</th></tr>"
+            f"{lignes_f}</table>"
+        )
+        bas, haut = min(valeurs), max(valeurs)
+        if bas > 0:
+            ecart = f"un facteur <strong>{haut / bas:.0f}</strong>"
+        elif haut == 0:
+            ecart = (
+                "<strong>zéro dans les trois</strong> — et ce n’est pas un "
+                "défaut du modèle : sans couverture, il n’y a rien à "
+                "économiser, et aucun scénario ne doit en fabriquer"
+            )
+        else:
+            ecart = "une borne basse <strong>nulle</strong>"
+        morceaux.append(
+            '<div class="bandeau"><strong>Entre les bornes, '
+            f"{ecart}.</strong> Le nombre affiché ci-dessus est celui du "
+            "scénario <em>" + e(payload["jeu_affiche"])
+            + "</em>. Le lire seul donnerait à une <em>simulation</em> "
+            "l’apparence d’une mesure : l’écart entre les scénarios est "
+            "l’information, pas le point central.</div>"
+        )
+
     # --- 3. les couts, le prix, le ROI
     morceaux.append("<h3>Coûts, prix et retour sur investissement</h3>")
     morceaux.append(
@@ -368,7 +409,22 @@ def main() -> int:
             rapprochement,
         )
         resultat = calculer(contrib, catalogue, jeux[arguments.jeu])
-        payloads.append(charge_utile(resultat, contrib).contenu)
+        contenu = charge_utile(resultat, contrib).contenu
+        # 🔴 La fourchette des TROIS scenarios, a cote du scenario affiche.
+        # ⚠ Montrer 93,03 h seule, quand l etendue honnete va de 14,75 h a
+        # 233,43 h, c est presenter un nombre comme plus solide qu il n est --
+        # et c est un defaut de PRESENTATION, pas de modele.
+        # ⚠ Le nom du scenario AFFICHE, pas un repli ecrit en dur : un
+        # `--jeu prudent` rendrait sinon une page annoncant « median ».
+        contenu["jeu_affiche"] = arguments.jeu
+        contenu["fourchette"] = {
+            nom: {
+                "heures": calculer(contrib, catalogue, j).heures_economisees.nombre,
+                "etat": calculer(contrib, catalogue, j).heures_economisees.etat,
+            }
+            for nom, j in jeux.items()
+        }
+        payloads.append(contenu)
 
     rendu = rendre(payloads, arguments.jeu)
 
