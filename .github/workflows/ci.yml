@@ -294,6 +294,39 @@ jobs:
           )
           "
 
+      # 🔴 PREPARER N EST PAS PRESUMER. Le squelette des correspondances est
+      # charge, et le chargeur refuse tout ce qui ressemblerait a une
+      # couverture -- sous quelque cle que ce soit, parce que le controle porte
+      # sur la ligne entiere et non sur une cle attendue.
+      #
+      # ⚠ L assertion « numerateur == 0 » rougira le jour ou C03 instruira la
+      # premiere correspondance. C est VOULU : instruire une correspondance est
+      # une decision, et elle doit se voir passer cette porte.
+      - name: le rapprochement ne presume AUCUNE couverture
+        run: |
+          python -c "
+          from pathlib import Path
+          from neomundi_coverage.capacites import charger as charger_registre
+          from neomundi_coverage.correspondances import charger
+          registre = charger_registre(Path('capacites/neomundi/2026-12-01'))
+          x = charger(
+              Path('correspondances/eu-ai-act/2026-07-27/v0'),
+              Path('corpus/eu-ai-act/2026-07-27'),
+              registre,
+          )
+          a = x.axe_2
+          print('axe 2        :', a.numerateur, '/', a.denominateur)
+          print('candidates   :', sum(len(l.capacites_candidates) for l in x.lignes))
+          print('etats        :', sorted({l.etat for l in x.lignes}))
+          assert a.numerateur == 0, (
+              f'{a.numerateur} correspondance(s) instruite(s). Si C03 a commence, '
+              'cette etape doit etre MISE A JOUR avec la preuve de la relecture '
+              'juridique -- pas supprimee.'
+          )
+          assert a.denominateur == len(x.lignes)
+          assert sum(len(l.capacites_candidates) for l in x.lignes) == 0
+          "
+
       - name: ruff
         run: python -m ruff check .
 

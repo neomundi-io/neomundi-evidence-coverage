@@ -21,8 +21,16 @@ se mesure :
 | 4 — **validation juridique** | 🔴 **0** / 119 |
 
 Le registre des capacités porte **32 capacités déclarées, 30 comptabilisées**
-sur **50 témoins résolus**, et deux absences inscrites pour se voir. L'axe 2
-(contribution documentaire) et l'axe 3 (économie) ne sont **pas** construits. Le plan, les décisions et les arbitrages vivent
+sur **50 témoins résolus**, et deux absences inscrites pour se voir. Le
+rapprochement exigence ↔ capacité est **préparé sans rien présumer** :
+🔴 **axe 2 = 0 / 30**, zéro capacité candidate. L'axe 3 (économie) n'est **pas**
+construit — sa spécification est consignée dans le document directeur.
+
+🔴 **Deux files de travail, et la première est un plancher.** 44 articles
+nomment un opérateur, 33 d'entre eux ne sont pas interprétés. Mais les
+articles **10 à 15** — cœur des exigences haut risque — ne nomment **aucun**
+opérateur : le règlement y écrit *« High-risk AI systems shall… »* et c'est
+l'article 16 qui attribue. La file élargie compte donc **77** articles. Le plan, les décisions et les arbitrages vivent
 dans `neomundi-io/neomundi-technical-architecture` — **pas ici**, parce qu'un
 plan recopié dans deux dépôts divergerait.
 
