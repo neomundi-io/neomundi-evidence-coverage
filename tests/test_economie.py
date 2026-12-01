@@ -69,12 +69,21 @@ def contrib_annex_iii():
 
 
 @pytest.fixture(scope="module")
-def contrib_importateur():
-    """Un profil dont AUCUNE exigence n est applicable."""
+def contrib_perimetre_vide():
+    """Un profil dont AUCUNE exigence n est applicable.
+
+    ⚠ C etait l importateur jusqu au 2026-12-01 : il ne portait AUCUNE
+    exigence. Il en porte TROIS depuis, et il a donc cesse d etre un perimetre
+    vide. Le vrai perimetre vide est maintenant un fournisseur haut risque
+    AVANT la date d echeance -- un cas plus utile, parce qu il distingue
+    « rien ne vous concerne » de « rien ne vous concerne ENCORE ».
+    """
     registre = charger_registre()
     exigences = charger_exigences(CORPUS)
     rapprochement = charger_rapprochement(V1, CORPUS, registre)
-    profil = exigences.profil("importer", "annex_iii_high_risk", date(2028, 1, 1))
+    profil = exigences.profil(
+        "provider", "annex_iii_high_risk", date(2026, 12, 1)
+    )
     return contribution(perimetre(exigences, profil), rapprochement)
 
 
@@ -160,10 +169,10 @@ def test_a_EFFECTIF_EGAL_une_ventilation_differente_rend_des_heures_DIFFERENTES(
 
 
 def test_un_perimetre_VIDE_ne_rend_AUCUNE_heure_economisee(
-    catalogue: Catalogue, jeux: dict[str, Jeu], contrib_importateur
+    catalogue: Catalogue, jeux: dict[str, Jeu], contrib_perimetre_vide
 ) -> None:
     """Zero exigence applicable -> zero heure, et pas une division par zero."""
-    resultat = calculer(contrib_importateur, catalogue, jeux["central"])
+    resultat = calculer(contrib_perimetre_vide, catalogue, jeux["central"])
     assert resultat.exigences_applicables == 0
     assert resultat.temps_sans_neomundi.nombre == 0
     assert resultat.heures_economisees.nombre == 0
@@ -195,7 +204,7 @@ def test_une_tache_PAR_DOSSIER_n_est_pas_multipliee_par_le_nombre_d_exigences(
     )
     # Vingt exigences applicables : si l unite etait mal honoree, la reference
     # serait vingt fois plus grande.
-    assert resultat.exigences_applicables == 20
+    assert resultat.exigences_applicables == 26
     assert par_tache[consolidation.identifiant]["heures_de_reference"] < attendu * 20
 
 
@@ -419,8 +428,8 @@ def test_les_deux_regles_rendent_des_resultats_DIFFERENTS(
         ).heures_economisees.nombre
         for regle in REGLES_PAR_DOSSIER
     }
-    assert resultats["plus_defavorable"] == 137.5
-    assert resultats["pondere_par_couverture"] == 247.5
+    assert resultats["plus_defavorable"] == 150.0
+    assert resultats["pondere_par_couverture"] == 242.31
     assert set(REGLES_PAR_DOSSIER) == {"plus_defavorable", "pondere_par_couverture"}
 
 
@@ -629,7 +638,7 @@ def test_la_couverture_est_VENTILEE_et_jamais_SOMMEE(
     # Aucune cle ne porte un total des deux contributives.
     assert not any("couvertes_total" in k for k in ventilation)
     assert ventilation["entierement_couvertes"] == 0
-    assert ventilation["partiellement_couvertes"] == 11
+    assert ventilation["partiellement_couvertes"] == 12
 
 
 # --------------------------------------------------------------------------
@@ -690,7 +699,7 @@ def test_un_perimetre_DANS_le_calibrage_ne_declenche_AUCUNE_alerte(
 ) -> None:
     """⚠ Une alerte qui crie toujours finit desarmee -- j en ai desarme trois."""
     resultat = calculer(contrib_annex_iii, catalogue, jeux["haut"])
-    assert resultat.exigences_applicables == 20
+    assert resultat.exigences_applicables == 26
     assert resultat.alertes == ()
 
 

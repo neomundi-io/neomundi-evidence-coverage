@@ -42,9 +42,9 @@ def test_les_DEUX_perimetres_sont_coherents_avec_la_mesure_de_reference() -> Non
     # Et chaque perimetre se boucle : total = instruits + a instruire.
     assert strict["total"] == strict["deja_instruits"] + strict["a_instruire"]
     assert large["total"] == large["deja_instruits"] + large["a_instruire"]
-    assert strict["a_instruire"] == 33
+    assert strict["a_instruire"] == 31
     assert large["total"] == 55
-    assert large["a_instruire"] == 44
+    assert large["a_instruire"] == 42
 
 
 def test_le_perimetre_LARGE_contient_le_perimetre_STRICT() -> None:
@@ -104,8 +104,8 @@ def test_les_articles_a_COMPLETER_ne_sont_pas_comptes_comme_FAITS() -> None:
     """Un article instruit dont des phrases restent indeterminees n est pas
     « fait »."""
     brut = _file()
-    assert brut["mesures_de_reference"]["articles_deja_instruits_a_completer"] == 17
-    assert len(brut["articles_deja_instruits_a_completer"]) == 17
+    assert brut["mesures_de_reference"]["articles_deja_instruits_a_completer"] == 18
+    assert len(brut["articles_deja_instruits_a_completer"]) == 18
 
 
 def test_l_annexe_IV_est_nommee_comme_le_gisement_NON_couvert() -> None:

@@ -64,7 +64,7 @@ def rapprochement(registre):
 
 
 def test_les_trente_exigences_sont_extraites_avec_leur_vocabulaire(exigences) -> None:
-    assert len(exigences.lignes) == 30
+    assert len(exigences.lignes) == 41
     assert exigences.roles == (
         "provider", "deployer", "gpai_provider", "gpai_systemic_provider",
         "importer", "distributor",
@@ -80,9 +80,16 @@ def test_chaque_exigence_porte_un_besoin_de_preuve(exigences) -> None:
 
 
 def test_les_exigences_d_annexe_sont_rattachees_a_leur_article(exigences) -> None:
-    """⚠ Les deux exigences de l annexe IV sont rattachees a l article 11."""
+    """⚠ Les HUIT exigences d annexe sont rattachees a leur article.
+
+    Porte de 2 a 8 le 2026-12-01 : l annexe IV est passee de 4 points
+    instruits a 10, dont 8 portent desormais le champ `annex`.
+    """
     annexes = [x for x in exigences.lignes if x["annexe"]]
-    assert len(annexes) == 2
+    assert len(annexes) == 8
+    # 🔴 Et toutes sont rattachees a l article qui les appelle -- l annexe IV
+    # est appelee par l article 11(1).
+    assert {x["article"] for x in annexes} == {"11"}
     assert {x["annexe"] for x in annexes} == {"IV"}
     assert {x["article"] for x in annexes} == {"11"}
 
@@ -110,7 +117,7 @@ def test_AUJOURD_HUI_un_fournisseur_annexe_III_n_a_AUCUNE_exigence_applicable(
     resultat = perimetre(exigences, profil)
     decomptes = resultat.decomptes()
     assert decomptes["denominateur_axe_2"] == 0
-    assert decomptes["par_statut"]["pas_encore_applicable"] == 20
+    assert decomptes["par_statut"]["pas_encore_applicable"] == 26
     assert decomptes["par_statut"]["applicable"] == 0
 
 
@@ -123,7 +130,7 @@ def test_l_annexe_I_echoit_HUIT_MOIS_apres_l_annexe_III(exigences) -> None:
     annexe_i = perimetre(
         exigences, exigences.profil("provider", "annex_i_high_risk", au_debut_2028)
     )
-    assert annexe_iii.denominateur_axe_2 == 20
+    assert annexe_iii.denominateur_axe_2 == 26
     assert annexe_i.denominateur_axe_2 == 0, (
         "l annexe I ne s applique qu au 2028-08-02 : un applicable ici "
         "signifierait qu une date a ete empruntee a l annexe III"
@@ -131,7 +138,8 @@ def test_l_annexe_I_echoit_HUIT_MOIS_apres_l_annexe_III(exigences) -> None:
     plus_tard = perimetre(
         exigences, exigences.profil("provider", "annex_i_high_risk", date(2028, 9, 1))
     )
-    assert plus_tard.denominateur_axe_2 == 19
+    # Porte de 19 a 25 le 2026-12-01 avec les six points d annexe IV.
+    assert plus_tard.denominateur_axe_2 == 25
 
 
 def test_l_applicabilite_INDETERMINEE_sort_a_cote_et_jamais_dedans(exigences) -> None:
@@ -154,7 +162,7 @@ def test_chaque_exigence_recoit_UN_statut_et_une_RAISON(exigences) -> None:
     profil = exigences.profil("deployer", "annex_iii_high_risk", date(2028, 1, 1))
     resultat = perimetre(exigences, profil)
     assert len(resultat.lignes) == len(exigences.lignes)
-    assert sum(resultat.decomptes()["par_statut"].values()) == 30
+    assert sum(resultat.decomptes()["par_statut"].values()) == 41
     for ligne in resultat.lignes:
         assert ligne.statut in STATUTS_D_APPLICABILITE
         assert ligne.raison.strip(), ligne.exigence
@@ -169,7 +177,10 @@ def test_le_role_est_examine_AVANT_la_categorie(exigences) -> None:
     """
     profil = exigences.profil("importer", "annex_iii_high_risk", date(2028, 1, 1))
     resultat = perimetre(exigences, profil)
-    assert resultat.decomptes()["par_statut"]["hors_role"] == 30
+    # ⚠ Porte de 41 a 38 : l importateur porte desormais TROIS exigences
+    # applicables, la ou il en portait zero. Un role declare au vocabulaire
+    # et jamais employe promettait ce qu il ne tenait pas.
+    assert resultat.decomptes()["par_statut"]["hors_role"] == 38
     assert resultat.decomptes()["par_statut"]["hors_categorie"] == 0
 
 
@@ -182,10 +193,11 @@ def test_AUCUNE_exigence_n_a_son_besoin_ENTIEREMENT_couvert(rapprochement) -> No
     """🔴 Zero sur trente, et c est le resultat -- pas une modestie."""
     compte = rapprochement.decomptes()["par_couverture"]
     assert compte["besoin_entierement_couvert"] == 0
-    assert compte["besoin_partiellement_couvert"] == 14
-    assert compte["besoin_non_couvert"] == 10
-    assert compte["besoin_hors_portee_technique"] == 6
-    assert sum(compte.values()) == 30
+    # Porte de 14 a 15 : UNE seule des onze nouvelles exigences contribue.
+    assert compte["besoin_partiellement_couvert"] == 15
+    assert compte["besoin_non_couvert"] == 14
+    assert compte["besoin_hors_portee_technique"] == 12
+    assert sum(compte.values()) == 41
 
 
 def test_aucune_ligne_ne_se_pretend_validee_juridiquement(rapprochement) -> None:
@@ -400,11 +412,11 @@ def test_l_axe_2_est_VENTILE_et_jamais_somme(exigences, rapprochement) -> None:
     profil = exigences.profil("provider", "annex_iii_high_risk", date(2028, 1, 1))
     resultat = contribution(perimetre(exigences, profil), rapprochement)
     decomptes = resultat.decomptes()
-    assert decomptes["denominateur_exigences_applicables"] == 20
+    assert decomptes["denominateur_exigences_applicables"] == 26
     assert decomptes["entierement_couvertes"] == 0
-    assert decomptes["partiellement_couvertes"] == 11
-    assert decomptes["non_couvertes"] == 7
-    assert decomptes["hors_portee_technique"] == 2
+    assert decomptes["partiellement_couvertes"] == 12
+    assert decomptes["non_couvertes"] == 9
+    assert decomptes["hors_portee_technique"] == 5
     # 🔴 Aucune cle ne porte une somme des deux contributives.
     assert "contributives" not in decomptes
     assert "couvertes" not in decomptes
@@ -443,11 +455,11 @@ def test_un_profil_SANS_exigence_applicable_rend_un_denominateur_nul(
     assert resultat.decomptes()["partiellement_couvertes"] == 0
 
 
-def test_un_rapprochement_v0_rend_l_axe_2_NON_CALCULABLE(
+def test_un_rapprochement_SUPERSEDE_rend_l_axe_2_NON_CALCULABLE(
     exigences, registre
 ) -> None:
     """🔴 Il se declare non calculable, pas nul."""
     v0 = charger_rapprochement(V0, CORPUS, registre)
     profil = exigences.profil("provider", "annex_iii_high_risk", date(2028, 1, 1))
-    with pytest.raises(ContributionRefusee, match="ne se calcule pas"):
+    with pytest.raises(ContributionRefusee, match="il ne s emploie pas"):
         contribution(perimetre(exigences, profil), v0)

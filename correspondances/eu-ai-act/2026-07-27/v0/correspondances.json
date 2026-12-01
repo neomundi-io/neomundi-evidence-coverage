@@ -231,5 +231,7 @@
       "etat": "non_evalue",
       "pourquoi_non_evalue": "le rapprochement exigence ↔ capacite n a pas ete instruit : c est le lot C03, et il exige une relecture juridique de l exigence avant toute allegation"
     }
-  ]
+  ],
+  "statut_de_version": "supersede",
+  "pourquoi_supersede": "🔴 v0 a ete construit quand l extraction portait 30 exigences. Le referentiel de la couche 3 en porte 41 depuis le 2026-12-01, et v0 n en couvre donc plus la totalite. ⚠ Le defaut n est PAS dans v0 : il est qu un rapprochement versionne avait perdu son vis-a-vis en silence -- l extraction, elle, se regenere EN PLACE. Un artefact versionne doit declarer s il est encore actif, parce que son vis-a-vis bouge. v0 reste chargeable comme etat anterieur, et il ne peut alimenter AUCUN axe."
 }
