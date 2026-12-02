@@ -116,7 +116,14 @@ def artefacts_actifs(corpus: Path, correspondances: Path) -> list[Path]:
         if cible.is_file():
             trouves.append(cible)
 
-    for version in sorted(correspondances.iterdir()) if correspondances.is_dir() else []:
+    # 🔴 `key=` : l ordre des versions decide de l ordre des exclusions
+    # IMPRIMEES, et un diagnostic qui change d ordre selon la plateforme se lit
+    # comme un diagnostic qui change de contenu.
+    for version in (
+        sorted(correspondances.iterdir(), key=lambda c: c.as_posix())
+        if correspondances.is_dir()
+        else []
+    ):
         fichier = version / "correspondances.json"
         if not fichier.is_file():
             continue
@@ -133,7 +140,11 @@ def verifier(corpus: Path, correspondances: Path) -> tuple[int, list[str]]:
 
     ignores = [
         p
-        for p in (sorted(correspondances.iterdir()) if correspondances.is_dir() else [])
+        for p in (
+            sorted(correspondances.iterdir(), key=lambda c: c.as_posix())
+            if correspondances.is_dir()
+            else []
+        )
         if (p / "correspondances.json").is_file()
         and str(_lire(p / "correspondances.json").get("statut_de_version")) != "active"
     ]

@@ -72,19 +72,62 @@ def test_la_page_porte_les_TROIS_colonnes() -> None:
         assert colonne in page, colonne
 
 
-def test_la_colonne_OBSERVE_est_vide_et_la_page_le_DIT() -> None:
-    """🔴 Vide, affichée quand même, et la raison écrite.
+def test_la_colonne_OBSERVE_est_REMPLIE_la_ou_un_constat_porte_sur_le_client(
+) -> None:
+    """🔴 La prémisse `E4` est morte, et il faut le dire plutôt que l'adoucir.
 
-    C'est la distinction que la mission demande : potentiel théorique,
-    situation déclarée, résultats effectivement observés.
+    En `E4` cette colonne était vide **par construction** : aucun mécanisme ne
+    produisait de constat. Le lot `E5` en produit — mais pas partout, et c'est
+    tout l'enjeu du contrôle. Trois états distincts doivent apparaître sur la
+    page, et chacun pour la bonne infrastructure :
+
+    - **remplie** là où un constat porte sur un artefact du client ;
+    - **un désaccord non tranché** là où le constat contredit la réponse ;
+    - **vide, avec la raison** partout ailleurs.
+
+    ⚠ Un contrôle qui se contenterait de « la colonne existe » laisserait
+    passer le pire cas : une colonne remplie pour tout le monde.
     """
     page = _page()
-    assert "rien — aucune observation" in page
-    assert "laisserait croire" in page
-    # 🔴 Et le nombre de fois : une fois par infrastructure, pas une seule.
     document = json.loads(SOURCE.read_text(encoding="utf-8"))
+
+    # La colonne est rendue une fois par infrastructure, pleine ou vide.
     attendu = len(document["diagnostics"])
     assert page.count("effectivement observé") == attendu
+
+    # 🔴 Les trois etats, comptes sur le DOCUMENT puis retrouves sur la PAGE.
+    pleines = [
+        d for d in document["diagnostics"] if d["inspection"]["surclassees"]
+    ]
+    desaccords = [
+        d
+        for d in document["diagnostics"]
+        if not d["inspection"]["surclassees"]
+        and d["inspection"]["contradictions_declaration_constat"]
+    ]
+    vides = [
+        d
+        for d in document["diagnostics"]
+        if not d["inspection"]["surclassees"]
+        and not d["inspection"]["contradictions_declaration_constat"]
+    ]
+    # ⚠ La flotte doit contenir les TROIS cas : sans quoi le contrôle ne
+    # contrôle rien. Une seule inspectee, parce qu une seule nomme un artefact
+    # qui est le sien -- les sept autres voient le constat ECARTE.
+    assert len(pleines) == 1, [d["declaration"]["libelle"] for d in pleines]
+    assert len(desaccords) == 1, [d["declaration"]["libelle"] for d in desaccords]
+    assert len(vides) == 6
+
+    assert page.count("source constatée") == len(pleines)
+    assert page.count("un désaccord, non tranché") == len(desaccords)
+    assert page.count("rien — aucun constat sur vous") == len(vides)
+
+    # 🔴 La raison de la vacuite reste ECRITE, comme en `E4`.
+    assert "laisserait croire" in page
+    assert "écartés" in page
+    # ⚠ Et l echantillon est nomme la ou la colonne est pleine : `EVPACK-004`
+    # interdit d affirmer une PERIODE depuis une projection de dossier.
+    assert "échantillon" in page
 
 
 # ------------------------------------- 2. aucun nombre sans son état
@@ -239,16 +282,34 @@ def test_chaque_reponse_porte_son_NIVEAU_et_son_ORIGINE() -> None:
     assert "matrice des topologies" in page
 
 
-def test_les_niveaux_INATTEIGNABLES_sont_nommes_comme_tels() -> None:
-    """⚠ `inspecté` et `mesuré` existent dans le vocabulaire et pas dans les
-    faits. La page ne doit pas laisser croire l'inverse."""
+def test_SEUL_mesure_reste_INATTEIGNABLE_et_la_page_le_dit() -> None:
+    """⚠ `mesuré` existe dans le vocabulaire et pas dans les faits.
+
+    🔴 `inspecté`, lui, est **atteint** depuis `E5`. Continuer à l'annoncer
+    inatteignable serait désormais un mensonge dans l'autre sens — et la page
+    doit dire à quelles conditions il est atteint, sinon « atteint » se lirait
+    « atteint partout ».
+    """
     document = json.loads(SOURCE.read_text(encoding="utf-8"))
     niveaux = document["les_quatre_niveaux_de_connaissance"]
-    for niveau in ("inspecte", "mesure"):
-        assert "INATTEIGNABLE" in niveaux[niveau]
+    assert "INATTEIGNABLE" in niveaux["mesure"]
+    assert "E6" in niveaux["mesure"]
     # ⚠ Et `derive` n est PAS annonce inatteignable : la matrice le produit.
     assert "INATTEIGNABLE" not in niveaux["derive"]
-    # 🔴 Et aucune reponse de la page ne les porte.
+    # 🟢 `inspecte` est atteint, SOUS CONDITION, et la condition est ecrite.
+    assert "INATTEIGNABLE" not in niveaux["inspecte"]
+    assert "TEMOIN" in niveaux["inspecte"].upper()
+    assert "huit" in niveaux["inspecte"]
+
+    # 🔴 Un champ qui porte `inspecte` NOMME son temoin, sans exception -- et
+    # un champ qui ne le porte pas reste `declare`. Aucun `mesure`, nulle part.
+    inspectes = 0
     for diag in document["diagnostics"]:
-        for champ in diag["declaration"]["champs"].values():
-            assert champ["niveau"] in ("declare", "derive")
+        temoins = diag["inspection"]["niveaux_par_champ"]
+        for nom, champ in diag["declaration"]["champs"].items():
+            assert champ["niveau"] in ("declare", "inspecte"), champ["niveau"]
+            if champ["niveau"] == "inspecte":
+                inspectes += 1
+                assert temoins[nom]["temoin"], nom
+    # ⚠ Au moins un, sinon le controle ci-dessus ne controle rien.
+    assert inspectes == 1

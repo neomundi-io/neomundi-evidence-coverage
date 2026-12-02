@@ -75,6 +75,7 @@ __all__ = [
     "NIVEAUX_D_UN_CHAMP",
     "NIVEAUX_HORS_PERIMETRE",
     "NIVEAUX_INATTEIGNABLES",
+    "NIVEAUX_QUI_EXIGENT_UN_TEMOIN",
     "POURQUOI_REFUSE",
     "Champ",
     "Declaration",
@@ -104,7 +105,16 @@ NIVEAUX_DE_CONNAISSANCE: tuple[str, ...] = (
 #: `connecteur`, et elle est faite par la **matrice** — pas par une réponse du
 #: client. Accepter `derive` sur un champ tout en refusant `inspecte` aurait
 #: été incohérent : ni l'un ni l'autre n'a de mécanisme côté déclaration.
-NIVEAUX_D_UN_CHAMP: tuple[str, ...] = ("declare",)
+NIVEAUX_D_UN_CHAMP: tuple[str, ...] = ("declare", "inspecte")
+
+#: 🔴 Les niveaux qui exigent un TÉMOIN. `inspecte` est entré dans le domaine
+#: d'un champ avec le lot `E5`, et il n'y entre pas seul : un champ qui s'en
+#: réclame doit nommer le **constat** qui l'établit.
+#:
+#: ⚠ Le témoin ne prouve pas le périmètre. C'est `inspection.fusionner` qui
+#: refuse d'appliquer un constat du banc NeoMundi à la situation d'un client —
+#: un champ, seul, ne peut pas le savoir.
+NIVEAUX_QUI_EXIGENT_UN_TEMOIN: tuple[str, ...] = ("inspecte", "mesure")
 
 #: Pourquoi chacun des trois autres est refusé — et chacun dit **où** il vit ou
 #: **quand** il arrive. 🔴 Un refus muet envoie chercher la faute partout.
@@ -114,11 +124,6 @@ POURQUOI_REFUSE: dict[str, str] = {
         "porte sur la source `connecteur`, et elle est faite par la MATRICE "
         "des topologies -- pas par une reponse du client. Le niveau d un champ "
         "reste `declare`."
-    ),
-    "inspecte": (
-        "aucun chemin d inspection n existe : c est le lot `E5`, hors "
-        "perimetre. Accepter l etiquette sans le mecanisme laisserait croire "
-        "qu une donnee a ete CONSTATEE chez le client."
     ),
     "mesure": (
         "aucune mesure n est conduite chez le client : c est le lot `E6`. "
@@ -136,12 +141,17 @@ NIVEAUX_INATTEIGNABLES: tuple[str, ...] = tuple(
 
 #: 🔴 Les niveaux qu'**aucun mécanisme** du dépôt ne produit, nulle part. C'est
 #: une affirmation plus forte que la précédente, et elle vaut pour la chaîne
-#: entière : rien n'est inspecté chez un client, rien n'y est mesuré.
+#: entière.
+#:
+#: ⚠ `inspecte` en est **sorti** avec le lot `E5` : `inspection.inspecter_*`
+#: le produit, sur des octets versés avec leur provenance. Il reste
+#: inatteignable pour un champ *sans témoin*, ce qui n'est pas la même chose —
+#: et c'est précisément pourquoi les deux constantes existent.
 #:
 #: ⚠ Distinguer les deux évite la faute symétrique : déclarer `derive`
 #: inatteignable tout court serait FAUX — la matrice le produit — et le
 #: déclarer atteignable pour un champ le serait aussi.
-NIVEAUX_HORS_PERIMETRE: tuple[str, ...] = ("inspecte", "mesure")
+NIVEAUX_HORS_PERIMETRE: tuple[str, ...] = ("mesure",)
 
 #: Les deux sources que le client **déclare**. `connecteur` n'en fait pas
 #: partie : il est **dérivé** de la matrice, et le déclarer serait l'inventer.
@@ -189,6 +199,18 @@ class Champ:
             f"niveau {self.niveau!r} revendique pour un champ declare : "
             f"{POURQUOI_REFUSE.get(self.niveau, 'aucun mecanisme ne le produit')}",
         )
+        # 🔴 `E5`. `inspecte` est entre dans le domaine, et il n y entre pas
+        # seul : un champ qui s en reclame NOMME le constat qui l etablit.
+        # ⚠ Sans cela, l etiquette redeviendrait une affirmation -- exactement
+        # ce que son refus empechait jusqu ici.
+        if self.niveau in NIVEAUX_QUI_EXIGENT_UN_TEMOIN:
+            _exiger(
+                bool((self.temoin or "").strip()),
+                f"niveau {self.niveau!r} sans `temoin`. 🔴 Un niveau de "
+                f"connaissance sans temoin tracable est une affirmation : c est "
+                f"la porte que le registre des capacites a fermee apres avoir "
+                f"pris QUATRE temoins faux ecrits de memoire.",
+            )
 
 
 def _champ(brut: Any, nom: str) -> Champ:
@@ -222,6 +244,8 @@ class Declaration:
 
     libelle: str
     note: str
+    #: Quels artefacts sont CEUX de ce client. ⚠ Vide par defaut.
+    artefacts_du_client: dict[str, str]
     role: Champ
     categorie: Champ
     date_d_evaluation: Champ
@@ -258,6 +282,7 @@ class Declaration:
         return {
             "libelle": self.libelle,
             "note": self.note,
+            "artefacts_du_client": dict(self.artefacts_du_client),
             "niveau_le_plus_faible": self.niveau_le_plus_faible,
             "champs": {
                 nom: {
@@ -325,7 +350,15 @@ def depuis_reponses(
     # ⚠ Une seule cle optionnelle, et NOMMEE : une note libre sur la
     # declaration. Tout le reste est refuse, pour qu une faute de frappe ne
     # devienne pas un champ silencieusement ignore.
-    optionnelles = {"note"}
+    # ⚠ Deux cles optionnelles, et NOMMEES.
+    #
+    # `artefacts_du_client` n est PAS une septieme question posee au prospect :
+    # c est une liaison d operateur, qui dit QUELS artefacts sont les siens --
+    # l identifiant de son dossier, celui de sa campagne. 🔴 Sans elle, aucun
+    # constat n est applique, et c est le bon defaut : supposer qu un dossier
+    # trouve est le sien serait exactement l approximation que le perimetre
+    # d un constat existe pour empecher.
+    optionnelles = {"note", "artefacts_du_client"}
     manquantes = sorted(attendues - set(reponses))
     _exiger(
         not manquantes,
@@ -337,6 +370,19 @@ def depuis_reponses(
     _exiger(not surplus, f"cle(s) inattendue(s) : {surplus}")
 
     note = str(reponses.get("note", "")).strip()
+    artefacts = reponses.get("artefacts_du_client") or {}
+    _exiger(
+        isinstance(artefacts, dict),
+        "`artefacts_du_client` : un objet source -> identifiant est attendu.",
+    )
+    inconnues_sources = sorted(set(artefacts) - set(CHAMPS_DE_SOURCE))
+    _exiger(
+        not inconnues_sources,
+        f"`artefacts_du_client` : source(s) {inconnues_sources} hors du "
+        f"domaine ferme ({', '.join(CHAMPS_DE_SOURCE)}). 🔴 `connecteur` n y "
+        f"figure pas : aucun constat ne le surclasse, l attribution d une "
+        f"observation a une integration n existant pas dans un dossier.",
+    )
     libelle = str(reponses["libelle"]).strip()
     _exiger(bool(libelle), "`libelle` vide : un diagnostic se designe")
 
@@ -434,6 +480,7 @@ def depuis_reponses(
     return Declaration(
         libelle=libelle,
         note=note,
+        artefacts_du_client={str(k): str(v) for k, v in artefacts.items()},
         role=role,
         categorie=categorie,
         date_d_evaluation=jour,
@@ -475,10 +522,24 @@ def vers_situation(declaration: Declaration, matrice: Any) -> Situation:
     """
     campagne = str(declaration.campagne.valeur)
     dossier = str(declaration.dossier.valeur)
-    pourquoi_campagne = (
-        f"DECLARE par le client : {declaration.campagne.source}"
-    )
-    pourquoi_dossier = f"DECLARE par le client : {declaration.dossier.source}"
+    # 🔴 `E5`. Le motif suit le NIVEAU du champ : un champ monte a `inspecte`
+    # par un constat ne doit pas se relire « DECLARE par le client ». Sans
+    # cela, la surface afficherait un constat sous l etiquette d un dire.
+    # 🔴 TROIS cas, et ils se lisent sur des champs REELS -- le niveau et la
+    # presence d un temoin. Aucun reniflage de chaine : une troisieme
+    # situation existe, et elle a droit a son mot.
+    def _motif(champ: Champ) -> str:
+        if champ.niveau == "inspecte":
+            return f"🟢 INSPECTE -- temoin `{champ.temoin}` : {champ.source}"
+        if champ.temoin:
+            # Un champ `declare` QUI PORTE un temoin ne peut venir que d un
+            # desaccord : un constat s y oppose, et aucun des deux n a ete
+            # prefere.
+            return f"🔴 DESACCORD -- temoin `{champ.temoin}` : {champ.source}"
+        return f"DECLARE par le client : {champ.source}"
+
+    pourquoi_campagne = _motif(declaration.campagne)
+    pourquoi_dossier = _motif(declaration.dossier)
 
     if declaration.integrations.valeur is None:
         # « je ne sais pas » — et surtout pas « aucune ».

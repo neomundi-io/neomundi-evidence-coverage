@@ -101,7 +101,13 @@ TERRAIN_MED: tuple[dict[str, str], ...] = (
 def empreinte_du_dossier(racine: Path) -> str:
     """L empreinte de TOUT un dossier : chemins et octets."""
     condensat = hashlib.sha256()
-    for chemin in sorted(racine.rglob("*")):
+    # 🔴 `key=c.as_posix()`, et non le `Path` nu : `sorted()` sur des `Path`
+    # compare par `_str_normcase` -- minuscule sous Windows, sensible a la casse
+    # sous POSIX. Ce balayage alimente un ARTEFACT, dont l ordre deviendrait
+    # donc dependant de la plateforme. ⚠ `as_posix()` plutot que `.name` parce
+    # que le balayage est RECURSIF : trier sur le seul nom melangerait les
+    # repertoires. Mesure le 2026-12-02 sur `diagnostiquer.py`.
+    for chemin in sorted(racine.rglob("*"), key=lambda c: c.as_posix()):
         if chemin.is_file():
             condensat.update(chemin.relative_to(racine).as_posix().encode())
             condensat.update(chemin.read_bytes())

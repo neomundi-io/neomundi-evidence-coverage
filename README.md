@@ -478,10 +478,16 @@ déclarée présente produit donc une **réserve nommée**, et `connecteur` sort
 | `economie.ETATS` | **comment on sait** un nombre |
 
 ⚠ `declare` et `mesure` figurent dans les deux, et n'y portent pas le même
-objet. 🔴 Un champ déclaré ne peut porter que **`declare`** : accepter `derive`
-tout en refusant `inspecte` aurait été incohérent — ni l'un ni l'autre n'a de
-mécanisme **côté déclaration**. La seule dérivation de la chaîne porte sur la
-source `connecteur`, et c'est la **matrice** qui la fait.
+objet. 🔴 En `E4`, un champ déclaré ne pouvait porter que **`declare`** :
+accepter `derive` tout en refusant `inspecte` aurait été incohérent — ni l'un ni
+l'autre n'avait de mécanisme **côté déclaration**. La seule dérivation de la
+chaîne porte sur la source `connecteur`, et c'est la **matrice** qui la fait.
+
+🟢 **`E5` a levé une moitié de ce refus, pas les deux.** `inspecte` est entré
+dans le domaine d'un champ — un mécanisme le produit désormais — et il n'y entre
+**pas seul** : un champ qui s'en réclame doit **nommer le constat** qui
+l'établit. `derive` reste refusé sur un champ, pour la raison inchangée
+ci-dessus. Voir la section 11.
 
 ### Les six infrastructures de qualification, et ce qu'elles rendent
 
@@ -501,13 +507,125 @@ la plus large, parce que les **trois** sources y sont inconnues.
 
 ### 🔴 Ce que `E4` n'établit pas
 
-Qu'une situation soit **inspectée** (`E5`), qu'une heure soit **mesurée**
-(`E6`), qu'un prix existe, ou qu'une correspondance ait été relue par un
-juriste. Les six infrastructures sont **synthétiques** : elles éprouvent le
-contrat et la chaîne, elles n'établissent rien sur un marché.
+Qu'une heure soit **mesurée** (`E6`), qu'un prix existe, ou qu'une
+correspondance ait été relue par un juriste. Les six infrastructures de cette
+section sont **synthétiques** : elles éprouvent le contrat et la chaîne, elles
+n'établissent rien sur un marché.
+
+⚠ « Qu'une situation soit **inspectée** » figurait dans cette liste jusqu'au
+`E5` du 2026-12-02 ; ce n'est plus vrai, et deux déclarations de la flotte le
+démontrent sur des octets réels. La section 11 dit à quelles conditions.
 
 ```sh
 python scripts/diagnostiquer.py                # produit diagnostic/resultats/
 python scripts/diagnostiquer.py --verifier     # la porte contre la derive
 python scripts/rendre_diagnostic.py            # la surface privee
+```
+
+## 11. `E5` — du **déclaré** à l'**inspecté**
+
+🟢 **En service depuis le 2026-12-02.** `src/neomundi_coverage/inspection.py`
+tire des **constats** d'artefacts réels et les **fusionne** avec la déclaration
+du client. Il ne crée **aucun moteur** : il alimente le contrat déjà posé en
+`E4`, et la `Situation` continue d'être bâtie par `vers_situation`.
+
+### Les deux mécanismes réutilisés, et leurs périmètres opposés
+
+| mécanisme | ce qu'il établit | périmètre |
+|---|---|---|
+| **20 relevés d'exécution** du registre canonique | une intégration a été exercée **pour de vrai** contre la production | 🔴 `banc_neomundi` |
+| **une projection de dossier** (248 observations) | des observations **existent** | 🟢 `dossier_client` |
+
+🔴 **Le périmètre décide, et il est LU dans l'artefact** — `role:
+devrel-verify*`, `excluded_from`. Un constat du banc NeoMundi établit ce que
+*nous* savons faire, **jamais** ce qui tourne chez un client : il est donc
+**écarté**, et son exclusion est **nommée**. Une exclusion qu'on ne voit pas est
+une couverture qu'on surestime.
+
+### 🔴 Le périmètre ne suffit pas : il faut le **sujet**
+
+`dossier_client` dit la **nature** du sujet, jamais son **identité**. La
+première version appliquait le constat du dossier témoin aux **six**
+infrastructures synthétiques — mesuré. Un constat porte donc un `sujet`, et une
+déclaration peut porter une clef **optionnelle** `artefacts_du_client` qui dit
+quels artefacts sont les siens.
+
+⚠ **Sans cette liaison, aucun constat ne s'applique**, et c'est le bon
+défaut : supposer qu'un dossier trouvé est le sien serait la faute symétrique de
+celle que le périmètre empêche. `connecteur` y est **refusé** comme clef.
+
+### Les six règles de la fusion
+
+| # | le cas | ce qui arrive |
+|---|---|---|
+| 0 | le **sujet** n'est pas un artefact de ce client | écarté, et nommé |
+| 1 | le **périmètre** ne couvre pas le client | écarté, et nommé |
+| 2 | le constat est **périmé** au seuil déclaré | signalé, et non appliqué |
+| 3 | il **confirme** la déclaration | la source monte à `inspecte` |
+| 4 | il **résout** un `inconnu` | la source monte à `inspecte` |
+| 5 | il **contredit** une déclaration ferme | la source passe à `inconnu` |
+
+🔴 **`inconnu` n'est pas une affirmation.** Le traiter comme un désaccord
+rendrait une fourchette là où un fait établi existe — la première version du
+module faisait exactement cette faute. 🔴 Et un **désaccord ne tranche pas** :
+les deux versions sont conservées, la fourchette s'**ouvre**. Préférer l'une en
+silence effacerait soit la parole du client, soit un fait vérifiable.
+
+### 🔴 Les trois non-implications, chacune **mesurée**
+
+**présente ⇒ active** — non. Un `dry_run` soumet **zéro** observation. Neuf
+intégrations ont un relevé réel ; `crewai` n'en a **aucun**, et c'est un fait
+sur *nous*.
+
+**active ⇒ observante** — non. Un relevé peut soumettre et voir ses phases
+**refusées** : 4 soumises et 4 refusées sur le même relevé n8n.
+
+**observante ⇒ toutes ses capacités démontrées** — non. Le palier retient la
+**plus démontrée** des topologies câblées, facette par facette.
+
+### ⚠ `EVPACK-004`, et où il mord exactement
+
+La clef `exhaustivite` du schéma du dossier porte deux valeurs —
+`declaree_par_la_route` et `non_etablie` — et une **projection** ne la porte
+pas. Sans elle, tout constat tiré d'un dossier est un **échantillon**, et
+**aucune affirmation de période** n'est permise.
+
+🔴 **La source `connecteur` n'est donc PAS inspectable depuis un dossier** :
+sur les 248 observations réelles, **zéro** porte un champ `integration`.
+L'attribution n'est pas reprojetée, et la déduire serait exactement le proxy
+supprimé le 2026-12-02. Elle reste **dérivée de la matrice**.
+
+### Les deux déclarations éprouvées sur des octets réels
+
+| déclaration | ce qu'elle dit | ce que le constat fait | heures · médian |
+|---|---|---|---|
+| `dossier-REELLEMENT-inspecte` | « je ne **sais pas** » | il **résout** → `inspecte` | **55,77 h**, serrée |
+| `dossier-declare-absent-mais-CONSTATE` | « je n'en ai **pas** » | il **contredit** → `inconnu` | **27,88 ,, 55,77 h** |
+
+🟢 Les **six** infrastructures de la section 10 rendent **exactement** les
+mêmes heures qu'en `E4` : aucune ne nomme d'artefact qui soit le sien, donc
+aucun constat ne s'y applique. C'est la preuve que l'inspection n'arrose pas.
+
+### 🔴 Aucune économie n'est créée par un constat
+
+L'axe de **connaissance** et l'axe **économique** sont indépendants et ne se
+somment **jamais**. Monter à `inspecte` ne change **aucun** état économique :
+les heures restent `simule` — elles viennent de durées `estime` combinées à des
+paramètres de modèle — et le prix reste `non_calculable`, faute de prix déclaré.
+
+⚠ Et la propriété qui compte dans l'autre sens : un **désaccord ouvre** la
+fourchette. S'il la resserrait, l'outil récompenserait le désaccord.
+
+### Ce que `E5` n'établit pas
+
+| non établi | pourquoi |
+|---|---|
+| qu'une intégration tourne **chez un client** | aucun constat client n'existe encore ; le banc est exclu par son périmètre |
+| qu'un dossier couvre une **période** | `EVPACK-004` : la projection ne porte pas `exhaustivite` |
+| quelle **intégration** a produit une observation | 0 sur 248 portent l'attribution |
+| qu'une heure soit **mesurée** | c'est `E6`, et aucune durée n'est chronométrée |
+
+```sh
+python -m pytest tests/test_inspection_e5.py -q      # 30 epreuves
+python scripts/reconcilier_releves.py --source <depot>  # 0/1/2/3, jamais muet
 ```

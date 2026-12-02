@@ -1,0 +1,33 @@
+{
+  "libelle": "dossier-declare-absent-mais-CONSTATE",
+  "note": "🔴 Le desaccord sur donnees REELLES : le client affirme ne pas avoir de dossier, la projection reelle en porte un. L outil ne tranche PAS -- la source passe a `inconnu`, donc a une fourchette, et les deux versions sont conservees. Preferer l une en silence effacerait soit la parole du client, soit un fait verifiable.",
+  "artefacts_du_client": {
+    "dossier": "eu-ai-act-v1-2026-11"
+  },
+  "role": {
+    "valeur": "provider",
+    "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
+  },
+  "categorie": {
+    "valeur": "annex_iii_high_risk",
+    "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
+  },
+  "date_d_evaluation": {
+    "valeur": "2028-01-01",
+    "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
+  },
+  "integrations": {
+    "valeur": [
+      "n8n"
+    ],
+    "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
+  },
+  "campagne": {
+    "valeur": "indisponible",
+    "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
+  },
+  "dossier": {
+    "valeur": "indisponible",
+    "source": "le client AFFIRME l absence -- declaration ferme, donc contredite et non resolue par le constat"
+  }
+}

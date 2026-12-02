@@ -1,0 +1,149 @@
+{
+  "document": "provenance-des-releves-d-execution-temoins",
+  "schema_version": 1,
+  "pourquoi": "🔴 Le lot `E5` doit exercer son chemin d inspection sur des octets REELS, et la CI doit pouvoir le refaire sans joindre un depot prive. Ces vingt releves sont copies A L OCTET depuis le registre canonique, avec leur empreinte.",
+  "copie_le": "2026-12-02",
+  "source": {
+    "depot": "neomundi-io/neomundi-capability-registry",
+    "visibilite": "prive",
+    "ref": "main",
+    "commit": "a00e16796b4716b16f86b0c71d228ccba80801ca",
+    "repertoire": "sources/preuves"
+  },
+  "ce_que_ces_releves_ETABLISSENT": [
+    "🟢 qu une integration a ete EXERCEE pour de vrai contre la production, a une date, avec N observations soumises puis RELUES et persistees",
+    "🟢 que l instrument REFUSE : chaque phase refusee porte sa raison, et il y en a plus que de phases soumises"
+  ],
+  "ce_que_ces_releves_N_ETABLISSENT_PAS": [
+    "🔴 Que l integration tourne CHEZ UN CLIENT. Chaque releve porte `metadata_applied.role: devrel-verify*` et un `excluded_from` : c est le compte de VERIFICATION de NeoMundi, et ses observations sont exclues de toute analyse. Le perimetre `banc_neomundi` du module d inspection est LU dans ces marqueurs, et il interdit a ces constats de surclasser la declaration d un client.",
+    "🔴 Que toutes les capacites de l integration soient demontrees. Le palier retient la plus demontree des topologies cablees, facette par facette.",
+    "⚠ Qu une absence de releve soit une absence de fonctionnement : `crewai` n a aucun releve, ce qui est un fait sur NOUS."
+  ],
+  "limites": [
+    "🔴 Ceci est une COPIE, pas un lien vif. Le depot source est PRIVE et la CI de ce depot ne peut pas le joindre : la derive est possible, et elle est NOMMEE ici au lieu d etre supposee absente.",
+    "⚠ La reconciliation est une operation HUMAINE, outillee par `scripts/reconcilier_releves.py`. Sans source, elle rend 3 -- NON TESTE, jamais un accord.",
+    "🔴 Deux des vingt ne portent pas de `metadata_applied` (une sonde de version, une relecture Langfuse) : ils sont comptes a part et n alimentent aucun constat, plutot que de faire echouer l inspection entiere."
+  ],
+  "artefacts": [
+    {
+      "fichier": "adk.dry_run_20261130T113040Z.json",
+      "chemin_source": "sources/preuves/adk.dry_run_20261130T113040Z.json",
+      "octets": 3439,
+      "sha256": "ba15080a8014eb3787ac181e594a7f5d6cc8c2b19e0b8fc81b0db07fa7600ed2"
+    },
+    {
+      "fichier": "adk.e2_qualification_20261130T113205Z.json",
+      "chemin_source": "sources/preuves/adk.e2_qualification_20261130T113205Z.json",
+      "octets": 4016,
+      "sha256": "9eec9b95b59deb53b19c6d028cda400e9615401a95e07474d96264bf8729547f"
+    },
+    {
+      "fichier": "agent-framework.dry_run_20261127T135436Z.json",
+      "chemin_source": "sources/preuves/agent-framework.dry_run_20261127T135436Z.json",
+      "octets": 1823,
+      "sha256": "c597b3751dd2741087555c475b52b546cb23cf526295ed3ef4b5d1c793e91e53"
+    },
+    {
+      "fichier": "agent-framework.e2_qualification_20261127T140707Z.json",
+      "chemin_source": "sources/preuves/agent-framework.e2_qualification_20261127T140707Z.json",
+      "octets": 2849,
+      "sha256": "ecd18d04aad26ea62ff1733abb40347149953e7a0da7d29371e72c8d78e8b51d"
+    },
+    {
+      "fichier": "agent-framework.e2_qualification_20261127T140858Z.json",
+      "chemin_source": "sources/preuves/agent-framework.e2_qualification_20261127T140858Z.json",
+      "octets": 3069,
+      "sha256": "aa63a41b6ee26262f2631c2f1dc03650ebf02e21c4b9d559dba1ec03a722dba1"
+    },
+    {
+      "fichier": "langchain.real_execution_20261125T234924Z.json",
+      "chemin_source": "sources/preuves/langchain.real_execution_20261125T234924Z.json",
+      "octets": 5141,
+      "sha256": "82e78a5dcb18a5a1c2ce18ddc9b3a7d0ea95861313b34643ddc969d6c59f81f1"
+    },
+    {
+      "fichier": "langfuse.dry_run_20261126T220352Z.json",
+      "chemin_source": "sources/preuves/langfuse.dry_run_20261126T220352Z.json",
+      "octets": 2301,
+      "sha256": "aa8b3ae1cf12f10203bd1790ee133c548acff1b2aec7990040715f5db790cb8a"
+    },
+    {
+      "fichier": "langfuse.e2_qualification_20261126T220436Z.json",
+      "chemin_source": "sources/preuves/langfuse.e2_qualification_20261126T220436Z.json",
+      "octets": 3765,
+      "sha256": "c9b796f92f9e70aafc19bb90c870948044fd57f14f80394a4524199a72953eaf"
+    },
+    {
+      "fichier": "langfuse.langfuse_readback_20261126.json",
+      "chemin_source": "sources/preuves/langfuse.langfuse_readback_20261126.json",
+      "octets": 1625,
+      "sha256": "1422abe205a2522536604be0f25ac3db038c35d0b8dc3b84f47f10cd6d567b67"
+    },
+    {
+      "fichier": "litellm.e2_qualification_20261126T094917Z.json",
+      "chemin_source": "sources/preuves/litellm.e2_qualification_20261126T094917Z.json",
+      "octets": 4114,
+      "sha256": "ebc80d963f3ee0d9deb51eb5fcdf7192bf6c0764f77329b584cd5aca5b996eb5"
+    },
+    {
+      "fichier": "mlflow.dry_run_20261126T163959Z.json",
+      "chemin_source": "sources/preuves/mlflow.dry_run_20261126T163959Z.json",
+      "octets": 4707,
+      "sha256": "cc3a2fda2be0ef2432a894819086bf90b9ca690d514c842c14a87869b994fd2c"
+    },
+    {
+      "fichier": "mlflow.dry_run_20261126T165426Z.json",
+      "chemin_source": "sources/preuves/mlflow.dry_run_20261126T165426Z.json",
+      "octets": 4708,
+      "sha256": "03f6bc1aa41f5b00100111c20946bfdceed6cf316f0a92aba2d8a71b1ecb40c5"
+    },
+    {
+      "fichier": "mlflow.e2_qualification_20261126T165539Z.json",
+      "chemin_source": "sources/preuves/mlflow.e2_qualification_20261126T165539Z.json",
+      "octets": 5286,
+      "sha256": "9f748725bfcf340af42f283ea0f18135495ce0448a57b7b8af87067822516eea"
+    },
+    {
+      "fichier": "n8n.dry_run_20261201T183527Z.json",
+      "chemin_source": "sources/preuves/n8n.dry_run_20261201T183527Z.json",
+      "octets": 5875,
+      "sha256": "e276e06d02896f1eb694e46933724d7c38fc27058de1010d1e397c6676e6f85f"
+    },
+    {
+      "fichier": "n8n.e2_qualification_20261201T183549Z.json",
+      "chemin_source": "sources/preuves/n8n.e2_qualification_20261201T183549Z.json",
+      "octets": 8417,
+      "sha256": "821deeca7dde0410e3ebf0a5142fed4202742255c2025a73fcc277ca9079358f"
+    },
+    {
+      "fichier": "n8n.probe_n8n_2.50.5.json",
+      "chemin_source": "sources/preuves/n8n.probe_n8n_2.50.5.json",
+      "octets": 3729,
+      "sha256": "cf8645bc7eaadbf49cd908c9644ef35251259930f1ed720c84cd6aa58cc356c6"
+    },
+    {
+      "fichier": "openai-agents.dry_run_20261126T140056Z.json",
+      "chemin_source": "sources/preuves/openai-agents.dry_run_20261126T140056Z.json",
+      "octets": 4944,
+      "sha256": "1cfe10ffb36d4b78dcbcc0c0f1644d04eb6f7e2814ef493953d7e260a6cf5bb9"
+    },
+    {
+      "fichier": "openai-agents.e2_qualification_20261126T140137Z.json",
+      "chemin_source": "sources/preuves/openai-agents.e2_qualification_20261126T140137Z.json",
+      "octets": 5492,
+      "sha256": "1fa48e9299bba611ac722c873e00db0e8747a9f522b77ede85872729c261b1f5"
+    },
+    {
+      "fichier": "otel.dry_run_20261126T210646Z.json",
+      "chemin_source": "sources/preuves/otel.dry_run_20261126T210646Z.json",
+      "octets": 4548,
+      "sha256": "135fab6d6ec693ca6e7a0ebfa0d4e26541cadffcb928f3a38d9ee266d419daf4"
+    },
+    {
+      "fichier": "otel.e2_qualification_20261126T210719Z.json",
+      "chemin_source": "sources/preuves/otel.e2_qualification_20261126T210719Z.json",
+      "octets": 5021,
+      "sha256": "464046004f57593f7954dba65e28609b84208dce9bb7aebf6b746af31dc09c61"
+    }
+  ]
+}
