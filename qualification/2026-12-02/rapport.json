@@ -241,8 +241,8 @@
     "contrat_sha256": "c31906cc00ff94bec994976904fb570d23f53022e695b495228378bbef1ddbe1",
     "campagne_zip_sha256": "588ac69469003dd17c2218e44fd764c0f42b48086bfcc90d3305a754951faab8",
     "dossier_zip_sha256": "b56ba9eba6bc20d40636afb03ca06221381088d8918ea94fd8d8a18edad0b01f",
-    "verification_sha256": "3567f96f9afe2568039b442f4ac49beea402a01d1c57e692496aefd322e0fa67",
-    "falsifications_sha256": "bc32796f3b01a4ebd979262798711cfb961c8e75e2ecd309268477e9efc0ad5d",
+    "verification_sha256": "1f31e93097b550c003b4e6e2fea5a747fd7c8c9bcc0aad9e1783fe2bc1af86b6",
+    "falsifications_sha256": "c91daa44baaf4b252f4afd43192ce7383fb4bb6bd3d393c0ea0eda67cf7f6514",
     "dataset_provenance_sha256": "57c449ba9b7a0bf797fa2537eb9b7e534f9a24519a1a06db8ab7ed8137c56863",
     "ce_que_cette_provenance_N_ETABLIT_PAS": "🔴 Que les artefacts d'entrée soient à jour de leurs producteurs. Ce sont des COPIES versées ici, et la dérive est possible — elle est nommée plutôt que supposée absente."
   }
