@@ -180,6 +180,15 @@ COUVERTURE_DEGRADEE: str = "besoin_non_couvert"
 #: **sur l hote**, la ou le prerequis dit si elle est mobilisable **chez le
 #: client**. Deux questions, deux axes.
 PALIERS: tuple[str, ...] = (
+    # 🔴 Ajoute par `E4`, et c est la correction d un PLANTAGE. `_palier`
+    # faisait `max()` sur une liste vide des qu un client ne cablait AUCUNE
+    # topologie -- et c est l usage que la docstring de `depuis_topologies`
+    # PRESCRIT : « pour un client qui ne cable AUCUNE integration, passer
+    # `connecteur='indisponible'` explicitement plutot qu une liste vide ».
+    # Le defaut etait donc atteignable par le chemin recommande, et seul le
+    # fait que les cinq situations de qualification cablaient toutes une
+    # topologie l avait cache.
+    "aucune_topologie_cablee",
     "hors_perimetre_de_la_matrice",
     "hors_jointure",
     "protege",
@@ -192,6 +201,12 @@ PALIERS: tuple[str, ...] = (
 
 #: 🔴 Exclu du minimum : une capacite que la matrice ne lie a aucune topologie
 #: est une lacune de la MATRICE, pas une faiblesse de la topologie.
+#:
+#: ⚠ `aucune_topologie_cablee` n y est PAS ajoute, et c est deliberе. Quand un
+#: client ne cable rien, « rien n est cable » est le diagnostic JUSTE, et
+#: l exclure obligerait a inventer un palier de repli. Le contrat de raccord ne
+#: justifie qu une seule exclusion, et l elargir sans fondement contractuel
+#: aurait affaibli une garantie d `EVIDENCE-002`.
 PALIERS_EXCLUS_DU_MINIMUM: tuple[str, ...] = ("hors_perimetre_de_la_matrice",)
 
 #: Les paliers qui temoignent d une mise en oeuvre.
@@ -718,6 +733,18 @@ def _palier(
     la plus demontree des siennes est celle qui compte pour un diagnostic de
     force.
     """
+    # 🔴 Le client ne cable RIEN sur la voie `connecteur`. Ce n est ni une
+    # lacune de la matrice ni une faiblesse de la capacite : c est un fait sur
+    # son infrastructure, et il se dit. ⚠ Sans ce retour, `max()` levait sur
+    # une liste vide -- et l usage qui y menait est celui que
+    # `depuis_topologies` recommande explicitement.
+    if not topologies:
+        return "aucune_topologie_cablee", (
+            "le client ne cable AUCUNE topologie de la matrice. ⚠ La capacite "
+            "peut rester mobilisable par une campagne ou un dossier : c est le "
+            "PREREQUIS de sa voie de production qui en decide, pas ce palier."
+        )
+
     citantes = tuple(sorted(t.identifiant for t in matrice.topologies_de(capacite)))
     if not citantes:
         return "hors_perimetre_de_la_matrice", (

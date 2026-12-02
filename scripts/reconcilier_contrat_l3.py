@@ -79,6 +79,26 @@ def _octets_a_la_source(depot: Path, commit: str, chemin: str) -> bytes | None:
     return acheve.stdout if acheve.returncode == 0 else None
 
 
+
+def _commit_resolu(depot: Path, ref: str) -> str | None:
+    """Resoudre une reference en empreinte, pour comparer ce qui se compare.
+
+    🔴 Comparer `"origin/main"` a une empreinte de 40 caracteres rend TOUJOURS
+    « different », et l avertissement qui en decoule crie a tort. Une reference
+    se resout avant d etre comparee.
+    """
+    try:
+        acheve = subprocess.run(
+            ["git", "-C", str(depot), "rev-parse", ref],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except OSError:
+        return None
+    return acheve.stdout.strip() if acheve.returncode == 0 else None
+
+
 def main(argv: list[str] | None = None) -> int:
     analyseur = argparse.ArgumentParser(description=__doc__)
     analyseur.add_argument(
@@ -136,10 +156,27 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print(f"[A JOUR] {artefact['chemin']} -- {empreinte_locale}")
 
-    if arguments.ref and arguments.ref != commit_declare:
+    # 🔴 Defaut de la meme famille que `EVIDENCE-PRODUIT-08`, releve le
+    # 2026-12-02. Cette comparaison opposait la CHAINE `"origin/main"` a une
+    # EMPREINTE de 40 caracteres : elle etait donc vraie a chaque fois qu un
+    # `--ref` etait passe, meme quand `origin/main` DESIGNAIT exactement le
+    # commit declare. L avertissement criait donc a tort dans le cas normal --
+    # et un avertissement qui crie a tort finit ignore, ce qui le rendrait muet
+    # le jour ou il dirait vrai.
+    #
+    # 🟢 Le correctif RESOUT la reference avant de comparer. ⚠ Et si elle ne se
+    # resout pas, on le DIT au lieu de supposer un accord.
+    resolu = _commit_resolu(arguments.source, ref) if arguments.ref else None
+    if arguments.ref and resolu is None:
         print(
-            f"⚠ Comparaison conduite sur {ref}, alors que la provenance declare "
-            f"{commit_declare}."
+            f"⚠ La reference {arguments.ref!r} ne se resout pas dans "
+            f"{arguments.source} : impossible de dire si elle designe le commit "
+            f"declare {commit_declare[:8]}. Ce n est pas un accord."
+        )
+    elif resolu is not None and resolu != commit_declare:
+        print(
+            f"⚠ Comparaison conduite sur {arguments.ref} = {resolu[:8]}, alors "
+            f"que la provenance declare {commit_declare[:8]}."
         )
     return code
 

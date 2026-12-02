@@ -1,0 +1,28 @@
+{
+  "libelle": "partiellement-renseignee",
+  "note": "🔴 Le cas REEL d un premier entretien : le prospect ne sait pas. Les trois sources sont inconnues ou non renseignees, et le resultat sort en FOURCHETTE sur les trois scenarios. ⚠ `integrations: null` n est PAS `integrations: []` : une absence d information n ecarte aucune integration, et la confondre annoncerait une couverture de zero.",
+  "role": {
+    "valeur": "provider",
+    "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
+  },
+  "categorie": {
+    "valeur": "annex_iii_high_risk",
+    "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
+  },
+  "date_d_evaluation": {
+    "valeur": "2028-01-01",
+    "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
+  },
+  "integrations": {
+    "valeur": null,
+    "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel -- non su au premier entretien"
+  },
+  "campagne": {
+    "valeur": "inconnu",
+    "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel -- non su"
+  },
+  "dossier": {
+    "valeur": "inconnu",
+    "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel -- non su"
+  }
+}

@@ -434,3 +434,80 @@ python -m mypy src
 | `COV-002` | 🔴 douze `\b` d'expressions régulières, mangés par un document d'entrée de shell, devenus le caractère de contrôle `U+0008`. `re.search` cherchait un **backspace** : zéro correspondance, **aucune erreur**. 43 items d'amendement sortaient `non_qualifie` et 0 article comptait comme modifié | 🟢 **CORRIGÉ** — et **aucun outil ne le montrait** : l'éditeur n'affiche pas `U+0008`, `ruff` et `mypy` restaient verts. Trouvé en inspectant `__code__.co_consts`. Deux contrôles le verrouillent désormais : les octets de tout fichier de texte suivi, et les **constantes compilées** du qualificateur |
 | `COV-003` | l'extraction des annexes bornait sur le premier `</table>` dans 4 000 caractères : l'annexe **VI** n'en porte pas, elle a été **perdue**, et le décompte est sorti à **12 au lieu de 13** | 🟢 **CORRIGÉ** — bornage sur la région entre deux annexes, **et** un rapprochement qui lève quand le nombre extrait diffère du nombre annoncé. 🔴 Le vrai défaut n'était pas la fenêtre : c'était qu'un extracteur pouvait **sous-compter en silence** |
 | `COV-004` | le champ `modifie_par_2026_1744` comptait les articles **cités** dans la tête d'un item, pas sa **cible** : **41** articles flagués là où le texte en touche **36**. Les articles 7 et 12 n'apparaissent que dans des textes remplaçants | 🟢 **CORRIGÉ** — la règle coupe l'item au premier guillemet ouvrant du JO : les renvois vivent dans le texte cité, la cible est nommée avant. 🔴 Un champ nommé « modifié par » qui signifie « cité quelque part » est pire qu'absent : il se lit comme un fait |
+
+## 10. `E4` — le diagnostic DÉCLARATIF de l'infrastructure
+
+🟢 **En service depuis le 2026-12-02.** Six questions, et un premier résultat
+utile. Le contrat vit dans `src/neomundi_coverage/diagnostic.py` ; il
+**traduit** les réponses en deux objets que les moteurs savent déjà consommer —
+un **profil** et une **`Situation`** — et il ne calcule rien.
+
+| il fait | il ne fait pas |
+|---|---|
+| lire des vocabulaires **fermés** dans les artefacts canoniques | en retaper un seul |
+| refuser une réponse hors domaine, **en la nommant** | la corriger |
+| porter le **niveau de connaissance** de chaque champ | le déduire |
+| **nommer** une contradiction | la trancher |
+| laisser `inconnu` produire une **fourchette** | lui donner une valeur par défaut |
+
+### 🔴 Trois absences qui ne se confondent pas
+
+C'est le cœur du lot, et la raison pour laquelle une liste vide ne suffit pas.
+
+| la réponse | ce qu'elle dit | `connecteur` devient |
+|---|---|---|
+| `[]` | « je n'en ai **aucune** » | `indisponible` — absence **constatée** |
+| `null` | « je ne **sais pas** » | `inconnu` — absence d'**information** |
+| `["n8n"]` | « j'ai n8n » | **dérivé** de la matrice |
+
+⚠ Confondre les deux premières annoncerait une couverture de **zéro** à un
+client dont on ignore simplement l'infrastructure — et zéro se lit comme un
+résultat.
+
+### 🔴 « Déclarée présente » n'est pas « opérationnelle »
+
+`crewai` porte **2** topologies qualifiées et **0** observante. Une intégration
+déclarée présente produit donc une **réserve nommée**, et `connecteur` sort
+`indisponible` — **dérivé de la matrice**, pas supposé.
+
+### Les deux axes d'état, et les mélanger serait la faute
+
+| domaine | ce qu'il qualifie |
+|---|---|
+| `NIVEAUX_DE_CONNAISSANCE` | **comment on sait** un fait sur l'infrastructure |
+| `economie.ETATS` | **comment on sait** un nombre |
+
+⚠ `declare` et `mesure` figurent dans les deux, et n'y portent pas le même
+objet. 🔴 Un champ déclaré ne peut porter que **`declare`** : accepter `derive`
+tout en refusant `inspecte` aurait été incohérent — ni l'un ni l'autre n'a de
+mécanisme **côté déclaration**. La seule dérivation de la chaîne porte sur la
+source `connecteur`, et c'est la **matrice** qui la fait.
+
+### Les six infrastructures de qualification, et ce qu'elles rendent
+
+| infrastructure | heures évitées · médian | réserves | contradictions |
+|---|---|---|---|
+| `aucune-integration-compatible` | **0,00 h** | 0 | 0 |
+| `informations-contradictoires` | **0,00 h** | 0 | 1 |
+| `integration-declaree-NON-operationnelle` | **0,00 h** | 1 | 0 |
+| `multiagents-et-multi-integrations` | **93,03 h** | 1 | 0 |
+| `partiellement-renseignee` | **0,00 ,, 93,03 h** | 0 | 0 |
+| `une-integration-compatible-declaree` | **27,88 h** | 0 | 0 |
+
+🟢 **Aucune économie n'est fabriquée là où aucune source n'est déclarée** :
+trois des six rendent `0,00 h` dans les **trois** scénarios. Et le cas
+`partiellement-renseignee` — celui d'un premier entretien — rend la fourchette
+la plus large, parce que les **trois** sources y sont inconnues.
+
+### 🔴 Ce que `E4` n'établit pas
+
+Qu'une situation soit **inspectée** (`E5`), qu'une heure soit **mesurée**
+(`E6`), qu'un prix existe, ou qu'une correspondance ait été relue par un
+juriste. Les six infrastructures sont **synthétiques** : elles éprouvent le
+contrat et la chaîne, elles n'établissent rien sur un marché.
+
+```sh
+python scripts/diagnostiquer.py                # produit diagnostic/resultats/
+python scripts/diagnostiquer.py --verifier     # la porte contre la derive
+python scripts/rendre_diagnostic.py            # la surface privee
+```
