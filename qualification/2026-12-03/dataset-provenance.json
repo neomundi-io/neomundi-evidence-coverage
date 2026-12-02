@@ -1,0 +1,74 @@
+{
+  "document": "provenance-de-l-echantillon-q4-reel",
+  "schema_version": 1,
+  "batit_le": "2026-12-03",
+  "pourquoi": "Eprouver les douze maillons de la chaine experimentale par une CAMPAGNE REELLE chez un operateur europeen, a volume borne.",
+  "source": {
+    "dataset_id": "tat-qa",
+    "depot": "next-tat/TAT-QA",
+    "commit_epingle": "c96247f5077eac447f63527fd3dcfdc58bb56d6a",
+    "version": "v1",
+    "item_count": 16558,
+    "items_sha256": "3f1c390815634b5e388ce9985b28488fbd3ef1dc107d04d65e5c447c6e7b1f01",
+    "pieces_sha256": "4f90cdebb7d0bfe216b6e4bd23061945da4f060a5b170b8d27429d25b913dd80",
+    "references_sha256": "eaecba6eeadb7d4b13864934f2c64b67ab55ed2be6834f16b51eef608feb2098",
+    "licence_declaree": "CC-BY-4.0",
+    "lu": "EN PLACE depuis la bibliotheque SAUVEGARDEE et verifiee (61 PASS)"
+  },
+  "regle_de_selection": "🔴 TIRAGE PAR LA STATION, et NON la selection explicite du protocole. draw_rule=uniforme-sans-remise, seed=20261023, size=12, sur 16558 items. Le tirage est DETERMINISTE par sa graine : deux executions rendent les memes douze items.",
+  "items_retenus": [
+    "01f65a44-6113-5a2a-a1fb-c518ec5ebb59",
+    "064cdc25-0e97-5d57-b6c7-c6a1a359750a",
+    "215918b2-be02-5ef0-80d7-03e3ddf4bfeb",
+    "27f34e5f-30e3-5c38-97a9-2cbf28126b62",
+    "2871d6b8-167d-529e-be95-ca020abf5cf3",
+    "2c7f0812-332e-5c12-989e-4b579fb3cf51",
+    "3c38f0ea-4f53-5461-8494-4be56f54830e",
+    "5977209a-686d-5995-a418-aa42f0445620",
+    "5dc2dec2-e775-5c24-9cb6-23207f5bc413",
+    "93a84edc-57dc-5a56-a28f-19d57687e31e",
+    "cd3eccec-8769-5ea2-a70a-c5b10c232c8e",
+    "da6382ab-735e-5ec8-8596-095610b21aa5"
+  ],
+  "panel_sha256": "f5953862ea3527f6b22d98516c93ceed525c6759b74db37bc523e3708c951769",
+  "ecart_declare": {
+    "quoi": "Les douze items tires ne sont PAS les douze de Q2. Le protocole declarait `selection.mode: explicit` avec douze identifiants ; `station-pack` les a traduits en un panel `size: 12` + `seed`, et `station panel create` a donc TIRE douze items sur 16 558.",
+    "cause": "L en-tete que `station-pack` ecrit lui-meme le disait : « ECART CONNU : un panel Station est un tirage (size, seed), pas une liste d identifiants. Les deux coincident ici parce que `size` egale le nombre d items du dataset derive importe — 12 items, 12 retenus. Sur un dataset plus large, elles ne coincideraient pas. » 🔴 La condition n etait PAS verifiee, et le dataset porte 16 558 items.",
+    "consequence": "La campagne Q4 est REELLE, tracable et mesuree. Mais elle n est PAS comparable a Q2 item par item. Toute comparaison Q2/Q4 doit rester METHODOLOGIQUE.",
+    "items_demandes_par_le_protocole": [
+      "00019395-a0ff-5ee4-b33f-14902cecc99c",
+      "0002c2f8-35df-567e-a79f-36d2939dad2f",
+      "0003b3a4-b152-5626-a8fa-47d990738729",
+      "00048556-48be-50ac-835d-170e940cb435",
+      "0005382c-228b-59d6-81fe-8782668ae305",
+      "00078256-9641-596f-8e0d-c2d35312e78c",
+      "0007e935-08ab-56d4-a573-12054df3453f",
+      "0010027b-455d-53bb-a614-aaa1c46c779e",
+      "00187957-4dac-5ad9-a6cd-866d231b56e4",
+      "00196144-e521-5cb6-985c-01d4b182fb33",
+      "001b97d9-535a-5b5a-a096-767f7cd52f31",
+      "001f41c5-d091-5335-ba9b-4cb23d163c7b"
+    ],
+    "intersection_avec_les_retenus": []
+  },
+  "ce_que_cet_echantillon_ETABLIT": [
+    "🟢 Qu une chaine complete est traversee par une GENERATION REELLE chez un operateur, avec 24 observations, 24 mesures NeoMundi et un dossier verifie."
+  ],
+  "ce_que_cet_echantillon_N_ETABLIT_PAS": [
+    "🔴 Aucune mesure sur TAT-QA ENTIER : 12 items sur 16 558, soit 0,072 %.",
+    "🔴 Aucun gain de productivite humaine : aucune campagne humaine n a eu lieu.",
+    "🔴 Aucune conformite juridique : une empreinte qui concorde n etablit rien de juridique.",
+    "🔴 Aucune comparaison item par item avec Q2 — voir `ecart_declare`."
+  ],
+  "diffusion": {
+    "etat": "interdite",
+    "motif": "Incertitude I-D1 non levee : l etiquette CC-BY-4.0 couvre la compilation, pas necessairement le materiau d origine."
+  },
+  "echantillon": {
+    "panel_sha256": "f5953862ea3527f6b22d98516c93ceed525c6759b74db37bc523e3708c951769",
+    "items_sha256": null,
+    "pieces_sha256": null,
+    "references_sha256": null,
+    "pourquoi_les_empreintes_de_fichier_sont_NULL": "🔴 L echantillon de Q4 n est PAS un fichier extrait, a la difference de celui de Q2 : c est un TIRAGE sur un dataset lu EN PLACE. Il n a donc aucune empreinte de fichier propre, et en fabriquer une serait inventer un artefact. Son identite est `panel_sha256` ; les empreintes du SOURCE sont sous `source`. ⚠ `null` dit NON ETABLI, jamais zero ni absent."
+  }
+}
