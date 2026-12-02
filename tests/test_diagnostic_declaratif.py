@@ -46,6 +46,7 @@ from neomundi_coverage.diagnostic import (
     NIVEAUX_DE_CONNAISSANCE,
     NIVEAUX_HORS_PERIMETRE,
     NIVEAUX_INATTEIGNABLES,
+    NIVEAUX_QUI_EXIGENT_UN_TEMOIN,
     POURQUOI_REFUSE,
     Champ,
     DiagnosticRefuse,
@@ -390,16 +391,22 @@ def test_une_reponse_MANQUANTE_est_refusee_et_n_est_PAS_un_inconnu(
 
 
 @pytest.mark.parametrize("niveau", NIVEAUX_INATTEIGNABLES)
-def test_tout_niveau_AUTRE_que_declare_est_refuse_sur_un_CHAMP(
+def test_tout_niveau_HORS_du_domaine_d_un_champ_est_refuse(
     socle: dict[str, Any], niveau: str
 ) -> None:
-    """🔴 Les trois refus, et chacun **nomme sa raison**.
+    """🔴 Les refus restants, et chacun **nomme sa raison**.
 
-    ⚠ `derive` en fait partie, et ce n'est pas une sévérité gratuite :
-    accepter `derive` sur un champ tout en refusant `inspecte` aurait été
-    incohérent — ni l'un ni l'autre n'a de mécanisme **côté déclaration**. La
-    seule dérivation de la chaîne porte sur la source `connecteur`, et c'est la
-    **matrice** qui la fait.
+    ⚠ Ils étaient trois en `E4` ; `E5` en a levé un — `inspecte`, parce qu'un
+    mécanisme le produit désormais. Les deux qui restent le sont pour des
+    raisons **différentes**, et le contrôle lit `POURQUOI_REFUSE` plutôt que de
+    les confondre : `derive` n'a pas de mécanisme **côté déclaration** — la
+    seule dérivation de la chaîne porte sur la source `connecteur` et c'est la
+    **matrice** qui la fait ; `mesure` n'a de mécanisme nulle part, et c'est
+    `E6`.
+
+    🔴 Le nom de l'épreuve ne dit plus « autre que `declare` » : il le disait
+    encore alors que `inspecte` était devenu acceptable, et un nom faux
+    survit bien plus longtemps qu'une assertion fausse.
     """
     with pytest.raises(DiagnosticRefuse) as refus:
         _declarer(
@@ -420,11 +427,22 @@ def test_les_deux_notions_d_INATTEIGNABLE_ne_se_confondent_PAS() -> None:
 
     🔴 Le déclarer inatteignable tout court serait faux ; le déclarer
     atteignable pour un champ le serait aussi. Deux noms, deux faits.
+
+    ⚠ Et le lot `E5` a déplacé **une** de ces valeurs, pas les deux : `inspecte`
+    est sorti de `NIVEAUX_HORS_PERIMETRE` — un mécanisme le produit désormais —
+    et il est entré dans `NIVEAUX_D_UN_CHAMP`. `derive` n'a pas bougé, et c'est
+    la preuve que les deux constantes ne sont pas synonymes : si elles
+    l'étaient, un seul changement en aurait déplacé quatre valeurs.
     """
-    assert NIVEAUX_D_UN_CHAMP == ("declare",)
+    assert NIVEAUX_D_UN_CHAMP == ("declare", "inspecte")
     assert "derive" in NIVEAUX_INATTEIGNABLES
     assert "derive" not in NIVEAUX_HORS_PERIMETRE
-    assert NIVEAUX_HORS_PERIMETRE == ("inspecte", "mesure")
+    # 🔴 `inspecte` n est PLUS hors perimetre : `inspection.inspecter_*` le
+    # produit sur des octets verses avec leur provenance (lot `E5`).
+    assert NIVEAUX_HORS_PERIMETRE == ("mesure",)
+    # ⚠ Mais il n est pas devenu gratuit : un champ qui s en reclame doit
+    # nommer son temoin. Atteignable n est pas sans condition.
+    assert "inspecte" in NIVEAUX_QUI_EXIGENT_UN_TEMOIN
 
 
 def test_la_DERIVATION_de_la_chaine_porte_bien_sur_le_connecteur(
@@ -488,11 +506,20 @@ def test_le_niveau_le_plus_faible_est_le_MINIMUM_et_non_la_moyenne(
 
 
 # ==================================== 6. la chaine de bout en bout
-def test_les_six_declarations_du_depot_se_chargent_TOUTES(
+def test_les_HUIT_declarations_du_depot_se_chargent_TOUTES(
     socle: dict[str, Any],
 ) -> None:
+    """⚠ Six en `E4`, huit depuis `E5`.
+
+    🔴 Les deux ajoutées ne sont pas des variantes de plus : elles sont les
+    seules dont un artefact RÉEL est le sujet, et elles exercent les deux
+    règles que les six premières ne pouvaient pas atteindre — un constat qui
+    **résout** un `inconnu`, et un constat qui **contredit** une affirmation
+    ferme. Le compte est exact et non « au moins » : une déclaration qui
+    disparaîtrait ne doit pas passer inaperçue.
+    """
     fichiers = sorted(DECLARATIONS.glob("*.json"))
-    assert len(fichiers) == 6
+    assert len(fichiers) == 8
     for chemin in fichiers:
         depuis_reponses(
             json.loads(chemin.read_text(encoding="utf-8")),
@@ -504,7 +531,7 @@ def test_les_six_declarations_du_depot_se_chargent_TOUTES(
 def test_BOUT_EN_BOUT_diagnostic_jointure_couverture_economie(
     socle: dict[str, Any],
 ) -> None:
-    """🔴 La chaîne complète, sur les six infrastructures et les trois scénarios.
+    """🔴 La chaîne complète, sur les HUIT infrastructures et les trois scénarios.
 
     Trois propriétés tenues ensemble :
 
@@ -607,9 +634,15 @@ def test_l_artefact_declare_ce_qu_il_N_EST_PAS() -> None:
         assert "INATTEIGNABLE" in niveaux[niveau]
     assert "INATTEIGNABLE" not in niveaux["derive"]
     assert "empreinte" in niveaux["derive"]
+    # 🔴 `E5` : `inspecte` n est plus annonce inatteignable -- ce serait
+    # desormais FAUX -- mais la page doit dire a quelles CONDITIONS il est
+    # atteint, sinon « atteint » se lirait « atteint partout ».
+    assert "INATTEIGNABLE" not in niveaux["inspecte"]
+    assert "temoin" in niveaux["inspecte"].lower()
+    assert "huit" in niveaux["inspecte"]
 
 
-def test_le_prix_reste_NON_CALCULABLE_sur_les_six_diagnostics() -> None:
+def test_le_prix_reste_NON_CALCULABLE_sur_les_HUIT_diagnostics() -> None:
     """🔴 `D-EVP-1` : aucun prix inventé, et aucun ROI sur un coût supposé nul."""
     document = json.loads(RESULTATS.read_text(encoding="utf-8"))
     for diag in document["diagnostics"]:
@@ -641,6 +674,9 @@ def test_chaque_diagnostic_porte_les_DIX_elements_de_restitution() -> None:
         "profil",
         "potentiel_theorique",
         "situation_declaree",
+        # 🟢 `E5` : ce que les constats changent, et ce qu ils ne POUVAIENT
+        # pas changer. Un onzieme element, et le controle reste EXACT.
+        "inspection",
         "integrations",
         "plancher",
         "plafond",

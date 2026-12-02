@@ -1322,15 +1322,18 @@ jobs:
           print(reserves, 'reserve(s) et', contra, 'contradiction(s) nommees, aucune tranchee')
           "
 
-      # 🔴 Aucun niveau `inspecte` ni `mesure` nulle part : ce sont `E5` et
-      # `E6`, et s en reclamer sans mecanisme laisserait croire qu une donnee a
-      # ete CONSTATEE chez le client.
+      # 🔴 `E5` a DEPLACE cette frontiere, et l etape le suit. `inspecte` est
+      # desormais atteint -- un mecanisme le produit -- mais seulement avec un
+      # TEMOIN nomme. Seul `mesure` reste hors perimetre, et c est `E6`.
+      # ⚠ Les deux noms d epreuve de cette etape ont ete corriges le meme jour :
+      # ils disaient encore « INATTEIGNABLES » et « autre que declare ». Un nom
+      # faux survit bien plus longtemps qu une assertion fausse.
       # ⚠ Selection pytest et non `python -c` : la premiere version de cette
       # etape cassait sur « Argument list too long ». Une commande qui echoue
       # sur sa LONGUEUR n est pas un controle, c est un faux rouge.
-      - name: aucun niveau hors perimetre n est atteint
+      - name: seul `mesure` reste hors perimetre, et la page dit sa condition
         run: |
-          python -m pytest -q             tests/test_diagnostic_declaratif.py::test_les_deux_notions_d_INATTEIGNABLE_ne_se_confondent_PAS             tests/test_diagnostic_declaratif.py::test_tout_niveau_AUTRE_que_declare_est_refuse_sur_un_CHAMP             tests/test_rendu_diagnostic.py::test_les_niveaux_INATTEIGNABLES_sont_nommes_comme_tels
+          python -m pytest -q             tests/test_diagnostic_declaratif.py::test_les_deux_notions_d_INATTEIGNABLE_ne_se_confondent_PAS             tests/test_diagnostic_declaratif.py::test_tout_niveau_HORS_du_domaine_d_un_champ_est_refuse             tests/test_rendu_diagnostic.py::test_SEUL_mesure_reste_INATTEIGNABLE_et_la_page_le_dit
 
       # 🔴 `REFUS-SECOND-CATALOGUE` : l artefact du diagnostic ne NOMME aucune
       # topologie. ⚠ Le garde-fou a refuse sa premiere version -- il a servi.
@@ -1343,6 +1346,89 @@ jobs:
           assert 'REFUS-SECOND-CATALOGUE' in brut, 'la redaction n est pas DECLAREE'
           print('aucun TOPO- dans le diagnostic, et la redaction est declaree')
           "
+
+      # ---------------------------------------------------------------------
+      # `E5` -- du DECLARE a l INSPECTE
+      # ---------------------------------------------------------------------
+      # 🔴 La suite entiere du lot : contrat d un constat, perimetre, sujet,
+      # peremption, les cinq regles de fusion, les trois non-implications, et
+      # la propagation jusqu aux heures.
+      - name: le passage du declare a l inspecte, trente epreuves
+        run: python -m pytest tests/test_inspection_e5.py -q
+
+      # 🔴 Les octets REELS sont intacts. ⚠ L empreinte est RECALCULEE ici, pas
+      # relue depuis la fiche : une fiche qui se verifie elle-meme ne verifie
+      # rien. Et le depot source est PRIVE -- la CI ne peut pas le joindre, donc
+      # elle controle la COPIE, pas sa fraicheur. La derive est nommee dans
+      # `PROVENANCE.json`, pas supposee absente.
+      - name: les releves et le dossier temoin sont intacts
+        run: |
+          python -m pytest -q \
+            tests/test_inspection_e5.py::test_REEL_les_releves_sont_verses_avec_leur_empreinte \
+            tests/test_inspection_e5.py::test_la_PROVENANCE_du_dossier_temoin_borne_ce_qu_il_etablit
+
+      # 🔴 Une reconciliation SANS source rend 3 -- NON TESTE -- et jamais 0.
+      # ⚠ C est la meme discipline que pour la matrice et le registre, et la
+      # cause rendue par `git` est RELAYEE : « illisible a <commit> » se lit
+      # comme une derive de la source, alors que `Filename too long` est local.
+      # C est `EVIDENCE-PRODUIT-08`, applique ici des le premier jour.
+      - name: une reconciliation des releves sans source rend 3
+        run: |
+          set +e
+          python scripts/reconcilier_releves.py --source /tmp/nulle-part > /tmp/rec.txt 2>&1
+          code=$?
+          set -e
+          cat /tmp/rec.txt
+          test "$code" = "3" || { echo "attendu 3 (NON TESTE), obtenu $code"; exit 1; }
+          grep -q "NON TESTE" /tmp/rec.txt || { echo "le code 3 n est pas NOMME"; exit 1; }
+          grep -q "PAS un accord" /tmp/rec.txt || { echo "3 doit se distinguer d un accord"; exit 1; }
+          grep -q "Cause rendue par" /tmp/rec.txt || { echo "la cause git n est pas relayee"; exit 1; }
+
+      # 🔴 Le fait qui interdit d inspecter la source `connecteur` : sur les 248
+      # observations REELLES du dossier, ZERO porte un champ `integration`.
+      # ⚠ Ce controle tient sur la DONNEE, pas sur une regle du code : une regle
+      # se retire d un fichier, un fait se constate a nouveau.
+      - name: zero observation sur 248 n attribue une integration
+        run: |
+          python -c "
+          import json, sys
+          sys.path.insert(0, 'src')
+          from pathlib import Path
+          from neomundi_coverage.inspection import inspecter_dossier
+          c = inspecter_dossier(
+              Path('inspection/dossier-temoin/observations.json'),
+              identifiant='eu-ai-act-v1-2026-11',
+          )
+          assert c.detail['observations'] == 248, c.detail['observations']
+          attribuees = c.detail['observations_attribuees_a_une_integration']
+          assert attribuees == 0, attribuees
+          assert c.etendue == 'echantillon', c.etendue
+          assert c.detail['exhaustivite_declaree'] is None
+          print('248 observations, 0 attribuee, etendue echantillon -- EVPACK-004')
+          "
+
+      # 🔴 Le perimetre DECIDE, et il est LU dans l artefact. Un constat du banc
+      # NeoMundi ne surclasse JAMAIS la declaration d un client, et son
+      # exclusion est NOMMEE -- une exclusion qu on ne voit pas est une
+      # couverture qu on surestime.
+      - name: un constat du banc est ecarte, et un constat sur un autre sujet aussi
+        run: |
+          python -m pytest -q \
+            tests/test_inspection_e5.py::test_REEL_tous_les_constats_de_releve_sont_au_perimetre_du_BANC \
+            tests/test_inspection_e5.py::test_un_constat_du_BANC_est_ECARTE_et_NOMME \
+            tests/test_inspection_e5.py::test_un_constat_sur_un_AUTRE_SUJET_est_ECARTE \
+            tests/test_inspection_e5.py::test_SANS_artefacts_du_client_AUCUN_constat_ne_s_applique
+
+      # 🔴 « Aucune economie artificiellement creee. » Monter a `inspecte` ne
+      # change AUCUN etat economique : les deux axes sont independants et ne se
+      # somment jamais. Et une CONTRADICTION doit COUTER de la precision, pas en
+      # gagner -- sinon l outil recompenserait le desaccord.
+      - name: un constat ne cree aucune economie, et un desaccord ouvre la fourchette
+        run: |
+          python -m pytest -q \
+            tests/test_inspection_e5.py::test_AUCUNE_economie_n_est_creee_par_un_constat \
+            tests/test_inspection_e5.py::test_BOUT_EN_BOUT_un_inconnu_RESOLU_resserre_la_fourchette \
+            tests/test_inspection_e5.py::test_BOUT_EN_BOUT_une_contradiction_OUVRE_la_fourchette
 
       # ---------------------------------------------------------------------
       # `E4` / consolidation -- deux avertissements qui disaient faux

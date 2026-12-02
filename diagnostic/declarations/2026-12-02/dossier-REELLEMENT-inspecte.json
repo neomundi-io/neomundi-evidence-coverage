@@ -1,0 +1,33 @@
+{
+  "libelle": "dossier-REELLEMENT-inspecte",
+  "note": "🟢 Le cas le plus utile au produit, et le SEUL de la flotte dont une source monte a `inspecte` sur des octets REELS. Le prospect ne sait pas s il a un dossier ; l inspection de la projection reelle de 248 observations le dit. ⚠ `EVPACK-004` : c est un ECHANTILLON, jamais une periode.",
+  "artefacts_du_client": {
+    "dossier": "eu-ai-act-v1-2026-11"
+  },
+  "role": {
+    "valeur": "provider",
+    "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
+  },
+  "categorie": {
+    "valeur": "annex_iii_high_risk",
+    "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
+  },
+  "date_d_evaluation": {
+    "valeur": "2028-01-01",
+    "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
+  },
+  "integrations": {
+    "valeur": [
+      "n8n"
+    ],
+    "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
+  },
+  "campagne": {
+    "valeur": "indisponible",
+    "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
+  },
+  "dossier": {
+    "valeur": "inconnu",
+    "source": "le client declare NE PAS SAVOIR -- et `inconnu` n est pas une affirmation : un constat le RESOUT, il ne le contredit pas"
+  }
+}

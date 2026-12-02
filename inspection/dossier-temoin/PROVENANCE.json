@@ -1,0 +1,29 @@
+{
+  "document": "provenance-du-dossier-temoin-d-inspection",
+  "schema_version": 1,
+  "pourquoi": "🔴 Le lot `E5` doit exercer son chemin d inspection sur des octets REELS, pas sur une fixture. Ce fichier est la projection documentee d un dossier reellement assemble, copiee ici a l octet avec son empreinte. ⚠ Il entre comme ENTREE d inspection et rien d autre : ce depot n assemble aucun dossier, ne mesure rien et ne verifie rien, et un test interdit de l employer autrement.",
+  "copie_le": "2026-12-02",
+  "source": {
+    "depot": "neomundi-io/neomundi-io-site",
+    "visibilite": "prive",
+    "chemin": "_refonte-commerciale-20261129/build/assets/evidence/eu-ai-act-v1-2026-11/data/observations.json",
+    "ref": "main"
+  },
+  "artefact": {
+    "fichier": "observations.json",
+    "octets": 439081,
+    "sha256": "78ac748246f7fa659cb693fc9be3bfd9db168d93b9eb9c5013b26bf86ccab1a1",
+    "source_dossier_id": "eu-ai-act-v1-2026-11",
+    "observations": 248
+  },
+  "ce_que_cette_copie_PERMET": [
+    "🟢 d exercer `inspecter_dossier` sur des observations reelles, et de mesurer ce qu elles portent VRAIMENT",
+    "🟢 de constater, sur des octets, que l attribution a une integration est ABSENTE -- 0 observation sur 248"
+  ],
+  "ce_que_cette_copie_N_ETABLIT_PAS": [
+    "🔴 Que ce dossier soit celui d un client. C est le dossier de DEMONSTRATION publie, et son perimetre est lui-meme.",
+    "🔴 Qu il couvre une PERIODE. La projection ne porte pas la clef `exhaustivite` du schema du dossier : le constat qui en derive est donc un ECHANTILLON, et c est `EVPACK-004`.",
+    "⚠ Que les items d origine soient ici : la projection retire `integrity.retention_reference`, et l archive originale vit ailleurs."
+  ],
+  "confidentialite": "🟢 Audite publiable le 2026-11-29 : zero e-mail, zero cle d API, zero prompt, zero reponse, zero nom de pilote. Modeles pseudonymises. Ce corpus est deja publie sur la demonstration publique de la Gateway."
+}

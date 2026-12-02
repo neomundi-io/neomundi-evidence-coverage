@@ -35,6 +35,7 @@ import argparse
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -49,7 +50,6 @@ from neomundi_coverage.diagnostic import (  # noqa: E402
     DiagnosticRefuse,
     topologies_compatibles,
     vers_profil,
-    vers_situation,
 )
 from neomundi_coverage.diagnostic import (  # noqa: E402
     charger as charger_declaration,
@@ -58,6 +58,11 @@ from neomundi_coverage.economie import (  # noqa: E402
     calculer,
     charger_catalogue,
     charger_jeux,
+)
+from neomundi_coverage.inspection import (  # noqa: E402
+    fusionner,
+    inspecter_dossier,
+    inspecter_releves,
 )
 from neomundi_coverage.jointure import (  # noqa: E402
     BORNES,
@@ -74,6 +79,18 @@ TACHES = RACINE / "economie" / "taches" / "2026-12-01"
 HYPOTHESES = RACINE / "economie" / "hypotheses" / "2026-12-01"
 DECLARATIONS = RACINE / "diagnostic" / "declarations" / "2026-12-02"
 SORTIE = RACINE / "diagnostic" / "resultats" / "2026-12-02" / "diagnostics.json"
+
+#: 🔴 `E5`. Les deux sources d inspection, versees a l octet avec leur
+#: provenance. ⚠ Leurs PERIMETRES sont differents, et c est tout l objet du
+#: lot : les releves disent ce que NeoMundi sait faire, le dossier dit ce qu un
+#: dossier porte. Seul le second peut surclasser la declaration d un client.
+RELEVES = RACINE / "inspection" / "releves-temoins"
+DOSSIER_TEMOIN = RACINE / "inspection" / "dossier-temoin" / "observations.json"
+
+#: ⚠ La date de reference des constats. Elle est un PARAMETRE et non
+#: `date.today()` : un artefact qui lit l horloge n est pas reproductible, et
+#: `--verifier` rougirait chaque jour sans qu aucune donnee ait bouge.
+AUJOURD_HUI = date(2026, 12, 2)
 
 #: 🔴 Les prochaines étapes, et chacune nomme ce qu'elle lèverait. Une liste
 #: d'étapes sans l'effet de chacune est un argumentaire, pas un parcours.
@@ -162,13 +179,34 @@ def diagnostiquer(
     rapprochement: Any,
     catalogue: Any,
     jeux: dict[str, Any],
+    constats: tuple[Any, ...],
 ) -> dict[str, Any]:
     """La restitution d'une déclaration, point par point."""
-    declaration = charger_declaration(
+    declaree = charger_declaration(
         chemin, exigences=exigences, matrice=matrice
     )
+    # 🔴 `E5`. La fusion peut faire monter une source a `inspecte` -- et elle
+    # ne le fait QUE si le perimetre du constat couvre le client. Un constat du
+    # banc NeoMundi est ECARTE, nomme, et n agit pas.
+    #
+    # ⚠ La situation est derivee de la declaration FUSIONNEE, par le seul
+    # chemin qui sait la batir : deux constructeurs de `Situation`
+    # divergeraient.
+    fusion = fusionner(
+        declaree,
+        constats,
+        matrice=matrice,
+        aujourd_hui=AUJOURD_HUI,
+        # 🔴 QUELS artefacts sont ceux de CE client. Sans cette liaison,
+        # aucun constat ne s applique -- et c est le bon defaut. La premiere
+        # version l omettait, et le constat du dossier temoin s appliquait aux
+        # SIX infrastructures synthetiques : `dossier_client` dit la NATURE du
+        # sujet, jamais son IDENTITE.
+        artefacts_du_client=declaree.artefacts_du_client,
+    )
+    declaration = fusion.declaration
     profil = vers_profil(declaration, exigences)
-    situation = vers_situation(declaration, matrice)
+    situation = fusion.situation
     perim = perimetre(exigences, profil)
     potentiel = contribution(perim, rapprochement)
     fourchette = joindre(situation, perim, rapprochement, matrice, registre)
@@ -292,6 +330,10 @@ def diagnostiquer(
             ],
         },
         "integrations": topologies_compatibles(declaration, matrice),
+        # 🔴 `E5` : ce que les constats changent, et ce qu ils ne POUVAIENT pas
+        # changer. Les ecartes sont rendus avec leur raison : une exclusion
+        # qu on ne voit pas est une couverture qu on surestime.
+        "inspection": fusion.pour_restitution(),
         "plancher": bornes["plancher"],
         "plafond": bornes["plafond"],
         "economie_par_scenario": economie,
@@ -337,6 +379,15 @@ def construire() -> dict[str, Any]:
     catalogue = charger_catalogue(TACHES)
     jeux = charger_jeux(HYPOTHESES)
 
+    # 🔴 Les constats sont releves UNE fois, sur des octets verses avec leur
+    # provenance. ⚠ `inspecter_releves` lit le PERIMETRE dans l artefact --
+    # `role: devrel-verify*`, `excluded_from` -- et c est lui qui interdit a
+    # ces constats de surclasser la declaration d un client.
+    constats = (
+        *inspecter_releves(RELEVES, integrations=tuple(sorted(matrice.integrations))),
+        inspecter_dossier(DOSSIER_TEMOIN, identifiant="eu-ai-act-v1-2026-11"),
+    )
+
     rendus = [
         diagnostiquer(
             chemin,
@@ -346,6 +397,7 @@ def construire() -> dict[str, Any]:
             rapprochement=rapprochement,
             catalogue=catalogue,
             jeux=jeux,
+            constats=constats,
         )
         for chemin in sorted(DECLARATIONS.glob("*.json"))
     ]
@@ -370,9 +422,11 @@ def construire() -> dict[str, Any]:
             "🔴 Ce n est PAS un verdict de conformité. Une correspondance "
             "documente une CONTRIBUTION, et le domaine des niveaux ne contient "
             "aucun `compliant`.",
-            "🔴 Ce n est PAS une mesure. Les trois niveaux de connaissance "
-            "atteints sont `declare` et `derive` ; `inspecte` et `mesure` sont "
-            "hors périmètre (`E5`, `E6`). Aucune heure n est chronométrée.",
+            "🔴 Ce n est PAS une mesure. Les niveaux atteints sont `declare`, "
+            "`derive` et -- depuis `E5` -- `inspecte` ; `mesure` reste hors "
+            "périmètre (`E6`). Aucune heure n est chronométrée, et monter à "
+            "`inspecte` ne change AUCUN état économique : les deux axes sont "
+            "indépendants et ne se somment jamais.",
             "⚠ Ce n est PAS un devis : le prix NeoMundi est absent, donc les "
             "économies nettes et le ROI sortent `non_calculable`.",
         ],
@@ -382,7 +436,13 @@ def construire() -> dict[str, Any]:
                 "établi depuis un artefact à empreinte vérifiée — la matrice "
                 "des topologies"
             ),
-            "inspecte": "🔴 INATTEIGNABLE aujourd hui : lot `E5`",
+            "inspecte": (
+                "🟢 ATTEINT depuis le lot `E5` : constate sur un artefact "
+                "verse avec sa provenance, et un champ qui s en reclame doit "
+                "NOMMER son temoin. ⚠ Atteint ne veut pas dire partout : sur "
+                "la flotte de qualification, UNE declaration sur huit en "
+                "porte, parce qu une seule nomme un artefact qui est le sien."
+            ),
             "mesure": "🔴 INATTEIGNABLE aujourd hui : lot `E6`",
         },
         "provenance": {
@@ -395,12 +455,18 @@ def construire() -> dict[str, Any]:
             "catalogue_de_taches": catalogue.version,
             "jeux_d_hypotheses": sorted(jeux),
             "declarations": [p.name for p in sorted(DECLARATIONS.glob("*.json"))],
+            "releves_d_inspection": sorted(
+                p.name for p in RELEVES.glob("*.json") if p.name != "PROVENANCE.json"
+            ),
+            "dossier_temoin": DOSSIER_TEMOIN.name,
+            "date_de_reference_des_constats": AUJOURD_HUI.isoformat(),
         },
         "decomptes": {
             "declarations": len(rendus),
             "integrations_qualifiees": len(matrice.integrations),
             "topologies_de_la_matrice": len(matrice.topologies),
             "capacites_comptabilisees": len(registre.comptabilisees),
+            "constats_releves": len(constats),
         },
         "diagnostics": rendus,
         "limites": [
@@ -416,6 +482,18 @@ def construire() -> dict[str, Any]:
             "🔴 Aucune heure n est mesurée. Toutes les durées sont `estime`, et "
             "le résultat sort `simule` dès qu un paramètre de modèle change une "
             "valeur.",
+            "🔴 `E5` : les constats tirés des relevés d exécution portent le "
+            "périmètre `banc_neomundi`. Ils établissent ce que NeoMundi sait "
+            "faire, JAMAIS ce qui tourne chez un client, et le module refuse "
+            "donc qu ils surclassent une déclaration. Les relevés le déclarent "
+            "eux-mêmes : `role: devrel-verify*`, `excluded_from`.",
+            "🔴 La source `connecteur` n est PAS inspectable depuis un dossier : "
+            "sur 248 observations réelles, ZÉRO porte un champ `integration`. "
+            "L attribution n est pas reprojetée, et la déduire serait "
+            "exactement le proxy supprimé le 2026-12-02.",
+            "⚠ `EVPACK-004` : un constat tiré d une projection de dossier est un "
+            "ÉCHANTILLON. La clef `exhaustivite` du schéma est absente de la "
+            "projection, et aucune affirmation de PÉRIODE n est permise.",
         ],
     }
 
@@ -454,10 +532,19 @@ def main(argv: list[str] | None = None) -> int:
         serree = "serree" if situation["fourchette_serree"] else "OUVERTE"
         reserves = len(diag["declaration"]["reserves"])
         contra = len(diag["declaration"]["contradictions"])
+        # ⚠ Les DEUX axes, separes. Une contradiction DECLARATIVE oppose
+        # deux reponses du client ; une contradiction d INSPECTION oppose sa
+        # parole a un constat. Les additionner ferait perdre laquelle est
+        # laquelle -- et seule la seconde porte un temoin opposable.
+        insp = diag["inspection"]
+        contra_i = len(insp["contradictions_declaration_constat"])
+        monte = len(insp["surclassees"])
         print(
             f"  {diag['declaration']['libelle']:42} "
             f"{bas:8.2f} .. {haut:8.2f} h  ({serree})"
             f"  reserves={reserves} contradictions={contra}"
+            f"  | inspecte={monte} desaccords={contra_i} "
+            f"ecartes={len(insp['constats_ecartes'])}"
         )
     return 0
 

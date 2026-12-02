@@ -9,10 +9,18 @@ présenter ces chiffres :
 |---|---|---|
 | **potentiel théorique** | ce que NeoMundi *pourrait* documenter pour ce profil, toutes sources supposées disponibles | borne haute du catalogue |
 | **situation déclarée** | ce qu'il peut documenter *chez vous*, d'après vos six réponses | `declare` et `derive` |
-| **effectivement observé** | ce qui a été *constaté* chez vous | 🔴 **vide** — c'est `E5` et `E6` |
+| **effectivement observé** | ce qui a été *constaté* chez vous | `inspecte` — lot `E5` |
 
-⚠ La troisième colonne est vide, et elle est **affichée quand même**. La
-supprimer laisserait croire que la deuxième est un constat.
+🔴 **Ce que `E5` a changé, et ce qu'il n'a pas changé.** La troisième colonne
+n'est plus vide *par construction* — mais elle n'est remplie que là où un
+constat existe **et porte sur ce client**. Sur la flotte de qualification,
+c'est **une infrastructure sur huit**. Les sept autres la voient toujours
+vide, et la raison est écrite à chaque fois : un constat sur un autre sujet,
+ou aucun constat du tout.
+
+⚠ Vide ou pleine, elle est **affichée**. La supprimer laisserait croire que la
+deuxième colonne est un constat ; la pré-remplir laisserait croire qu'un
+constat existe partout.
 
 ## Ce que « simple » veut dire ici
 
@@ -29,8 +37,17 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import sys
 from pathlib import Path
 from typing import Any
+
+# 🔴 Sans cette ligne, `--verifier` sortait **1 sur une page CONFORME** : la
+# console Windows est en `cp1252`, et le 🟢 du message de succès levait un
+# `UnicodeEncodeError` APRÈS la comparaison. Un code 1 se lit « la page a
+# dérivé » — ici il ne disait rien de la page. ⚠ Les tests ne l avaient pas vu :
+# `pytest` capture en UTF-8, donc l appel en procédure réussissait là où la
+# ligne de commande échouait. Le reste du dépôt porte déjà cette ligne.
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[union-attr]
 
 RACINE = Path(__file__).resolve().parents[1]
 SOURCE = RACINE / "diagnostic" / "resultats" / "2026-12-02" / "diagnostics.json"
@@ -50,8 +67,17 @@ QUESTIONS: tuple[tuple[str, str], ...] = (
 LIBELLE_NIVEAU: dict[str, str] = {
     "declare": "déclaré — vous l’avez dit, et c’est contestable auprès de vous",
     "derive": "dérivé — établi depuis un artefact à empreinte vérifiée",
-    "inspecte": "inspecté — INATTEIGNABLE aujourd’hui",
+    # 🟢 `E5` : atteint, et seulement par un témoin nommé.
+    "inspecte": "inspecté — constaté sur un artefact, témoin nommé",
     "mesure": "mesuré — INATTEIGNABLE aujourd’hui",
+}
+
+#: Le nom lisible d'une source d'observation. ⚠ `connecteur` n'y figure pas :
+#: aucun constat ne le surclasse, l'attribution d'une observation à une
+#: intégration n'existant pas dans un dossier (0 sur 248, mesuré).
+LIBELLE_CHAMP: dict[str, str] = {
+    "campagne": "votre campagne de mesure",
+    "dossier": "votre dossier de preuves",
 }
 
 LIBELLE_SOURCE: dict[str, str] = {
@@ -111,6 +137,11 @@ STYLE = """
   .trois .chiffre { font-size:1.25rem; font-variant-numeric:tabular-nums; }
   .trois .quoi { font-size:.85rem; color:var(--doux); margin:.3rem 0 0; }
   .trois .vide { color:var(--absent); font-style:italic; font-size:.95rem; }
+  /* ⚠ Une liste de constats, pas un badge de reussite : meme corps, meme
+     couleur que le reste. Un vert isole se lirait comme un argument. */
+  .trois .constats { margin:.35rem 0 .5rem; padding-left:1.1rem; font-size:.95rem; }
+  .trois .constats li { margin:.15rem 0; }
+  .trois .constats code { font-size:.82rem; word-break:break-all; }
   details { margin:.5rem 0; border-top:1px solid var(--trait);
             padding-top:.5rem; }
   summary { cursor:pointer; font-size:.93rem; }
@@ -205,20 +236,70 @@ toutes sources supposées disponibles. C’est la borne haute du catalogue, et
 <p class="chiffre">{e(mob)} exigences mobilisables</p>
 <p class="quoi">Ce qu’il peut documenter <strong>chez vous</strong>, d’après vos
 six réponses. Niveaux atteints : <code>déclaré</code> et <code>dérivé</code>.</p></div>
-<div><p class="titre">effectivement observé</p>
-<p class="vide">rien — aucune observation</p>
-<p class="quoi">🔴 Cette colonne est <strong>vide</strong>, et elle est affichée
-quand même : la supprimer laisserait croire que la colonne du milieu est un
-constat. Elle se remplit en connectant puis en mesurant.</p></div>
+{_colonne_observee(diag)}
 </div>"""
 
 
-def _bandeaux(declaration: dict[str, Any]) -> str:
+def _colonne_observee(diag: dict[str, Any]) -> str:
+    """🔴 La troisième colonne — remplie **seulement** par un constat.
+
+    ⚠ Et jamais par déduction. Quand aucun constat ne porte sur ce client, la
+    colonne reste vide et dit **pourquoi** : « un constat existe, il parle
+    d'autre chose » n'est pas la même absence que « aucun constat n'existe ».
+    """
+    inspection = diag["inspection"]
+    montees = inspection["surclassees"]
+    desaccords = inspection["contradictions_declaration_constat"]
+    ecartes = len(inspection["constats_ecartes"])
+
+    if montees:
+        lignes = "".join(
+            f"<li><strong>{e(LIBELLE_CHAMP.get(source, source))}</strong> : "
+            f"constaté, témoin <code>{e(temoin)}</code></li>"
+            for source, temoin in sorted(montees.items())
+        )
+        return f"""<div><p class="titre">effectivement observé</p>
+<p class="chiffre">{len(montees)} source constatée</p>
+<ul class="constats">{lignes}</ul>
+<p class="quoi">🟢 Établi sur un artefact, pas sur une réponse. ⚠ Et c’est un
+<strong>échantillon</strong> : la route ne permet pas d’énumérer une période,
+donc rien ici n’affirme « sur tout le trimestre ».</p></div>"""
+
+    if desaccords:
+        return """<div><p class="titre">effectivement observé</p>
+<p class="vide">un désaccord, non tranché</p>
+<p class="quoi">🔴 Un constat existe et <strong>contredit</strong> votre
+réponse. Nous ne choisissons pas : la source repasse en inconnue, donc en
+fourchette, et les deux versions sont conservées plus bas.</p></div>"""
+
+    return f"""<div><p class="titre">effectivement observé</p>
+<p class="vide">rien — aucun constat sur vous</p>
+<p class="quoi">🔴 Cette colonne est <strong>vide</strong>, et elle est affichée
+quand même : la supprimer laisserait croire que la colonne du milieu est un
+constat. ⚠ {ecartes} constat(s) ont été <strong>écartés</strong> — ils portent
+sur notre banc d’essai ou sur un autre sujet, et ne disent rien de vous.</p></div>"""
+
+
+def _bandeaux(diag: dict[str, Any]) -> str:
+    """Les trois sortes de réserve, et jamais mélangées.
+
+    ⚠ Une contradiction **déclarative** oppose deux de vos réponses ; un
+    désaccord d'**inspection** oppose votre réponse à un constat. La seconde
+    porte un témoin opposable, la première non — les afficher du même ton
+    ferait perdre laquelle est laquelle.
+    """
+    declaration = diag["declaration"]
     morceaux = []
     for contradiction in declaration["contradictions"]:
         morceaux.append(
             '<div class="bandeau"><strong>Vos réponses se contredisent.</strong> '
             f"{e(contradiction)}</div>"
+        )
+    for desaccord in diag["inspection"]["contradictions_declaration_constat"]:
+        morceaux.append(
+            '<div class="bandeau"><strong>Votre réponse et un constat ne '
+            "s’accordent pas.</strong> "
+            f"{e(desaccord)}</div>"
         )
     for reserve in declaration["reserves"]:
         morceaux.append(
@@ -336,7 +417,7 @@ du règlement s’appliquent à ce profil
                        declaration["niveau_le_plus_faible"]))}</span></p>
 </div>
 
-{_bandeaux(declaration)}
+{_bandeaux(diag)}
 
 <h3>Vos six réponses, et comment nous les savons</h3>
 {_reponses(declaration)}
