@@ -91,12 +91,31 @@ def _empreinte(octets: bytes) -> str:
     return hashlib.sha256(octets).hexdigest()
 
 
-def _octets_a_la_source(depot: Path, ref: str, chemin: str) -> bytes | None:
-    """Lire un fichier au commit demande, sans toucher a l arbre de travail.
+def _octets_a_la_source(
+    depot: Path, ref: str, chemin: str
+) -> tuple[bytes | None, str]:
+    """Lire un fichier au commit demande, et rendre AUSSI la cause d un echec.
 
     🔴 `git show` et non une lecture de fichier : l arbre de travail du depot
     source peut etre sur une branche de chantier, et deux sessions locales
     partagent un arbre sans verrou.
+
+    🔴 `EVIDENCE-PRODUIT-08`. Ce helper ne rendait que les octets, donc l appelant
+    ne pouvait dire qu une chose : « illisible a <commit> ». Or `git` echoue ici
+    pour DEUX raisons tres differentes :
+
+    | cause | ce que cela veut dire |
+    |---|---|
+    | le fichier n est pas a ce commit | 🔴 la SOURCE a bouge -- le changement le plus grave que ce script existe pour detecter |
+    | `Filename too long`, droits, `git` absent | ⚠ une cause LOCALE, et la source est intacte |
+
+    ⚠ Mesure du 2026-12-02 : sous un chemin de clone profond, `git` rend
+    `fatal: ... Filename too long` et le message annoncait la source en cause.
+    Un operateur pouvait conclure que la matrice avait derive alors que les
+    trois empreintes concordaient -- verifie en lisant le blob directement.
+
+    🟢 Le correctif ne change aucun verdict : il relaie le `stderr` de `git`,
+    qui dit deja laquelle des deux causes s applique.
     """
     try:
         acheve = subprocess.run(
@@ -104,9 +123,11 @@ def _octets_a_la_source(depot: Path, ref: str, chemin: str) -> bytes | None:
             capture_output=True,
             check=False,
         )
-    except OSError:
-        return None
-    return acheve.stdout if acheve.returncode == 0 else None
+    except OSError as erreur:
+        return None, f"`git` injoignable depuis ce poste : {erreur}"
+    if acheve.returncode == 0:
+        return acheve.stdout, ""
+    return None, acheve.stderr.decode("utf-8", errors="replace").strip()
 
 
 def _commit(depot: Path, ref: str) -> str | None:
@@ -145,9 +166,12 @@ def _copier(depot: Path, ref: str) -> int:
     COPIE.mkdir(parents=True, exist_ok=True)
     artefacts: list[dict[str, Any]] = []
     for nom, chemin_source, tient in ARTEFACTS:
-        octets = _octets_a_la_source(depot, ref, chemin_source)
+        octets, pourquoi = _octets_a_la_source(depot, ref, chemin_source)
         if octets is None:
-            print(f"[NON TESTE] {chemin_source} illisible a {ref}. Rien n a ete ecrit.")
+            print(
+                f"[NON TESTE] {chemin_source} illisible a {ref}. Rien n a ete "
+                f"ecrit. Cause rendue par `git` : {pourquoi}"
+            )
             return 3
         (COPIE / nom).write_bytes(octets)
         artefacts.append(
@@ -260,13 +284,20 @@ def main(argv: list[str] | None = None) -> int:
     # 2. La source a-t-elle bouge ?
     en_retard: list[tuple[str, str, str]] = []
     for artefact in fiche["artefacts"]:
-        distants = _octets_a_la_source(
+        distants, pourquoi = _octets_a_la_source(
             arguments.source, ref, str(artefact["chemin_source"])
         )
         if distants is None:
+            # 🔴 `EVIDENCE-PRODUIT-08`. « illisible a <commit> » se lisait comme
+            # « la source a bouge », qui est le changement le plus grave que ce
+            # script existe pour detecter. La cause rendue par `git` dit
+            # laquelle des deux s applique -- par exemple `Filename too long`,
+            # qui est LOCAL et laisse la source intacte.
             print(
                 f"[NON TESTE] {artefact['chemin_source']} illisible a {ref} dans "
-                f"{arguments.source}. Ce n est PAS un accord."
+                f"{arguments.source}. Ce n est PAS un accord, et ce n est pas "
+                f"non plus une derive de la source tant que la cause n est pas "
+                f"lue. Cause rendue par `git` : {pourquoi}"
             )
             return 3
         empreinte_source = _empreinte(distants)

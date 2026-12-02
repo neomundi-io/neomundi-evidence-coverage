@@ -1,0 +1,35 @@
+{
+  "libelle": "multiagents-et-multi-integrations",
+  "note": "Six integrations declarees, dont une sans topologie observante, plus une campagne et un dossier. 🟢 UNE topologie qui observe suffit : la reserve sur `crewai` reste ecrite, et elle ne degrade pas `connecteur` puisque d autres observent. ⚠ C est le cas le plus favorable du lot, et il reste `simule`.",
+  "role": {
+    "valeur": "provider",
+    "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
+  },
+  "categorie": {
+    "valeur": "annex_iii_high_risk",
+    "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
+  },
+  "date_d_evaluation": {
+    "valeur": "2028-01-01",
+    "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
+  },
+  "integrations": {
+    "valeur": [
+      "adk",
+      "crewai",
+      "langchain",
+      "langfuse",
+      "openai-agents",
+      "otel"
+    ],
+    "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel -- pile multiagents"
+  },
+  "campagne": {
+    "valeur": "disponible",
+    "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
+  },
+  "dossier": {
+    "valeur": "disponible",
+    "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
+  }
+}
