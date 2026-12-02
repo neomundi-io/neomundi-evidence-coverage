@@ -30,8 +30,8 @@
     ],
     "declarations": [
       "aucune-integration-compatible.json",
-      "dossier-declare-absent-mais-CONSTATE.json",
       "dossier-REELLEMENT-inspecte.json",
+      "dossier-declare-absent-mais-CONSTATE.json",
       "informations-contradictoires.json",
       "integration-declaree-NON-operationnelle.json",
       "multiagents-et-multi-integrations.json",
@@ -1178,6 +1178,1111 @@
     },
     {
       "declaration": {
+        "libelle": "dossier-REELLEMENT-inspecte",
+        "note": "🟢 Le cas le plus utile au produit, et le SEUL de la flotte dont une source monte a `inspecte` sur des octets REELS. Le prospect ne sait pas s il a un dossier ; l inspection de la projection reelle de 248 observations le dit. ⚠ `EVPACK-004` : c est un ECHANTILLON, jamais une periode.",
+        "artefacts_du_client": {
+          "dossier": "eu-ai-act-v1-2026-11"
+        },
+        "niveau_le_plus_faible": "declare",
+        "champs": {
+          "role": {
+            "valeur": "provider",
+            "niveau": "declare",
+            "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
+          },
+          "categorie": {
+            "valeur": "annex_iii_high_risk",
+            "niveau": "declare",
+            "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
+          },
+          "date_d_evaluation": {
+            "valeur": "2028-01-01",
+            "niveau": "declare",
+            "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
+          },
+          "integrations": {
+            "valeur": [
+              "n8n"
+            ],
+            "niveau": "declare",
+            "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
+          },
+          "campagne": {
+            "valeur": "indisponible",
+            "niveau": "declare",
+            "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
+          },
+          "dossier": {
+            "valeur": "disponible",
+            "niveau": "inspecte",
+            "source": "CONSTAT DOSSIER-eu-ai-act-v1-2026-11 du 2026-11-27, périmètre `dossier_client`, étendue `echantillon` — il RESOUT une declaration `inconnu`"
+          }
+        },
+        "reserves": [],
+        "contradictions": []
+      },
+      "profil": {
+        "libelle": "provider / annex_iii_high_risk / 2028-01-01",
+        "exigences_applicables": 26,
+        "applicabilite_indeterminee": 0
+      },
+      "potentiel_theorique": {
+        "pourquoi": "🔴 Ce que NeoMundi POURRAIT documenter pour ce profil, toutes sources d observation supposées disponibles. Ce n est PAS votre situation — c est la borne haute du catalogue, et l écart avec votre situation est l information utile.",
+        "capacites_distinctes_mobilisables": 24,
+        "couverture": {
+          "entierement_couvertes": 0,
+          "partiellement_couvertes": 12,
+          "non_couvertes": 9,
+          "hors_portee_technique": 5
+        }
+      },
+      "situation_declaree": {
+        "sources": {
+          "connecteur": "disponible",
+          "campagne": "indisponible",
+          "dossier": "disponible"
+        },
+        "pourquoi_les_sources": {
+          "connecteur": "🟢 DERIVE de la matrice : 1 topologie(s) sur 6 produisent des observations soumises -- <topologie>. ⚠ 1 identifiant(s) de topologie redacte(s) ici : `REFUS-SECOND-CATALOGUE` reserve leur nom a la matrice et a la jointure, qui sont les seules a pouvoir les porter.",
+          "campagne": "DECLARE par le client : infrastructure SYNTHETIQUE de qualification -- aucun client reel",
+          "dossier": "🟢 INSPECTE -- temoin `DOSSIER-eu-ai-act-v1-2026-11` : CONSTAT DOSSIER-eu-ai-act-v1-2026-11 du 2026-11-27, périmètre `dossier_client`, étendue `echantillon` — il RESOUT une declaration `inconnu`"
+        },
+        "sources_inconnues": [],
+        "topologies_cablees_decomptees": {
+          "total": 6,
+          "ou_les_nommer": "jointure/eu-ai-act/2026-12-02/jointure.json, et la matrice elle-meme -- seules autorites a les nommer"
+        },
+        "fourchette_serree": true,
+        "ecart_exigences_mobilisables": 0
+      },
+      "integrations": {
+        "renseigne": true,
+        "pourquoi": "DECLARE par le client, puis rapproche de la matrice. 🔴 Une topologie `demontre` l est sur NOTRE banc : cela n etablit pas qu elle tourne chez ce client.",
+        "candidates": [
+          "adk",
+          "agent-framework",
+          "crewai",
+          "langchain",
+          "langfuse",
+          "litellm",
+          "mlflow",
+          "n8n",
+          "openai-agents",
+          "otel"
+        ],
+        "declarees": [
+          {
+            "integration": "n8n",
+            "topologies_qualifiees": 6,
+            "topologies_qui_observent": 1,
+            "etats": [
+              "demontre",
+              "non_supporte",
+              "non_teste"
+            ]
+          }
+        ]
+      },
+      "inspection": {
+        "niveaux_par_champ": {
+          "campagne": {
+            "niveau": "declare",
+            "temoin": null
+          },
+          "dossier": {
+            "niveau": "inspecte",
+            "temoin": "DOSSIER-eu-ai-act-v1-2026-11"
+          }
+        },
+        "surclassees": {
+          "dossier": "DOSSIER-eu-ai-act-v1-2026-11"
+        },
+        "contradictions_declaration_constat": [],
+        "constats_ecartes": [
+          "RELEVE-adk — sujet `banc_neomundi`, alors que ce client déclare `AUCUN` pour la source `connecteur`. 🔴 Un constat sur un autre sujet ne dit rien de celui-ci.",
+          "RELEVE-agent-framework — sujet `banc_neomundi`, alors que ce client déclare `AUCUN` pour la source `connecteur`. 🔴 Un constat sur un autre sujet ne dit rien de celui-ci.",
+          "RELEVE-crewai-aucun — sujet `banc_neomundi`, alors que ce client déclare `AUCUN` pour la source `connecteur`. 🔴 Un constat sur un autre sujet ne dit rien de celui-ci.",
+          "RELEVE-langchain — sujet `banc_neomundi`, alors que ce client déclare `AUCUN` pour la source `connecteur`. 🔴 Un constat sur un autre sujet ne dit rien de celui-ci.",
+          "RELEVE-langfuse — sujet `banc_neomundi`, alors que ce client déclare `AUCUN` pour la source `connecteur`. 🔴 Un constat sur un autre sujet ne dit rien de celui-ci.",
+          "RELEVE-litellm — sujet `banc_neomundi`, alors que ce client déclare `AUCUN` pour la source `connecteur`. 🔴 Un constat sur un autre sujet ne dit rien de celui-ci.",
+          "RELEVE-mlflow — sujet `banc_neomundi`, alors que ce client déclare `AUCUN` pour la source `connecteur`. 🔴 Un constat sur un autre sujet ne dit rien de celui-ci.",
+          "RELEVE-n8n — sujet `banc_neomundi`, alors que ce client déclare `AUCUN` pour la source `connecteur`. 🔴 Un constat sur un autre sujet ne dit rien de celui-ci.",
+          "RELEVE-openai-agents — sujet `banc_neomundi`, alors que ce client déclare `AUCUN` pour la source `connecteur`. 🔴 Un constat sur un autre sujet ne dit rien de celui-ci.",
+          "RELEVE-otel — sujet `banc_neomundi`, alors que ce client déclare `AUCUN` pour la source `connecteur`. 🔴 Un constat sur un autre sujet ne dit rien de celui-ci."
+        ],
+        "constats_perimes": [],
+        "constats": [
+          {
+            "constat": "RELEVE-adk",
+            "source_visee": "connecteur",
+            "verdict": "exercee_pour_de_vrai",
+            "perimetre": "banc_neomundi",
+            "sujet": "banc_neomundi",
+            "peut_surclasser_une_declaration": false,
+            "date_du_constat": "2026-11-30T11:32:05",
+            "etendue": "echantillon",
+            "provenance": {
+              "fichier": "adk.e2_qualification_20261130T113205Z.json",
+              "sha256": "9eec9b95b59deb53b19c6d028cda400e9615401a95e07474d96264bf8729547f",
+              "quoi": "le relevé d exécution le plus récent",
+              "releves_agreges": 2
+            },
+            "n_etablit_pas": [
+              "🔴 Que cette intégration tourne CHEZ UN CLIENT. Le relevé porte `role: devrel-verify` et `excluded_from: Study2_Stage1_Stage2_Stage3` : c est notre compte de vérification, et il est exclu de toute analyse.",
+              "⚠ Que toutes ses capacités soient démontrées. Le palier retient la plus démontrée des topologies câblées, facette par facette.",
+              "⚠ Que ce qui a été soumis couvre une période : un relevé est un échantillon borné par son autorisation."
+            ],
+            "detail": {
+              "observations_soumises": 4,
+              "observations_persistees": 4,
+              "phases_refusees": 6,
+              "versions_de_mesure": [
+                "3.5.0"
+              ],
+              "raisons_de_refus": [
+                "submitted, count declared from the provider's response",
+                "submitted, count declared from the provider's response",
+                "two model calls submitted; the tool span is not a model call",
+                "two model calls submitted; the tool span is not a model call",
+                "zero refusals: no model call ran unmeasured",
+                "zero refusals: no model call ran unmeasured"
+              ],
+              "autres_formes_trouvees": 0
+            }
+          },
+          {
+            "constat": "RELEVE-agent-framework",
+            "source_visee": "connecteur",
+            "verdict": "exercee_pour_de_vrai",
+            "perimetre": "banc_neomundi",
+            "sujet": "banc_neomundi",
+            "peut_surclasser_une_declaration": false,
+            "date_du_constat": "2026-11-27T14:08:58",
+            "etendue": "echantillon",
+            "provenance": {
+              "fichier": "agent-framework.e2_qualification_20261127T140858Z.json",
+              "sha256": "aa63a41b6ee26262f2631c2f1dc03650ebf02e21c4b9d559dba1ec03a722dba1",
+              "quoi": "le relevé d exécution le plus récent",
+              "releves_agreges": 3
+            },
+            "n_etablit_pas": [
+              "🔴 Que cette intégration tourne CHEZ UN CLIENT. Le relevé porte `role: devrel-verify` et `excluded_from: Study2_Stage1_Stage2_Stage3` : c est notre compte de vérification, et il est exclu de toute analyse.",
+              "⚠ Que toutes ses capacités soient démontrées. Le palier retient la plus démontrée des topologies câblées, facette par facette.",
+              "⚠ Que ce qui a été soumis couvre une période : un relevé est un échantillon borné par son autorisation."
+            ],
+            "detail": {
+              "observations_soumises": 2,
+              "observations_persistees": 2,
+              "phases_refusees": 9,
+              "versions_de_mesure": [
+                "3.5.0"
+              ],
+              "raisons_de_refus": [
+                "dry run: nothing is called and nothing is sent",
+                "dry run: nothing is called and nothing is sent",
+                "dry run: refused by name, as a real stream would be",
+                "a real model call, measured with the provider's own count",
+                "a real model call, measured with the provider's own count",
+                "refused by name: usage exists only after the stream is consumed"
+              ],
+              "autres_formes_trouvees": 0
+            }
+          },
+          {
+            "constat": "RELEVE-crewai-aucun",
+            "source_visee": "connecteur",
+            "verdict": "absence_constatee",
+            "perimetre": "banc_neomundi",
+            "sujet": "banc_neomundi",
+            "peut_surclasser_une_declaration": false,
+            "date_du_constat": "2026-12-02",
+            "etendue": "echantillon",
+            "provenance": {
+              "fichier": "releves-temoins",
+              "sha256": "570ad80c3dba554a51ba7b44a2714d498839c4b8099ecf67c8b688061d68b500",
+              "quoi": "l inventaire du repertoire des releves, empreinte des NOMS de fichiers"
+            },
+            "n_etablit_pas": [
+              "🔴 Que cette integration ne fonctionne pas. Elle n a pas ete EXERCEE sur notre banc, ce qui est un fait sur NOUS, pas sur elle.",
+              "⚠ Que ses topologies soient fausses : la matrice peut les decrire sans qu un relevé les ait exercees."
+            ],
+            "detail": {
+              "releves_trouves": 0,
+              "autres_formes_trouvees": 0
+            }
+          },
+          {
+            "constat": "RELEVE-langchain",
+            "source_visee": "connecteur",
+            "verdict": "exercee_pour_de_vrai",
+            "perimetre": "banc_neomundi",
+            "sujet": "banc_neomundi",
+            "peut_surclasser_une_declaration": false,
+            "date_du_constat": "2026-11-25T23:49:24",
+            "etendue": "echantillon",
+            "provenance": {
+              "fichier": "langchain.real_execution_20261125T234924Z.json",
+              "sha256": "82e78a5dcb18a5a1c2ce18ddc9b3a7d0ea95861313b34643ddc969d6c59f81f1",
+              "quoi": "le relevé d exécution le plus récent",
+              "releves_agreges": 1
+            },
+            "n_etablit_pas": [
+              "🔴 Que cette intégration tourne CHEZ UN CLIENT. Le relevé porte `role: devrel-verify` et `excluded_from: Study2_Stage1_Stage2_Stage3` : c est notre compte de vérification, et il est exclu de toute analyse.",
+              "⚠ Que toutes ses capacités soient démontrées. Le palier retient la plus démontrée des topologies câblées, facette par facette.",
+              "⚠ Que ce qui a été soumis couvre une période : un relevé est un échantillon borné par son autorisation."
+            ],
+            "detail": {
+              "observations_soumises": 6,
+              "observations_persistees": 6,
+              "phases_refusees": 2,
+              "versions_de_mesure": [
+                "3.5.0"
+              ],
+              "raisons_de_refus": [
+                "",
+                ""
+              ],
+              "autres_formes_trouvees": 0
+            }
+          },
+          {
+            "constat": "RELEVE-langfuse",
+            "source_visee": "connecteur",
+            "verdict": "exercee_pour_de_vrai",
+            "perimetre": "banc_neomundi",
+            "sujet": "banc_neomundi",
+            "peut_surclasser_une_declaration": false,
+            "date_du_constat": "2026-11-26T22:04:36",
+            "etendue": "echantillon",
+            "provenance": {
+              "fichier": "langfuse.e2_qualification_20261126T220436Z.json",
+              "sha256": "c9b796f92f9e70aafc19bb90c870948044fd57f14f80394a4524199a72953eaf",
+              "quoi": "le relevé d exécution le plus récent",
+              "releves_agreges": 2
+            },
+            "n_etablit_pas": [
+              "🔴 Que cette intégration tourne CHEZ UN CLIENT. Le relevé porte `role: devrel-verify` et `excluded_from: Study2_Stage1_Stage2_Stage3` : c est notre compte de vérification, et il est exclu de toute analyse.",
+              "⚠ Que toutes ses capacités soient démontrées. Le palier retient la plus démontrée des topologies câblées, facette par facette.",
+              "⚠ Que ce qui a été soumis couvre une période : un relevé est un échantillon borné par son autorisation."
+            ],
+            "detail": {
+              "observations_soumises": 2,
+              "observations_persistees": 2,
+              "phases_refusees": 6,
+              "versions_de_mesure": [
+                "3.5.0"
+              ],
+              "raisons_de_refus": [
+                "dry run: scores computed, nothing handed to Langfuse",
+                "dry run: scores computed, nothing handed to Langfuse",
+                "refused: a score with no trace would be orphaned",
+                "refused: not a NeoMundi measurement this bridge understands",
+                "refused: a valid measurement, written outside any observation, would be an orphaned score",
+                "refused: not a NeoMundi measurement this bridge understands"
+              ],
+              "autres_formes_trouvees": 1
+            }
+          },
+          {
+            "constat": "RELEVE-litellm",
+            "source_visee": "connecteur",
+            "verdict": "exercee_pour_de_vrai",
+            "perimetre": "banc_neomundi",
+            "sujet": "banc_neomundi",
+            "peut_surclasser_une_declaration": false,
+            "date_du_constat": "2026-11-26T09:49:17",
+            "etendue": "echantillon",
+            "provenance": {
+              "fichier": "litellm.e2_qualification_20261126T094917Z.json",
+              "sha256": "ebc80d963f3ee0d9deb51eb5fcdf7192bf6c0764f77329b584cd5aca5b996eb5",
+              "quoi": "le relevé d exécution le plus récent",
+              "releves_agreges": 1
+            },
+            "n_etablit_pas": [
+              "🔴 Que cette intégration tourne CHEZ UN CLIENT. Le relevé porte `role: devrel-verify` et `excluded_from: Study2_Stage1_Stage2_Stage3` : c est notre compte de vérification, et il est exclu de toute analyse.",
+              "⚠ Que toutes ses capacités soient démontrées. Le palier retient la plus démontrée des topologies câblées, facette par facette.",
+              "⚠ Que ce qui a été soumis couvre une période : un relevé est un échantillon borné par son autorisation."
+            ],
+            "detail": {
+              "observations_soumises": 4,
+              "observations_persistees": 4,
+              "phases_refusees": 2,
+              "versions_de_mesure": [
+                "3.5.0"
+              ],
+              "raisons_de_refus": [
+                "refused: the provider's payload is not reachable",
+                "not measured: outside the declared scope"
+              ],
+              "autres_formes_trouvees": 0
+            }
+          },
+          {
+            "constat": "RELEVE-mlflow",
+            "source_visee": "connecteur",
+            "verdict": "exercee_pour_de_vrai",
+            "perimetre": "banc_neomundi",
+            "sujet": "banc_neomundi",
+            "peut_surclasser_une_declaration": false,
+            "date_du_constat": "2026-11-26T16:55:39",
+            "etendue": "echantillon",
+            "provenance": {
+              "fichier": "mlflow.e2_qualification_20261126T165539Z.json",
+              "sha256": "9f748725bfcf340af42f283ea0f18135495ce0448a57b7b8af87067822516eea",
+              "quoi": "le relevé d exécution le plus récent",
+              "releves_agreges": 3
+            },
+            "n_etablit_pas": [
+              "🔴 Que cette intégration tourne CHEZ UN CLIENT. Le relevé porte `role: devrel-verify` et `excluded_from: Study2_Stage1_Stage2_Stage3` : c est notre compte de vérification, et il est exclu de toute analyse.",
+              "⚠ Que toutes ses capacités soient démontrées. Le palier retient la plus démontrée des topologies câblées, facette par facette.",
+              "⚠ Que ce qui a été soumis couvre une période : un relevé est un échantillon borné par son autorisation."
+            ],
+            "detail": {
+              "observations_soumises": 4,
+              "observations_persistees": 4,
+              "phases_refusees": 14,
+              "versions_de_mesure": [
+                "3.5.0"
+              ],
+              "raisons_de_refus": [
+                "submitted, provider usage total; AGENT span refused as aggregate",
+                "submitted, provider usage total",
+                "submitted, provider usage total",
+                "submitted if Ollama honours include_usage",
+                "refused: no token count",
+                "refused: unverified writer"
+              ],
+              "autres_formes_trouvees": 0
+            }
+          },
+          {
+            "constat": "RELEVE-n8n",
+            "source_visee": "connecteur",
+            "verdict": "exercee_pour_de_vrai",
+            "perimetre": "banc_neomundi",
+            "sujet": "banc_neomundi",
+            "peut_surclasser_une_declaration": false,
+            "date_du_constat": "2026-12-01T18:35:49",
+            "etendue": "echantillon",
+            "provenance": {
+              "fichier": "n8n.e2_qualification_20261201T183549Z.json",
+              "sha256": "821deeca7dde0410e3ebf0a5142fed4202742255c2025a73fcc277ca9079358f",
+              "quoi": "le relevé d exécution le plus récent",
+              "releves_agreges": 2
+            },
+            "n_etablit_pas": [
+              "🔴 Que cette intégration tourne CHEZ UN CLIENT. Le relevé porte `role: devrel-verify-n8n` et `excluded_from: Study2_Stage1_Stage2_Stage3` : c est notre compte de vérification, et il est exclu de toute analyse.",
+              "⚠ Que toutes ses capacités soient démontrées. Le palier retient la plus démontrée des topologies câblées, facette par facette.",
+              "⚠ Que ce qui a été soumis couvre une période : un relevé est un échantillon borné par son autorisation."
+            ],
+            "detail": {
+              "observations_soumises": 4,
+              "observations_persistees": 4,
+              "phases_refusees": 12,
+              "versions_de_mesure": [
+                "3.5.0"
+              ],
+              "raisons_de_refus": [
+                "submitted, count taken from the provider usage block",
+                "submitted, count taken from the provider usage block",
+                "submitted, count taken from the provider usage block",
+                "submitted, count taken from the provider usage block",
+                "refused: n8n's own estimate is not a provider count",
+                "refused: a zero is not a measurement"
+              ],
+              "autres_formes_trouvees": 1
+            }
+          },
+          {
+            "constat": "RELEVE-openai-agents",
+            "source_visee": "connecteur",
+            "verdict": "exercee_pour_de_vrai",
+            "perimetre": "banc_neomundi",
+            "sujet": "banc_neomundi",
+            "peut_surclasser_une_declaration": false,
+            "date_du_constat": "2026-11-26T14:01:37",
+            "etendue": "echantillon",
+            "provenance": {
+              "fichier": "openai-agents.e2_qualification_20261126T140137Z.json",
+              "sha256": "1fa48e9299bba611ac722c873e00db0e8747a9f522b77ede85872729c261b1f5",
+              "quoi": "le relevé d exécution le plus récent",
+              "releves_agreges": 2
+            },
+            "n_etablit_pas": [
+              "🔴 Que cette intégration tourne CHEZ UN CLIENT. Le relevé porte `role: devrel-verify` et `excluded_from: Study2_Stage1_Stage2_Stage3` : c est notre compte de vérification, et il est exclu de toute analyse.",
+              "⚠ Que toutes ses capacités soient démontrées. Le palier retient la plus démontrée des topologies câblées, facette par facette.",
+              "⚠ Que ce qui a été soumis couvre une période : un relevé est un échantillon borné par son autorisation."
+            ],
+            "detail": {
+              "observations_soumises": 4,
+              "observations_persistees": 4,
+              "phases_refusees": 8,
+              "versions_de_mesure": [
+                "3.5.0"
+              ],
+              "raisons_de_refus": [
+                "submitted, provider usage total",
+                "submitted, provider usage total",
+                "two calls submitted around one tool execution",
+                "two calls submitted around one tool execution",
+                "refused: a generation span's count is unverifiable",
+                "refused: no provider Response on the span"
+              ],
+              "autres_formes_trouvees": 0
+            }
+          },
+          {
+            "constat": "RELEVE-otel",
+            "source_visee": "connecteur",
+            "verdict": "exercee_pour_de_vrai",
+            "perimetre": "banc_neomundi",
+            "sujet": "banc_neomundi",
+            "peut_surclasser_une_declaration": false,
+            "date_du_constat": "2026-11-26T21:07:19",
+            "etendue": "echantillon",
+            "provenance": {
+              "fichier": "otel.e2_qualification_20261126T210719Z.json",
+              "sha256": "464046004f57593f7954dba65e28609b84208dce9bb7aebf6b746af31dc09c61",
+              "quoi": "le relevé d exécution le plus récent",
+              "releves_agreges": 2
+            },
+            "n_etablit_pas": [
+              "🔴 Que cette intégration tourne CHEZ UN CLIENT. Le relevé porte `role: devrel-verify` et `excluded_from: Study2_Stage1_Stage2_Stage3` : c est notre compte de vérification, et il est exclu de toute analyse.",
+              "⚠ Que toutes ses capacités soient démontrées. Le palier retient la plus démontrée des topologies câblées, facette par facette.",
+              "⚠ Que ce qui a été soumis couvre une période : un relevé est un échantillon borné par son autorisation."
+            ],
+            "detail": {
+              "observations_soumises": 4,
+              "observations_persistees": 4,
+              "phases_refusees": 8,
+              "versions_de_mesure": [
+                "3.5.0"
+              ],
+              "raisons_de_refus": [
+                "submitted, count declared from the provider's usage block",
+                "submitted, count declared from the provider's usage block",
+                "submitted, count declared from the provider's usage block",
+                "submitted, count declared from the provider's usage block",
+                "refused: a span's count is never submitted",
+                "refused: the provider published no count, nothing to declare"
+              ],
+              "autres_formes_trouvees": 0
+            }
+          },
+          {
+            "constat": "DOSSIER-eu-ai-act-v1-2026-11",
+            "source_visee": "dossier",
+            "verdict": "observations_presentes",
+            "perimetre": "dossier_client",
+            "sujet": "eu-ai-act-v1-2026-11",
+            "peut_surclasser_une_declaration": true,
+            "date_du_constat": "2026-11-27",
+            "etendue": "echantillon",
+            "provenance": {
+              "fichier": "observations.json",
+              "sha256": "78ac748246f7fa659cb693fc9be3bfd9db168d93b9eb9c5013b26bf86ccab1a1",
+              "quoi": "la projection documentée du dossier",
+              "source_dossier_id": "eu-ai-act-v1-2026-11"
+            },
+            "n_etablit_pas": [
+              "🔴 ÉCHANTILLON, et non période. La clef `exhaustivite` est ABSENTE : rien n etablit que cet ensemble couvre le perimetre sur la duree. C est `EVPACK-004`, et aucune affirmation de periode n est permise a partir d ici.",
+              "🔴 Ce constat ne dit RIEN de la source `connecteur` : 0 observation(s) sur 248 portent un champ `integration`. L attribution n est pas reprojetee dans un dossier, et la deduire serait exactement le proxy supprime le 2026-12-02.",
+              "⚠ Qu une observation existe n etablit pas qu une capacite soit mobilisee : il y faut une correspondance et un palier."
+            ],
+            "detail": {
+              "observations": 248,
+              "premier_horodatage": "2026-11-24T22:30:14.684222Z",
+              "dernier_horodatage": "2026-11-27T14:21:26.279194Z",
+              "jours_distincts": 4,
+              "versions_de_mesure": [
+                "3.5.0"
+              ],
+              "observations_attribuees_a_une_integration": 0,
+              "rgc_emises": 248,
+              "exhaustivite_declaree": null
+            }
+          }
+        ]
+      },
+      "plancher": {
+        "sens": "ce qui est ACQUIS — toute source inconnue comptée absente",
+        "exigences_mobilisables": 22,
+        "exigences_degradees": [
+          "AIA-ART72-1",
+          "AIA-ANNEXIV-2G",
+          "AIA-ART15-4",
+          "AIA-ANNEXIV-6"
+        ],
+        "capacites_distinctes_mobilisables": 24,
+        "couverture": {
+          "entierement_couvertes": 0,
+          "partiellement_couvertes": 8,
+          "non_couvertes": 13,
+          "hors_portee_technique": 5
+        }
+      },
+      "plafond": {
+        "sens": "ce qui est AU MIEUX — toute source inconnue comptée disponible",
+        "exigences_mobilisables": 22,
+        "exigences_degradees": [
+          "AIA-ART72-1",
+          "AIA-ANNEXIV-2G",
+          "AIA-ART15-4",
+          "AIA-ANNEXIV-6"
+        ],
+        "capacites_distinctes_mobilisables": 24,
+        "couverture": {
+          "entierement_couvertes": 0,
+          "partiellement_couvertes": 8,
+          "non_couvertes": 13,
+          "hors_portee_technique": 5
+        }
+      },
+      "economie_par_scenario": {
+        "prudent": {
+          "plancher_heures_evitees": 9.21,
+          "plancher_heures_evitees_etat": "simule",
+          "plancher_reference": 505.4,
+          "plancher_reference_etat": "estime",
+          "plancher_residuel": 496.19,
+          "plancher_residuel_etat": "estime",
+          "plancher_etp_libere": 0.006,
+          "plancher_etp_libere_etat": "simule",
+          "plancher_economies_brutes_eur": 506.42,
+          "plancher_economies_brutes_eur_etat": "simule",
+          "plancher_prix_neomundi_eur": null,
+          "plancher_prix_neomundi_eur_etat": "non_calculable",
+          "plancher_economies_nettes_eur": null,
+          "plancher_economies_nettes_eur_etat": "non_calculable",
+          "plancher_roi": null,
+          "plancher_roi_etat": "non_calculable",
+          "plancher_alertes": [],
+          "plafond_heures_evitees": 9.21,
+          "plafond_heures_evitees_etat": "simule",
+          "plafond_reference": 505.4,
+          "plafond_reference_etat": "estime",
+          "plafond_residuel": 496.19,
+          "plafond_residuel_etat": "estime",
+          "plafond_etp_libere": 0.006,
+          "plafond_etp_libere_etat": "simule",
+          "plafond_economies_brutes_eur": 506.42,
+          "plafond_economies_brutes_eur_etat": "simule",
+          "plafond_prix_neomundi_eur": null,
+          "plafond_prix_neomundi_eur_etat": "non_calculable",
+          "plafond_economies_nettes_eur": null,
+          "plafond_economies_nettes_eur_etat": "non_calculable",
+          "plafond_roi": null,
+          "plafond_roi_etat": "non_calculable",
+          "plafond_alertes": []
+        },
+        "median": {
+          "plancher_heures_evitees": 55.77,
+          "plancher_heures_evitees_etat": "simule",
+          "plancher_reference": 794.0,
+          "plancher_reference_etat": "estime",
+          "plancher_residuel": 738.23,
+          "plancher_residuel_etat": "estime",
+          "plancher_etp_libere": 0.035,
+          "plancher_etp_libere_etat": "simule",
+          "plancher_economies_brutes_eur": 4182.69,
+          "plancher_economies_brutes_eur_etat": "simule",
+          "plancher_prix_neomundi_eur": null,
+          "plancher_prix_neomundi_eur_etat": "non_calculable",
+          "plancher_economies_nettes_eur": null,
+          "plancher_economies_nettes_eur_etat": "non_calculable",
+          "plancher_roi": null,
+          "plancher_roi_etat": "non_calculable",
+          "plancher_alertes": [],
+          "plafond_heures_evitees": 55.77,
+          "plafond_heures_evitees_etat": "simule",
+          "plafond_reference": 794.0,
+          "plafond_reference_etat": "estime",
+          "plafond_residuel": 738.23,
+          "plafond_residuel_etat": "estime",
+          "plafond_etp_libere": 0.035,
+          "plafond_etp_libere_etat": "simule",
+          "plafond_economies_brutes_eur": 4182.69,
+          "plafond_economies_brutes_eur_etat": "simule",
+          "plafond_prix_neomundi_eur": null,
+          "plafond_prix_neomundi_eur_etat": "non_calculable",
+          "plafond_economies_nettes_eur": null,
+          "plafond_economies_nettes_eur_etat": "non_calculable",
+          "plafond_roi": null,
+          "plafond_roi_etat": "non_calculable",
+          "plafond_alertes": []
+        },
+        "optimiste": {
+          "plancher_heures_evitees": 143.75,
+          "plancher_heures_evitees_etat": "simule",
+          "plancher_reference": 1219.4,
+          "plancher_reference_etat": "estime",
+          "plancher_residuel": 1075.65,
+          "plancher_residuel_etat": "estime",
+          "plancher_etp_libere": 0.089,
+          "plancher_etp_libere_etat": "simule",
+          "plancher_economies_brutes_eur": 15812.08,
+          "plancher_economies_brutes_eur_etat": "simule",
+          "plancher_prix_neomundi_eur": null,
+          "plancher_prix_neomundi_eur_etat": "non_calculable",
+          "plancher_economies_nettes_eur": null,
+          "plancher_economies_nettes_eur_etat": "non_calculable",
+          "plancher_roi": null,
+          "plancher_roi_etat": "non_calculable",
+          "plancher_alertes": [],
+          "plafond_heures_evitees": 143.75,
+          "plafond_heures_evitees_etat": "simule",
+          "plafond_reference": 1219.4,
+          "plafond_reference_etat": "estime",
+          "plafond_residuel": 1075.65,
+          "plafond_residuel_etat": "estime",
+          "plafond_etp_libere": 0.089,
+          "plafond_etp_libere_etat": "simule",
+          "plafond_economies_brutes_eur": 15812.08,
+          "plafond_economies_brutes_eur_etat": "simule",
+          "plafond_prix_neomundi_eur": null,
+          "plafond_prix_neomundi_eur_etat": "non_calculable",
+          "plafond_economies_nettes_eur": null,
+          "plafond_economies_nettes_eur_etat": "non_calculable",
+          "plafond_roi": null,
+          "plafond_roi_etat": "non_calculable",
+          "plafond_alertes": []
+        }
+      },
+      "exigences": [
+        {
+          "exigence": "AIA-ART72-1",
+          "article": "72",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-MES-ABSENCE-PAR-SIGNAL",
+            "CAP-MES-COUVERTURE-RECALCULABLE",
+            "CAP-PROV-VERSION-DE-MESURE",
+            "CAP-STATION-CAMPAGNE-REPRENABLE",
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a établi et documenté un système de surveillance après commercialisation, proportionné à la nature des technologies employées et aux risques du système.",
+          "ce_qui_reste_a_votre_charge": "Le SYSTEME de surveillance au sens de l article : son organisation, ses responsables, ses seuils de declenchement, et la demonstration de sa proportionnalite aux risques du systeme. Un dispositif d observation n est pas un systeme de surveillance."
+        },
+        {
+          "exigence": "AIA-ART72-2",
+          "article": "72",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-MES-SIGNAL-STABILITE",
+            "CAP-MES-SIGNAL-COHERENCE",
+            "CAP-MES-SIGNAL-HALLUCINATION",
+            "CAP-MES-SIGNAL-INSTABILITE-SEMANTIQUE",
+            "CAP-MES-SIGNAL-RISQUE-SEMANTIQUE",
+            "CAP-MES-ABSENCE-PAR-SIGNAL",
+            "CAP-PROV-VERSION-DE-MESURE",
+            "CAP-TRAC-EMPREINTE-D-OBSERVATION",
+            "CAP-EVIDENCE-SIGNATURE-DETACHEE"
+          ],
+          "besoin_de_preuve": "Que des données pertinentes sur la performance du système ont été collectées de façon active et systématique, documentées et analysées tout au long du cycle de vie, permettant d'évaluer la conformité continue aux exigences du chapitre III section 2.",
+          "ce_qui_reste_a_votre_charge": "🔴 L ANALYSE. Le texte exige de collecter, documenter ET analyser. NeoMundi fait les deux premiers. La capacite d analyser figure au registre canonique, declaree SANS TEMOIN -- et le chargeur interdit de la citer ici, ce qui rend impossible de faire comme si elle existait."
+        },
+        {
+          "exigence": "AIA-ART72-3",
+          "article": "72",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Un plan de surveillance après commercialisation, faisant partie de la documentation technique de l'annexe IV.",
+          "ce_qui_reste_a_votre_charge": "Le plan de surveillance apres commercialisation lui-meme. ⚠ La Commission doit adopter un modele de plan au plus tard le 2027-09-02 (article 72(3) modifie) : ecrire un plan avant ce modele serait un travail a refaire."
+        },
+        {
+          "exigence": "AIA-ANNEXIV-9",
+          "article": "11",
+          "annexe": "IV",
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-MES-COUVERTURE-RECALCULABLE",
+            "CAP-MES-ABSENCE-PAR-SIGNAL",
+            "CAP-PROV-BORNE-TEMPORELLE",
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Description détaillée du système en place pour évaluer la performance du système d'IA en phase post-commercialisation, dont le plan.",
+          "ce_qui_reste_a_votre_charge": "La description du systeme d evaluation dans son ensemble -- gouvernance, periodicite decidee, criteres de reaction -- dont la mesure n est qu un instrument."
+        },
+        {
+          "exigence": "AIA-ANNEXIV-2G",
+          "article": "11",
+          "annexe": "IV",
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-PROTO-CHAINE-SANS-NOMMER-DE-DATASET",
+            "CAP-STATION-CAMPAGNE-REPRENABLE",
+            "CAP-STATION-GEL-ET-REGISTRE",
+            "CAP-STATION-MANIFESTE-CONTRADICTOIRE-REFUSE"
+          ],
+          "besoin_de_preuve": "Les procédures de validation et d'essai employées, les données d'essai et leurs principales caractéristiques, et les métriques employées pour mesurer l'exactitude, la robustesse et la conformité.",
+          "ce_qui_reste_a_votre_charge": "Les procedures de VALIDATION du systeme au sens de l annexe -- plan de validation, criteres d acceptation, et les donnees d essai du systeme lui-meme. Les essais documentes ici portent sur le comportement observe, pas sur la validation du systeme par son fournisseur."
+        },
+        {
+          "exigence": "AIA-ART15-3",
+          "article": "15",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Les niveaux d'exactitude et les métriques d'exactitude pertinentes sont déclarés dans la notice d'utilisation accompagnant le système.",
+          "ce_qui_reste_a_votre_charge": "Les niveaux d exactitude et les metriques d exactitude pertinentes, declares dans la notice d utilisation. Aucune mesure de comportement runtime ne donne un taux d exactitude."
+        },
+        {
+          "exigence": "AIA-ART15-4",
+          "article": "15",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-MES-SIGNAL-STABILITE",
+            "CAP-MES-SIGNAL-INSTABILITE-SEMANTIQUE",
+            "CAP-MES-AGREGAT-INVARIANT-AU-DECOUPAGE",
+            "CAP-STATION-CAMPAGNE-REPRENABLE"
+          ],
+          "besoin_de_preuve": "Résilience aux erreurs, défaillances et incohérences pouvant survenir, et pour les systèmes à apprentissage continu, atténuation des boucles de rétroaction.",
+          "ce_qui_reste_a_votre_charge": "La RESILIENCE au sens de l article : la demonstration que le systeme resiste aux erreurs et defaillances, et pour les systemes a apprentissage continu, que les boucles de retroaction sont traitees. Observer une incoherence n est pas demontrer une resilience."
+        },
+        {
+          "exigence": "AIA-ART14",
+          "article": "14",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le système est conçu et développé de façon à permettre une surveillance humaine effective pendant son utilisation.",
+          "ce_qui_reste_a_votre_charge": "Que le systeme soit CONCU ET DEVELOPPE pour permettre une surveillance humaine effective. C est une propriete de conception du systeme du client, pas une propriete d un instrument de mesure externe."
+        },
+        {
+          "exigence": "AIA-ART12-1-2",
+          "article": "12",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-TRAC-EMPREINTE-D-OBSERVATION",
+            "CAP-PROV-VERSION-DE-MESURE",
+            "CAP-PROV-BORNE-TEMPORELLE",
+            "CAP-API-REJOUABILITE-SANS-INVENTION",
+            "CAP-EVIDENCE-SIGNATURE-DETACHEE"
+          ],
+          "besoin_de_preuve": "Que le système permet techniquement l'enregistrement automatique d'événements sur sa durée de vie, aux fins d'identifier les situations à risque, de faciliter la surveillance post-commercialisation et de surveiller le fonctionnement.",
+          "ce_qui_reste_a_votre_charge": "Que LE SYSTEME permette techniquement cet enregistrement sur sa duree de vie. L enregistrement documente ici est celui de NeoMundi, pas la capacite de journalisation du systeme."
+        },
+        {
+          "exigence": "AIA-ART19",
+          "article": "19",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Conservation par le fournisseur des journaux générés automatiquement par ses systèmes à haut risque.",
+          "ce_qui_reste_a_votre_charge": "La conservation par le fournisseur des journaux generes automatiquement par ses systemes. Meme double raison qu a l article 26(6) : les observations NeoMundi ne sont pas ces journaux, et aucune conservation n est etablie de notre cote."
+        },
+        {
+          "exigence": "AIA-ART73",
+          "article": "73",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Signalement de tout incident grave aux autorités de surveillance du marché, dans les délais prescrits.",
+          "ce_qui_reste_a_votre_charge": "Le signalement des incidents graves aux autorites de surveillance du marche, dans les delais prescrits. Cela suppose de QUALIFIER un incident comme grave -- un jugement -- puis de l adresser a une autorite."
+        },
+        {
+          "exigence": "AIA-ART9",
+          "article": "9",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Un système de gestion des risques établi, mis en œuvre, documenté et maintenu, itératif sur tout le cycle de vie.",
+          "ce_qui_reste_a_votre_charge": "L etablissement, la mise en oeuvre, la documentation et le maintien d un systeme de gestion des risques, iteratif sur tout le cycle de vie."
+        },
+        {
+          "exigence": "AIA-ANNEXIV-3",
+          "article": "11",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-MES-ABSENCE-PAR-SIGNAL",
+            "CAP-MES-COUVERTURE-RECALCULABLE",
+            "CAP-PROV-BORNE-TEMPORELLE",
+            "CAP-MES-DENSITE-INFORMATIONNELLE"
+          ],
+          "besoin_de_preuve": "Description des capacités et des limites de performance du système, des degrés d'exactitude pour les personnes ou groupes visés, et des résultats non intentionnels raisonnablement prévisibles.",
+          "ce_qui_reste_a_votre_charge": "Les DEGRES D EXACTITUDE pour les personnes ou groupes de personnes concernes. Aucune capacite ne produit une exactitude, et aucune ne stratifie par groupe."
+        },
+        {
+          "exigence": "AIA-ANNEXIV-4",
+          "article": "11",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-PROV-BORNE-TEMPORELLE",
+            "CAP-MES-COUVERTURE-RECALCULABLE",
+            "CAP-MES-ABSENCE-PAR-SIGNAL",
+            "CAP-MES-DENSITE-INFORMATIONNELLE"
+          ],
+          "besoin_de_preuve": "Démonstration que les métriques de performance retenues sont pertinentes pour le système considéré et pour son usage prévu.",
+          "ce_qui_reste_a_votre_charge": "La DEMONSTRATION que les metriques retenues sont pertinentes pour le systeme considere et son usage prevu. Declarer ce qu une metrique mesure n est pas demontrer qu elle est la bonne pour cet usage."
+        },
+        {
+          "exigence": "AIA-ART11",
+          "article": "11",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER",
+            "CAP-EVIDENCE-EMPREINTE-TROIS-CLASSES",
+            "CAP-VERIF-SANS-CLE-HORS-LIGNE",
+            "CAP-EVIDENCE-INDEPENDANCE-DU-SOCLE"
+          ],
+          "besoin_de_preuve": "Documentation technique établie avant la mise sur le marché, tenue à jour, contenant au minimum les éléments de l'annexe IV.",
+          "ce_qui_reste_a_votre_charge": "La documentation technique elle-meme, avec tous les elements de l annexe IV, etablie AVANT la mise sur le marche et tenue a jour. Un dossier de preuves en est une annexe possible."
+        },
+        {
+          "exigence": "AIA-ART15-1",
+          "article": "15",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-MES-SIGNAL-STABILITE",
+            "CAP-MES-SIGNAL-COHERENCE",
+            "CAP-MES-AGREGAT-INVARIANT-AU-DECOUPAGE",
+            "CAP-MES-ABSENCE-PAR-SIGNAL"
+          ],
+          "besoin_de_preuve": "Que le système atteint un niveau approprié d'exactitude, de robustesse et de cybersécurité, et qu'il se comporte de façon constante à cet égard sur tout son cycle de vie.",
+          "ce_qui_reste_a_votre_charge": "L EXACTITUDE et la CYBERSECURITE, et le caractere APPROPRIE du niveau atteint. ⚠ Noter que l article 15 modifie presume conforme un systeme qui respecte les exigences de cybersecurite du reglement 2024/2847 : ce chemin est juridique, pas metrologique."
+        },
+        {
+          "exigence": "AIA-ART12-3",
+          "article": "12",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Pour les systèmes de l'annexe III point 1(a) : période d'usage, base de données de référence utilisée, données d'entrée appariées, et identité des personnes ayant vérifié les résultats.",
+          "ce_qui_reste_a_votre_charge": "La periode d usage, la base de donnees de reference, les donnees d entree ayant conduit a la correspondance, et l identification des personnes intervenues dans la verification. Aucune capacite ne produit ces elements."
+        },
+        {
+          "exigence": "AIA-ART17",
+          "article": "17",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Système de management de la qualité documenté, couvrant notamment les stratégies de conformité, la conception, la vérification, le contrôle qualité et le système de surveillance après commercialisation.",
+          "ce_qui_reste_a_votre_charge": "Le systeme de management de la qualite documente, couvrant strategies de conformite, conception, verification et validation."
+        },
+        {
+          "exigence": "AIA-ART10",
+          "article": "10",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Pratiques de gouvernance et de gestion des jeux de données d'entraînement, de validation et d'essai, portant notamment sur leur pertinence, leur représentativité et l'examen des biais.",
+          "ce_qui_reste_a_votre_charge": "Les pratiques de gouvernance des jeux de donnees d entrainement, de validation et d essai DU SYSTEME. ⚠ Une bibliotheque de datasets existe chez NeoMundi -- manifeste, empreintes, licences, journal d acquisition -- mais elle n est PAS inscrite au registre canonique des capacites : elle ne peut donc pas etre citee. C est une lacune du registre, pas une absence d outil."
+        },
+        {
+          "exigence": "AIA-ART13",
+          "article": "13",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-PROV-BORNE-TEMPORELLE",
+            "CAP-CT-AFFICHER-LE-NORMALISE-ET-PAS-LE-BRUT",
+            "CAP-MCP-SURFACE-SANS-ASSESSMENT",
+            "CAP-MES-ABSENCE-PAR-SIGNAL"
+          ],
+          "besoin_de_preuve": "Conception et notice d'utilisation permettant aux déployeurs d'interpréter la sortie du système et de l'utiliser de façon appropriée.",
+          "ce_qui_reste_a_votre_charge": "Que LE SYSTEME DU CLIENT et sa notice d utilisation permettent aux deployeurs d interpreter SA sortie. L interpretabilite documentee est la notre."
+        },
+        {
+          "exigence": "AIA-ANNEXIV-1",
+          "article": "11",
+          "annexe": "IV",
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que la documentation technique porte une description générale du système : finalité prévue, fournisseur et version ; interactions avec du matériel ou du logiciel extérieurs ; versions de logiciel ou de micrologiciel et exigences de mise à jour ; formes de mise sur le marché ; matériel visé ; aspect externe lorsque le système est un composant de produit ; interface fournie au déployeur et instructions d'utilisation.",
+          "ce_qui_reste_a_votre_charge": "La description generale du systeme : finalite prevue, versions, materiel vise, interface fournie au deployeur, instructions d utilisation. C est une description de CONCEPTION, ecrite par le fournisseur."
+        },
+        {
+          "exigence": "AIA-ANNEXIV-2A-2F",
+          "article": "11",
+          "annexe": "IV",
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que la documentation technique décrit les méthodes et étapes de développement, y compris le recours à des systèmes pré-entraînés ; les spécifications de conception, la logique générale et les choix clés avec leur justification ; l'architecture du système ; les exigences de données sous forme de fiches décrivant les jeux d'entraînement ; l'évaluation des mesures de surveillance humaine requises par l'article 14 ; et, le cas échéant, les changements prédéterminés du système et de sa performance.",
+          "ce_qui_reste_a_votre_charge": "Methodes de developpement, specifications de conception, architecture logicielle, fiches de jeux d entrainement, evaluation des mesures de surveillance humaine. Tout cela precede l execution."
+        },
+        {
+          "exigence": "AIA-ANNEXIV-5",
+          "article": "11",
+          "annexe": "IV",
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que la documentation technique porte une description détaillée du système de gestion des risques établi conformément à l'article 9.",
+          "ce_qui_reste_a_votre_charge": "La description du systeme de gestion des risques de l article 9 : son organisation, ses revues datees, ses responsables."
+        },
+        {
+          "exigence": "AIA-ANNEXIV-6",
+          "article": "11",
+          "annexe": "IV",
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-PROV-VERSION-DE-MESURE",
+            "CAP-PROV-BORNE-TEMPORELLE",
+            "CAP-TRAC-EMPREINTE-D-OBSERVATION",
+            "CAP-STATION-CAMPAGNE-REPRENABLE"
+          ],
+          "besoin_de_preuve": "Que la documentation technique décrit les changements pertinents apportés au système par le fournisseur au long de son cycle de vie.",
+          "ce_qui_reste_a_votre_charge": "Le journal des changements du fournisseur, qui seul dit ce qui a ete MODIFIE et quand. La mesure ne voit que des effets, et seulement ceux qui se manifestent dans les reponses observees."
+        },
+        {
+          "exigence": "AIA-ANNEXIV-7",
+          "article": "11",
+          "annexe": "IV",
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que la documentation technique porte la liste des normes harmonisées appliquées en tout ou en partie, avec leurs références publiées au Journal officiel de l'Union européenne — et, lorsqu'aucune n'est appliquée, la description des solutions retenues pour satisfaire aux exigences.",
+          "ce_qui_reste_a_votre_charge": "La liste des normes harmonisees appliquees, avec leurs references publiees au Journal officiel. C est une declaration du fournisseur, confrontee a un index de normes."
+        },
+        {
+          "exigence": "AIA-ANNEXIV-8",
+          "article": "11",
+          "annexe": "IV",
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que la documentation technique contient une copie de la déclaration UE de conformité visée à l'article 47.",
+          "ce_qui_reste_a_votre_charge": "La declaration UE de conformite, etablie et signee par le fournisseur."
+        }
+      ],
+      "taches_residuelles": [
+        {
+          "tache": "TACHE-COLLECTE",
+          "libelle": "Collecter les elements de preuve pour une exigence",
+          "famille": "collecter",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 3.0,
+          "heures_residuelles_couverture_totale": 0.25,
+          "heures_residuelles_couverture_partielle": 1.5,
+          "etat_par_duree": {
+            "reference": "estime",
+            "residuel_total": "estime",
+            "residuel_partiel": "estime"
+          }
+        },
+        {
+          "tache": "TACHE-STRUCTURATION",
+          "libelle": "Structurer et normaliser les elements collectes",
+          "famille": "structurer",
+          "unite": "par_exigence",
+          "frequence_par_an": 4.0,
+          "heures_de_reference": 2.0,
+          "heures_residuelles_couverture_totale": 0.1,
+          "heures_residuelles_couverture_partielle": 1.0,
+          "etat_par_duree": {
+            "reference": "estime",
+            "residuel_total": "estime",
+            "residuel_partiel": "estime"
+          }
+        },
+        {
+          "tache": "TACHE-VERIFICATION",
+          "libelle": "Verifier l integrite et l authenticite des elements",
+          "famille": "verifier",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 1.5,
+          "heures_residuelles_couverture_totale": 0.05,
+          "heures_residuelles_couverture_partielle": 0.75,
+          "etat_par_duree": {
+            "reference": "estime",
+            "residuel_total": "estime",
+            "residuel_partiel": "estime"
+          }
+        },
+        {
+          "tache": "TACHE-CONSOLIDATION",
+          "libelle": "Consolider les elements en un dossier presentable",
+          "famille": "consolider",
+          "unite": "par_dossier",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 16.0,
+          "heures_residuelles_couverture_totale": 1.0,
+          "heures_residuelles_couverture_partielle": 4.0,
+          "etat_par_duree": {
+            "reference": "estime",
+            "residuel_total": "estime",
+            "residuel_partiel": "estime"
+          }
+        },
+        {
+          "tache": "TACHE-MAINTENANCE",
+          "libelle": "Maintenir la documentation a jour au fil des evolutions",
+          "famille": "maintenir",
+          "unite": "par_exigence",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 1.0,
+          "heures_residuelles_couverture_totale": 0.1,
+          "heures_residuelles_couverture_partielle": 0.5,
+          "etat_par_duree": {
+            "reference": "estime",
+            "residuel_total": "estime",
+            "residuel_partiel": "estime"
+          }
+        },
+        {
+          "tache": "TACHE-PREPARATION-AUDIT",
+          "libelle": "Preparer un audit : rassembler, expliquer, repondre aux questions",
+          "famille": "preparer_audit",
+          "unite": "par_dossier",
+          "frequence_par_an": 1.0,
+          "heures_de_reference": 24.0,
+          "heures_residuelles_couverture_totale": 4.0,
+          "heures_residuelles_couverture_partielle": 10.0,
+          "etat_par_duree": {
+            "reference": "estime",
+            "residuel_total": "estime",
+            "residuel_partiel": "estime"
+          }
+        },
+        {
+          "tache": "TACHE-PRESENTATION",
+          "libelle": "Produire les rapports et les presenter aux parties prenantes",
+          "famille": "presenter",
+          "unite": "par_dossier",
+          "frequence_par_an": 2.0,
+          "heures_de_reference": 8.0,
+          "heures_residuelles_couverture_totale": 0.5,
+          "heures_residuelles_couverture_partielle": 2.0,
+          "etat_par_duree": {
+            "reference": "estime",
+            "residuel_total": "estime",
+            "residuel_partiel": "estime"
+          }
+        }
+      ],
+      "prochaines_etapes": [
+        {
+          "etape": "connecter une intégration qualifiée",
+          "ce_que_cela_leve": "la source `connecteur` cesse d être déclarée pour devenir DÉRIVÉE de la matrice — et elle l est déjà aujourd hui, dès que l intégration est nommée",
+          "ce_que_cela_ne_leve_PAS": "🔴 que l intégration TOURNE chez vous. Une topologie `demontre` l est sur notre banc. Le niveau `inspecte` n existe pas encore — c est le lot `E5`"
+        },
+        {
+          "etape": "conduire une campagne de mesure",
+          "ce_que_cela_leve": "la source `campagne` passe de `inconnu` à un état constaté, et la fourchette se resserre",
+          "ce_que_cela_ne_leve_PAS": "aucune heure ne devient mesurée pour autant : les durées du catalogue restent `estime`"
+        },
+        {
+          "etape": "assembler un dossier de preuves",
+          "ce_que_cela_leve": "les capacités d assemblage et de vérification deviennent mobilisables — ce sont elles qui manquent le plus souvent",
+          "ce_que_cela_ne_leve_PAS": "⚠ un dossier bâti sur des identifiants explicites est un ÉCHANTILLON, jamais une période : `EVPACK-004` reste ouvert"
+        },
+        {
+          "etape": "faire relire les correspondances par un juriste",
+          "ce_que_cela_leve": "la possibilité d une allégation publique. Aujourd hui : 0 interprétation relue sur 119 articles",
+          "ce_que_cela_ne_leve_PAS": "🔴 rien d une conformité : une contribution documentaire n est pas une conformité réglementaire, et le domaine des niveaux ne contient aucun `compliant`"
+        }
+      ]
+    },
+    {
+      "declaration": {
         "libelle": "dossier-declare-absent-mais-CONSTATE",
         "note": "🔴 Le desaccord sur donnees REELLES : le client affirme ne pas avoir de dossier, la projection reelle en porte un. L outil ne tranche PAS -- la source passe a `inconnu`, donc a une fourchette, et les deux versions sont conservees. Preferer l une en silence effacerait soit la parole du client, soit un fait verifiable.",
         "artefacts_du_client": {
@@ -1827,1111 +2932,6 @@
           "plancher_etp_libere": 0.045,
           "plancher_etp_libere_etat": "simule",
           "plancher_economies_brutes_eur": 7906.04,
-          "plancher_economies_brutes_eur_etat": "simule",
-          "plancher_prix_neomundi_eur": null,
-          "plancher_prix_neomundi_eur_etat": "non_calculable",
-          "plancher_economies_nettes_eur": null,
-          "plancher_economies_nettes_eur_etat": "non_calculable",
-          "plancher_roi": null,
-          "plancher_roi_etat": "non_calculable",
-          "plancher_alertes": [],
-          "plafond_heures_evitees": 143.75,
-          "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 1219.4,
-          "plafond_reference_etat": "estime",
-          "plafond_residuel": 1075.65,
-          "plafond_residuel_etat": "estime",
-          "plafond_etp_libere": 0.089,
-          "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 15812.08,
-          "plafond_economies_brutes_eur_etat": "simule",
-          "plafond_prix_neomundi_eur": null,
-          "plafond_prix_neomundi_eur_etat": "non_calculable",
-          "plafond_economies_nettes_eur": null,
-          "plafond_economies_nettes_eur_etat": "non_calculable",
-          "plafond_roi": null,
-          "plafond_roi_etat": "non_calculable",
-          "plafond_alertes": []
-        }
-      },
-      "exigences": [
-        {
-          "exigence": "AIA-ART72-1",
-          "article": "72",
-          "annexe": null,
-          "couverture_du_besoin": "besoin_partiellement_couvert",
-          "capacites_candidates": [
-            "CAP-MES-ABSENCE-PAR-SIGNAL",
-            "CAP-MES-COUVERTURE-RECALCULABLE",
-            "CAP-PROV-VERSION-DE-MESURE",
-            "CAP-STATION-CAMPAGNE-REPRENABLE",
-            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
-          ],
-          "besoin_de_preuve": "Que le fournisseur a établi et documenté un système de surveillance après commercialisation, proportionné à la nature des technologies employées et aux risques du système.",
-          "ce_qui_reste_a_votre_charge": "Le SYSTEME de surveillance au sens de l article : son organisation, ses responsables, ses seuils de declenchement, et la demonstration de sa proportionnalite aux risques du systeme. Un dispositif d observation n est pas un systeme de surveillance."
-        },
-        {
-          "exigence": "AIA-ART72-2",
-          "article": "72",
-          "annexe": null,
-          "couverture_du_besoin": "besoin_partiellement_couvert",
-          "capacites_candidates": [
-            "CAP-MES-SIGNAL-STABILITE",
-            "CAP-MES-SIGNAL-COHERENCE",
-            "CAP-MES-SIGNAL-HALLUCINATION",
-            "CAP-MES-SIGNAL-INSTABILITE-SEMANTIQUE",
-            "CAP-MES-SIGNAL-RISQUE-SEMANTIQUE",
-            "CAP-MES-ABSENCE-PAR-SIGNAL",
-            "CAP-PROV-VERSION-DE-MESURE",
-            "CAP-TRAC-EMPREINTE-D-OBSERVATION",
-            "CAP-EVIDENCE-SIGNATURE-DETACHEE"
-          ],
-          "besoin_de_preuve": "Que des données pertinentes sur la performance du système ont été collectées de façon active et systématique, documentées et analysées tout au long du cycle de vie, permettant d'évaluer la conformité continue aux exigences du chapitre III section 2.",
-          "ce_qui_reste_a_votre_charge": "🔴 L ANALYSE. Le texte exige de collecter, documenter ET analyser. NeoMundi fait les deux premiers. La capacite d analyser figure au registre canonique, declaree SANS TEMOIN -- et le chargeur interdit de la citer ici, ce qui rend impossible de faire comme si elle existait."
-        },
-        {
-          "exigence": "AIA-ART72-3",
-          "article": "72",
-          "annexe": null,
-          "couverture_du_besoin": "besoin_non_couvert",
-          "capacites_candidates": [],
-          "besoin_de_preuve": "Un plan de surveillance après commercialisation, faisant partie de la documentation technique de l'annexe IV.",
-          "ce_qui_reste_a_votre_charge": "Le plan de surveillance apres commercialisation lui-meme. ⚠ La Commission doit adopter un modele de plan au plus tard le 2027-09-02 (article 72(3) modifie) : ecrire un plan avant ce modele serait un travail a refaire."
-        },
-        {
-          "exigence": "AIA-ANNEXIV-9",
-          "article": "11",
-          "annexe": "IV",
-          "couverture_du_besoin": "besoin_partiellement_couvert",
-          "capacites_candidates": [
-            "CAP-MES-COUVERTURE-RECALCULABLE",
-            "CAP-MES-ABSENCE-PAR-SIGNAL",
-            "CAP-PROV-BORNE-TEMPORELLE",
-            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
-          ],
-          "besoin_de_preuve": "Description détaillée du système en place pour évaluer la performance du système d'IA en phase post-commercialisation, dont le plan.",
-          "ce_qui_reste_a_votre_charge": "La description du systeme d evaluation dans son ensemble -- gouvernance, periodicite decidee, criteres de reaction -- dont la mesure n est qu un instrument."
-        },
-        {
-          "exigence": "AIA-ANNEXIV-2G",
-          "article": "11",
-          "annexe": "IV",
-          "couverture_du_besoin": "besoin_partiellement_couvert",
-          "capacites_candidates": [
-            "CAP-PROTO-CHAINE-SANS-NOMMER-DE-DATASET",
-            "CAP-STATION-CAMPAGNE-REPRENABLE",
-            "CAP-STATION-GEL-ET-REGISTRE",
-            "CAP-STATION-MANIFESTE-CONTRADICTOIRE-REFUSE"
-          ],
-          "besoin_de_preuve": "Les procédures de validation et d'essai employées, les données d'essai et leurs principales caractéristiques, et les métriques employées pour mesurer l'exactitude, la robustesse et la conformité.",
-          "ce_qui_reste_a_votre_charge": "Les procedures de VALIDATION du systeme au sens de l annexe -- plan de validation, criteres d acceptation, et les donnees d essai du systeme lui-meme. Les essais documentes ici portent sur le comportement observe, pas sur la validation du systeme par son fournisseur."
-        },
-        {
-          "exigence": "AIA-ART15-3",
-          "article": "15",
-          "annexe": null,
-          "couverture_du_besoin": "besoin_non_couvert",
-          "capacites_candidates": [],
-          "besoin_de_preuve": "Les niveaux d'exactitude et les métriques d'exactitude pertinentes sont déclarés dans la notice d'utilisation accompagnant le système.",
-          "ce_qui_reste_a_votre_charge": "Les niveaux d exactitude et les metriques d exactitude pertinentes, declares dans la notice d utilisation. Aucune mesure de comportement runtime ne donne un taux d exactitude."
-        },
-        {
-          "exigence": "AIA-ART15-4",
-          "article": "15",
-          "annexe": null,
-          "couverture_du_besoin": "besoin_partiellement_couvert",
-          "capacites_candidates": [
-            "CAP-MES-SIGNAL-STABILITE",
-            "CAP-MES-SIGNAL-INSTABILITE-SEMANTIQUE",
-            "CAP-MES-AGREGAT-INVARIANT-AU-DECOUPAGE",
-            "CAP-STATION-CAMPAGNE-REPRENABLE"
-          ],
-          "besoin_de_preuve": "Résilience aux erreurs, défaillances et incohérences pouvant survenir, et pour les systèmes à apprentissage continu, atténuation des boucles de rétroaction.",
-          "ce_qui_reste_a_votre_charge": "La RESILIENCE au sens de l article : la demonstration que le systeme resiste aux erreurs et defaillances, et pour les systemes a apprentissage continu, que les boucles de retroaction sont traitees. Observer une incoherence n est pas demontrer une resilience."
-        },
-        {
-          "exigence": "AIA-ART14",
-          "article": "14",
-          "annexe": null,
-          "couverture_du_besoin": "besoin_non_couvert",
-          "capacites_candidates": [],
-          "besoin_de_preuve": "Que le système est conçu et développé de façon à permettre une surveillance humaine effective pendant son utilisation.",
-          "ce_qui_reste_a_votre_charge": "Que le systeme soit CONCU ET DEVELOPPE pour permettre une surveillance humaine effective. C est une propriete de conception du systeme du client, pas une propriete d un instrument de mesure externe."
-        },
-        {
-          "exigence": "AIA-ART12-1-2",
-          "article": "12",
-          "annexe": null,
-          "couverture_du_besoin": "besoin_partiellement_couvert",
-          "capacites_candidates": [
-            "CAP-TRAC-EMPREINTE-D-OBSERVATION",
-            "CAP-PROV-VERSION-DE-MESURE",
-            "CAP-PROV-BORNE-TEMPORELLE",
-            "CAP-API-REJOUABILITE-SANS-INVENTION",
-            "CAP-EVIDENCE-SIGNATURE-DETACHEE"
-          ],
-          "besoin_de_preuve": "Que le système permet techniquement l'enregistrement automatique d'événements sur sa durée de vie, aux fins d'identifier les situations à risque, de faciliter la surveillance post-commercialisation et de surveiller le fonctionnement.",
-          "ce_qui_reste_a_votre_charge": "Que LE SYSTEME permette techniquement cet enregistrement sur sa duree de vie. L enregistrement documente ici est celui de NeoMundi, pas la capacite de journalisation du systeme."
-        },
-        {
-          "exigence": "AIA-ART19",
-          "article": "19",
-          "annexe": null,
-          "couverture_du_besoin": "besoin_non_couvert",
-          "capacites_candidates": [],
-          "besoin_de_preuve": "Conservation par le fournisseur des journaux générés automatiquement par ses systèmes à haut risque.",
-          "ce_qui_reste_a_votre_charge": "La conservation par le fournisseur des journaux generes automatiquement par ses systemes. Meme double raison qu a l article 26(6) : les observations NeoMundi ne sont pas ces journaux, et aucune conservation n est etablie de notre cote."
-        },
-        {
-          "exigence": "AIA-ART73",
-          "article": "73",
-          "annexe": null,
-          "couverture_du_besoin": "besoin_non_couvert",
-          "capacites_candidates": [],
-          "besoin_de_preuve": "Signalement de tout incident grave aux autorités de surveillance du marché, dans les délais prescrits.",
-          "ce_qui_reste_a_votre_charge": "Le signalement des incidents graves aux autorites de surveillance du marche, dans les delais prescrits. Cela suppose de QUALIFIER un incident comme grave -- un jugement -- puis de l adresser a une autorite."
-        },
-        {
-          "exigence": "AIA-ART9",
-          "article": "9",
-          "annexe": null,
-          "couverture_du_besoin": "besoin_hors_portee_technique",
-          "capacites_candidates": [],
-          "besoin_de_preuve": "Un système de gestion des risques établi, mis en œuvre, documenté et maintenu, itératif sur tout le cycle de vie.",
-          "ce_qui_reste_a_votre_charge": "L etablissement, la mise en oeuvre, la documentation et le maintien d un systeme de gestion des risques, iteratif sur tout le cycle de vie."
-        },
-        {
-          "exigence": "AIA-ANNEXIV-3",
-          "article": "11",
-          "annexe": null,
-          "couverture_du_besoin": "besoin_partiellement_couvert",
-          "capacites_candidates": [
-            "CAP-MES-ABSENCE-PAR-SIGNAL",
-            "CAP-MES-COUVERTURE-RECALCULABLE",
-            "CAP-PROV-BORNE-TEMPORELLE",
-            "CAP-MES-DENSITE-INFORMATIONNELLE"
-          ],
-          "besoin_de_preuve": "Description des capacités et des limites de performance du système, des degrés d'exactitude pour les personnes ou groupes visés, et des résultats non intentionnels raisonnablement prévisibles.",
-          "ce_qui_reste_a_votre_charge": "Les DEGRES D EXACTITUDE pour les personnes ou groupes de personnes concernes. Aucune capacite ne produit une exactitude, et aucune ne stratifie par groupe."
-        },
-        {
-          "exigence": "AIA-ANNEXIV-4",
-          "article": "11",
-          "annexe": null,
-          "couverture_du_besoin": "besoin_partiellement_couvert",
-          "capacites_candidates": [
-            "CAP-PROV-BORNE-TEMPORELLE",
-            "CAP-MES-COUVERTURE-RECALCULABLE",
-            "CAP-MES-ABSENCE-PAR-SIGNAL",
-            "CAP-MES-DENSITE-INFORMATIONNELLE"
-          ],
-          "besoin_de_preuve": "Démonstration que les métriques de performance retenues sont pertinentes pour le système considéré et pour son usage prévu.",
-          "ce_qui_reste_a_votre_charge": "La DEMONSTRATION que les metriques retenues sont pertinentes pour le systeme considere et son usage prevu. Declarer ce qu une metrique mesure n est pas demontrer qu elle est la bonne pour cet usage."
-        },
-        {
-          "exigence": "AIA-ART11",
-          "article": "11",
-          "annexe": null,
-          "couverture_du_besoin": "besoin_partiellement_couvert",
-          "capacites_candidates": [
-            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER",
-            "CAP-EVIDENCE-EMPREINTE-TROIS-CLASSES",
-            "CAP-VERIF-SANS-CLE-HORS-LIGNE",
-            "CAP-EVIDENCE-INDEPENDANCE-DU-SOCLE"
-          ],
-          "besoin_de_preuve": "Documentation technique établie avant la mise sur le marché, tenue à jour, contenant au minimum les éléments de l'annexe IV.",
-          "ce_qui_reste_a_votre_charge": "La documentation technique elle-meme, avec tous les elements de l annexe IV, etablie AVANT la mise sur le marche et tenue a jour. Un dossier de preuves en est une annexe possible."
-        },
-        {
-          "exigence": "AIA-ART15-1",
-          "article": "15",
-          "annexe": null,
-          "couverture_du_besoin": "besoin_partiellement_couvert",
-          "capacites_candidates": [
-            "CAP-MES-SIGNAL-STABILITE",
-            "CAP-MES-SIGNAL-COHERENCE",
-            "CAP-MES-AGREGAT-INVARIANT-AU-DECOUPAGE",
-            "CAP-MES-ABSENCE-PAR-SIGNAL"
-          ],
-          "besoin_de_preuve": "Que le système atteint un niveau approprié d'exactitude, de robustesse et de cybersécurité, et qu'il se comporte de façon constante à cet égard sur tout son cycle de vie.",
-          "ce_qui_reste_a_votre_charge": "L EXACTITUDE et la CYBERSECURITE, et le caractere APPROPRIE du niveau atteint. ⚠ Noter que l article 15 modifie presume conforme un systeme qui respecte les exigences de cybersecurite du reglement 2024/2847 : ce chemin est juridique, pas metrologique."
-        },
-        {
-          "exigence": "AIA-ART12-3",
-          "article": "12",
-          "annexe": null,
-          "couverture_du_besoin": "besoin_non_couvert",
-          "capacites_candidates": [],
-          "besoin_de_preuve": "Pour les systèmes de l'annexe III point 1(a) : période d'usage, base de données de référence utilisée, données d'entrée appariées, et identité des personnes ayant vérifié les résultats.",
-          "ce_qui_reste_a_votre_charge": "La periode d usage, la base de donnees de reference, les donnees d entree ayant conduit a la correspondance, et l identification des personnes intervenues dans la verification. Aucune capacite ne produit ces elements."
-        },
-        {
-          "exigence": "AIA-ART17",
-          "article": "17",
-          "annexe": null,
-          "couverture_du_besoin": "besoin_hors_portee_technique",
-          "capacites_candidates": [],
-          "besoin_de_preuve": "Système de management de la qualité documenté, couvrant notamment les stratégies de conformité, la conception, la vérification, le contrôle qualité et le système de surveillance après commercialisation.",
-          "ce_qui_reste_a_votre_charge": "Le systeme de management de la qualite documente, couvrant strategies de conformite, conception, verification et validation."
-        },
-        {
-          "exigence": "AIA-ART10",
-          "article": "10",
-          "annexe": null,
-          "couverture_du_besoin": "besoin_non_couvert",
-          "capacites_candidates": [],
-          "besoin_de_preuve": "Pratiques de gouvernance et de gestion des jeux de données d'entraînement, de validation et d'essai, portant notamment sur leur pertinence, leur représentativité et l'examen des biais.",
-          "ce_qui_reste_a_votre_charge": "Les pratiques de gouvernance des jeux de donnees d entrainement, de validation et d essai DU SYSTEME. ⚠ Une bibliotheque de datasets existe chez NeoMundi -- manifeste, empreintes, licences, journal d acquisition -- mais elle n est PAS inscrite au registre canonique des capacites : elle ne peut donc pas etre citee. C est une lacune du registre, pas une absence d outil."
-        },
-        {
-          "exigence": "AIA-ART13",
-          "article": "13",
-          "annexe": null,
-          "couverture_du_besoin": "besoin_partiellement_couvert",
-          "capacites_candidates": [
-            "CAP-PROV-BORNE-TEMPORELLE",
-            "CAP-CT-AFFICHER-LE-NORMALISE-ET-PAS-LE-BRUT",
-            "CAP-MCP-SURFACE-SANS-ASSESSMENT",
-            "CAP-MES-ABSENCE-PAR-SIGNAL"
-          ],
-          "besoin_de_preuve": "Conception et notice d'utilisation permettant aux déployeurs d'interpréter la sortie du système et de l'utiliser de façon appropriée.",
-          "ce_qui_reste_a_votre_charge": "Que LE SYSTEME DU CLIENT et sa notice d utilisation permettent aux deployeurs d interpreter SA sortie. L interpretabilite documentee est la notre."
-        },
-        {
-          "exigence": "AIA-ANNEXIV-1",
-          "article": "11",
-          "annexe": "IV",
-          "couverture_du_besoin": "besoin_non_couvert",
-          "capacites_candidates": [],
-          "besoin_de_preuve": "Que la documentation technique porte une description générale du système : finalité prévue, fournisseur et version ; interactions avec du matériel ou du logiciel extérieurs ; versions de logiciel ou de micrologiciel et exigences de mise à jour ; formes de mise sur le marché ; matériel visé ; aspect externe lorsque le système est un composant de produit ; interface fournie au déployeur et instructions d'utilisation.",
-          "ce_qui_reste_a_votre_charge": "La description generale du systeme : finalite prevue, versions, materiel vise, interface fournie au deployeur, instructions d utilisation. C est une description de CONCEPTION, ecrite par le fournisseur."
-        },
-        {
-          "exigence": "AIA-ANNEXIV-2A-2F",
-          "article": "11",
-          "annexe": "IV",
-          "couverture_du_besoin": "besoin_hors_portee_technique",
-          "capacites_candidates": [],
-          "besoin_de_preuve": "Que la documentation technique décrit les méthodes et étapes de développement, y compris le recours à des systèmes pré-entraînés ; les spécifications de conception, la logique générale et les choix clés avec leur justification ; l'architecture du système ; les exigences de données sous forme de fiches décrivant les jeux d'entraînement ; l'évaluation des mesures de surveillance humaine requises par l'article 14 ; et, le cas échéant, les changements prédéterminés du système et de sa performance.",
-          "ce_qui_reste_a_votre_charge": "Methodes de developpement, specifications de conception, architecture logicielle, fiches de jeux d entrainement, evaluation des mesures de surveillance humaine. Tout cela precede l execution."
-        },
-        {
-          "exigence": "AIA-ANNEXIV-5",
-          "article": "11",
-          "annexe": "IV",
-          "couverture_du_besoin": "besoin_non_couvert",
-          "capacites_candidates": [],
-          "besoin_de_preuve": "Que la documentation technique porte une description détaillée du système de gestion des risques établi conformément à l'article 9.",
-          "ce_qui_reste_a_votre_charge": "La description du systeme de gestion des risques de l article 9 : son organisation, ses revues datees, ses responsables."
-        },
-        {
-          "exigence": "AIA-ANNEXIV-6",
-          "article": "11",
-          "annexe": "IV",
-          "couverture_du_besoin": "besoin_partiellement_couvert",
-          "capacites_candidates": [
-            "CAP-PROV-VERSION-DE-MESURE",
-            "CAP-PROV-BORNE-TEMPORELLE",
-            "CAP-TRAC-EMPREINTE-D-OBSERVATION",
-            "CAP-STATION-CAMPAGNE-REPRENABLE"
-          ],
-          "besoin_de_preuve": "Que la documentation technique décrit les changements pertinents apportés au système par le fournisseur au long de son cycle de vie.",
-          "ce_qui_reste_a_votre_charge": "Le journal des changements du fournisseur, qui seul dit ce qui a ete MODIFIE et quand. La mesure ne voit que des effets, et seulement ceux qui se manifestent dans les reponses observees."
-        },
-        {
-          "exigence": "AIA-ANNEXIV-7",
-          "article": "11",
-          "annexe": "IV",
-          "couverture_du_besoin": "besoin_hors_portee_technique",
-          "capacites_candidates": [],
-          "besoin_de_preuve": "Que la documentation technique porte la liste des normes harmonisées appliquées en tout ou en partie, avec leurs références publiées au Journal officiel de l'Union européenne — et, lorsqu'aucune n'est appliquée, la description des solutions retenues pour satisfaire aux exigences.",
-          "ce_qui_reste_a_votre_charge": "La liste des normes harmonisees appliquees, avec leurs references publiees au Journal officiel. C est une declaration du fournisseur, confrontee a un index de normes."
-        },
-        {
-          "exigence": "AIA-ANNEXIV-8",
-          "article": "11",
-          "annexe": "IV",
-          "couverture_du_besoin": "besoin_hors_portee_technique",
-          "capacites_candidates": [],
-          "besoin_de_preuve": "Que la documentation technique contient une copie de la déclaration UE de conformité visée à l'article 47.",
-          "ce_qui_reste_a_votre_charge": "La declaration UE de conformite, etablie et signee par le fournisseur."
-        }
-      ],
-      "taches_residuelles": [
-        {
-          "tache": "TACHE-COLLECTE",
-          "libelle": "Collecter les elements de preuve pour une exigence",
-          "famille": "collecter",
-          "unite": "par_exigence",
-          "frequence_par_an": 4.0,
-          "heures_de_reference": 3.0,
-          "heures_residuelles_couverture_totale": 0.25,
-          "heures_residuelles_couverture_partielle": 1.5,
-          "etat_par_duree": {
-            "reference": "estime",
-            "residuel_total": "estime",
-            "residuel_partiel": "estime"
-          }
-        },
-        {
-          "tache": "TACHE-STRUCTURATION",
-          "libelle": "Structurer et normaliser les elements collectes",
-          "famille": "structurer",
-          "unite": "par_exigence",
-          "frequence_par_an": 4.0,
-          "heures_de_reference": 2.0,
-          "heures_residuelles_couverture_totale": 0.1,
-          "heures_residuelles_couverture_partielle": 1.0,
-          "etat_par_duree": {
-            "reference": "estime",
-            "residuel_total": "estime",
-            "residuel_partiel": "estime"
-          }
-        },
-        {
-          "tache": "TACHE-VERIFICATION",
-          "libelle": "Verifier l integrite et l authenticite des elements",
-          "famille": "verifier",
-          "unite": "par_exigence",
-          "frequence_par_an": 2.0,
-          "heures_de_reference": 1.5,
-          "heures_residuelles_couverture_totale": 0.05,
-          "heures_residuelles_couverture_partielle": 0.75,
-          "etat_par_duree": {
-            "reference": "estime",
-            "residuel_total": "estime",
-            "residuel_partiel": "estime"
-          }
-        },
-        {
-          "tache": "TACHE-CONSOLIDATION",
-          "libelle": "Consolider les elements en un dossier presentable",
-          "famille": "consolider",
-          "unite": "par_dossier",
-          "frequence_par_an": 2.0,
-          "heures_de_reference": 16.0,
-          "heures_residuelles_couverture_totale": 1.0,
-          "heures_residuelles_couverture_partielle": 4.0,
-          "etat_par_duree": {
-            "reference": "estime",
-            "residuel_total": "estime",
-            "residuel_partiel": "estime"
-          }
-        },
-        {
-          "tache": "TACHE-MAINTENANCE",
-          "libelle": "Maintenir la documentation a jour au fil des evolutions",
-          "famille": "maintenir",
-          "unite": "par_exigence",
-          "frequence_par_an": 2.0,
-          "heures_de_reference": 1.0,
-          "heures_residuelles_couverture_totale": 0.1,
-          "heures_residuelles_couverture_partielle": 0.5,
-          "etat_par_duree": {
-            "reference": "estime",
-            "residuel_total": "estime",
-            "residuel_partiel": "estime"
-          }
-        },
-        {
-          "tache": "TACHE-PREPARATION-AUDIT",
-          "libelle": "Preparer un audit : rassembler, expliquer, repondre aux questions",
-          "famille": "preparer_audit",
-          "unite": "par_dossier",
-          "frequence_par_an": 1.0,
-          "heures_de_reference": 24.0,
-          "heures_residuelles_couverture_totale": 4.0,
-          "heures_residuelles_couverture_partielle": 10.0,
-          "etat_par_duree": {
-            "reference": "estime",
-            "residuel_total": "estime",
-            "residuel_partiel": "estime"
-          }
-        },
-        {
-          "tache": "TACHE-PRESENTATION",
-          "libelle": "Produire les rapports et les presenter aux parties prenantes",
-          "famille": "presenter",
-          "unite": "par_dossier",
-          "frequence_par_an": 2.0,
-          "heures_de_reference": 8.0,
-          "heures_residuelles_couverture_totale": 0.5,
-          "heures_residuelles_couverture_partielle": 2.0,
-          "etat_par_duree": {
-            "reference": "estime",
-            "residuel_total": "estime",
-            "residuel_partiel": "estime"
-          }
-        }
-      ],
-      "prochaines_etapes": [
-        {
-          "etape": "connecter une intégration qualifiée",
-          "ce_que_cela_leve": "la source `connecteur` cesse d être déclarée pour devenir DÉRIVÉE de la matrice — et elle l est déjà aujourd hui, dès que l intégration est nommée",
-          "ce_que_cela_ne_leve_PAS": "🔴 que l intégration TOURNE chez vous. Une topologie `demontre` l est sur notre banc. Le niveau `inspecte` n existe pas encore — c est le lot `E5`"
-        },
-        {
-          "etape": "conduire une campagne de mesure",
-          "ce_que_cela_leve": "la source `campagne` passe de `inconnu` à un état constaté, et la fourchette se resserre",
-          "ce_que_cela_ne_leve_PAS": "aucune heure ne devient mesurée pour autant : les durées du catalogue restent `estime`"
-        },
-        {
-          "etape": "assembler un dossier de preuves",
-          "ce_que_cela_leve": "les capacités d assemblage et de vérification deviennent mobilisables — ce sont elles qui manquent le plus souvent",
-          "ce_que_cela_ne_leve_PAS": "⚠ un dossier bâti sur des identifiants explicites est un ÉCHANTILLON, jamais une période : `EVPACK-004` reste ouvert"
-        },
-        {
-          "etape": "faire relire les correspondances par un juriste",
-          "ce_que_cela_leve": "la possibilité d une allégation publique. Aujourd hui : 0 interprétation relue sur 119 articles",
-          "ce_que_cela_ne_leve_PAS": "🔴 rien d une conformité : une contribution documentaire n est pas une conformité réglementaire, et le domaine des niveaux ne contient aucun `compliant`"
-        }
-      ]
-    },
-    {
-      "declaration": {
-        "libelle": "dossier-REELLEMENT-inspecte",
-        "note": "🟢 Le cas le plus utile au produit, et le SEUL de la flotte dont une source monte a `inspecte` sur des octets REELS. Le prospect ne sait pas s il a un dossier ; l inspection de la projection reelle de 248 observations le dit. ⚠ `EVPACK-004` : c est un ECHANTILLON, jamais une periode.",
-        "artefacts_du_client": {
-          "dossier": "eu-ai-act-v1-2026-11"
-        },
-        "niveau_le_plus_faible": "declare",
-        "champs": {
-          "role": {
-            "valeur": "provider",
-            "niveau": "declare",
-            "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
-          },
-          "categorie": {
-            "valeur": "annex_iii_high_risk",
-            "niveau": "declare",
-            "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
-          },
-          "date_d_evaluation": {
-            "valeur": "2028-01-01",
-            "niveau": "declare",
-            "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
-          },
-          "integrations": {
-            "valeur": [
-              "n8n"
-            ],
-            "niveau": "declare",
-            "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
-          },
-          "campagne": {
-            "valeur": "indisponible",
-            "niveau": "declare",
-            "source": "infrastructure SYNTHETIQUE de qualification -- aucun client reel"
-          },
-          "dossier": {
-            "valeur": "disponible",
-            "niveau": "inspecte",
-            "source": "CONSTAT DOSSIER-eu-ai-act-v1-2026-11 du 2026-11-27, périmètre `dossier_client`, étendue `echantillon` — il RESOUT une declaration `inconnu`"
-          }
-        },
-        "reserves": [],
-        "contradictions": []
-      },
-      "profil": {
-        "libelle": "provider / annex_iii_high_risk / 2028-01-01",
-        "exigences_applicables": 26,
-        "applicabilite_indeterminee": 0
-      },
-      "potentiel_theorique": {
-        "pourquoi": "🔴 Ce que NeoMundi POURRAIT documenter pour ce profil, toutes sources d observation supposées disponibles. Ce n est PAS votre situation — c est la borne haute du catalogue, et l écart avec votre situation est l information utile.",
-        "capacites_distinctes_mobilisables": 24,
-        "couverture": {
-          "entierement_couvertes": 0,
-          "partiellement_couvertes": 12,
-          "non_couvertes": 9,
-          "hors_portee_technique": 5
-        }
-      },
-      "situation_declaree": {
-        "sources": {
-          "connecteur": "disponible",
-          "campagne": "indisponible",
-          "dossier": "disponible"
-        },
-        "pourquoi_les_sources": {
-          "connecteur": "🟢 DERIVE de la matrice : 1 topologie(s) sur 6 produisent des observations soumises -- <topologie>. ⚠ 1 identifiant(s) de topologie redacte(s) ici : `REFUS-SECOND-CATALOGUE` reserve leur nom a la matrice et a la jointure, qui sont les seules a pouvoir les porter.",
-          "campagne": "DECLARE par le client : infrastructure SYNTHETIQUE de qualification -- aucun client reel",
-          "dossier": "🟢 INSPECTE -- temoin `DOSSIER-eu-ai-act-v1-2026-11` : CONSTAT DOSSIER-eu-ai-act-v1-2026-11 du 2026-11-27, périmètre `dossier_client`, étendue `echantillon` — il RESOUT une declaration `inconnu`"
-        },
-        "sources_inconnues": [],
-        "topologies_cablees_decomptees": {
-          "total": 6,
-          "ou_les_nommer": "jointure/eu-ai-act/2026-12-02/jointure.json, et la matrice elle-meme -- seules autorites a les nommer"
-        },
-        "fourchette_serree": true,
-        "ecart_exigences_mobilisables": 0
-      },
-      "integrations": {
-        "renseigne": true,
-        "pourquoi": "DECLARE par le client, puis rapproche de la matrice. 🔴 Une topologie `demontre` l est sur NOTRE banc : cela n etablit pas qu elle tourne chez ce client.",
-        "candidates": [
-          "adk",
-          "agent-framework",
-          "crewai",
-          "langchain",
-          "langfuse",
-          "litellm",
-          "mlflow",
-          "n8n",
-          "openai-agents",
-          "otel"
-        ],
-        "declarees": [
-          {
-            "integration": "n8n",
-            "topologies_qualifiees": 6,
-            "topologies_qui_observent": 1,
-            "etats": [
-              "demontre",
-              "non_supporte",
-              "non_teste"
-            ]
-          }
-        ]
-      },
-      "inspection": {
-        "niveaux_par_champ": {
-          "campagne": {
-            "niveau": "declare",
-            "temoin": null
-          },
-          "dossier": {
-            "niveau": "inspecte",
-            "temoin": "DOSSIER-eu-ai-act-v1-2026-11"
-          }
-        },
-        "surclassees": {
-          "dossier": "DOSSIER-eu-ai-act-v1-2026-11"
-        },
-        "contradictions_declaration_constat": [],
-        "constats_ecartes": [
-          "RELEVE-adk — sujet `banc_neomundi`, alors que ce client déclare `AUCUN` pour la source `connecteur`. 🔴 Un constat sur un autre sujet ne dit rien de celui-ci.",
-          "RELEVE-agent-framework — sujet `banc_neomundi`, alors que ce client déclare `AUCUN` pour la source `connecteur`. 🔴 Un constat sur un autre sujet ne dit rien de celui-ci.",
-          "RELEVE-crewai-aucun — sujet `banc_neomundi`, alors que ce client déclare `AUCUN` pour la source `connecteur`. 🔴 Un constat sur un autre sujet ne dit rien de celui-ci.",
-          "RELEVE-langchain — sujet `banc_neomundi`, alors que ce client déclare `AUCUN` pour la source `connecteur`. 🔴 Un constat sur un autre sujet ne dit rien de celui-ci.",
-          "RELEVE-langfuse — sujet `banc_neomundi`, alors que ce client déclare `AUCUN` pour la source `connecteur`. 🔴 Un constat sur un autre sujet ne dit rien de celui-ci.",
-          "RELEVE-litellm — sujet `banc_neomundi`, alors que ce client déclare `AUCUN` pour la source `connecteur`. 🔴 Un constat sur un autre sujet ne dit rien de celui-ci.",
-          "RELEVE-mlflow — sujet `banc_neomundi`, alors que ce client déclare `AUCUN` pour la source `connecteur`. 🔴 Un constat sur un autre sujet ne dit rien de celui-ci.",
-          "RELEVE-n8n — sujet `banc_neomundi`, alors que ce client déclare `AUCUN` pour la source `connecteur`. 🔴 Un constat sur un autre sujet ne dit rien de celui-ci.",
-          "RELEVE-openai-agents — sujet `banc_neomundi`, alors que ce client déclare `AUCUN` pour la source `connecteur`. 🔴 Un constat sur un autre sujet ne dit rien de celui-ci.",
-          "RELEVE-otel — sujet `banc_neomundi`, alors que ce client déclare `AUCUN` pour la source `connecteur`. 🔴 Un constat sur un autre sujet ne dit rien de celui-ci."
-        ],
-        "constats_perimes": [],
-        "constats": [
-          {
-            "constat": "RELEVE-adk",
-            "source_visee": "connecteur",
-            "verdict": "exercee_pour_de_vrai",
-            "perimetre": "banc_neomundi",
-            "sujet": "banc_neomundi",
-            "peut_surclasser_une_declaration": false,
-            "date_du_constat": "2026-11-30T11:32:05",
-            "etendue": "echantillon",
-            "provenance": {
-              "fichier": "adk.e2_qualification_20261130T113205Z.json",
-              "sha256": "9eec9b95b59deb53b19c6d028cda400e9615401a95e07474d96264bf8729547f",
-              "quoi": "le relevé d exécution le plus récent",
-              "releves_agreges": 2
-            },
-            "n_etablit_pas": [
-              "🔴 Que cette intégration tourne CHEZ UN CLIENT. Le relevé porte `role: devrel-verify` et `excluded_from: Study2_Stage1_Stage2_Stage3` : c est notre compte de vérification, et il est exclu de toute analyse.",
-              "⚠ Que toutes ses capacités soient démontrées. Le palier retient la plus démontrée des topologies câblées, facette par facette.",
-              "⚠ Que ce qui a été soumis couvre une période : un relevé est un échantillon borné par son autorisation."
-            ],
-            "detail": {
-              "observations_soumises": 4,
-              "observations_persistees": 4,
-              "phases_refusees": 6,
-              "versions_de_mesure": [
-                "3.5.0"
-              ],
-              "raisons_de_refus": [
-                "submitted, count declared from the provider's response",
-                "submitted, count declared from the provider's response",
-                "two model calls submitted; the tool span is not a model call",
-                "two model calls submitted; the tool span is not a model call",
-                "zero refusals: no model call ran unmeasured",
-                "zero refusals: no model call ran unmeasured"
-              ],
-              "autres_formes_trouvees": 0
-            }
-          },
-          {
-            "constat": "RELEVE-agent-framework",
-            "source_visee": "connecteur",
-            "verdict": "exercee_pour_de_vrai",
-            "perimetre": "banc_neomundi",
-            "sujet": "banc_neomundi",
-            "peut_surclasser_une_declaration": false,
-            "date_du_constat": "2026-11-27T14:08:58",
-            "etendue": "echantillon",
-            "provenance": {
-              "fichier": "agent-framework.e2_qualification_20261127T140858Z.json",
-              "sha256": "aa63a41b6ee26262f2631c2f1dc03650ebf02e21c4b9d559dba1ec03a722dba1",
-              "quoi": "le relevé d exécution le plus récent",
-              "releves_agreges": 3
-            },
-            "n_etablit_pas": [
-              "🔴 Que cette intégration tourne CHEZ UN CLIENT. Le relevé porte `role: devrel-verify` et `excluded_from: Study2_Stage1_Stage2_Stage3` : c est notre compte de vérification, et il est exclu de toute analyse.",
-              "⚠ Que toutes ses capacités soient démontrées. Le palier retient la plus démontrée des topologies câblées, facette par facette.",
-              "⚠ Que ce qui a été soumis couvre une période : un relevé est un échantillon borné par son autorisation."
-            ],
-            "detail": {
-              "observations_soumises": 2,
-              "observations_persistees": 2,
-              "phases_refusees": 9,
-              "versions_de_mesure": [
-                "3.5.0"
-              ],
-              "raisons_de_refus": [
-                "dry run: nothing is called and nothing is sent",
-                "dry run: nothing is called and nothing is sent",
-                "dry run: refused by name, as a real stream would be",
-                "a real model call, measured with the provider's own count",
-                "a real model call, measured with the provider's own count",
-                "refused by name: usage exists only after the stream is consumed"
-              ],
-              "autres_formes_trouvees": 0
-            }
-          },
-          {
-            "constat": "RELEVE-crewai-aucun",
-            "source_visee": "connecteur",
-            "verdict": "absence_constatee",
-            "perimetre": "banc_neomundi",
-            "sujet": "banc_neomundi",
-            "peut_surclasser_une_declaration": false,
-            "date_du_constat": "2026-12-02",
-            "etendue": "echantillon",
-            "provenance": {
-              "fichier": "releves-temoins",
-              "sha256": "570ad80c3dba554a51ba7b44a2714d498839c4b8099ecf67c8b688061d68b500",
-              "quoi": "l inventaire du repertoire des releves, empreinte des NOMS de fichiers"
-            },
-            "n_etablit_pas": [
-              "🔴 Que cette integration ne fonctionne pas. Elle n a pas ete EXERCEE sur notre banc, ce qui est un fait sur NOUS, pas sur elle.",
-              "⚠ Que ses topologies soient fausses : la matrice peut les decrire sans qu un relevé les ait exercees."
-            ],
-            "detail": {
-              "releves_trouves": 0,
-              "autres_formes_trouvees": 0
-            }
-          },
-          {
-            "constat": "RELEVE-langchain",
-            "source_visee": "connecteur",
-            "verdict": "exercee_pour_de_vrai",
-            "perimetre": "banc_neomundi",
-            "sujet": "banc_neomundi",
-            "peut_surclasser_une_declaration": false,
-            "date_du_constat": "2026-11-25T23:49:24",
-            "etendue": "echantillon",
-            "provenance": {
-              "fichier": "langchain.real_execution_20261125T234924Z.json",
-              "sha256": "82e78a5dcb18a5a1c2ce18ddc9b3a7d0ea95861313b34643ddc969d6c59f81f1",
-              "quoi": "le relevé d exécution le plus récent",
-              "releves_agreges": 1
-            },
-            "n_etablit_pas": [
-              "🔴 Que cette intégration tourne CHEZ UN CLIENT. Le relevé porte `role: devrel-verify` et `excluded_from: Study2_Stage1_Stage2_Stage3` : c est notre compte de vérification, et il est exclu de toute analyse.",
-              "⚠ Que toutes ses capacités soient démontrées. Le palier retient la plus démontrée des topologies câblées, facette par facette.",
-              "⚠ Que ce qui a été soumis couvre une période : un relevé est un échantillon borné par son autorisation."
-            ],
-            "detail": {
-              "observations_soumises": 6,
-              "observations_persistees": 6,
-              "phases_refusees": 2,
-              "versions_de_mesure": [
-                "3.5.0"
-              ],
-              "raisons_de_refus": [
-                "",
-                ""
-              ],
-              "autres_formes_trouvees": 0
-            }
-          },
-          {
-            "constat": "RELEVE-langfuse",
-            "source_visee": "connecteur",
-            "verdict": "exercee_pour_de_vrai",
-            "perimetre": "banc_neomundi",
-            "sujet": "banc_neomundi",
-            "peut_surclasser_une_declaration": false,
-            "date_du_constat": "2026-11-26T22:04:36",
-            "etendue": "echantillon",
-            "provenance": {
-              "fichier": "langfuse.e2_qualification_20261126T220436Z.json",
-              "sha256": "c9b796f92f9e70aafc19bb90c870948044fd57f14f80394a4524199a72953eaf",
-              "quoi": "le relevé d exécution le plus récent",
-              "releves_agreges": 2
-            },
-            "n_etablit_pas": [
-              "🔴 Que cette intégration tourne CHEZ UN CLIENT. Le relevé porte `role: devrel-verify` et `excluded_from: Study2_Stage1_Stage2_Stage3` : c est notre compte de vérification, et il est exclu de toute analyse.",
-              "⚠ Que toutes ses capacités soient démontrées. Le palier retient la plus démontrée des topologies câblées, facette par facette.",
-              "⚠ Que ce qui a été soumis couvre une période : un relevé est un échantillon borné par son autorisation."
-            ],
-            "detail": {
-              "observations_soumises": 2,
-              "observations_persistees": 2,
-              "phases_refusees": 6,
-              "versions_de_mesure": [
-                "3.5.0"
-              ],
-              "raisons_de_refus": [
-                "dry run: scores computed, nothing handed to Langfuse",
-                "dry run: scores computed, nothing handed to Langfuse",
-                "refused: a score with no trace would be orphaned",
-                "refused: not a NeoMundi measurement this bridge understands",
-                "refused: a valid measurement, written outside any observation, would be an orphaned score",
-                "refused: not a NeoMundi measurement this bridge understands"
-              ],
-              "autres_formes_trouvees": 1
-            }
-          },
-          {
-            "constat": "RELEVE-litellm",
-            "source_visee": "connecteur",
-            "verdict": "exercee_pour_de_vrai",
-            "perimetre": "banc_neomundi",
-            "sujet": "banc_neomundi",
-            "peut_surclasser_une_declaration": false,
-            "date_du_constat": "2026-11-26T09:49:17",
-            "etendue": "echantillon",
-            "provenance": {
-              "fichier": "litellm.e2_qualification_20261126T094917Z.json",
-              "sha256": "ebc80d963f3ee0d9deb51eb5fcdf7192bf6c0764f77329b584cd5aca5b996eb5",
-              "quoi": "le relevé d exécution le plus récent",
-              "releves_agreges": 1
-            },
-            "n_etablit_pas": [
-              "🔴 Que cette intégration tourne CHEZ UN CLIENT. Le relevé porte `role: devrel-verify` et `excluded_from: Study2_Stage1_Stage2_Stage3` : c est notre compte de vérification, et il est exclu de toute analyse.",
-              "⚠ Que toutes ses capacités soient démontrées. Le palier retient la plus démontrée des topologies câblées, facette par facette.",
-              "⚠ Que ce qui a été soumis couvre une période : un relevé est un échantillon borné par son autorisation."
-            ],
-            "detail": {
-              "observations_soumises": 4,
-              "observations_persistees": 4,
-              "phases_refusees": 2,
-              "versions_de_mesure": [
-                "3.5.0"
-              ],
-              "raisons_de_refus": [
-                "refused: the provider's payload is not reachable",
-                "not measured: outside the declared scope"
-              ],
-              "autres_formes_trouvees": 0
-            }
-          },
-          {
-            "constat": "RELEVE-mlflow",
-            "source_visee": "connecteur",
-            "verdict": "exercee_pour_de_vrai",
-            "perimetre": "banc_neomundi",
-            "sujet": "banc_neomundi",
-            "peut_surclasser_une_declaration": false,
-            "date_du_constat": "2026-11-26T16:55:39",
-            "etendue": "echantillon",
-            "provenance": {
-              "fichier": "mlflow.e2_qualification_20261126T165539Z.json",
-              "sha256": "9f748725bfcf340af42f283ea0f18135495ce0448a57b7b8af87067822516eea",
-              "quoi": "le relevé d exécution le plus récent",
-              "releves_agreges": 3
-            },
-            "n_etablit_pas": [
-              "🔴 Que cette intégration tourne CHEZ UN CLIENT. Le relevé porte `role: devrel-verify` et `excluded_from: Study2_Stage1_Stage2_Stage3` : c est notre compte de vérification, et il est exclu de toute analyse.",
-              "⚠ Que toutes ses capacités soient démontrées. Le palier retient la plus démontrée des topologies câblées, facette par facette.",
-              "⚠ Que ce qui a été soumis couvre une période : un relevé est un échantillon borné par son autorisation."
-            ],
-            "detail": {
-              "observations_soumises": 4,
-              "observations_persistees": 4,
-              "phases_refusees": 14,
-              "versions_de_mesure": [
-                "3.5.0"
-              ],
-              "raisons_de_refus": [
-                "submitted, provider usage total; AGENT span refused as aggregate",
-                "submitted, provider usage total",
-                "submitted, provider usage total",
-                "submitted if Ollama honours include_usage",
-                "refused: no token count",
-                "refused: unverified writer"
-              ],
-              "autres_formes_trouvees": 0
-            }
-          },
-          {
-            "constat": "RELEVE-n8n",
-            "source_visee": "connecteur",
-            "verdict": "exercee_pour_de_vrai",
-            "perimetre": "banc_neomundi",
-            "sujet": "banc_neomundi",
-            "peut_surclasser_une_declaration": false,
-            "date_du_constat": "2026-12-01T18:35:49",
-            "etendue": "echantillon",
-            "provenance": {
-              "fichier": "n8n.e2_qualification_20261201T183549Z.json",
-              "sha256": "821deeca7dde0410e3ebf0a5142fed4202742255c2025a73fcc277ca9079358f",
-              "quoi": "le relevé d exécution le plus récent",
-              "releves_agreges": 2
-            },
-            "n_etablit_pas": [
-              "🔴 Que cette intégration tourne CHEZ UN CLIENT. Le relevé porte `role: devrel-verify-n8n` et `excluded_from: Study2_Stage1_Stage2_Stage3` : c est notre compte de vérification, et il est exclu de toute analyse.",
-              "⚠ Que toutes ses capacités soient démontrées. Le palier retient la plus démontrée des topologies câblées, facette par facette.",
-              "⚠ Que ce qui a été soumis couvre une période : un relevé est un échantillon borné par son autorisation."
-            ],
-            "detail": {
-              "observations_soumises": 4,
-              "observations_persistees": 4,
-              "phases_refusees": 12,
-              "versions_de_mesure": [
-                "3.5.0"
-              ],
-              "raisons_de_refus": [
-                "submitted, count taken from the provider usage block",
-                "submitted, count taken from the provider usage block",
-                "submitted, count taken from the provider usage block",
-                "submitted, count taken from the provider usage block",
-                "refused: n8n's own estimate is not a provider count",
-                "refused: a zero is not a measurement"
-              ],
-              "autres_formes_trouvees": 1
-            }
-          },
-          {
-            "constat": "RELEVE-openai-agents",
-            "source_visee": "connecteur",
-            "verdict": "exercee_pour_de_vrai",
-            "perimetre": "banc_neomundi",
-            "sujet": "banc_neomundi",
-            "peut_surclasser_une_declaration": false,
-            "date_du_constat": "2026-11-26T14:01:37",
-            "etendue": "echantillon",
-            "provenance": {
-              "fichier": "openai-agents.e2_qualification_20261126T140137Z.json",
-              "sha256": "1fa48e9299bba611ac722c873e00db0e8747a9f522b77ede85872729c261b1f5",
-              "quoi": "le relevé d exécution le plus récent",
-              "releves_agreges": 2
-            },
-            "n_etablit_pas": [
-              "🔴 Que cette intégration tourne CHEZ UN CLIENT. Le relevé porte `role: devrel-verify` et `excluded_from: Study2_Stage1_Stage2_Stage3` : c est notre compte de vérification, et il est exclu de toute analyse.",
-              "⚠ Que toutes ses capacités soient démontrées. Le palier retient la plus démontrée des topologies câblées, facette par facette.",
-              "⚠ Que ce qui a été soumis couvre une période : un relevé est un échantillon borné par son autorisation."
-            ],
-            "detail": {
-              "observations_soumises": 4,
-              "observations_persistees": 4,
-              "phases_refusees": 8,
-              "versions_de_mesure": [
-                "3.5.0"
-              ],
-              "raisons_de_refus": [
-                "submitted, provider usage total",
-                "submitted, provider usage total",
-                "two calls submitted around one tool execution",
-                "two calls submitted around one tool execution",
-                "refused: a generation span's count is unverifiable",
-                "refused: no provider Response on the span"
-              ],
-              "autres_formes_trouvees": 0
-            }
-          },
-          {
-            "constat": "RELEVE-otel",
-            "source_visee": "connecteur",
-            "verdict": "exercee_pour_de_vrai",
-            "perimetre": "banc_neomundi",
-            "sujet": "banc_neomundi",
-            "peut_surclasser_une_declaration": false,
-            "date_du_constat": "2026-11-26T21:07:19",
-            "etendue": "echantillon",
-            "provenance": {
-              "fichier": "otel.e2_qualification_20261126T210719Z.json",
-              "sha256": "464046004f57593f7954dba65e28609b84208dce9bb7aebf6b746af31dc09c61",
-              "quoi": "le relevé d exécution le plus récent",
-              "releves_agreges": 2
-            },
-            "n_etablit_pas": [
-              "🔴 Que cette intégration tourne CHEZ UN CLIENT. Le relevé porte `role: devrel-verify` et `excluded_from: Study2_Stage1_Stage2_Stage3` : c est notre compte de vérification, et il est exclu de toute analyse.",
-              "⚠ Que toutes ses capacités soient démontrées. Le palier retient la plus démontrée des topologies câblées, facette par facette.",
-              "⚠ Que ce qui a été soumis couvre une période : un relevé est un échantillon borné par son autorisation."
-            ],
-            "detail": {
-              "observations_soumises": 4,
-              "observations_persistees": 4,
-              "phases_refusees": 8,
-              "versions_de_mesure": [
-                "3.5.0"
-              ],
-              "raisons_de_refus": [
-                "submitted, count declared from the provider's usage block",
-                "submitted, count declared from the provider's usage block",
-                "submitted, count declared from the provider's usage block",
-                "submitted, count declared from the provider's usage block",
-                "refused: a span's count is never submitted",
-                "refused: the provider published no count, nothing to declare"
-              ],
-              "autres_formes_trouvees": 0
-            }
-          },
-          {
-            "constat": "DOSSIER-eu-ai-act-v1-2026-11",
-            "source_visee": "dossier",
-            "verdict": "observations_presentes",
-            "perimetre": "dossier_client",
-            "sujet": "eu-ai-act-v1-2026-11",
-            "peut_surclasser_une_declaration": true,
-            "date_du_constat": "2026-11-27",
-            "etendue": "echantillon",
-            "provenance": {
-              "fichier": "observations.json",
-              "sha256": "78ac748246f7fa659cb693fc9be3bfd9db168d93b9eb9c5013b26bf86ccab1a1",
-              "quoi": "la projection documentée du dossier",
-              "source_dossier_id": "eu-ai-act-v1-2026-11"
-            },
-            "n_etablit_pas": [
-              "🔴 ÉCHANTILLON, et non période. La clef `exhaustivite` est ABSENTE : rien n etablit que cet ensemble couvre le perimetre sur la duree. C est `EVPACK-004`, et aucune affirmation de periode n est permise a partir d ici.",
-              "🔴 Ce constat ne dit RIEN de la source `connecteur` : 0 observation(s) sur 248 portent un champ `integration`. L attribution n est pas reprojetee dans un dossier, et la deduire serait exactement le proxy supprime le 2026-12-02.",
-              "⚠ Qu une observation existe n etablit pas qu une capacite soit mobilisee : il y faut une correspondance et un palier."
-            ],
-            "detail": {
-              "observations": 248,
-              "premier_horodatage": "2026-11-24T22:30:14.684222Z",
-              "dernier_horodatage": "2026-11-27T14:21:26.279194Z",
-              "jours_distincts": 4,
-              "versions_de_mesure": [
-                "3.5.0"
-              ],
-              "observations_attribuees_a_une_integration": 0,
-              "rgc_emises": 248,
-              "exhaustivite_declaree": null
-            }
-          }
-        ]
-      },
-      "plancher": {
-        "sens": "ce qui est ACQUIS — toute source inconnue comptée absente",
-        "exigences_mobilisables": 22,
-        "exigences_degradees": [
-          "AIA-ART72-1",
-          "AIA-ANNEXIV-2G",
-          "AIA-ART15-4",
-          "AIA-ANNEXIV-6"
-        ],
-        "capacites_distinctes_mobilisables": 24,
-        "couverture": {
-          "entierement_couvertes": 0,
-          "partiellement_couvertes": 8,
-          "non_couvertes": 13,
-          "hors_portee_technique": 5
-        }
-      },
-      "plafond": {
-        "sens": "ce qui est AU MIEUX — toute source inconnue comptée disponible",
-        "exigences_mobilisables": 22,
-        "exigences_degradees": [
-          "AIA-ART72-1",
-          "AIA-ANNEXIV-2G",
-          "AIA-ART15-4",
-          "AIA-ANNEXIV-6"
-        ],
-        "capacites_distinctes_mobilisables": 24,
-        "couverture": {
-          "entierement_couvertes": 0,
-          "partiellement_couvertes": 8,
-          "non_couvertes": 13,
-          "hors_portee_technique": 5
-        }
-      },
-      "economie_par_scenario": {
-        "prudent": {
-          "plancher_heures_evitees": 9.21,
-          "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 505.4,
-          "plancher_reference_etat": "estime",
-          "plancher_residuel": 496.19,
-          "plancher_residuel_etat": "estime",
-          "plancher_etp_libere": 0.006,
-          "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 506.42,
-          "plancher_economies_brutes_eur_etat": "simule",
-          "plancher_prix_neomundi_eur": null,
-          "plancher_prix_neomundi_eur_etat": "non_calculable",
-          "plancher_economies_nettes_eur": null,
-          "plancher_economies_nettes_eur_etat": "non_calculable",
-          "plancher_roi": null,
-          "plancher_roi_etat": "non_calculable",
-          "plancher_alertes": [],
-          "plafond_heures_evitees": 9.21,
-          "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 505.4,
-          "plafond_reference_etat": "estime",
-          "plafond_residuel": 496.19,
-          "plafond_residuel_etat": "estime",
-          "plafond_etp_libere": 0.006,
-          "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 506.42,
-          "plafond_economies_brutes_eur_etat": "simule",
-          "plafond_prix_neomundi_eur": null,
-          "plafond_prix_neomundi_eur_etat": "non_calculable",
-          "plafond_economies_nettes_eur": null,
-          "plafond_economies_nettes_eur_etat": "non_calculable",
-          "plafond_roi": null,
-          "plafond_roi_etat": "non_calculable",
-          "plafond_alertes": []
-        },
-        "median": {
-          "plancher_heures_evitees": 55.77,
-          "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 794.0,
-          "plancher_reference_etat": "estime",
-          "plancher_residuel": 738.23,
-          "plancher_residuel_etat": "estime",
-          "plancher_etp_libere": 0.035,
-          "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 4182.69,
-          "plancher_economies_brutes_eur_etat": "simule",
-          "plancher_prix_neomundi_eur": null,
-          "plancher_prix_neomundi_eur_etat": "non_calculable",
-          "plancher_economies_nettes_eur": null,
-          "plancher_economies_nettes_eur_etat": "non_calculable",
-          "plancher_roi": null,
-          "plancher_roi_etat": "non_calculable",
-          "plancher_alertes": [],
-          "plafond_heures_evitees": 55.77,
-          "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 794.0,
-          "plafond_reference_etat": "estime",
-          "plafond_residuel": 738.23,
-          "plafond_residuel_etat": "estime",
-          "plafond_etp_libere": 0.035,
-          "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 4182.69,
-          "plafond_economies_brutes_eur_etat": "simule",
-          "plafond_prix_neomundi_eur": null,
-          "plafond_prix_neomundi_eur_etat": "non_calculable",
-          "plafond_economies_nettes_eur": null,
-          "plafond_economies_nettes_eur_etat": "non_calculable",
-          "plafond_roi": null,
-          "plafond_roi_etat": "non_calculable",
-          "plafond_alertes": []
-        },
-        "optimiste": {
-          "plancher_heures_evitees": 143.75,
-          "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 1219.4,
-          "plancher_reference_etat": "estime",
-          "plancher_residuel": 1075.65,
-          "plancher_residuel_etat": "estime",
-          "plancher_etp_libere": 0.089,
-          "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 15812.08,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",

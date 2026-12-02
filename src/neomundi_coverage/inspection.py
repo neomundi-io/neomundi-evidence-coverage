@@ -282,7 +282,13 @@ def inspecter_releves(
     par_integration: dict[str, list[dict[str, Any]]] = {s: [] for s in integrations}
     constats: list[Constat] = []
 
-    for chemin in sorted(dossier.glob("*.json")):
+    # 🔴 Trier sur `p.name`, et non sur le `Path`. `sorted()` sur des `Path`
+    # compare par `_str_normcase` -- MINUSCULE sous Windows, sensible a la casse
+    # sous POSIX -- et l ordre decide ici quel releve est retenu comme le
+    # DERNIER d une integration. Un verdict dependant de la plateforme n est pas
+    # un constat. Mesure le 2026-12-02 : la porte etait verte en local et rouge
+    # sur Linux.
+    for chemin in sorted(dossier.glob("*.json"), key=lambda c: c.as_posix()):
         brut = json.loads(chemin.read_text(encoding="utf-8"))
         slug = chemin.stem.split(".", 1)[0]
         if slug not in par_integration:

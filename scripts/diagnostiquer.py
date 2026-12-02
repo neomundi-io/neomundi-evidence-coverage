@@ -170,6 +170,21 @@ def _sans_identifiants_de_topologie(texte: str) -> str:
     )
 
 
+def _declarations_triees() -> list[Path]:
+    """Les declarations, dans un ordre identique sur TOUTE plateforme.
+
+    🔴 `sorted()` sur des `Path` compare par `PurePath._str_normcase` :
+    **minuscule sous Windows**, **sensible a la casse sous POSIX**. Avec un nom
+    a majuscules, l ordre differe -- et comme l artefact publie la liste et les
+    diagnostics dans cet ordre, il n est alors **pas reproductible**.
+
+    ⚠ Mesure le 2026-12-02 : `--verifier` rendait 0 en local et 1 sur Linux,
+    sur deux noms de declaration dont un portait `REELLEMENT`. La porte a fait
+    exactement son travail -- sur l autre plateforme.
+    """
+    return sorted(DECLARATIONS.glob("*.json"), key=lambda c: c.as_posix())
+
+
 def diagnostiquer(
     chemin: Path,
     *,
@@ -399,7 +414,8 @@ def construire() -> dict[str, Any]:
             jeux=jeux,
             constats=constats,
         )
-        for chemin in sorted(DECLARATIONS.glob("*.json"))
+        # 🔴 `key=` obligatoire : voir la note de `_declarations_triees`.
+        for chemin in _declarations_triees()
     ]
 
     return {
@@ -454,7 +470,10 @@ def construire() -> dict[str, Any]:
             "registre_commit": registre.commit_source,
             "catalogue_de_taches": catalogue.version,
             "jeux_d_hypotheses": sorted(jeux),
-            "declarations": [p.name for p in sorted(DECLARATIONS.glob("*.json"))],
+            "declarations": [p.name for p in _declarations_triees()],
+            # 🟢 Celui-ci etait deja correct : il trie des `str`, pas des
+            # `Path`. La difference n est pas cosmetique -- c est exactement ce
+            # qui separait l artefact Windows de l artefact Linux.
             "releves_d_inspection": sorted(
                 p.name for p in RELEVES.glob("*.json") if p.name != "PROVENANCE.json"
             ),

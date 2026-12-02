@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -842,6 +843,55 @@ def test_la_FRONTIERE_reel_synthetique_est_explicite() -> None:
     assert reel.provenance["sha256"] == hashlib.sha256(
         DOSSIER.read_bytes()
     ).hexdigest()
+
+
+def test_aucun_tri_de_PATH_ne_decide_de_l_ordre_d_un_artefact() -> None:
+    """🔴 Le defaut du 2026-12-02, et il ne se voyait QUE sur l'autre
+    plateforme.
+
+    `sorted()` sur des `Path` compare par `PurePath._str_normcase` :
+    **minuscule sous Windows**, **sensible a la casse sous POSIX**. Avec un nom
+    a majuscules, l'ordre differe — et l'artefact des diagnostics publie ses
+    declarations **dans cet ordre**. La porte `--verifier` rendait donc `0` en
+    local et `1` sur Linux, sur des octets identiques.
+
+    ⚠ L'epreuve ne verifie pas « l'ordre est bon » : elle verifie qu'**aucun
+    code produisant un artefact ne trie des `Path` sans clef**. Controler
+    l'ordre laisserait le piege revenir au premier nom a majuscule ajoute, et
+    sans rien pour l'arreter.
+
+    🔴 Et la contre-epreuve montre le mecanisme plutot que de le decrire :
+    les deux cles donnent deux ordres differents sur les noms reels du depot.
+    """
+    # 1. le mecanisme, demontre.
+    noms = ["dossier-REELLEMENT-inspecte", "dossier-declare-absent"]
+    casse_pliee = sorted(noms, key=str.lower)
+    casse_tenue = sorted(noms)
+    assert casse_pliee != casse_tenue, (
+        "si ces deux ordres coincident, l epreuve ne demontre plus rien : "
+        "choisir des noms qui divergent"
+    )
+
+    # 2. le controle : aucun tri de `Path` sans clef dans le code d artefact.
+    #    ⚠ `tests/` est hors perimetre a dessein -- une epreuve qui enumere des
+    #    modules ne publie pas d artefact, et son ordre n engage personne.
+    motif = re.compile(
+        r"sorted\(\s*[A-Za-z_][\w.]*\.(?:glob|rglob|iterdir)\([^)]*\)\s*\)"
+    )
+    fautifs: list[str] = []
+    for repertoire in ("src", "scripts"):
+        for chemin in sorted(
+            (RACINE / repertoire).rglob("*.py"), key=lambda c: c.as_posix()
+        ):
+            for numero, ligne in enumerate(
+                chemin.read_text(encoding="utf-8").splitlines(), 1
+            ):
+                if motif.search(ligne):
+                    fautifs.append(f"{chemin.name}:{numero} — {ligne.strip()}")
+    assert not fautifs, (
+        "tri de `Path` sans `key=` : l ordre dependra de la plateforme.\n"
+        + "\n".join(fautifs)
+    )
 
 
 def test_une_source_ABSENTE_rend_NON_TESTE_et_jamais_un_accord(

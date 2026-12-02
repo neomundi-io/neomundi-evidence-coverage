@@ -518,7 +518,7 @@ def test_les_HUIT_declarations_du_depot_se_chargent_TOUTES(
     ferme. Le compte est exact et non « au moins » : une déclaration qui
     disparaîtrait ne doit pas passer inaperçue.
     """
-    fichiers = sorted(DECLARATIONS.glob("*.json"))
+    fichiers = sorted(DECLARATIONS.glob("*.json"), key=lambda c: c.as_posix())
     assert len(fichiers) == 8
     for chemin in fichiers:
         depuis_reponses(
@@ -541,7 +541,7 @@ def test_BOUT_EN_BOUT_diagnostic_jointure_couverture_economie(
     - aucune exigence n'est **entièrement couverte**, nulle part.
     """
     vus = {"sans_source": 0, "avec_source": 0}
-    for chemin in sorted(DECLARATIONS.glob("*.json")):
+    for chemin in sorted(DECLARATIONS.glob("*.json"), key=lambda c: c.as_posix()):
         declaration = depuis_reponses(
             json.loads(chemin.read_text(encoding="utf-8")),
             exigences=socle["exigences"],
