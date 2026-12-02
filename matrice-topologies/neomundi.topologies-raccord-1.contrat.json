@@ -93,9 +93,24 @@
   "6. Et NE PAS re-tenir la porte des phases : elle est tenue a la source, une seule fois."
  ],
  "limites": [
-  "🔴 Ce contrat n a a ce jour AUCUN implementeur. La matrice existe, le contrat existe, et aucun moteur ne l a encore copie ni eprouve -- et c est la seule epreuve qui compte pour un contrat partage.",
+  "🟢 PREMIER IMPLEMENTEUR le 2026-12-01 : `neomundi-evidence-coverage` a copie ce contrat a l octet, et ses dix refus sont LUS de la copie et eprouves un par un contre son moteur -- `tests/test_conformite_raccord_topologies.py`. 🔴 Ce que cela n etablit PAS : qu un SECOND implementeur le passerait. Un contrat eprouve par un seul moteur n a pas encore montre qu il se tient hors de celui qui l a ecrit.",
+  "🔴 La contre-preuve de ce contrat a ECHOUE a sa premiere implementation, et c est elle qui l a attrapee : la premiere version du moteur prenait le minimum sur TOUTES les capacites candidates d une exigence, et les trois topologies eprouvees rendaient un resultat IDENTIQUE. ⚠ Une contre-preuve qui n a jamais rougi n a jamais rien garde -- celle-ci a servi.",
+  "🔴 L INCOMPATIBILITE DE GRANULARITE, mesuree par le premier implementeur : la matrice lie 4 capacites, les correspondances en citent 25, AUCUNE exigence contributive n a toutes ses capacites liees -- au mieux 2 sur 5 -- et QUATRE n en ont aucune. Ces quatre reposent sur les campagnes Station ou l assemblage d un dossier Evidence : aucune topologie de connecteur ne les gouverne. ⚠ Consequence : ce contrat ne suffit pas a determiner de quelle VOIE D OBSERVATION une contribution depend. Cette donnee MANQUE, et le premier implementeur la remplace par un proxy DECLARE.",
   "🔴 Il ne cree aucune correspondance entre une topologie et une exigence. Cette correspondance appartient au moteur, et elle reste a instruire.",
   "⚠ Il ne dit pas comment un pilote declare la topologie qu il execute. C est un besoin PRODUIT, pas un invariant de contrat.",
   "⚠ Et il ne resout pas `EVPACK-033` : une observation sans aucun controle tente publie un score parfait. Un moteur de couverture qui lirait ce score comme une mesure heriterait du defaut."
- ]
+ ],
+ "ou_en_est_ce_contrat": {
+  "statut": "EPROUVE par un implementeur, le 2026-12-01",
+  "implementeurs": [
+   {
+    "moteur": "neomundi-io/neomundi-evidence-coverage",
+    "ou": "tests/test_conformite_raccord_topologies.py",
+    "les_dix_refus": "LUS de la copie, eprouves un par un",
+    "les_six_etapes": "franchies, et chacune mesurable",
+    "ce_qu_il_a_trouve": "🔴 la contre-preuve du §denominateur a ECHOUE a la premiere implementation, et la regle du moteur a ete refondue -- pas le contrat."
+   }
+  ],
+  "ce_qui_manque_encore": "🔴 un SECOND implementeur. Un contrat eprouve par un seul moteur n a pas encore montre qu il se tient hors de celui qui l a ecrit."
+ }
 }

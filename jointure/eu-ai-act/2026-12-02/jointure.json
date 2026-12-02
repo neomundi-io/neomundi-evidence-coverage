@@ -1,0 +1,665 @@
+{
+ "document": "jointure-situations-couverture-economie",
+ "schema_version": 2,
+ "jointure_version": "2026-12-02",
+ "ce_qui_change_de_la_version_2026_12_01": "🔴 Le proxy `sensible_a_la_topologie` est SUPPRIME. Il devinait la dependance de chaque exigence, et il degradait ONZE exigences contributives sur quinze alors qu AUCUNE ne depend de la voie `connecteur`. Il est remplace par la `voie_de_production` DECLAREE au registre canonique, et l axe d interrogation passe de la TOPOLOGIE a la SITUATION du client -- quelles sources d observation existent chez lui. ⚠ Et l incertitude est desormais une FOURCHETTE : la version precedente rendait un nombre unique la ou deux sources sur trois ne sont pas derivables.",
+ "ce_que_ce_fichier_est": "P7 : pour chaque SITUATION declaree, les capacites documentaires mobilisables sur un perimetre reglementaire, la couverture REVENTILEE et le resultat du moteur economique INCHANGE -- sur les DEUX bornes de la fourchette.",
+ "ce_que_ce_fichier_N_EST_PAS": [
+  "🔴 Ce n est PAS un verdict de conformite. Une correspondance documente une CONTRIBUTION.",
+  "🔴 Ce n est PAS un devis. AUCUNE duree de la chaine n est mesuree : toutes sont `estime`, et le resultat sort donc `simule`. La situation change la COUVERTURE, jamais l etat d une duree.",
+  "⚠ Ce ne sont PAS des clients reels. Les situations sont des cas de LECTURE declares : la disponibilite d une campagne ou d un dossier est un fait d engagement, et ce depot ne la connait pas."
+ ],
+ "provenance": {
+  "corpus": "eu-ai-act/2026-07-27",
+  "correspondances": "v1",
+  "matrice": "2026-12-01",
+  "matrice_commit": "8c2d10e4ba0f720f859b0855d9cc32f1a27bed6f",
+  "matrice_empreintes": {
+   "topologies.json": "7912f97c74dfbd10333e0e7ba9d7b7b9922768249e0d322dc18fcc9dab5807de",
+   "neomundi.topologies-1.schema.json": "549701c188db2cbb41d6474841d27439a4aa979de136a073f62d6fabbe97b209",
+   "neomundi.topologies-raccord-1.contrat.json": "5d21378375ccd780be065e941056e43546aa8a8fb6da2abb69911c093d5913ce"
+  },
+  "registre": "2026-12-02",
+  "registre_commit": "8c2d10e4ba0f720f859b0855d9cc32f1a27bed6f",
+  "registre_schema": 2,
+  "catalogue_de_taches": "2026-12-01",
+  "jeu_d_hypotheses": "prudent",
+  "profil_de_reference": "provider / annex_iii_high_risk / 2028-01-01"
+ },
+ "les_voies_et_leurs_prerequis": {
+  "pourquoi": "🔴 La voie dit ce qui PRODUIT la preuve d une capacite ; elle est declaree au registre canonique. Le prerequis dit ce qui doit EXISTER chez le client ; c est une regle de ce moteur. Les deux sont separes a dessein : le registre ne connait aucun client.",
+  "table": {
+   "moteur_de_mesure": "observation_quelconque",
+   "connecteur": "observation_par_connecteur",
+   "campagne": "observation_par_campagne",
+   "assemblage_de_dossier": "dossier_assemble",
+   "verification_de_dossier": "dossier_assemble",
+   "surface_de_lecture": "observation_quelconque",
+   "exploitation_de_plateforme": "aucun",
+   "aucune": "impossible"
+  },
+  "par_voie_au_registre": {
+   "assemblage_de_dossier": 4,
+   "aucune": 4,
+   "campagne": 5,
+   "connecteur": 2,
+   "exploitation_de_plateforme": 2,
+   "moteur_de_mesure": 18,
+   "surface_de_lecture": 2,
+   "verification_de_dossier": 4
+  }
+ },
+ "le_terrain_MED_et_ce_qu_il_etablit": {
+  "terrain": "MED -- 16 reponses classees incorrectes, 2026-11-07",
+  "protocole": "2026-12-01",
+  "ce_qui_est_MESURE": "le temps MACHINE de 5 outils, median sur 5 repetitions. 🔴 C est un PLANCHER du residuel, pas le residuel.",
+  "ce_qui_RESTE_a_mesurer": [
+   "reference / manuel / humain_actif",
+   "reference / manuel / ecoule",
+   "residuel_total / assiste / humain_actif",
+   "residuel_partiel / assiste / humain_actif"
+  ],
+  "consequence_sur_cette_jointure": "🔴 MED ne releve l etat d AUCUNE duree du catalogue : le temps humain actif n est pas mesure, et c est lui qu on paie. Les maillons MESURES de cette chaine sont l axe TOPOLOGIE -- 44 phases resolues contre des octets -- et la VOIE DE PRODUCTION, declaree capacite par capacite. Les heures restent `simule`."
+ },
+ "le_temoin_SANS_situation": {
+  "pourquoi": "🔴 Sans lui, on ne saurait pas si la situation change quelque chose -- et une jointure qui ne change rien n a pas d objet.",
+  "couverture": {
+   "entierement_couvertes": 0,
+   "partiellement_couvertes": 12,
+   "non_couvertes": 9,
+   "hors_portee_technique": 5
+  },
+  "heures_economisees_h": 14.75,
+  "etat": "simule"
+ },
+ "la_contre_preuve_du_contrat_de_raccord": {
+  "ce_qu_elle_exige": "A exigences couvertes EGALES, un client executant une topologie `non_supporte` doit obtenir un resultat DIFFERENT d un client executant une topologie `demontre`. Si les deux sont identiques, le calcul ignore la topologie -- et il n a plus d objet.",
+  "valeurs_distinctes_d_heures": [
+   0.0,
+   4.6,
+   14.75
+  ],
+  "satisfaite": true,
+  "mesure": {
+   "connecteur_mesurable_seul": [
+    4.6,
+    4.6
+   ],
+   "aucune_source": [
+    0.0,
+    0.0
+   ]
+  },
+  "⚠_et_elle_a_ECHOUE_a_la_premiere_implementation": "La premiere version prenait le minimum sur TOUTES les capacites candidates : les trois topologies eprouvees rendaient un resultat identique. Une regle qui se declenche toujours n est pas de la prudence."
+ },
+ "l_AVANT_APRES": {
+  "pourquoi": "🔴 Les deux chiffres du proxy, figes depuis la CI du 2026-12-01 (run 46762567134). Ils ne sont pas recalcules : le proxy n existe plus.",
+  "proxy_connecteur_observe_h": 14.75,
+  "proxy_connecteur_refuse_h": 4.39,
+  "apres": {
+   "campagne_seule_sans_connecteur": [
+    14.75,
+    14.75
+   ],
+   "aucune_source": [
+    0.0,
+    0.0
+   ],
+   "engagement_non_renseigne": [
+    4.6,
+    14.75
+   ]
+  },
+  "gains": [
+   "🔴 Sous-estimation corrigee : un client sans connecteur mais avec campagnes obtenait 4,39 h ; il obtient 14.75 h -- le proxy sous-estimait de 70 %.",
+   "🔴 Sur-estimation corrigee dans l autre sens : un client sans AUCUNE source obtenait 4,39 h ; il obtient 0.0 h. Le proxy ne pouvait jamais rendre zero.",
+   "🟢 Incertitude rendue VISIBLE : un engagement non renseigne rend (4.6, 14.75) au lieu d un nombre unique."
+  ]
+ },
+ "decomptes": {
+  "situations": 5,
+  "topologies_de_la_matrice": 34,
+  "topologies_qui_observent": 12,
+  "capacites_comptabilisees_au_registre": 37,
+  "capacites_liees_par_la_matrice": 4,
+  "voies_declarees_au_registre": 8
+ },
+ "jointures": [
+  {
+   "situation": "connecteur_mesurable_seul",
+   "ce_que_ce_cas_montre": "Ce qu une integration mesurable apporte A ELLE SEULE. 🔴 Et c est peu : les capacites d assemblage et de verification exigent un dossier, que personne n assemble ici.",
+   "topologies_cablees": [
+    "TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR"
+   ],
+   "sources": {
+    "connecteur": "disponible",
+    "campagne": "indisponible",
+    "dossier": "indisponible"
+   },
+   "pourquoi_les_sources": {
+    "connecteur": "🟢 DERIVE de la matrice : 1 topologie(s) sur 1 produisent des observations soumises -- TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR.",
+    "campagne": "aucune campagne Station n est conduite pour ce client",
+    "dossier": "aucun dossier Evidence n est assemble"
+   },
+   "sources_inconnues": [],
+   "fourchette_serree": true,
+   "exigences_applicables": 26,
+   "ecart_exigences_mobilisables": 0,
+   "plancher": {
+    "exigences_mobilisables": 18,
+    "exigences_par_verdict": {
+     "non": 8,
+     "inconnu": 0,
+     "oui": 18
+    },
+    "exigences_degradees": [
+     "AIA-ART72-1",
+     "AIA-ART72-2",
+     "AIA-ANNEXIV-9",
+     "AIA-ANNEXIV-2G",
+     "AIA-ART15-4",
+     "AIA-ART12-1-2",
+     "AIA-ART11",
+     "AIA-ANNEXIV-6"
+    ],
+    "couverture": {
+     "entierement_couvertes": 0,
+     "partiellement_couvertes": 4,
+     "non_couvertes": 17,
+     "hors_portee_technique": 5
+    },
+    "heures_economisees_h": 4.6,
+    "etat": "simule",
+    "heures_par_etat": {
+     "simule": 4.6
+    },
+    "DIAGNOSTIC_exigences_par_palier": {
+     "hors_perimetre_de_la_matrice": 17,
+     "hors_jointure": 7,
+     "protege": 0,
+     "theorique": 0,
+     "qualifie": 0,
+     "observe": 0,
+     "demontre_par_preuve": 2,
+     "verifiable_par_un_tiers": 0
+    },
+    "DIAGNOSTIC_couples_exigence_capacite_par_voie": {
+     "moteur_de_mesure": 38,
+     "campagne": 7,
+     "assemblage_de_dossier": 7,
+     "verification_de_dossier": 1,
+     "surface_de_lecture": 2
+    }
+   },
+   "plafond": {
+    "exigences_mobilisables": 18,
+    "exigences_par_verdict": {
+     "non": 8,
+     "inconnu": 0,
+     "oui": 18
+    },
+    "exigences_degradees": [
+     "AIA-ART72-1",
+     "AIA-ART72-2",
+     "AIA-ANNEXIV-9",
+     "AIA-ANNEXIV-2G",
+     "AIA-ART15-4",
+     "AIA-ART12-1-2",
+     "AIA-ART11",
+     "AIA-ANNEXIV-6"
+    ],
+    "couverture": {
+     "entierement_couvertes": 0,
+     "partiellement_couvertes": 4,
+     "non_couvertes": 17,
+     "hors_portee_technique": 5
+    },
+    "heures_economisees_h": 4.6,
+    "etat": "simule",
+    "heures_par_etat": {
+     "simule": 4.6
+    },
+    "DIAGNOSTIC_exigences_par_palier": {
+     "hors_perimetre_de_la_matrice": 17,
+     "hors_jointure": 7,
+     "protege": 0,
+     "theorique": 0,
+     "qualifie": 0,
+     "observe": 0,
+     "demontre_par_preuve": 2,
+     "verifiable_par_un_tiers": 0
+    },
+    "DIAGNOSTIC_couples_exigence_capacite_par_voie": {
+     "moteur_de_mesure": 38,
+     "campagne": 7,
+     "assemblage_de_dossier": 7,
+     "verification_de_dossier": 1,
+     "surface_de_lecture": 2
+    }
+   }
+  },
+  {
+   "situation": "campagne_seule_sans_connecteur",
+   "ce_que_ce_cas_montre": "🔴 LE CAS QUE LE PROXY RENDAIT FAUX. Aucune integration mesurable, mais des campagnes et des dossiers : le proxy annoncait 4,39 h, la verite est 14,75 h -- une sous-estimation de 70 %.",
+   "topologies_cablees": [
+    "TOPO-N8N-AI-AGENT-ET-SOUS-NOEUD"
+   ],
+   "sources": {
+    "connecteur": "indisponible",
+    "campagne": "disponible",
+    "dossier": "disponible"
+   },
+   "pourquoi_les_sources": {
+    "connecteur": "🔴 DERIVE de la matrice : AUCUNE des 1 topologies cablees ne produit d observation soumise. TOPO-N8N-AI-AGENT-ET-SOUS-NOEUD : role 'protege' : elle ne met aucune capacite en oeuvre.",
+    "campagne": "une campagne Station est conduite pour ce client",
+    "dossier": "un dossier Evidence est assemble"
+   },
+   "sources_inconnues": [],
+   "fourchette_serree": true,
+   "exigences_applicables": 26,
+   "ecart_exigences_mobilisables": 0,
+   "plancher": {
+    "exigences_mobilisables": 26,
+    "exigences_par_verdict": {
+     "non": 0,
+     "inconnu": 0,
+     "oui": 26
+    },
+    "exigences_degradees": [],
+    "couverture": {
+     "entierement_couvertes": 0,
+     "partiellement_couvertes": 12,
+     "non_couvertes": 9,
+     "hors_portee_technique": 5
+    },
+    "heures_economisees_h": 14.75,
+    "etat": "simule",
+    "heures_par_etat": {
+     "simule": 14.75
+    },
+    "DIAGNOSTIC_exigences_par_palier": {
+     "hors_perimetre_de_la_matrice": 17,
+     "hors_jointure": 4,
+     "protege": 5,
+     "theorique": 0,
+     "qualifie": 0,
+     "observe": 0,
+     "demontre_par_preuve": 0,
+     "verifiable_par_un_tiers": 0
+    },
+    "DIAGNOSTIC_couples_exigence_capacite_par_voie": {
+     "moteur_de_mesure": 38,
+     "campagne": 7,
+     "assemblage_de_dossier": 7,
+     "verification_de_dossier": 1,
+     "surface_de_lecture": 2
+    }
+   },
+   "plafond": {
+    "exigences_mobilisables": 26,
+    "exigences_par_verdict": {
+     "non": 0,
+     "inconnu": 0,
+     "oui": 26
+    },
+    "exigences_degradees": [],
+    "couverture": {
+     "entierement_couvertes": 0,
+     "partiellement_couvertes": 12,
+     "non_couvertes": 9,
+     "hors_portee_technique": 5
+    },
+    "heures_economisees_h": 14.75,
+    "etat": "simule",
+    "heures_par_etat": {
+     "simule": 14.75
+    },
+    "DIAGNOSTIC_exigences_par_palier": {
+     "hors_perimetre_de_la_matrice": 17,
+     "hors_jointure": 4,
+     "protege": 5,
+     "theorique": 0,
+     "qualifie": 0,
+     "observe": 0,
+     "demontre_par_preuve": 0,
+     "verifiable_par_un_tiers": 0
+    },
+    "DIAGNOSTIC_couples_exigence_capacite_par_voie": {
+     "moteur_de_mesure": 38,
+     "campagne": 7,
+     "assemblage_de_dossier": 7,
+     "verification_de_dossier": 1,
+     "surface_de_lecture": 2
+    }
+   }
+  },
+  {
+   "situation": "aucune_source",
+   "ce_que_ce_cas_montre": "🔴 L AUTRE SENS DU DEFAUT. Le proxy ne pouvait JAMAIS rendre zero, parce qu il ne degradait que les exigences qu il jugeait sensibles. Un client sans aucune source obtenait 4,39 h ; la verite est 0,00 h.",
+   "topologies_cablees": [
+    "TOPO-N8N-AI-AGENT-ET-SOUS-NOEUD"
+   ],
+   "sources": {
+    "connecteur": "indisponible",
+    "campagne": "indisponible",
+    "dossier": "indisponible"
+   },
+   "pourquoi_les_sources": {
+    "connecteur": "🔴 DERIVE de la matrice : AUCUNE des 1 topologies cablees ne produit d observation soumise. TOPO-N8N-AI-AGENT-ET-SOUS-NOEUD : role 'protege' : elle ne met aucune capacite en oeuvre.",
+    "campagne": "aucune campagne",
+    "dossier": "aucun dossier"
+   },
+   "sources_inconnues": [],
+   "fourchette_serree": true,
+   "exigences_applicables": 26,
+   "ecart_exigences_mobilisables": 0,
+   "plancher": {
+    "exigences_mobilisables": 14,
+    "exigences_par_verdict": {
+     "non": 12,
+     "inconnu": 0,
+     "oui": 14
+    },
+    "exigences_degradees": [
+     "AIA-ART72-1",
+     "AIA-ART72-2",
+     "AIA-ANNEXIV-9",
+     "AIA-ANNEXIV-2G",
+     "AIA-ART15-4",
+     "AIA-ART12-1-2",
+     "AIA-ANNEXIV-3",
+     "AIA-ANNEXIV-4",
+     "AIA-ART11",
+     "AIA-ART15-1",
+     "AIA-ART13",
+     "AIA-ANNEXIV-6"
+    ],
+    "couverture": {
+     "entierement_couvertes": 0,
+     "partiellement_couvertes": 0,
+     "non_couvertes": 21,
+     "hors_portee_technique": 5
+    },
+    "heures_economisees_h": 0.0,
+    "etat": "simule",
+    "heures_par_etat": {},
+    "DIAGNOSTIC_exigences_par_palier": {
+     "hors_perimetre_de_la_matrice": 17,
+     "hors_jointure": 4,
+     "protege": 5,
+     "theorique": 0,
+     "qualifie": 0,
+     "observe": 0,
+     "demontre_par_preuve": 0,
+     "verifiable_par_un_tiers": 0
+    },
+    "DIAGNOSTIC_couples_exigence_capacite_par_voie": {
+     "moteur_de_mesure": 38,
+     "campagne": 7,
+     "assemblage_de_dossier": 7,
+     "verification_de_dossier": 1,
+     "surface_de_lecture": 2
+    }
+   },
+   "plafond": {
+    "exigences_mobilisables": 14,
+    "exigences_par_verdict": {
+     "non": 12,
+     "inconnu": 0,
+     "oui": 14
+    },
+    "exigences_degradees": [
+     "AIA-ART72-1",
+     "AIA-ART72-2",
+     "AIA-ANNEXIV-9",
+     "AIA-ANNEXIV-2G",
+     "AIA-ART15-4",
+     "AIA-ART12-1-2",
+     "AIA-ANNEXIV-3",
+     "AIA-ANNEXIV-4",
+     "AIA-ART11",
+     "AIA-ART15-1",
+     "AIA-ART13",
+     "AIA-ANNEXIV-6"
+    ],
+    "couverture": {
+     "entierement_couvertes": 0,
+     "partiellement_couvertes": 0,
+     "non_couvertes": 21,
+     "hors_portee_technique": 5
+    },
+    "heures_economisees_h": 0.0,
+    "etat": "simule",
+    "heures_par_etat": {},
+    "DIAGNOSTIC_exigences_par_palier": {
+     "hors_perimetre_de_la_matrice": 17,
+     "hors_jointure": 4,
+     "protege": 5,
+     "theorique": 0,
+     "qualifie": 0,
+     "observe": 0,
+     "demontre_par_preuve": 0,
+     "verifiable_par_un_tiers": 0
+    },
+    "DIAGNOSTIC_couples_exigence_capacite_par_voie": {
+     "moteur_de_mesure": 38,
+     "campagne": 7,
+     "assemblage_de_dossier": 7,
+     "verification_de_dossier": 1,
+     "surface_de_lecture": 2
+    }
+   }
+  },
+  {
+   "situation": "toutes_les_sources",
+   "ce_que_ce_cas_montre": "La borne haute REELLE, et elle est atteignable.",
+   "topologies_cablees": [
+    "TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR"
+   ],
+   "sources": {
+    "connecteur": "disponible",
+    "campagne": "disponible",
+    "dossier": "disponible"
+   },
+   "pourquoi_les_sources": {
+    "connecteur": "🟢 DERIVE de la matrice : 1 topologie(s) sur 1 produisent des observations soumises -- TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR.",
+    "campagne": "une campagne Station est conduite",
+    "dossier": "un dossier Evidence est assemble"
+   },
+   "sources_inconnues": [],
+   "fourchette_serree": true,
+   "exigences_applicables": 26,
+   "ecart_exigences_mobilisables": 0,
+   "plancher": {
+    "exigences_mobilisables": 26,
+    "exigences_par_verdict": {
+     "non": 0,
+     "inconnu": 0,
+     "oui": 26
+    },
+    "exigences_degradees": [],
+    "couverture": {
+     "entierement_couvertes": 0,
+     "partiellement_couvertes": 12,
+     "non_couvertes": 9,
+     "hors_portee_technique": 5
+    },
+    "heures_economisees_h": 14.75,
+    "etat": "simule",
+    "heures_par_etat": {
+     "simule": 14.75
+    },
+    "DIAGNOSTIC_exigences_par_palier": {
+     "hors_perimetre_de_la_matrice": 17,
+     "hors_jointure": 7,
+     "protege": 0,
+     "theorique": 0,
+     "qualifie": 0,
+     "observe": 0,
+     "demontre_par_preuve": 2,
+     "verifiable_par_un_tiers": 0
+    },
+    "DIAGNOSTIC_couples_exigence_capacite_par_voie": {
+     "moteur_de_mesure": 38,
+     "campagne": 7,
+     "assemblage_de_dossier": 7,
+     "verification_de_dossier": 1,
+     "surface_de_lecture": 2
+    }
+   },
+   "plafond": {
+    "exigences_mobilisables": 26,
+    "exigences_par_verdict": {
+     "non": 0,
+     "inconnu": 0,
+     "oui": 26
+    },
+    "exigences_degradees": [],
+    "couverture": {
+     "entierement_couvertes": 0,
+     "partiellement_couvertes": 12,
+     "non_couvertes": 9,
+     "hors_portee_technique": 5
+    },
+    "heures_economisees_h": 14.75,
+    "etat": "simule",
+    "heures_par_etat": {
+     "simule": 14.75
+    },
+    "DIAGNOSTIC_exigences_par_palier": {
+     "hors_perimetre_de_la_matrice": 17,
+     "hors_jointure": 7,
+     "protege": 0,
+     "theorique": 0,
+     "qualifie": 0,
+     "observe": 0,
+     "demontre_par_preuve": 2,
+     "verifiable_par_un_tiers": 0
+    },
+    "DIAGNOSTIC_couples_exigence_capacite_par_voie": {
+     "moteur_de_mesure": 38,
+     "campagne": 7,
+     "assemblage_de_dossier": 7,
+     "verification_de_dossier": 1,
+     "surface_de_lecture": 2
+    }
+   }
+  },
+  {
+   "situation": "engagement_non_renseigne",
+   "ce_que_ce_cas_montre": "🔴 L HONNETE PAR DEFAUT. Deux sources inconnues, donc une fourchette, et son ecart est la mesure de ce qu on ignore. ⚠ Le proxy rendait UN nombre ici -- exactement la borne haute, sans la nommer comme telle.",
+   "topologies_cablees": [
+    "TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR"
+   ],
+   "sources": {
+    "connecteur": "disponible",
+    "campagne": "inconnu",
+    "dossier": "inconnu"
+   },
+   "pourquoi_les_sources": {
+    "connecteur": "🟢 DERIVE de la matrice : 1 topologie(s) sur 1 produisent des observations soumises -- TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR.",
+    "campagne": "🔴 INCONNU : rien dans le code ne sait si une campagne tourne pour ce client. C est un fait d engagement.",
+    "dossier": "🔴 INCONNU : rien ne sait si un dossier est assemble."
+   },
+   "sources_inconnues": [
+    "campagne",
+    "dossier"
+   ],
+   "fourchette_serree": false,
+   "exigences_applicables": 26,
+   "ecart_exigences_mobilisables": 8,
+   "plancher": {
+    "exigences_mobilisables": 18,
+    "exigences_par_verdict": {
+     "non": 8,
+     "inconnu": 0,
+     "oui": 18
+    },
+    "exigences_degradees": [
+     "AIA-ART72-1",
+     "AIA-ART72-2",
+     "AIA-ANNEXIV-9",
+     "AIA-ANNEXIV-2G",
+     "AIA-ART15-4",
+     "AIA-ART12-1-2",
+     "AIA-ART11",
+     "AIA-ANNEXIV-6"
+    ],
+    "couverture": {
+     "entierement_couvertes": 0,
+     "partiellement_couvertes": 4,
+     "non_couvertes": 17,
+     "hors_portee_technique": 5
+    },
+    "heures_economisees_h": 4.6,
+    "etat": "simule",
+    "heures_par_etat": {
+     "simule": 4.6
+    },
+    "DIAGNOSTIC_exigences_par_palier": {
+     "hors_perimetre_de_la_matrice": 17,
+     "hors_jointure": 7,
+     "protege": 0,
+     "theorique": 0,
+     "qualifie": 0,
+     "observe": 0,
+     "demontre_par_preuve": 2,
+     "verifiable_par_un_tiers": 0
+    },
+    "DIAGNOSTIC_couples_exigence_capacite_par_voie": {
+     "moteur_de_mesure": 38,
+     "campagne": 7,
+     "assemblage_de_dossier": 7,
+     "verification_de_dossier": 1,
+     "surface_de_lecture": 2
+    }
+   },
+   "plafond": {
+    "exigences_mobilisables": 26,
+    "exigences_par_verdict": {
+     "non": 0,
+     "inconnu": 0,
+     "oui": 26
+    },
+    "exigences_degradees": [],
+    "couverture": {
+     "entierement_couvertes": 0,
+     "partiellement_couvertes": 12,
+     "non_couvertes": 9,
+     "hors_portee_technique": 5
+    },
+    "heures_economisees_h": 14.75,
+    "etat": "simule",
+    "heures_par_etat": {
+     "simule": 14.75
+    },
+    "DIAGNOSTIC_exigences_par_palier": {
+     "hors_perimetre_de_la_matrice": 17,
+     "hors_jointure": 7,
+     "protege": 0,
+     "theorique": 0,
+     "qualifie": 0,
+     "observe": 0,
+     "demontre_par_preuve": 2,
+     "verifiable_par_un_tiers": 0
+    },
+    "DIAGNOSTIC_couples_exigence_capacite_par_voie": {
+     "moteur_de_mesure": 38,
+     "campagne": 7,
+     "assemblage_de_dossier": 7,
+     "verification_de_dossier": 1,
+     "surface_de_lecture": 2
+    }
+   }
+  }
+ ],
+ "limites": [
+  "🔴 Aucune duree n est mesuree. Le resultat economique est `simule`, et la situation n y change rien : elle agit sur la COUVERTURE.",
+  "🔴 Les situations sont DECLAREES. `campagne` et `dossier` ne sont pas derivables du code : ce sont des faits d engagement. Seule la source `connecteur` est derivee de la matrice.",
+  "🔴 Le palier 'verifiable_par_un_tiers' est GELE par `EVPACK-040` et reste vide.",
+  "⚠ Les champs prefixes `DIAGNOSTIC_` ne s additionnent PAS avec les effectifs d exigences : une exigence y tombe dans plusieurs cases.",
+  "⚠ Un seul profil de reference et un seul jeu d hypotheses. Les huit profils et les trois jeux restent dans `economie/resultats/`.",
+  "⚠ La table `voie -> prerequis` est une REGLE de ce moteur, revisable. Elle dit ce qu une voie exige chez un client, et le registre ne la connait pas -- a dessein.",
+  "⚠ 33 capacites comptabilisees ne sont liees a AUCUNE topologie (sur 37). 🟢 Ce n est PLUS une lacune bloquante : leur voie de production dit desormais ce qu elles exigent, et la matrice n a a decrire que la voie `connecteur`."
+ ]
+}

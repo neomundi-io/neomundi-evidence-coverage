@@ -40,11 +40,39 @@ def registre():
 
 
 def test_la_copie_se_charge_et_separe_ce_qui_compte(registre) -> None:
-    assert registre.registre_version == "2026-12-01"
+    """⚠ La version n est PLUS figee ici, et c est une correction.
+
+    Elle l etait -- `"2026-12-01"` en dur -- et la consolidation du 2026-12-02 a
+    fait rougir ce cas pour la mauvaise raison : la copie avait change de
+    version, ce qui est normal. 🔴 Figer une version dans un test de
+    CONSOMMATEUR fait de chaque migration de la source un faux echec, et un
+    garde-fou qui crie a tort finit desarme.
+
+    Ce qui est verifie desormais : que la version est celle que la PROVENANCE
+    declare, et que la copie se separe bien en deux.
+    """
+    fiche = json.loads((RACINE / "PROVENANCE.json").read_text(encoding="utf-8"))
+    declaree = str(fiche["artefact"]["chemin_source"]).split("/")[2]
+    assert registre.registre_version == declaree, (registre.registre_version, declaree)
     assert len(registre.comptabilisees) >= 30
     assert len(registre.sans_temoin) >= 4
     assert registre.toutes == registre.comptabilisees | registre.sans_temoin
     assert not (registre.comptabilisees & registre.sans_temoin)
+
+
+def test_la_copie_declare_les_VOIES_de_production(registre) -> None:
+    """🔴 Sans elles, la jointure devinerait -- et son proxy sous-estimait onze
+    exigences contributives sur quinze."""
+    assert registre.voies_declarees, (
+        "la copie en service ne declare pas les voies : recopier une version "
+        "qui les porte, sinon la jointure refuse"
+    )
+    assert set(registre.voies) == set(registre.toutes)
+    # ⚠ `aucune` est la voie des absences, et d elles seules -- dans les deux
+    # sens, comme a la source.
+    assert registre.par_voie("aucune") == registre.sans_temoin
+    for capacite in registre.comptabilisees:
+        assert registre.voie(capacite) != "aucune", capacite
 
 
 def test_les_quatre_absences_du_registre_canonique_sont_lues(registre) -> None:

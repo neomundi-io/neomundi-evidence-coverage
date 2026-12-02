@@ -1,20 +1,23 @@
-"""P7 — produire la jointure topologie × couverture × economie, et la verifier.
+"""P7 consolidee — produire la jointure par SITUATION, et sa fourchette.
 
-## Ce que ce script rend, et ce qu il ne rend pas
+## Ce que ce script rend
 
-Il joint, pour **chacune des topologies de la matrice**, un perimetre
-reglementaire de reference, et il passe la couverture **reventilee** au moteur
-economique **inchange**.
+Pour chaque **situation declaree** -- ce qui existe chez un client -- il joint
+le perimetre reglementaire de reference et passe la couverture **reventilee**
+au moteur economique **inchange**, sur les **deux bornes** de la fourchette.
 
-🔴 **Aucun nombre n est calcule ici.** Le script orchestre : `applicabilite`,
-`correspondances`, `jointure`, `contribution`, `economie`. Si l un change,
-l artefact change avec lui -- et `--verifier` l attrape.
+🔴 **Aucun nombre n est calcule ici.** Le script orchestre. Si l un des modules
+change, l artefact change avec lui -- et `--verifier` l attrape.
 
-## 🔴 `--verifier` : la porte contre la derive silencieuse
+## 🔴 Les situations sont DECLAREES, et c est le point
 
-Le mode `--verifier` recalcule tout et **compare a l artefact archive**. Une
-duree, un parametre ou un etat de topologie qui change sans regeneration fait
-rougir. ⚠ C est la meme discipline que `simuler_economie.py --verifier`.
+La disponibilite d une source d observation est un fait d **engagement**, pas de
+code. Deux sources sur trois ne sont pas derivables : `campagne` et `dossier`.
+
+⚠ Les situations ci-dessous sont donc des **cas de lecture declares**, pas des
+mesures sur un client reel. La derniere -- `engagement_non_renseigne` -- est
+l honnete par defaut : elle rend une fourchette large, et son ecart est la
+mesure de ce qu on ignore.
 
 ## Usage
 
@@ -38,8 +41,11 @@ from neomundi_coverage.correspondances import charger as charger_rap
 from neomundi_coverage.economie import calculer, charger_catalogue, charger_jeux
 from neomundi_coverage.experimentation import charger as charger_experimentation
 from neomundi_coverage.jointure import (
+    BORNES,
     PALIER_GELE,
-    contribution_sous_topologie,
+    PREREQUIS_PAR_VOIE,
+    Situation,
+    contribution_sous_situation,
     joindre,
     topologies_qui_observent,
     verifier_la_compatibilite,
@@ -53,14 +59,10 @@ V1 = RACINE / "correspondances" / "eu-ai-act" / "2026-07-27" / "v1"
 TACHES = RACINE / "economie" / "taches" / "2026-12-01"
 HYPOTHESES = RACINE / "economie" / "hypotheses" / "2026-12-01"
 MED = RACINE / "experimentation" / "c06" / "2026-12-01"
-SORTIE = RACINE / "jointure" / "eu-ai-act" / "2026-12-01" / "jointure.json"
+SORTIE = RACINE / "jointure" / "eu-ai-act" / "2026-12-02" / "jointure.json"
 
-#: 🔴 Le profil de reference de la demonstration, et il est DECLARE.
-#:
-#: ⚠ `provider / annex_iii_high_risk` au 2026-12-01 rend ZERO exigence
-#: applicable -- les obligations arrivent au 2027-12-02. Une demonstration a
-#: cette date ne montrerait rien, et un zero se lit comme un resultat. La date
-#: de reference est donc posterieure, et elle est ecrite ici.
+#: 🔴 Le profil de reference, DECLARE. ⚠ 2028 et non 2026 : au 2026-12-01 ce
+#: profil rend ZERO exigence applicable, et un zero se lit comme un resultat.
 PROFIL_DE_REFERENCE: tuple[str, str, date] = (
     "provider",
     "annex_iii_high_risk",
@@ -70,6 +72,82 @@ PROFIL_DE_REFERENCE: tuple[str, str, date] = (
 #: Le jeu d hypotheses de reference. ⚠ `prudent` : le moins flatteur des trois.
 JEU_DE_REFERENCE: str = "prudent"
 
+OBSERVE = "TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR"
+REFUSE = "TOPO-N8N-AI-AGENT-ET-SOUS-NOEUD"
+
+#: 🔴 Les situations declarees. Chacune porte son motif, source par source.
+#:
+#: ⚠ Ce ne sont PAS des clients reels : ce sont des cas de lecture, choisis pour
+#: que chaque combinaison utile soit visible -- y compris celle que le proxy de
+#: la premiere version rendait fausse.
+SITUATIONS: tuple[dict[str, Any], ...] = (
+    {
+        "libelle": "connecteur_mesurable_seul",
+        "topologies": (OBSERVE,),
+        "campagne": "indisponible",
+        "dossier": "indisponible",
+        "pourquoi_campagne": "aucune campagne Station n est conduite pour ce client",
+        "pourquoi_dossier": "aucun dossier Evidence n est assemble",
+        "ce_que_ce_cas_montre": (
+            "Ce qu une integration mesurable apporte A ELLE SEULE. 🔴 Et c est "
+            "peu : les capacites d assemblage et de verification exigent un "
+            "dossier, que personne n assemble ici."
+        ),
+    },
+    {
+        "libelle": "campagne_seule_sans_connecteur",
+        "topologies": (REFUSE,),
+        "campagne": "disponible",
+        "dossier": "disponible",
+        "pourquoi_campagne": "une campagne Station est conduite pour ce client",
+        "pourquoi_dossier": "un dossier Evidence est assemble",
+        "ce_que_ce_cas_montre": (
+            "🔴 LE CAS QUE LE PROXY RENDAIT FAUX. Aucune integration mesurable, "
+            "mais des campagnes et des dossiers : le proxy annoncait 4,39 h, la "
+            "verite est 14,75 h -- une sous-estimation de 70 %."
+        ),
+    },
+    {
+        "libelle": "aucune_source",
+        "topologies": (REFUSE,),
+        "campagne": "indisponible",
+        "dossier": "indisponible",
+        "pourquoi_campagne": "aucune campagne",
+        "pourquoi_dossier": "aucun dossier",
+        "ce_que_ce_cas_montre": (
+            "🔴 L AUTRE SENS DU DEFAUT. Le proxy ne pouvait JAMAIS rendre zero, "
+            "parce qu il ne degradait que les exigences qu il jugeait sensibles. "
+            "Un client sans aucune source obtenait 4,39 h ; la verite est 0,00 h."
+        ),
+    },
+    {
+        "libelle": "toutes_les_sources",
+        "topologies": (OBSERVE,),
+        "campagne": "disponible",
+        "dossier": "disponible",
+        "pourquoi_campagne": "une campagne Station est conduite",
+        "pourquoi_dossier": "un dossier Evidence est assemble",
+        "ce_que_ce_cas_montre": "La borne haute REELLE, et elle est atteignable.",
+    },
+    {
+        "libelle": "engagement_non_renseigne",
+        "topologies": (OBSERVE,),
+        "campagne": "inconnu",
+        "dossier": "inconnu",
+        "pourquoi_campagne": (
+            "🔴 INCONNU : rien dans le code ne sait si une campagne tourne pour "
+            "ce client. C est un fait d engagement."
+        ),
+        "pourquoi_dossier": "🔴 INCONNU : rien ne sait si un dossier est assemble.",
+        "ce_que_ce_cas_montre": (
+            "🔴 L HONNETE PAR DEFAUT. Deux sources inconnues, donc une "
+            "fourchette, et son ecart est la mesure de ce qu on ignore. ⚠ Le "
+            "proxy rendait UN nombre ici -- exactement la borne haute, sans la "
+            "nommer comme telle."
+        ),
+    },
+)
+
 if hasattr(sys.stdout, "reconfigure"):
     # 🔴 COV-001 : la console Windows est en cp1252 et les emoji la font lever.
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -77,7 +155,6 @@ if hasattr(sys.stdout, "reconfigure"):
 
 
 def construire() -> dict[str, Any]:
-    """Assembler la jointure complete. Rien n est calcule ici."""
     registre = charger_registre()
     matrice = charger_matrice()
     exigences = charger_exigences(CORPUS)
@@ -92,78 +169,108 @@ def construire() -> dict[str, Any]:
     perim = perimetre(exigences, profil)
     jeu = jeux[JEU_DE_REFERENCE]
 
-    # Le temoin SANS topologie : la couverture POTENTIELLE, telle qu elle est
-    # publiee aujourd hui. 🔴 Sans elle, on ne saurait pas si la topologie
-    # change quelque chose -- et une jointure qui ne change rien n a pas d objet.
-    sans_topologie = calculer(contribution(perim, rapprochement), catalogue, jeu)
+    # 🔴 Le temoin SANS situation : la couverture POTENTIELLE publiee
+    # aujourd hui. Sans elle, on ne saurait pas si la situation change quelque
+    # chose -- et une jointure qui ne change rien n a pas d objet.
+    sans_situation = calculer(contribution(perim, rapprochement), catalogue, jeu)
 
     lignes: list[dict[str, Any]] = []
-    for topologie in matrice.topologies:
-        jointure = joindre(topologie.identifiant, perim, rapprochement, matrice, registre)
-        contrib = contribution_sous_topologie(jointure, perim)
-        resultat = calculer(contrib, catalogue, jeu)
-        decomptes = jointure.decomptes()
-        ventilation = contrib.decomptes()
-        lignes.append(
-            {
-                "topologie": topologie.identifiant,
-                "libelle": topologie.libelle,
-                "integration": topologie.integration,
-                "etat": topologie.etat,
-                "niveau_de_preuve": topologie.niveau_de_preuve,
-                "role": topologie.role,
-                "observations_possibles": jointure.observations,
-                "pourquoi_les_observations": jointure.pourquoi_les_observations,
-                "exigences_applicables": decomptes["exigences_applicables"],
-                "exigences_sensibles_a_la_topologie": decomptes[
-                    "exigences_sensibles_a_la_topologie"
-                ],
-                "exigences_qui_apportent": decomptes["exigences_qui_apportent"],
-                "exigences_par_palier": decomptes["exigences_par_palier"],
-                "DIAGNOSTIC_couples_exigence_capacite_par_palier": decomptes[
-                    "DIAGNOSTIC_couples_exigence_capacite_par_palier"
-                ],
-                "exigences_degradees_par_la_topologie": decomptes[
-                    "exigences_degradees_par_la_topologie"
-                ],
-                "palier_de_la_chaine": decomptes["palier_de_la_chaine"],
-                "couverture_sous_topologie": {
+    for declaration in SITUATIONS:
+        situation = Situation.depuis_topologies(
+            matrice,
+            declaration["topologies"],
+            campagne=declaration["campagne"],
+            dossier=declaration["dossier"],
+            libelle=declaration["libelle"],
+            pourquoi_campagne=declaration["pourquoi_campagne"],
+            pourquoi_dossier=declaration["pourquoi_dossier"],
+        )
+        fourchette = joindre(situation, perim, rapprochement, matrice, registre)
+        decomptes = fourchette.decomptes()
+
+        bornes: dict[str, Any] = {}
+        for borne in BORNES:
+            contrib = contribution_sous_situation(fourchette, perim, borne)
+            resultat = calculer(contrib, catalogue, jeu)
+            ventilation = contrib.decomptes()
+            bornes[borne] = {
+                "exigences_mobilisables": decomptes[borne]["exigences_mobilisables"],
+                "exigences_par_verdict": decomptes[borne]["exigences_par_verdict"],
+                "exigences_degradees": decomptes[borne]["exigences_degradees"],
+                "couverture": {
                     "entierement_couvertes": ventilation["entierement_couvertes"],
                     "partiellement_couvertes": ventilation["partiellement_couvertes"],
                     "non_couvertes": ventilation["non_couvertes"],
                     "hors_portee_technique": ventilation["hors_portee_technique"],
                 },
-                "economie": {
-                    "heures_economisees_h": resultat.heures_economisees.nombre,
-                    "etat": resultat.heures_economisees.etat,
-                    "par_etat": dict(resultat.heures_evitees_par_etat),
-                },
+                "heures_economisees_h": resultat.heures_economisees.nombre,
+                "etat": resultat.heures_economisees.etat,
+                "heures_par_etat": dict(resultat.heures_evitees_par_etat),
+                "DIAGNOSTIC_exigences_par_palier": decomptes[borne][
+                    "DIAGNOSTIC_exigences_par_palier"
+                ],
+                "DIAGNOSTIC_couples_exigence_capacite_par_voie": decomptes[borne][
+                    "DIAGNOSTIC_couples_exigence_capacite_par_voie"
+                ],
+            }
+
+        lignes.append(
+            {
+                "situation": situation.libelle,
+                "ce_que_ce_cas_montre": declaration["ce_que_ce_cas_montre"],
+                "topologies_cablees": list(situation.topologies),
+                "sources": dict(situation.sources),
+                "pourquoi_les_sources": dict(situation.pourquoi),
+                "sources_inconnues": list(situation.inconnues),
+                "fourchette_serree": fourchette.serree,
+                "exigences_applicables": decomptes["plancher"]["exigences_applicables"],
+                "ecart_exigences_mobilisables": decomptes[
+                    "ecart_exigences_mobilisables"
+                ],
+                "plancher": bornes["plancher"],
+                "plafond": bornes["plafond"],
             }
         )
 
-    observantes = topologies_qui_observent(matrice)
-    heures = {x["topologie"]: x["economie"]["heures_economisees_h"] for x in lignes}
-    distinctes = sorted(set(heures.values()))
+    heures = {
+        x["situation"]: (
+            x["plancher"]["heures_economisees_h"],
+            x["plafond"]["heures_economisees_h"],
+        )
+        for x in lignes
+    }
+    distinctes = sorted({v for paire in heures.values() for v in paire})
 
     return {
-        "document": "jointure-topologies-couverture-economie",
-        "schema_version": 1,
-        "jointure_version": "2026-12-01",
+        "document": "jointure-situations-couverture-economie",
+        "schema_version": 2,
+        "jointure_version": "2026-12-02",
+        "ce_qui_change_de_la_version_2026_12_01": (
+            "🔴 Le proxy `sensible_a_la_topologie` est SUPPRIME. Il devinait la "
+            "dependance de chaque exigence, et il degradait ONZE exigences "
+            "contributives sur quinze alors qu AUCUNE ne depend de la voie "
+            "`connecteur`. Il est remplace par la `voie_de_production` DECLAREE "
+            "au registre canonique, et l axe d interrogation passe de la "
+            "TOPOLOGIE a la SITUATION du client -- quelles sources d observation "
+            "existent chez lui. ⚠ Et l incertitude est desormais une FOURCHETTE : "
+            "la version precedente rendait un nombre unique la ou deux sources "
+            "sur trois ne sont pas derivables."
+        ),
         "ce_que_ce_fichier_est": (
-            "P7 : pour chaque topologie de la matrice, les capacites documentaires "
-            "mobilisables sur un perimetre reglementaire, leur palier de "
-            "demonstration, la couverture REVENTILEE et le resultat du moteur "
-            "economique INCHANGE."
+            "P7 : pour chaque SITUATION declaree, les capacites documentaires "
+            "mobilisables sur un perimetre reglementaire, la couverture "
+            "REVENTILEE et le resultat du moteur economique INCHANGE -- sur les "
+            "DEUX bornes de la fourchette."
         ),
         "ce_que_ce_fichier_N_EST_PAS": [
-            "🔴 Ce n est PAS un verdict de conformite. Une correspondance documente "
-            "une CONTRIBUTION, et un palier dit ou cette contribution a ete "
-            "demontree.",
+            "🔴 Ce n est PAS un verdict de conformite. Une correspondance "
+            "documente une CONTRIBUTION.",
             "🔴 Ce n est PAS un devis. AUCUNE duree de la chaine n est mesuree : "
-            "toutes sont `estime`, et le resultat sort donc `simule`. La topologie "
-            "change la COUVERTURE, jamais l etat d une duree.",
-            "⚠ Ce n est PAS une mesure de ce que fait un client : c est ce que la "
-            "matrice etablit pour une topologie, sur UN profil de reference.",
+            "toutes sont `estime`, et le resultat sort donc `simule`. La "
+            "situation change la COUVERTURE, jamais l etat d une duree.",
+            "⚠ Ce ne sont PAS des clients reels. Les situations sont des cas de "
+            "LECTURE declares : la disponibilite d une campagne ou d un dossier "
+            "est un fait d engagement, et ce depot ne la connait pas.",
         ],
         "provenance": {
             "corpus": "eu-ai-act/2026-07-27",
@@ -171,18 +278,32 @@ def construire() -> dict[str, Any]:
             "matrice": matrice.matrice_version,
             "matrice_commit": matrice.commit_source,
             "matrice_empreintes": matrice.empreintes,
-            "registre_de_capacites_commit": registre.commit_source,
+            "registre": registre.registre_version,
+            "registre_commit": registre.commit_source,
+            "registre_schema": registre.schema_version,
             "catalogue_de_taches": catalogue.version,
             "jeu_d_hypotheses": JEU_DE_REFERENCE,
             "profil_de_reference": f"{role} / {categorie} / {jour.isoformat()}",
+        },
+        "les_voies_et_leurs_prerequis": {
+            "pourquoi": (
+                "🔴 La voie dit ce qui PRODUIT la preuve d une capacite ; elle est "
+                "declaree au registre canonique. Le prerequis dit ce qui doit "
+                "EXISTER chez le client ; c est une regle de ce moteur. Les deux "
+                "sont separes a dessein : le registre ne connait aucun client."
+            ),
+            "table": dict(PREREQUIS_PAR_VOIE),
+            "par_voie_au_registre": {
+                voie: len(registre.par_voie(voie))
+                for voie in sorted(set(registre.voies.values()))
+            },
         },
         "le_terrain_MED_et_ce_qu_il_etablit": {
             "terrain": med.terrain,
             "protocole": med.version,
             "ce_qui_est_MESURE": (
-                "le temps MACHINE de chaque outil de production documentaire "
-                f"assistee, median sur 5 repetitions -- {len(med.mesures)} mesures. "
-                "🔴 C est un PLANCHER du residuel, pas le residuel."
+                f"le temps MACHINE de {len(med.mesures)} outils, median sur 5 "
+                "repetitions. 🔴 C est un PLANCHER du residuel, pas le residuel."
             ),
             "ce_qui_RESTE_a_mesurer": [
                 f"{x['duree']} / {x['bras']} / {x['composante']}"
@@ -190,25 +311,25 @@ def construire() -> dict[str, Any]:
             ],
             "consequence_sur_cette_jointure": (
                 "🔴 MED ne releve l etat d AUCUNE duree du catalogue : le temps "
-                "humain actif n est pas mesure, et c est lui qu on paie. Le seul "
-                "maillon MESURE de cette chaine est l axe TOPOLOGIE -- 44 phases "
-                "resolues contre les octets de releves d execution reels. Les "
-                "heures, elles, restent `simule`."
+                "humain actif n est pas mesure, et c est lui qu on paie. Les "
+                "maillons MESURES de cette chaine sont l axe TOPOLOGIE -- 44 "
+                "phases resolues contre des octets -- et la VOIE DE PRODUCTION, "
+                "declaree capacite par capacite. Les heures restent `simule`."
             ),
         },
-        "le_temoin_SANS_topologie": {
+        "le_temoin_SANS_situation": {
             "pourquoi": (
-                "🔴 Sans lui, on ne saurait pas si la topologie change quelque "
+                "🔴 Sans lui, on ne saurait pas si la situation change quelque "
                 "chose -- et une jointure qui ne change rien n a pas d objet."
             ),
             "couverture": {
-                "entierement_couvertes": sans_topologie.entierement_couvertes,
-                "partiellement_couvertes": sans_topologie.partiellement_couvertes,
-                "non_couvertes": sans_topologie.non_couvertes,
-                "hors_portee_technique": sans_topologie.hors_portee_technique,
+                "entierement_couvertes": sans_situation.entierement_couvertes,
+                "partiellement_couvertes": sans_situation.partiellement_couvertes,
+                "non_couvertes": sans_situation.non_couvertes,
+                "hors_portee_technique": sans_situation.hors_portee_technique,
             },
-            "heures_economisees_h": sans_topologie.heures_economisees.nombre,
-            "etat": sans_topologie.heures_economisees.etat,
+            "heures_economisees_h": sans_situation.heures_economisees.nombre,
+            "etat": sans_situation.heures_economisees.etat,
         },
         "la_contre_preuve_du_contrat_de_raccord": {
             "ce_qu_elle_exige": (
@@ -219,45 +340,68 @@ def construire() -> dict[str, Any]:
             ),
             "valeurs_distinctes_d_heures": distinctes,
             "satisfaite": len(distinctes) > 1,
-            "exemple": {
-                "topologie_qui_observe": "TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR",
-                "heures": heures.get("TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR"),
-                "topologie_qui_refuse": "TOPO-N8N-AI-AGENT-ET-SOUS-NOEUD",
-                "heures_": heures.get("TOPO-N8N-AI-AGENT-ET-SOUS-NOEUD"),
+            "mesure": {
+                "connecteur_mesurable_seul": heures["connecteur_mesurable_seul"],
+                "aucune_source": heures["aucune_source"],
             },
+            "⚠_et_elle_a_ECHOUE_a_la_premiere_implementation": (
+                "La premiere version prenait le minimum sur TOUTES les capacites "
+                "candidates : les trois topologies eprouvees rendaient un "
+                "resultat identique. Une regle qui se declenche toujours n est "
+                "pas de la prudence."
+            ),
+        },
+        "l_AVANT_APRES": {
+            "pourquoi": (
+                "🔴 Les deux chiffres du proxy, figes depuis la CI du 2026-12-01 "
+                "(run 46762567134). Ils ne sont pas recalcules : le proxy n existe "
+                "plus."
+            ),
+            "proxy_connecteur_observe_h": 14.75,
+            "proxy_connecteur_refuse_h": 4.39,
+            "apres": {
+                "campagne_seule_sans_connecteur": heures[
+                    "campagne_seule_sans_connecteur"
+                ],
+                "aucune_source": heures["aucune_source"],
+                "engagement_non_renseigne": heures["engagement_non_renseigne"],
+            },
+            "gains": [
+                "🔴 Sous-estimation corrigee : un client sans connecteur mais avec "
+                f"campagnes obtenait 4,39 h ; il obtient "
+                f"{heures['campagne_seule_sans_connecteur'][0]} h -- le proxy "
+                "sous-estimait de 70 %.",
+                "🔴 Sur-estimation corrigee dans l autre sens : un client sans "
+                "AUCUNE source obtenait 4,39 h ; il obtient "
+                f"{heures['aucune_source'][0]} h. Le proxy ne pouvait jamais "
+                "rendre zero.",
+                "🟢 Incertitude rendue VISIBLE : un engagement non renseigne rend "
+                f"{heures['engagement_non_renseigne']} au lieu d un nombre unique.",
+            ],
         },
         "decomptes": {
-            "topologies": len(lignes),
-            "topologies_qui_observent": len(observantes),
-            "topologies_qui_n_observent_pas": len(lignes) - len(observantes),
-            "capacites_liees_par_la_matrice": len(matrice.capacites_citees),
+            "situations": len(lignes),
+            "topologies_de_la_matrice": len(matrice.topologies),
+            "topologies_qui_observent": len(topologies_qui_observent(matrice)),
             "capacites_comptabilisees_au_registre": len(registre.comptabilisees),
-            "capacites_du_registre_SANS_topologie": len(
-                registre.comptabilisees - matrice.capacites_citees
-            ),
+            "capacites_liees_par_la_matrice": len(matrice.capacites_citees),
+            "voies_declarees_au_registre": len(set(registre.voies.values())),
         },
         "jointures": lignes,
         "limites": [
-            "🔴 `sensible_a_la_topologie` est un PROXY : rien dans les "
-            "correspondances ne declare de quelle voie d observation une "
-            "contribution depend -- connecteur, campagne Station, assemblage de "
-            "dossier. Cette donnee MANQUE.",
-            "🔴 L INCOMPATIBILITE DE GRANULARITE, mesuree : la matrice lie "
-            f"{len(matrice.capacites_citees)} capacites, les correspondances en "
-            "citent 25, et AUCUNE exigence contributive n a toutes ses capacites "
-            "liees -- au mieux 2 sur 5. Quatre exigences contributives n en ont "
-            "aucune : elles reposent sur les campagnes Station ou l assemblage de "
-            "dossier, et aucune topologie de connecteur ne les gouverne.",
-            f"🔴 Le palier {PALIER_GELE!r} est GELE par `EVPACK-040` et reste vide "
-            "sur toutes les topologies. La chaine ne peut pas depasser "
-            "`demontre_par_preuve`.",
-            "🔴 Aucune duree n est mesuree. Le resultat economique est `simule`, et "
-            "la topologie n y change rien : elle agit sur la COUVERTURE.",
-            "⚠ `DIAGNOSTIC_couples_exigence_capacite_par_palier` ne s additionne "
-            "PAS avec `exigences_par_palier` : une exigence y tombe dans plusieurs "
-            "cases, parce qu elle cite plusieurs capacites.",
+            "🔴 Aucune duree n est mesuree. Le resultat economique est `simule`, "
+            "et la situation n y change rien : elle agit sur la COUVERTURE.",
+            "🔴 Les situations sont DECLAREES. `campagne` et `dossier` ne sont pas "
+            "derivables du code : ce sont des faits d engagement. Seule la source "
+            "`connecteur` est derivee de la matrice.",
+            f"🔴 Le palier {PALIER_GELE!r} est GELE par `EVPACK-040` et reste vide.",
+            "⚠ Les champs prefixes `DIAGNOSTIC_` ne s additionnent PAS avec les "
+            "effectifs d exigences : une exigence y tombe dans plusieurs cases.",
             "⚠ Un seul profil de reference et un seul jeu d hypotheses. Les huit "
             "profils et les trois jeux restent dans `economie/resultats/`.",
+            "⚠ La table `voie -> prerequis` est une REGLE de ce moteur, revisable. "
+            "Elle dit ce qu une voie exige chez un client, et le registre ne la "
+            "connait pas -- a dessein.",
             *avertissements,
         ],
     }
@@ -282,14 +426,13 @@ def main(argv: list[str] | None = None) -> int:
         if not SORTIE.is_file():
             print(f"[ABSENT] {SORTIE} -- rien a comparer. Ce n est PAS un accord.")
             return 3
-        archive = SORTIE.read_text(encoding="utf-8")
-        if archive == rendu:
-            print(f"[A JOUR] {SORTIE.name} -- {len(document['jointures'])} jointures")
+        if SORTIE.read_text(encoding="utf-8") == rendu:
+            print(f"[A JOUR] {SORTIE.name} -- {len(document['jointures'])} situations")
             return 0
         print(
             f"[DERIVE] {SORTIE.name} ne correspond plus au recalcul. Une duree, un "
-            "parametre, une correspondance ou un etat de topologie a change sans "
-            "regeneration."
+            "parametre, une correspondance, une voie ou un etat de topologie a "
+            "change sans regeneration."
         )
         return 1
 
@@ -297,18 +440,15 @@ def main(argv: list[str] | None = None) -> int:
     with SORTIE.open("w", encoding="utf-8", newline="\n") as flux:
         flux.write(rendu)
 
-    decomptes = document["decomptes"]
-    contre = document["la_contre_preuve_du_contrat_de_raccord"]
     print(f"[ECRIT] {SORTIE}")
-    print(f"  topologies            : {decomptes['topologies']}")
-    print(f"  dont OBSERVENT        : {decomptes['topologies_qui_observent']}")
-    print(f"  capacites liees       : {decomptes['capacites_liees_par_la_matrice']}")
-    print(
-        f"  capacites du registre SANS topologie : "
-        f"{decomptes['capacites_du_registre_SANS_topologie']}"
-    )
-    print(f"  contre-preuve du contrat satisfaite  : {contre['satisfaite']}")
-    print(f"  valeurs distinctes d heures          : {contre['valeurs_distinctes_d_heures']}")
+    for ligne in document["jointures"]:
+        bas = ligne["plancher"]["heures_economisees_h"]
+        haut = ligne["plafond"]["heures_economisees_h"]
+        serree = "serree" if ligne["fourchette_serree"] else f"ecart {ligne['ecart_exigences_mobilisables']}"
+        print(f"  {ligne['situation']:34} {bas:6.2f} .. {haut:6.2f} h   ({serree})")
+    print()
+    for gain in document["l_AVANT_APRES"]["gains"]:
+        print(" ", gain)
     return 0
 
 
