@@ -1,10 +1,17 @@
 """L axe 1 : ses deux termes, ses refus, et les pieges qu il rend impossibles.
 
-🔴 Le chiffre que ce module rend aujourd hui est **17 / 119**. Il est bas, et
-c est le constat : le referentiel de la couche 3 porte trente exigences tirees
-de dix-sept articles. Tout ce qui ferait monter ce chiffre sans travail
+🔴 Le chiffre que ce module rend aujourd hui est **19 / 119**. Il est bas, et
+c est le constat : le referentiel de la couche 3 porte quarante-et-une exigences
+tirees de dix-neuf articles. Tout ce qui ferait monter ce chiffre sans travail
 supplementaire serait un defaut, et plusieurs cas ci-dessous existent pour les
 nommer.
+
+⚠ Il a dit **17 / 119** jusqu au 2026-12-02, et c etait FAUX : `analyse.json`
+restait epingle a la revision d avant l extension du referentiel, et rien ne
+comparait les provenances entre elles. C est `EVIDENCE-PRODUIT-01`, et la porte
+qui le ferme est `scripts/verifier_provenances.py`. 🔴 L erreur allait dans le
+sens qui SOUS-ESTIME NeoMundi -- et c est pour cela qu elle a survecu : personne
+ne relit un chiffre prudent.
 """
 
 from __future__ import annotations
@@ -41,16 +48,20 @@ def axe(corpus):
 # --------------------------------------------------------------------------
 
 
-def test_l_axe_1_vaut_17_sur_119(axe) -> None:
+def test_l_axe_1_vaut_19_sur_119(axe) -> None:
     """🔴 Le premier chiffre reel du Goal, et il est bas.
 
     La demonstration visee presente « les 113 articles analyses ». Le constat
-    du 2026-12-01 est **17 articles sur 119**. L ecart n est pas une mauvaise
-    nouvelle a cacher : c est la mesure qui dit ou est le travail.
+    du 2026-12-02 est **19 articles sur 119**, pour **41** exigences atomiques.
+    L ecart n est pas une mauvaise nouvelle a cacher : c est la mesure qui dit
+    ou est le travail.
+
+    ⚠ Le compte reste EXACT, jamais `>=` : un nombre qui ne peut plus baisser
+    ne detecte plus une perte.
     """
-    assert axe.articles.numerateur == 17
+    assert axe.articles.numerateur == 19
     assert axe.articles.denominateur == 119
-    assert axe.exigences_atomiques == 30
+    assert axe.exigences_atomiques == 41
 
 
 def test_les_30_exigences_ne_font_PAS_30_sur_119(axe) -> None:
@@ -107,7 +118,7 @@ def test_le_taux_ne_voyage_jamais_sans_ses_deux_termes(axe) -> None:
     """Un pourcentage se recopie ; ses deux termes, non."""
     assert axe.articles.signifie
     assert "conformite" in axe.articles.signifie
-    assert axe.articles.taux == pytest.approx(17 / 119)
+    assert axe.articles.taux == pytest.approx(19 / 119)
 
 
 # --------------------------------------------------------------------------
@@ -133,7 +144,7 @@ def test_un_etat_qui_ne_couvre_PAS_tout_le_corpus_est_refuse(
 ) -> None:
     """🔴 LE piege que ce controle existe pour rendre impossible.
 
-    Un etat d analyse reduit aux seuls articles analyses rendrait **17 / 17**,
+    Un etat d analyse reduit aux seuls articles analyses rendrait **19 / 19**,
     soit **100 %** -- parfaitement coherent avec lui-meme, et parfaitement faux.
     C est pourquoi la couverture est verifiee AVANT tout decompte.
     """

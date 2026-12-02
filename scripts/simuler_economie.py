@@ -17,6 +17,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[union-attr]
@@ -41,6 +42,64 @@ TACHES = RACINE / "economie" / "taches" / "2026-12-01"
 HYPOTHESES = RACINE / "economie" / "hypotheses" / "2026-12-01"
 SORTIE = RACINE / "economie" / "resultats" / "2026-12-01" / "resultats.json"
 
+
+
+
+def _decomptes_derives(
+    jeux: dict[str, Any], catalogue: Any
+) -> dict[str, Any]:
+    """`E2` — les decomptes, DERIVES de la donnee et jamais recopies.
+
+    🔴 Pourquoi cette fonction existe. Trois affirmations fausses vivaient dans
+    les `limites` du jeu d hypotheses, et elles voyageaient avec chaque nombre :
+    « les SIX parametres a l etat `simule` » quand il y en a quatre -- et la
+    phrase n en enumerait elle-meme que quatre ; « vingt-et-un parametres, tous
+    a l etat `hypothese` » quand il y en a douze et qu `hypothese` ne fait plus
+    partie du domaine ferme ; et « les trois jeux ne font PAS varier les
+    durees » quand deux facteurs les mettent a l echelle en sens oppose.
+
+    ⚠ Les trois allaient dans le sens DEFAVORABLE a NeoMundi, et c est pour
+    cela qu elles ont survecu : une limite trop prudente ne se relit pas.
+    """
+    par_jeu: dict[str, Any] = {}
+    for nom, jeu in jeux.items():
+        etats: dict[str, int] = {}
+        for valeur in jeu.parametres.values():
+            etat = str(valeur.get("etat"))
+            etats[etat] = etats.get(etat, 0) + 1
+        par_jeu[nom] = {
+            "parametres": len(jeu.parametres),
+            "par_etat": dict(sorted(etats.items())),
+        }
+
+    facteurs = {
+        nom: {
+            cle: jeu.parametres[cle]["valeur"]
+            for cle in sorted(jeu.parametres)
+            if "facteur" in cle
+        }
+        for nom, jeu in jeux.items()
+    }
+
+    durees: dict[str, int] = {}
+    for tache in catalogue.taches:
+        for etat in tache.etats.values():
+            cle = str(etat)
+            durees[cle] = durees.get(cle, 0) + 1
+
+    return {
+        "pourquoi": (
+            "🔴 Tout decompte cite dans une limite, une description ou un "
+            "rendu est DERIVE d ici. Un nombre recopie dans une prose ne bouge "
+            "pas avec la donnee, et il se lit comme un fait -- "
+            "`EVIDENCE-PRODUIT-04`."
+        ),
+        "hypotheses_par_jeu": par_jeu,
+        "facteurs_par_jeu": facteurs,
+        "durees_du_catalogue": sum(durees.values()),
+        "durees_par_etat": dict(sorted(durees.items())),
+        "aucune_duree_ni_parametre_n_atteint": "mesure",
+    }
 
 
 def main() -> int:
@@ -95,9 +154,16 @@ def main() -> int:
             "d hypotheses. Chaque nombre porte son ETAT."
         ),
         "ce_que_ce_fichier_N_EST_PAS": [
+            # 🔴 `E2` : cette phrase disait « tout est a l etat `hypothese` », et
+            # `hypothese` ne fait PLUS partie du domaine ferme des six etats
+            # depuis le 2026-12-01. Elle nommait aussi un etat qu aucun
+            # parametre ne porte. Le decompte reel est DERIVE, plus bas, sous
+            # `decomptes_derives` -- un nombre dans une prose ne bouge pas avec
+            # la donnee. C est `EVIDENCE-PRODUIT-04`.
             "🔴 Ce n est PAS un devis, ni une promesse. AUCUNE duree et AUCUN "
-            "parametre de cette chaine n est mesure : tout est a l etat "
-            "`hypothese`, et le lot C06 doit les remplacer par des mesures.",
+            "parametre de cette chaine n atteint l etat `mesure` : le decompte "
+            "par etat est rendu sous `decomptes_derives`, et le lot C06 doit "
+            "remplacer les durees par des mesures.",
             "🔴 Ce n est PAS un taux de conformite. Une economie documentaire ne "
             "dit rien de la conformite reglementaire d un systeme.",
             "⚠ Les sorties 8 et 9 -- prix, economies nettes, ROI -- sont "
@@ -111,15 +177,35 @@ def main() -> int:
             "registre_de_capacites_commit": registre.commit_source,
             "registre_de_capacites_empreinte": registre.empreinte,
         },
+        # 🔴 `E2` / `EVIDENCE-PRODUIT-04` : les decomptes sont DERIVES de la
+        # donnee, jamais recopies dans une prose. Trois affirmations fausses
+        # vivaient dans les `limites` du jeu d hypotheses -- « SIX parametres
+        # `simule` » quand il y en a quatre, « vingt-et-un parametres » quand
+        # il y en a douze, et un etat `hypothese` qui n existe plus. Un
+        # decompte ecrit a la main ne bouge pas avec la donnee, et il se lit
+        # comme un fait.
+        "decomptes_derives": _decomptes_derives(jeux, catalogue),
         "resultats": resultats,
         "limites": [
             "🔴 Le profil `provider / annex_iii_high_risk` au 2026-12-01 rend ZERO "
             "exigence applicable, donc zero economie. Ce n est pas un defaut du "
             "moteur : les obligations arrivent au 2027-12-02. Une economie "
             "annoncee a ce profil aujourd hui serait fausse.",
-            "⚠ Les trois jeux ne font varier que les couts et le nombre de "
-            "dossiers. Les DUREES, qui portent l essentiel de l incertitude, sont "
-            "identiques dans les trois.",
+            # 🔴 `E2` : cette phrase etait FAUSSE, et contredite par la
+            # donnee du meme fichier. Les trois jeux portent
+            # `facteur_duree_de_reference` 0,7 / 1,0 / 1,3 et
+            # `facteur_residuel` 1,3 / 1,0 / 0,7 : le temps de reference
+            # passait bien de 505,40 h a 1 219,40 h entre les bornes. Elle
+            # contredisait aussi le document directeur, qui ecrit l inverse et
+            # le motive -- « une simulation parametrique qui ne fait pas varier
+            # l inconnue principale ne simule rien ». C est
+            # `EVIDENCE-PRODUIT-04`.
+            "⚠ Les trois jeux ne changent AUCUNE duree du catalogue : ils les "
+            "mettent a l echelle par deux facteurs, qui varient en sens "
+            "OPPOSE -- `facteur_duree_de_reference` et `facteur_residuel`. Les "
+            "durees APPLIQUEES varient donc, et c est voulu : l incertitude "
+            "dominante porte sur elles. Les valeurs des deux facteurs par jeu "
+            "sont rendues sous `decomptes_derives.facteurs_par_jeu`.",
             "🔴 Les resultats portant une ALERTE de calibrage ne doivent pas etre "
             "presentes sans elle. Les trois taches `par_dossier` sont calibrees "
             "pour vingt exigences ; un profil qui en porte une ou trois sort un "

@@ -50,6 +50,7 @@ from neomundi_coverage.jointure import (
     topologies_qui_observent,
     verifier_la_compatibilite,
 )
+from neomundi_coverage.profils import PROFILS
 from neomundi_coverage.registre_capacites import charger as charger_registre
 from neomundi_coverage.topologies import charger as charger_matrice
 
@@ -154,6 +155,102 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 
+
+def _situations_d_un_profil(
+    perim: Any,
+    rapprochement: Any,
+    matrice: Any,
+    registre: Any,
+    catalogue: Any,
+    jeux: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Les cinq situations, pour UN profil, sur les TROIS scenarios.
+
+    🔴 La couverture est calculee UNE fois par borne : elle ne depend pas du
+    scenario. Les heures, elles, en dependent -- et elles sortent avec leur
+    etat, borne par borne et scenario par scenario.
+
+    ⚠ Une borne ne se rend JAMAIS seule : publier le seul plafond ferait
+    paraitre la couverture plus grande qu elle n est ACQUISE, et le seul
+    plancher plus petite qu elle ne peut ETRE.
+    """
+    rendu: list[dict[str, Any]] = []
+    for declaration in SITUATIONS:
+        situation = Situation.depuis_topologies(
+            matrice,
+            declaration["topologies"],
+            campagne=declaration["campagne"],
+            dossier=declaration["dossier"],
+            libelle=declaration["libelle"],
+            pourquoi_campagne=declaration["pourquoi_campagne"],
+            pourquoi_dossier=declaration["pourquoi_dossier"],
+        )
+        fourchette = joindre(situation, perim, rapprochement, matrice, registre)
+        decomptes = fourchette.decomptes()
+
+        couverture: dict[str, Any] = {}
+        economie: dict[str, Any] = {}
+        for borne in BORNES:
+            contrib = contribution_sous_situation(fourchette, perim, borne)
+            ventilation = contrib.decomptes()
+            couverture[borne] = {
+                "exigences_mobilisables": decomptes[borne][
+                    "exigences_mobilisables"
+                ],
+                "exigences_par_verdict": decomptes[borne][
+                    "exigences_par_verdict"
+                ],
+                "exigences_degradees": decomptes[borne]["exigences_degradees"],
+                "capacites_distinctes_mobilisables": ventilation[
+                    "capacites_distinctes_mobilisables"
+                ],
+                "couverture": {
+                    "entierement_couvertes": ventilation[
+                        "entierement_couvertes"
+                    ],
+                    "partiellement_couvertes": ventilation[
+                        "partiellement_couvertes"
+                    ],
+                    "non_couvertes": ventilation["non_couvertes"],
+                    "hors_portee_technique": ventilation[
+                        "hors_portee_technique"
+                    ],
+                },
+            }
+            for nom, jeu in jeux.items():
+                resultat = calculer(contrib, catalogue, jeu)
+                entree = economie.setdefault(nom, {})
+                entree[borne + "_h"] = resultat.heures_economisees.nombre
+                entree[borne + "_etat"] = resultat.heures_economisees.etat
+                entree[borne + "_reference_h"] = (
+                    resultat.temps_sans_neomundi.nombre
+                )
+                entree[borne + "_residuel_h"] = resultat.temps_residuel.nombre
+                entree[borne + "_alertes"] = list(resultat.alertes)
+
+        rendu.append(
+            {
+                "situation": situation.libelle,
+                "ce_que_ce_cas_montre": declaration["ce_que_ce_cas_montre"],
+                "topologies_cablees": list(situation.topologies),
+                "sources": dict(situation.sources),
+                "pourquoi_les_sources": dict(situation.pourquoi),
+                "sources_inconnues": list(situation.inconnues),
+                "fourchette_serree": fourchette.serree,
+                "exigences_applicables": decomptes["plancher"][
+                    "exigences_applicables"
+                ],
+                "ecart_exigences_mobilisables": decomptes[
+                    "ecart_exigences_mobilisables"
+                ],
+                "plancher": couverture["plancher"],
+                "plafond": couverture["plafond"],
+                "economie_par_scenario": economie,
+            }
+        )
+    return rendu
+
+
 def construire() -> dict[str, Any]:
     registre = charger_registre()
     matrice = charger_matrice()
@@ -173,6 +270,68 @@ def construire() -> dict[str, Any]:
     # aujourd hui. Sans elle, on ne saurait pas si la situation change quelque
     # chose -- et une jointure qui ne change rien n a pas d objet.
     sans_situation = calculer(contribution(perim, rapprochement), catalogue, jeu)
+
+    # 🔴 `E3`. La jointure ne portait qu UN profil et UN jeu d hypotheses, et
+    # son resultat n atteignait AUCUNE surface lisible : c est
+    # `EVIDENCE-PRODUIT-03`. Elle porte desormais les HUIT profils et les TROIS
+    # scenarios, parce qu une restitution produit doit repondre « pour VOTRE
+    # situation », et qu une situation sans son profil ne designe rien.
+    #
+    # ⚠ Ce qui ne depend PAS du scenario reste calcule une fois -- couverture
+    # reventilee, verdicts, paliers. Seules les HEURES varient par scenario.
+    # Les melanger ferait croire qu un scenario change la couverture.
+    par_profil: list[dict[str, Any]] = []
+    for role_p, categorie_p, jour_p in PROFILS:
+        profil_p = exigences.profil(role_p, categorie_p, jour_p)
+        perim_p = perimetre(exigences, profil_p)
+        contrib_p = contribution(perim_p, rapprochement)
+        compte_p = contrib_p.decomptes()
+        par_profil.append(
+            {
+                "profil": (
+                    role_p + " / " + categorie_p + " / " + jour_p.isoformat()
+                ),
+                "role": role_p,
+                "categorie": categorie_p,
+                "date_d_evaluation": jour_p.isoformat(),
+                "est_le_profil_de_reference": (role_p, categorie_p, jour_p)
+                == PROFIL_DE_REFERENCE,
+                "exigences_applicables": compte_p[
+                    "denominateur_exigences_applicables"
+                ],
+                "applicabilite_indeterminee": compte_p[
+                    "applicabilite_indeterminee"
+                ],
+                "capacites_distinctes_mobilisables": compte_p[
+                    "capacites_distinctes_mobilisables"
+                ],
+                # 🔴 Le perimetre, exigence par exigence, avec son article et
+                # surtout `ce_qui_manque` : sans lui, une couverture PARTIELLE
+                # se lit comme une couverture.
+                "perimetre": [
+                    {
+                        "exigence": ligne.exigence,
+                        "article": ligne.article,
+                        "annexe": ligne.annexe,
+                        "couverture_du_besoin": ligne.couverture_du_besoin,
+                        "capacites_candidates": list(
+                            ligne.capacites_candidates
+                        ),
+                        "besoin_de_preuve": ligne.besoin_de_preuve,
+                        "ce_qui_manque": ligne.ce_qui_manque,
+                    }
+                    for ligne in contrib_p.lignes
+                ],
+                "situations": _situations_d_un_profil(
+                    perim_p,
+                    rapprochement,
+                    matrice,
+                    registre,
+                    catalogue,
+                    jeux,
+                ),
+            }
+        )
 
     lignes: list[dict[str, Any]] = []
     for declaration in SITUATIONS:
@@ -243,7 +402,7 @@ def construire() -> dict[str, Any]:
 
     return {
         "document": "jointure-situations-couverture-economie",
-        "schema_version": 2,
+        "schema_version": 3,
         "jointure_version": "2026-12-02",
         "ce_qui_change_de_la_version_2026_12_01": (
             "🔴 Le proxy `sensible_a_la_topologie` est SUPPRIME. Il devinait la "
@@ -388,6 +547,9 @@ def construire() -> dict[str, Any]:
             "voies_declarees_au_registre": len(set(registre.voies.values())),
         },
         "jointures": lignes,
+        # 🔴 `E3` : les HUIT profils, les CINQ situations, les TROIS
+        # scenarios. C est ce que la surface lisible consomme desormais.
+        "jointures_par_profil": par_profil,
         "limites": [
             "🔴 Aucune duree n est mesuree. Le resultat economique est `simule`, "
             "et la situation n y change rien : elle agit sur la COUVERTURE.",
