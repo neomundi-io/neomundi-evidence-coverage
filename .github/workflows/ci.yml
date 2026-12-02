@@ -782,21 +782,32 @@ jobs:
       # 🔴 L import des mesures reelles est eprouve AVANT que la donnee existe.
       # ⚠ Eprouver un chemin d import APRES avoir recu les donnees, c est
       # decouvrir ses defauts quand la donnee est rare et chere.
+      # 🔴 CORRIGEE par `E6`. Cette etape affirmait
+      # `{'mesure', 'declare'}` -- donc qu une grille SYNTHETIQUE produisait des
+      # `mesure`. C etait vrai, et c etait le defaut : le decompte de seances
+      # mesure l ETENDUE, jamais la PROVENANCE des nombres.
+      # ⚠ L import exige desormais une CAMPAGNE declaree, et la nature de la
+      # campagne PLAFONNE l etat.
       - name: le chemin d import d une grille remplie fonctionne
         run: |
           python -c "
           import sys
           from pathlib import Path
           sys.path.insert(0, 'scripts')
+          sys.path.insert(0, 'src')
           from importer_grille_c06 import importer
+          from neomundi_coverage.campagne import charger
           g = Path('tests/grilles/grille-synthetique-pour-eprouver-l-import.csv')
           assert 'SYNTHETIQUE' in g.read_text(encoding='utf-8').splitlines()[0]
-          d = importer(g, 'grille SYNTHETIQUE -- aucune mesure reelle')
+          c = charger(Path('experimentation/campagnes/2026-12-02/CAMP-SYNTH-2026-12-02.json'))
+          assert c.nature == 'synthetique'
+          d = importer(g, 'grille SYNTHETIQUE -- aucune mesure reelle', c)
           print('decomptes :', d['decomptes'])
           assert d['decomptes']['lignes_retenues'] == 8
           assert d['decomptes']['lignes_ecartees'] == 2
-          assert {m['etat'] for m in d['mesures']} == {'mesure', 'declare'}
-          print('chemin d import eprouve, sur une grille SYNTHETIQUE')
+          assert {m['etat'] for m in d['mesures']} == {'simule'}, 'une grille synthetique ne mesure RIEN'
+          assert len(d['couples_plafonnes_par_la_nature']) == 4
+          print('chemin d import eprouve, et plafonne a simule')
           "
 
       # 🔴 Les artefacts rendus doivent etre A JOUR de leur generateur. Un
@@ -1429,6 +1440,95 @@ jobs:
             tests/test_inspection_e5.py::test_AUCUNE_economie_n_est_creee_par_un_constat \
             tests/test_inspection_e5.py::test_BOUT_EN_BOUT_un_inconnu_RESOLU_resserre_la_fourchette \
             tests/test_inspection_e5.py::test_BOUT_EN_BOUT_une_contradiction_OUVRE_la_fourchette
+
+      # ---------------------------------------------------------------------
+      # `E6` -- le dispositif EXPERIMENTAL
+      # ---------------------------------------------------------------------
+      # 🔴 La suite entiere du lot : contrat de campagne, recevabilite derivee,
+      # plafond par nature, les trois colonnes jadis ignorees, l integration au
+      # catalogue, le contrat de sortie et les invariants `E1` a `E5`.
+      - name: le dispositif experimental, vingt-neuf epreuves
+        run: python -m pytest tests/test_campagne_e6.py -q
+
+      # 🔴 LE garde-fou du lot. Une campagne SYNTHETIQUE traverse le dispositif
+      # entier -- declaration, import, proposition d integration -- et n acquiert
+      # JAMAIS le statut de mesure.
+      #
+      # ⚠ Mesure le 2026-12-02 : sans le plafond par nature, l import tamponnait
+      # `mesure` sur des durees INVENTEES des que trois seances etaient
+      # atteintes. Le decompte de seances mesure l ETENDUE ; il ne dit rien de
+      # la PROVENANCE des nombres.
+      - name: une campagne synthetique ne devient JAMAIS une mesure
+        run: |
+          python -m pytest -q \
+            tests/test_campagne_e6.py::test_1_une_campagne_SYNTHETIQUE_traverse_TOUT_sans_devenir_une_mesure \
+            tests/test_campagne_e6.py::test_une_campagne_SYNTHETIQUE_plafonne_a_simule \
+            tests/test_campagne_e6.py::test_le_catalogue_du_depot_n_a_AUCUNE_duree_mesuree
+
+      # 🔴 Le catalogue du depot ne porte AUCUNE duree `mesure`, et le controle
+      # tient sur la DONNEE, pas sur une regle du code. ⚠ Si une seule duree en
+      # portait, elle viendrait d une campagne qui n existe pas.
+      - name: aucune duree du catalogue n est mesuree, et l integration le refuse
+        run: |
+          set +e
+          python scripts/integrer_mesures_au_catalogue.py > /tmp/int.txt 2>&1
+          code=$?
+          set -e
+          cat /tmp/int.txt
+          test "$code" = "1" || { echo "attendu 1 (rien a integrer), obtenu $code"; exit 1; }
+          grep -q "RIEN A INTEGRER" /tmp/int.txt || { echo "le code 1 n est pas NOMME"; exit 1; }
+          grep -q "SYNTHETIQUE" /tmp/int.txt || { echo "la nature n est pas la raison du refus"; exit 1; }
+
+      # 🔴 Une campagne de TERRAIN recevable s integre SANS modification
+      # architecturale. ⚠ Et son artefact vit dans un repertoire TEMPORAIRE :
+      # ecrire un `nature: terrain` dans le depot creerait exactement la fausse
+      # mesure que ce lot existe pour empecher.
+      - name: une campagne de terrain recevable s integre sans rien modifier
+        run: |
+          python -m pytest -q \
+            tests/test_campagne_e6.py::test_2_une_campagne_de_TERRAIN_recevable_s_integre_SANS_rien_modifier
+          test ! -d economie/taches/2099-01-01 || { echo "le test a ecrit dans le depot"; exit 1; }
+
+      # 🔴 Incomplete ou incoherente : refusee, ou explicitement DEGRADEE. ⚠ Les
+      # deux issues sont distinctes -- refuser tout serait aussi faux que tout
+      # accepter.
+      - name: une campagne incoherente est refusee ou explicitement degradee
+        run: |
+          python -m pytest -q \
+            tests/test_campagne_e6.py::test_3_une_campagne_INCOHERENTE_est_refusee_ou_DEGRADEE \
+            tests/test_campagne_e6.py::test_3bis_les_trois_colonnes_jadis_IGNOREES_sont_desormais_lues \
+            tests/test_campagne_e6.py::test_un_residuel_SUPERIEUR_a_la_reference_est_refuse \
+            tests/test_campagne_e6.py::test_un_bras_SEUL_ne_s_integre_pas
+
+      # 🔴 Le contrat de sortie : SIX blocs exactement, un niveau de
+      # qualification DERIVE du minimum de trois axes, et les deux niveaux hors
+      # portee NOMMES. ⚠ Le bloc qui disparait en silence est toujours celui des
+      # limites.
+      - name: le contrat de restitution porte six blocs et un niveau derive
+        run: |
+          python -m pytest -q \
+            tests/test_campagne_e6.py::test_la_restitution_porte_EXACTEMENT_six_blocs \
+            tests/test_campagne_e6.py::test_le_niveau_de_qualification_est_le_MINIMUM_des_trois_axes \
+            tests/test_campagne_e6.py::test_les_niveaux_HORS_PORTEE_sont_nommes_comme_tels \
+            tests/test_campagne_e6.py::test_le_contrat_DECLARE_et_le_module_portent_le_MEME_domaine
+
+      - name: la restitution se regenere a l identique
+        run: python scripts/assembler_restitution.py --verifier
+
+      # 🔴 Les invariants `E1` a `E5`, verifies a leur SOURCE. ⚠ Un invariant
+      # qu on affirme preserve sans le mesurer est un invariant qu on a cesse
+      # de tenir.
+      - name: les invariants E1 a E5 sont preserves
+        run: |
+          python -m pytest -q \
+            tests/test_campagne_e6.py::test_5_les_invariants_E1_a_E5_sont_PRESERVES \
+            tests/test_campagne_e6.py::test_4_la_provenance_voyage_de_la_grille_jusqu_au_catalogue
+
+      # 🔴 Le protocole est destine a une personne EXTERIEURE : les quatre
+      # profils nommes, les sept biais avec leur SENS, les exclusions, les deux
+      # bornes, et ce qu il ne peut pas etablir.
+      - name: le protocole est utilisable par les quatre profils
+        run: python -m pytest -q tests/test_campagne_e6.py::test_le_PROTOCOLE_est_utilisable_par_les_QUATRE_profils
 
       # ---------------------------------------------------------------------
       # `E4` / consolidation -- deux avertissements qui disaient faux

@@ -1,0 +1,239 @@
+{
+  "document": "mesures-humaines-c06",
+  "schema_version": 2,
+  "protocole_version": "2026-12-01",
+  "terrain": "grille SYNTHETIQUE d epreuve",
+  "campagne": {
+    "campagne": "CAMP-SYNTH-2026-12-02",
+    "nature": "synthetique",
+    "plafond_d_etat": "simule",
+    "pourquoi_ce_plafond": "🔴 Campagne SYNTHETIQUE : ses durees sont inventees pour eprouver le chemin d acquisition. Leur plafond est `simule` — une coherence interne de modele, et rien de plus. ⚠ Pas meme `estime` : `estime` est un dire d expert dont une personne repond, et personne ne repond d un nombre d epreuve.",
+    "referentiel": "eu-ai-act/2026-07-27",
+    "taches": [
+      "TACHE-COLLECTE",
+      "TACHE-STRUCTURATION",
+      "TACHE-VERIFICATION"
+    ],
+    "exigences": [
+      "AIA-ART72-1",
+      "AIA-ANNEXIV-9",
+      "AIA-ART11"
+    ],
+    "participants": [
+      {
+        "role": "role-conf-1",
+        "profil": "consultant_conformite",
+        "competence_declaree": "confirme",
+        "connaissait_deja_neomundi": false,
+        "connaissait_deja_le_referentiel": true
+      },
+      {
+        "role": "role-conf-2",
+        "profil": "juriste",
+        "competence_declaree": "senior",
+        "connaissait_deja_neomundi": false,
+        "connaissait_deja_le_referentiel": true
+      }
+    ],
+    "participants_distincts": 2,
+    "ordre_des_bras": "manuel_d_abord",
+    "contrebalance": false,
+    "criteres_de_qualite": [
+      "elements_de_preuve_tous_presents",
+      "tracabilite_vers_la_source",
+      "livrable_presentable_a_un_auditeur"
+    ],
+    "ouverte_le": "2026-12-02",
+    "clos_le": "2026-12-02",
+    "latence_entre_bras_h": 24.0,
+    "biais_declares": {
+      "effet_d_apprentissage": "NON maitrise : l ordre est `manuel_d_abord`, donc l effet joue en faveur du bras assiste et SURESTIME le gain.",
+      "familiarite_avec_l_outil": "maitrise : aucun des deux participants synthetiques ne connaissait NeoMundi.",
+      "familiarite_avec_le_referentiel": "NON maitrise : les deux connaissaient le referentiel, ce qui rend le bras manuel anormalement rapide et SOUS-ESTIME le gain.",
+      "interruption_et_multitache": "maitrise : le temps HUMAIN ACTIF et le temps ECOULE sont collectes separement, et l import refuse un ecoule inferieur a l actif.",
+      "fatigue": "maitrise : 24 h de latence declaree entre les deux bras."
+    },
+    "biais_NON_declares": [
+      "attente_de_resultat",
+      "selection_des_exigences"
+    ],
+    "exclusions": [
+      "🔴 Le temps d INSTALLATION et d instrumentation est exclu : il est un cout d integration, porte par le jeu d hypotheses, pas par une tache.",
+      "🔴 Le temps de FORMATION a NeoMundi est exclu du bras assiste : l inclure melangerait un cout unique a un temps recurrent.",
+      "⚠ Les taches `par_dossier` du catalogue sont exclues de cette campagne : elles demandent un dossier complet, donc une seance de plusieurs jours."
+    ],
+    "recevabilite": "degradee",
+    "pourquoi": [
+      "⚠ Ordre des bras `manuel_d_abord` : l effet d apprentissage n est pas neutralise, et il SOUS-ESTIME le gain. Seul `contrebalance` le neutralise.",
+      "⚠ 2 facteur(s) de biais non declare(s) : attente_de_resultat, selection_des_exigences. Un facteur absent est INVISIBLE, la ou un facteur declare non maitrise reste contestable."
+    ],
+    "provenance": {
+      "fichier": "CAMP-SYNTH-2026-12-02.json",
+      "sha256": "3ebb28ebf903789f9807812c6a49f1c731da9ab73c68dbc5d4d1f405b9946358"
+    },
+    "ce_que_cette_campagne_N_ETABLIT_PAS": [
+      "🔴 Qu une duree ait REELLEMENT ete chronometree. Une grille remplie de memoire produit exactement la meme forme, et aucun controle mecanique ne les distingue. Le protocole le nomme : une case vide est une information ; une case remplie de memoire est une FAUSSE MESURE.",
+      "🔴 Que la competence declaree d un participant soit exacte. Nous l enregistrons, nous ne l evaluons pas — et c est pourquoi elle est attribuable, donc contestable.",
+      "⚠ Qu un gain mesure sur ces taches se transporte a d autres. Le catalogue porte sept taches ; une campagne n en couvre que celles qu elle nomme."
+    ],
+    "note": "Campagne d epreuve du dispositif. 🔴 Elle sort DEGRADEE a dessein : l ordre n est pas contrebalance et deux facteurs de biais restent non declares. Une campagne degradee doit pouvoir traverser le dispositif en portant son affaiblissement — c est ce que cette declaration demontre."
+  },
+  "recevabilite_de_la_campagne": "degradee",
+  "provenance": {
+    "grille": "grille-synthetique-pour-eprouver-l-import.csv",
+    "grille_sha256": "e7a409298430ac625ab5da4a47582702b02fa97a3836aeb5febfc4eb9356d57f",
+    "campagne_fichier": "CAMP-SYNTH-2026-12-02.json",
+    "campagne_sha256": "3ebb28ebf903789f9807812c6a49f1c731da9ab73c68dbc5d4d1f405b9946358",
+    "catalogue_version": "2026-12-01",
+    "ce_que_cette_provenance_N_ETABLIT_PAS": "🔴 Que les durees aient ete chronometrees. Elle etablit que CES octets-la ont produit CE resultat-la — la reproductibilite, pas la veracite."
+  },
+  "ce_que_ce_fichier_est": "Le temps HUMAIN ACTIF chronometre, par tache et par bras, importe d une grille de collecte remplie.",
+  "ce_que_ce_fichier_N_EST_PAS": [
+    "🔴 Ce n est PAS le catalogue des taches. Basculer une duree du catalogue de `estime` a `mesure` reste une OPERATION HUMAINE : c est une affirmation sur la realite, pas un effet de bord d un import.",
+    "⚠ Ce n est pas une preuve que les durees ont ete chronometrees. Une grille remplie de memoire produit exactement la meme forme, et aucun controle mecanique ne les distingue."
+  ],
+  "decomptes": {
+    "lignes_lues": 10,
+    "lignes_retenues": 8,
+    "lignes_ecartees": 2,
+    "couples_tache_bras": 4,
+    "couples_insuffisants": 2,
+    "seances_minimales": 3
+  },
+  "mesures": [
+    {
+      "outil": "TACHE-COLLECTE::assiste",
+      "tache_assistee": "TACHE-COLLECTE",
+      "bras": "assiste",
+      "composante": "humain_actif",
+      "repetitions": 3,
+      "mediane_s": 3720.0,
+      "min_s": 3480.0,
+      "max_s": 4260.0,
+      "code_de_retour": 0,
+      "code_stable": true,
+      "etat": "simule",
+      "ce_qu_il_fait": "temps humain actif chronometre, bras assiste",
+      "ce_qu_il_ne_fait_pas": "il ne dit pas si la duree a REELLEMENT ete chronometree -- une grille remplie de memoire produit la meme forme"
+    },
+    {
+      "outil": "TACHE-COLLECTE::manuel",
+      "tache_assistee": "TACHE-COLLECTE",
+      "bras": "manuel",
+      "composante": "humain_actif",
+      "repetitions": 3,
+      "mediane_s": 11100.0,
+      "min_s": 10320.0,
+      "max_s": 12060.0,
+      "code_de_retour": 0,
+      "code_stable": true,
+      "etat": "simule",
+      "ce_qu_il_fait": "temps humain actif chronometre, bras manuel",
+      "ce_qu_il_ne_fait_pas": "il ne dit pas si la duree a REELLEMENT ete chronometree -- une grille remplie de memoire produit la meme forme"
+    },
+    {
+      "outil": "TACHE-STRUCTURATION::assiste",
+      "tache_assistee": "TACHE-STRUCTURATION",
+      "bras": "assiste",
+      "composante": "humain_actif",
+      "repetitions": 1,
+      "mediane_s": 1260.0,
+      "min_s": 1260.0,
+      "max_s": 1260.0,
+      "code_de_retour": 0,
+      "code_stable": true,
+      "etat": "simule",
+      "ce_qu_il_fait": "temps humain actif chronometre, bras assiste",
+      "ce_qu_il_ne_fait_pas": "il ne dit pas si la duree a REELLEMENT ete chronometree -- une grille remplie de memoire produit la meme forme"
+    },
+    {
+      "outil": "TACHE-STRUCTURATION::manuel",
+      "tache_assistee": "TACHE-STRUCTURATION",
+      "bras": "manuel",
+      "composante": "humain_actif",
+      "repetitions": 1,
+      "mediane_s": 7080.0,
+      "min_s": 7080.0,
+      "max_s": 7080.0,
+      "code_de_retour": 0,
+      "code_stable": true,
+      "etat": "simule",
+      "ce_qu_il_fait": "temps humain actif chronometre, bras manuel",
+      "ce_qu_il_ne_fait_pas": "il ne dit pas si la duree a REELLEMENT ete chronometree -- une grille remplie de memoire produit la meme forme"
+    }
+  ],
+  "lignes_ecartees": [
+    {
+      "ligne": "9",
+      "tache": "TACHE-VERIFICATION",
+      "bras": "manuel",
+      "raison": "`equivalence_tenue` vaut 'non'. 🔴 Si les deux bras n ont pas produit l equivalent, l ecart de temps ne mesure PAS un gain."
+    },
+    {
+      "ligne": "10",
+      "tache": "TACHE-VERIFICATION",
+      "bras": "manuel",
+      "raison": "`humain_actif_min` est vide. 🔴 Une case vide est une information : la duree reste `estime`."
+    }
+  ],
+  "couples_insuffisants": [
+    {
+      "tache": "TACHE-STRUCTURATION",
+      "bras": "assiste",
+      "seances": 1,
+      "raison": "1 seance(s) sur 3 requises. 🔴 Declaree `declare` et non `mesure` : une mesure sans etendue n est qu une observation."
+    },
+    {
+      "tache": "TACHE-STRUCTURATION",
+      "bras": "manuel",
+      "seances": 1,
+      "raison": "1 seance(s) sur 3 requises. 🔴 Declaree `declare` et non `mesure` : une mesure sans etendue n est qu une observation."
+    }
+  ],
+  "couples_plafonnes_par_la_nature": [
+    {
+      "tache": "TACHE-COLLECTE",
+      "bras": "assiste",
+      "etat_selon_l_etendue": "mesure",
+      "etat_retenu": "simule",
+      "raison": "🔴 Campagne SYNTHETIQUE : ses durees sont inventees pour eprouver le chemin d acquisition. Leur plafond est `simule` — une coherence interne de modele, et rien de plus. ⚠ Pas meme `estime` : `estime` est un dire d expert dont une personne repond, et personne ne repond d un nombre d epreuve."
+    },
+    {
+      "tache": "TACHE-COLLECTE",
+      "bras": "manuel",
+      "etat_selon_l_etendue": "mesure",
+      "etat_retenu": "simule",
+      "raison": "🔴 Campagne SYNTHETIQUE : ses durees sont inventees pour eprouver le chemin d acquisition. Leur plafond est `simule` — une coherence interne de modele, et rien de plus. ⚠ Pas meme `estime` : `estime` est un dire d expert dont une personne repond, et personne ne repond d un nombre d epreuve."
+    },
+    {
+      "tache": "TACHE-STRUCTURATION",
+      "bras": "assiste",
+      "etat_selon_l_etendue": "declare",
+      "etat_retenu": "simule",
+      "raison": "🔴 Campagne SYNTHETIQUE : ses durees sont inventees pour eprouver le chemin d acquisition. Leur plafond est `simule` — une coherence interne de modele, et rien de plus. ⚠ Pas meme `estime` : `estime` est un dire d expert dont une personne repond, et personne ne repond d un nombre d epreuve."
+    },
+    {
+      "tache": "TACHE-STRUCTURATION",
+      "bras": "manuel",
+      "etat_selon_l_etendue": "declare",
+      "etat_retenu": "simule",
+      "raison": "🔴 Campagne SYNTHETIQUE : ses durees sont inventees pour eprouver le chemin d acquisition. Leur plafond est `simule` — une coherence interne de modele, et rien de plus. ⚠ Pas meme `estime` : `estime` est un dire d expert dont une personne repond, et personne ne repond d un nombre d epreuve."
+    }
+  ],
+  "reste_a_mesurer": [
+    {
+      "duree": "reference",
+      "bras": "manuel",
+      "composante": "ecoule",
+      "pourquoi": "le delai de bout en bout de la production manuelle, attentes comprises -- il ne coute rien et il decale une date."
+    }
+  ],
+  "limites": [
+    "🔴 2 ligne(s) ecartee(s), chacune avec sa raison. Une case vide reste `estime` : elle ne vaut jamais zero.",
+    "🔴 L import ne touche JAMAIS au catalogue des taches. La bascule est outillee par `integrer_mesures_au_catalogue.py`, et reste une DECISION humaine : c est une affirmation sur la realite.",
+    "⚠ Un couple tache x bras sous le minimum de seances sort `declare`, pas `mesure`.",
+    "🔴 Plafond d etat de cette campagne : `simule`. 🔴 Campagne SYNTHETIQUE : ses durees sont inventees pour eprouver le chemin d acquisition. Leur plafond est `simule` — une coherence interne de modele, et rien de plus. ⚠ Pas meme `estime` : `estime` est un dire d expert dont une personne repond, et personne ne repond d un nombre d epreuve.",
+    "🔴 4 couple(s) RABAISSE(S) par la nature de la campagne : l etendue en autorisait davantage, la provenance des nombres non.",
+    "⚠ Campagne DEGRADEE, et son affaiblissement voyage avec ses resultats : ⚠ Ordre des bras `manuel_d_abord` : l effet d apprentissage n est pas neutralise, et il SOUS-ESTIME le gain. Seul `contrebalance` le neutralise. ⚠ 2 facteur(s) de biais non declare(s) : attente_de_resultat, selection_des_exigences. Un facteur absent est INVISIBLE, la ou un facteur declare non maitrise reste contestable."
+  ]
+}

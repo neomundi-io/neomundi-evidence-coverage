@@ -629,3 +629,138 @@ fourchette. S'il la resserrait, l'outil récompenserait le désaccord.
 python -m pytest tests/test_inspection_e5.py -q      # 30 epreuves
 python scripts/reconcilier_releves.py --source <depot>  # 0/1/2/3, jamais muet
 ```
+
+## 12. `E6-CONSTRUCTION` — le dispositif expérimental
+
+🟢 **En service depuis le 2026-12-02.** Un professionnel indépendant peut
+désormais conduire une campagne comparative, et ses résultats peuvent nourrir
+le catalogue des durées **sans qu'une ligne du moteur change**.
+
+🔴 **Deux jalons, et ils ne se confondent pas.** `E6-CONSTRUCTION` — le
+dispositif, construit et qualifié — est **close**. `E6-QUALIFICATION` —
+l'acquisition de résultats auprès de professionnels réels — reste **ouverte**,
+et son seul obstacle est l'absence de participants.
+
+### Ce qui existait déjà, et n'a pas été reconstruit
+
+| mécanisme | état au DIAG |
+|---|---|
+| moteur économique, six états ordonnés, propagation par le minimum | 🟢 réutilisé tel quel |
+| catalogue des durées, avec un **état par durée** | 🟢 il acceptait déjà une mesure sans changement |
+| banc machine, reproductible | 🟢 réutilisé |
+| `importer_grille_c06.py` — le chemin d'import | 🟢 **existait**, 387 lignes, et il fonctionnait |
+| `experimentation.py` — protocole, deux bras, porte anti-fuite de corpus | 🟢 réutilisé |
+| provenance : fiches, réconciliations, `verifier_provenances.py` | 🟢 réutilisé |
+
+⚠ **Aucun moteur parallèle, aucun référentiel redondant.** Le lot a ajouté une
+**enveloppe** et un **contrat de sortie** ; il n'a rien recalculé.
+
+### 🔴 Le défaut le plus grave du dispositif, et il était antérieur
+
+L'import tamponnait `mesure` sur les durées **inventées** de la grille
+d'épreuve, au seul vu du nombre de séances. **Trois séances inventées**
+produisaient un état qui garantit *« chronométré, avec protocole et au moins
+trois répétitions »*.
+
+⚠ Le décompte de séances mesure l'**étendue** ; il ne dit **rien** de la
+**provenance** des nombres. Une campagne déclare donc sa `nature`, et la nature
+**plafonne** l'état :
+
+| nature | plafond | pourquoi |
+|---|---|---|
+| `synthetique` | `simule` | une cohérence interne de modèle, rien de plus |
+| `terrain` | `mesure` | si trois répétitions au moins, par couple tâche × bras |
+
+🔴 **`simule` et non `estime`** pour une synthétique : `estime` est *« un dire
+d'expert interne ; une personne en répond »*. Personne ne répond d'un nombre
+inventé pour éprouver un chemin d'import.
+
+### Trois colonnes exigées puis jamais lues
+
+| colonne | ce qu'elle vaut | ce qu'elle ne faisait pas |
+|---|---|---|
+| `ordre_des_bras` | la seule défense contre l'effet d'apprentissage | 🔴 acceptée, jamais contrôlée |
+| `elements_attendus` / `elements_produits` | de quoi **contrôler** l'équivalence | 🔴 acceptées, jamais comparées |
+
+🔴 **Une colonne exigée puis ignorée est pire qu'une colonne absente** : elle
+fait croire à l'opérateur que l'information sert. `equivalence_tenue` restait un
+`oui` auto-déclaré, alors que les deux décomptes le démentent parfois.
+
+### L'enveloppe : déclarer une campagne
+
+`src/neomundi_coverage/campagne.py`. Sept conditions **obligatoires**, quatre
+domaines fermés, sept facteurs de biais **avec le sens de chacun**, et une
+recevabilité **dérivée** — jamais déclarée.
+
+| verdict | ce qu'il veut dire |
+|---|---|
+| `recevable` | les conditions tiennent |
+| `degradee` | elle se tient, un affaiblissement **nommé** voyage avec elle |
+| `irrecevable` | une condition indispensable manque — rien n'en sort |
+
+⚠ **`degradee` n'est pas une politesse.** Refuser une campagne non
+contrebalancée gaspillerait une donnée rare ; l'accepter en silence
+surévaluerait le gain.
+
+🔴 **Aucun défaut sur les booléens de biais.** Un défaut à `false` déclarerait
+*à la place* du participant — et dans le sens qui **flatte** la mesure.
+
+### L'intégration au catalogue : outillée, et toujours une décision
+
+`scripts/integrer_mesures_au_catalogue.py` **propose**, et n'applique qu'avec
+`--appliquer`. Il n'écrase **jamais** le catalogue : il en écrit un **nouveau,
+daté**, parce qu'une estimation passée doit rester explicable.
+
+Six refus, chacun nommé : un état autre que `mesure` · une campagne
+irrecevable · une tâche inconnue · **un bras sans son jumeau** (🔴 un `assiste`
+seul donne une durée, pas un gain) · un résiduel **supérieur** à la référence
+(⚠ la mesure dit l'inverse du modèle — un fait à lire, pas à intégrer) · une
+**régression d'état**.
+
+### Le contrat de sortie, et le niveau de qualification
+
+`contrat-restitution/neomundi.restitution-1.contrat.json` et
+`src/neomundi_coverage/restitution.py`. **Six blocs**, contrôle **exact**, et
+**aucun calcul** : le module *assemble* ce que la chaîne a déjà produit.
+
+Le **niveau de qualification** est dérivé du **minimum** de trois axes qui ne se
+somment jamais — économique, connaissance, expérimental — et les axes
+**limitants** sortent avec lui.
+
+🔴 **Au 2026-12-02, les 24 restitutions publiées rendent toutes `simulation`**,
+limitées par l'axe **économique**. ⚠ Monter la connaissance à `inspecte` ne le
+change pas : les heures viennent de durées `estime` combinées à des paramètres
+de modèle.
+
+🔴 **`mesure_humaine` et `valide_par_un_tiers` sont HORS PORTÉE**, et le contrat
+le dit. Le domaine décrit ce que le contrat sait **porter**, pas ce que le
+dispositif sait **produire**.
+
+### Le protocole, destiné à une personne extérieure
+
+[`experimentation/PROTOCOLE_COMPARATIF.md`](experimentation/PROTOCOLE_COMPARATIF.md).
+Douze sections : les quatre profils, les trois grandeurs, les sept tâches, le
+contrebalancement expliqué **concrètement**, les critères de qualité et comment
+ils sont **contrôlés**, les exclusions, les **sept** facteurs de biais avec leur
+sens, les deux bornes, la marche à suivre, et ce que le protocole **ne peut pas
+établir**.
+
+🟢 **Deux des sept biais vont dans le sens qui nous défavorise.** Les nommer
+tous les sept, et pas seulement les cinq flatteurs, est la seule façon de rendre
+un résultat discutable.
+
+### Ce que `E6-CONSTRUCTION` n'établit pas
+
+| non établi | pourquoi |
+|---|---|
+| qu'une durée ait été **réellement** chronométrée | une grille remplie de mémoire produit la même forme, et aucun contrôle mécanique ne les distingue |
+| qu'une **mesure humaine** existe | aucune campagne de terrain n'a eu lieu : c'est `E6-QUALIFICATION` |
+| qu'une **surface** consomme le contrat de sortie | il est `NON TESTÉ` du point de vue d'un consommateur réel |
+| qu'un gain mesuré se **transporte** d'une tâche à l'autre | les tâches non mesurées restent `estime`, durée par durée, jamais par lot |
+
+```sh
+python -m pytest tests/test_campagne_e6.py -q              # 29 epreuves
+python scripts/importer_grille_c06.py --grille <g.csv> --campagne <c.json>
+python scripts/integrer_mesures_au_catalogue.py            # propose, n applique pas
+python scripts/assembler_restitution.py --verifier         # la porte contre la derive
+```
