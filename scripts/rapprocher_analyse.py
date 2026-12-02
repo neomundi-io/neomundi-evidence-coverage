@@ -212,6 +212,14 @@ def rapprocher(source: Path, corpus: Path, ref: str) -> dict[str, Any]:
             "octets": len(octets),
             "sha256": hashlib.sha256(octets).hexdigest(),
             "referential_version": str(referentiel.get("referential_version")),
+            # 🔴 `D-EVP-2`. La version date le TEXTE et ne bouge pas quand le
+            # contenu bouge : sans cette revision, deux artefacts du meme
+            # repertoire ont porte 30 et 41 exigences sous une etiquette
+            # unique, et les deux denominateurs etaient plausibles. C est
+            # `EVIDENCE-PRODUIT-01` et `-02`.
+            "referential_content_revision": str(
+                referentiel.get("referential_content_revision")
+            ),
             "status_du_referentiel": str(referentiel.get("status")),
         },
         "decomptes": {

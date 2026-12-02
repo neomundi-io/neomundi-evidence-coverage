@@ -1074,6 +1074,165 @@ jobs:
           print('le moteur economique ignore la jointure : la situation entre par la ventilation')
           "
 
+
+      # ---------------------------------------------------------------------
+      # `E1` -- LA PORTE QUI MANQUAIT : les provenances se comparent entre elles
+      # ---------------------------------------------------------------------
+      # 🔴 `EVIDENCE-PRODUIT-01`. Dans UN SEUL repertoire de corpus, deux
+      # artefacts declaraient deux provenances : `exigences.json` a `91dc62cf`
+      # (41 exigences / 19 articles) et `analyse.json` a `af5a6330` (30 / 17).
+      # C est `analyse.json` qui porte le numerateur de l axe d exhaustivite :
+      # l axe publiait 17 / 119 quand le referentiel en justifiait 19.
+      #
+      # 🔴 Rien ne le detectait, et ce n etait pas un defaut de surveillance :
+      # cette CI porte plus de trente portes nommees, dont cinq
+      # reproductibilites. Mais AUCUNE ne comparait les provenances entre
+      # elles, et le script qui rafraichit `analyse.json` n a aucun mode de
+      # verification -- il ecrit, ou rien. Le controle ne pouvait pas exister.
+      #
+      # ⚠ La contre-epreuve passe D ABORD. Un garde-fou dont personne n a
+      # mesure le refus ne protege rien, et un garde-fou vert sur une donnee
+      # deja alignee ne dit pas s il saurait crier.
+      - name: la porte de provenance REFUSE les six cas construits
+        run: python scripts/verifier_provenances.py --eprouver
+
+      - name: les artefacts actifs declarent la MEME provenance
+        run: python scripts/verifier_provenances.py
+
+      # 🔴 `EVIDENCE-PRODUIT-07`. Les 41 correspondances de la couche 4 sont le
+      # denominateur de l axe 2 et l entree du moteur economique : elles
+      # composent CHAQUE heure annoncee. Elles etaient le seul artefact derive
+      # sans provenance -- on ne pouvait pas dire de quelle revision du
+      # referentiel elles derivaient.
+      - name: les correspondances actives portent une provenance complete
+        run: |
+          python -c "
+          import json
+          from pathlib import Path
+          actif = json.loads(Path(
+              'correspondances/eu-ai-act/2026-07-27/v1/correspondances.json'
+          ).read_text(encoding='utf-8'))
+          assert actif['statut_de_version'] == 'active'
+          p = actif['provenance']
+          for champ in ('depot', 'ref', 'commit', 'chemin', 'octets', 'sha256',
+                        'referential_version', 'referential_content_revision'):
+              assert p.get(champ), champ
+          assert p['ce_que_cette_provenance_N_ETABLIT_PAS']
+          print('provenance complete :', p['commit'][:8], p['referential_content_revision'])
+          "
+
+      # 🔴 `EVIDENCE-PRODUIT-01`, le chiffre que la derive cachait. Le compte
+      # reste EXACT, jamais `>=` : un nombre qui ne peut plus baisser ne
+      # detecte plus une perte.
+      - name: l axe d exhaustivite vaut 19 sur 119, et 41 exigences
+        run: |
+          python -c "
+          import json
+          from pathlib import Path
+          d = json.loads(Path('corpus/eu-ai-act/2026-07-27/analyse.json')
+                         .read_text(encoding='utf-8'))['decomptes']
+          assert d['articles_du_corpus'] == 119, d
+          assert d['articles_avec_exigences_extraites'] == 19, d
+          assert d['exigences_atomiques'] == 41, d
+          e = json.loads(Path('corpus/eu-ai-act/2026-07-27/exigences.json')
+                         .read_text(encoding='utf-8'))['decomptes']
+          assert e['exigences'] == 41 and e['articles_distincts'] == 19, e
+          print('axe 1 =', d['articles_avec_exigences_extraites'], '/',
+                d['articles_du_corpus'], 'pour', d['exigences_atomiques'], 'exigences')
+          "
+
+      # ---------------------------------------------------------------------
+      # `E2` -- aucun decompte RETAPE dans une prose
+      # ---------------------------------------------------------------------
+      # 🔴 `EVIDENCE-PRODUIT-04`. Trois limites du jeu d hypotheses affirmaient
+      # des chiffres que LE MEME FICHIER contredisait : « les SIX parametres
+      # `simule` » quand il y en a quatre et que la phrase n en enumerait que
+      # quatre ; « vingt-et-un parametres, tous a l etat `hypothese` » quand il
+      # y en a douze portant `estime` et `simule`, et qu `hypothese` ne fait
+      # plus partie du domaine ferme ; et « les trois jeux ne font PAS varier
+      # les durees » quand deux facteurs les mettent a l echelle en sens
+      # oppose. ⚠ Les trois allaient dans le sens DEFAVORABLE a NeoMundi -- et
+      # c est pour cela qu elles ont survecu : une limite trop prudente ne se
+      # relit pas.
+      - name: les decomptes sont DERIVES, et la prose n en porte aucun
+        run: python -m pytest tests/test_provenances_et_decomptes.py -q
+
+      # ---------------------------------------------------------------------
+      # `E3` -- la jointure atteint la SURFACE, et pas seulement le moteur
+      # ---------------------------------------------------------------------
+      # 🔴 `EVIDENCE-PRODUIT-03`. Mesure du 2026-12-02 : zero occurrence de
+      # `situation`, `fourchette`, `plancher`, `plafond`, `connecteur`,
+      # `campagne` et `topologie` dans la page rendue. La correction du proxy
+      # vivait dans le moteur, et le rendu continuait de repondre a la question
+      # d avant -- « pour ce profil, toutes sources supposees disponibles ».
+      #
+      # ⚠ Le controle porte sur le VOCABULAIRE : une page qui ne peut pas
+      # NOMMER la variable corrigee ne peut pas la montrer. C est bon marche,
+      # et cela attrape la regression la plus probable -- une page regeneree
+      # sans la jointure.
+      - name: la surface privee NOMME la jointure et ses deux bornes
+        run: |
+          python -c "
+          from pathlib import Path
+          page = Path('simulateur/prive/index.html').read_text(encoding='utf-8').lower()
+          for mot in ('situation', 'fourchette', 'plancher', 'plafond',
+                      'connecteur', 'campagne', 'topo-', 'acquis', 'au mieux'):
+              assert mot in page, mot
+          assert '0,00 h' in page, 'aucune situation ne rend zero'
+          assert '..' in page, 'aucune fourchette rendue'
+          print('la page nomme la situation, ses sources et ses deux bornes')
+          "
+
+      - name: la jointure porte les HUIT profils et les TROIS scenarios
+        run: |
+          python -c "
+          import json
+          from pathlib import Path
+          d = json.loads(Path('jointure/eu-ai-act/2026-12-02/jointure.json')
+                         .read_text(encoding='utf-8'))
+          pp = d['jointures_par_profil']
+          assert len(pp) == 8, len(pp)
+          for entree in pp:
+              assert len(entree['situations']) == 5, entree['profil']
+              for s in entree['situations']:
+                  assert set(s['economie_par_scenario']) == {
+                      'prudent', 'median', 'optimiste'}, s['situation']
+                  for v in s['economie_par_scenario'].values():
+                      # 🔴 Une borne ne se rend JAMAIS seule.
+                      assert 'plancher_h' in v and 'plafond_h' in v
+                      assert v['plancher_h'] <= v['plafond_h'], s['situation']
+              # ⚠ Un perimetre vide reste un perimetre vide : zero exigence,
+              # donc zero economie -- et ce n est pas un defaut du moteur.
+              if entree['exigences_applicables'] == 0:
+                  for s in entree['situations']:
+                      for v in s['economie_par_scenario'].values():
+                          assert v['plafond_h'] == 0.0, entree['profil']
+          print(len(pp), 'profils x 5 situations x 3 scenarios, plancher <= plafond partout')
+          "
+
+      # 🔴 Et le controle symetrique : aucun profil SANS capacite mobilisable
+      # ne doit rendre une economie. Un scenario optimiste qui en fabriquerait
+      # une agirait sur l ANNONCE, pas sur le gain.
+      - name: aucune economie la ou aucune capacite n est mobilisable
+        run: |
+          python -c "
+          import json
+          from pathlib import Path
+          d = json.loads(Path('jointure/eu-ai-act/2026-12-02/jointure.json')
+                         .read_text(encoding='utf-8'))
+          vus = 0
+          for entree in d['jointures_par_profil']:
+              if entree['capacites_distinctes_mobilisables']:
+                  continue
+              vus += 1
+              for s in entree['situations']:
+                  for nom, v in s['economie_par_scenario'].items():
+                      assert v['plancher_h'] == 0.0 and v['plafond_h'] == 0.0, (
+                          entree['profil'], s['situation'], nom)
+          assert vus >= 1, 'aucun profil sans capacite : le controle n a rien mesure'
+          print(vus, 'profils sans capacite mobilisable rendent 0,00 h dans les TROIS scenarios')
+          "
+
       - name: ruff
         run: python -m ruff check .
 

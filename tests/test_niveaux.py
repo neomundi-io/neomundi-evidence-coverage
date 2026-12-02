@@ -34,12 +34,17 @@ def cascade():
 # --------------------------------------------------------------------------
 
 
-def test_la_cascade_est_119_113_17_0(cascade) -> None:
-    """🔴 Les quatre marches, et aucune ne se deduit d une autre."""
+def test_la_cascade_est_119_113_19_0(cascade) -> None:
+    """🔴 Les quatre marches, et aucune ne se deduit d une autre.
+
+    ⚠ La marche `interpretation` est passee de 17 a 19 le 2026-12-02 : non pas
+    par un travail nouveau, mais parce que `analyse.json` etait epingle a une
+    revision perimee du referentiel -- `EVIDENCE-PRODUIT-01`.
+    """
     assert cascade.denominateur == 119
     assert cascade.numerateur("inventaire") == 119
     assert cascade.numerateur("analyse") == 113
-    assert cascade.numerateur("interpretation") == 17
+    assert cascade.numerateur("interpretation") == 19
     assert cascade.numerateur("validation_juridique") == 0
 
 
@@ -102,8 +107,15 @@ def test_la_file_etroite_est_un_PLANCHER_et_l_elargie_la_borne(cascade) -> None:
     """Les deux bornes sortent ensemble, et dans cet ordre."""
     plancher = len(cascade.file_de_travail)
     elargie = len(cascade.file_de_travail_elargie)
-    assert plancher == 33
-    assert elargie == 77
+    # ⚠ Les DEUX bornes ont baisse de deux le 2026-12-02 -- 33 -> 31 et
+    # 77 -> 75 : deux articles de plus sont interpretes, donc deux de moins
+    # restent a instruire. La file baisse quand le travail avance, c est le
+    # sens attendu, et les comptes restent EXACTS pour que l autre sens se
+    # voie. 🔴 Les deux bougent ENSEMBLE, et il faut que ce soit le cas : une
+    # borne qui bouge seule signalerait que l une des deux files a ete
+    # recalculee sur une autre source que l autre.
+    assert plancher == 31
+    assert elargie == 75
     assert plancher < elargie, (
         "la file elargie doit contenir l etroite : un article a operateur nomme "
         "porte par construction du normatif"

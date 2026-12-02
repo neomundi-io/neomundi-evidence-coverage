@@ -2,26 +2,33 @@
   "document": "provenance-du-contrat-l3",
   "schema_version": 1,
   "pourquoi": "La couche 4 ne RETAPE aucun domaine ferme de la couche 3. Elle en lit les artefacts. Un domaine recopie a la main divergerait en silence, et c est exactement le defaut EVPACK-028 : un module qui AFFIRMAIT son independance en prose tout en portant en dur le vocabulaire d un seul texte.",
-  "copie_le": "2026-12-01",
+  "copie_le": "2026-12-02",
   "source": {
     "depot": "neomundi-io/neomundi-evidence-dossiers",
     "visibilite": "prive",
     "ref": "main",
-    "commit": "af5a6330aed129510fbd67a56d3c6ab7cd15b406"
+    "commit": "91db126c3aa29dd9314f2e03b04c5b7fb80778a8"
   },
   "artefacts": [
     {
       "chemin": "neomundi.evidence.dossier-1.schema.json",
       "chemin_source": "schemas/neomundi.evidence.dossier-1.schema.json",
-      "octets": 20170,
-      "sha256": "ce16cb68de7e0b27581f62ac4cb8285cee9e39a5429de016dfd2aacb173a7c41",
+      "octets": 20920,
+      "sha256": "41775ebf148ef7dd888b12037c5c36b3923812ca4e1e34279058f8d5804cac37",
       "ce_qu_il_porte": "L objet numerique de reference (D-10) et, sous $defs.couverture_exigence.properties.niveau.enum, le DOMAINE FERME des niveaux de contribution documentaire.",
-      "chemin_du_domaine_ferme": ["$defs", "couverture_exigence", "properties", "niveau", "enum"]
+      "chemin_du_domaine_ferme": [
+        "$defs",
+        "couverture_exigence",
+        "properties",
+        "niveau",
+        "enum"
+      ]
     }
   ],
   "limites": [
     "🔴 Ceci est une COPIE, pas un lien vif. Le depot source est PRIVE et aucun secret inter-depots n existe dans l organisation : la CI de ce depot ne peut PAS joindre la source. La derive est donc possible, et c est pourquoi elle est NOMMEE ici au lieu d etre supposee absente.",
     "🔴 Ce que la CI de ce depot verifie : que la copie est INTACTE par rapport a l empreinte declaree ci-dessus. Ce qu elle ne peut PAS verifier : que la source n a pas change depuis le commit cite.",
     "La reconciliation avec la source est une operation HUMAINE, outillee par scripts/reconcilier_contrat_l3.py, a conduire depuis un poste qui a acces aux deux depots."
-  ]
+  ],
+  "ce_qui_a_change_le_2026_12_02": "🟢 Recopie apres `D-EVP-2`. Le seul ecart avec la copie du 01/12 est l AJOUT de `$defs.reference_versionnee.properties.revision_de_contenu`, optionnelle. 🔴 Le DOMAINE FERME est INCHANGE -- verifie avant la recopie, et pas apres : les sept enumerations du schema sont identiques a l identique, et `required` de `reference_versionnee` ne bouge pas. Une recopie sans ce controle aurait pu importer un domaine elargi sans que personne ne le voie."
 }

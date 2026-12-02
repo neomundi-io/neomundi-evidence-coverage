@@ -538,6 +538,15 @@ dur&eacute;es sont des dires d&rsquo;expert et quatre param&egrave;tres sortent 
 <strong>Toute valeur que vous modifiez devient <code>simul&eacute;e</code></strong> \u2014 une
 valeur saisie &agrave; la main n&rsquo;est ni mesur&eacute;e ni d&eacute;clar&eacute;e par un tiers.</div>
 
+<div class="bandeau"><strong>Ce calculateur r&eacute;pond &agrave; la question du PROFIL, pas
+de la SITUATION.</strong> Il suppose toutes les sources d&rsquo;observation
+disponibles chez le client. 🔴 Sur un p&eacute;rim&egrave;tre identique, la r&eacute;ponse
+r&eacute;elle va de <strong>0,00 h</strong> &agrave; la valeur pleine selon les sources qui
+existent vraiment &mdash; connecteur, campagne, dossier. Pour cette r&eacute;ponse,
+lire <code>simulateur/prive/index.html</code>, qui consomme la jointure.
+⚠ La jointure n&rsquo;est <strong>pas</strong> r&eacute;impl&eacute;ment&eacute;e ici, &agrave; dessein : une
+seconde impl&eacute;mentation divergerait, et la divergence serait invisible.</div>
+
 <div class="bandeau"><strong>Ce calculateur ne fait pas autorit&eacute;.</strong> La formule
 y est <strong>r&eacute;impl&eacute;ment&eacute;e en JavaScript</strong>, et deux impl&eacute;mentations de la
 m&ecirc;me formule divergent toujours. La page compare donc son calcul &agrave; celui du

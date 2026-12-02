@@ -2,12 +2,12 @@
   "document": "jeux-d-hypotheses-economiques",
   "schema_version": 1,
   "hypotheses_version": "2026-12-01",
-  "ce_que_ce_fichier_est": "Les parametres economiques, en TROIS jeux versionnes -- prudent, central, haut. Chaque parametre porte sa valeur, son ETAT et sa SOURCE.",
+  "ce_que_ce_fichier_est": "Les parametres economiques, en TROIS jeux versionnes -- `prudent`, `median`, `optimiste`. Chaque parametre porte sa valeur, son ETAT et sa SOURCE. ⚠ Les identifiants sont ceux-la : cette description a dit « prudent, central, haut » alors que le moteur lit `median` et `optimiste`, et un nom de jeu cite de travers ne retrouve aucun resultat.",
   "les_quatre_proprietes": {
     "configurable": "🟢 tenue : aucune valeur n est dans le moteur. Il refuse de calculer sans un jeu passe a l appel.",
     "sourcee": "🟢 tenue : chaque parametre porte une origine, y compris lorsqu elle est une supposition assumee.",
     "versionnee": "🟢 tenue : un resultat cite l identifiant du jeu qui l a produit.",
-    "distinguee_du_resultat": "🟢 tenue : l etat `mesure` / `extrapole` / `hypothese` / `valide` voyage AVEC chaque nombre, pas avec le document."
+    "distinguee_du_resultat": "🟢 tenue : l etat voyage AVEC chaque nombre, pas avec le document. 🔴 Le domaine est FERME et ORDONNE a SIX valeurs depuis le 2026-12-01 -- `simule` < `estime` < `declare` < `extrapole` < `mesure` < `valide`. Cette ligne citait encore quatre etats dont `hypothese`, qui n en fait plus partie."
   },
   "pourquoi_la_base_ETP_est_un_parametre": "🔴 Un ETP n est PAS une unite universelle. 1 607 h (France, duree legale), 1 820 h ou 2 080 h (usage anglo-saxon) donnent TROIS resultats differents pour les memes heures economisees. La base est donc declaree, versionnee, et citee avec le resultat. La figer dans le code transformerait un choix en loi de la nature.",
   "pourquoi_le_prix_est_ABSENT": "🔴 Le prix de NeoMundi est la SEULE sortie qui ne depend d aucune mesure technique : il depend d une decision commerciale, qui appartient au porteur du projet. Il est donc `null` dans les trois jeux, et le moteur rend les economies nettes et le ROI `non_calculable`. ⚠ Un prix deduit d un cout d infrastructure, ou un « ordre de grandeur » invente pour que le ROI sorte, sont interdits. Tant qu il manque, le simulateur reste UTILISABLE : il rend les sorties 1 a 7.",
@@ -212,12 +212,12 @@
     }
   ],
   "limites": [
-    "🔴 Les SIX parametres a l etat `simule` -- deux facteurs de duree, la granularite de preuve, la part incrementale -- sortent d un MODELE et d aucune source. Ils encadrent une ignorance. ⚠ Aucun rendu ne doit presenter un total sans eux.",
-    "🔴 AUCUN parametre n est mesure. Vingt-et-un parametres, tous a l etat `hypothese`. Les taux horaires et les couts sont des SUPPOSITIONS ASSUMEES, sans source publique citee -- et un resultat les porte jusqu a sa derniere ligne.",
+    "🔴 Les parametres a l etat `simule` -- les deux facteurs de duree, la granularite de preuve et la part incrementale -- sortent d un MODELE et d aucune source. Ils encadrent une ignorance. ⚠ Aucun rendu ne doit presenter un total sans eux. 🔴 Leur NOMBRE n est pas ecrit ici : il est derive sous `decomptes_derives.hypotheses_par_jeu` des resultats. Cette ligne a dit « SIX » pendant qu elle en enumerait QUATRE, et quatre est le compte reel -- `EVIDENCE-PRODUIT-04`.",
+    "🔴 AUCUN parametre n atteint l etat `mesure`. Les taux horaires et les couts sont des SUPPOSITIONS ASSUMEES, sans source publique citee -- et un resultat les porte jusqu a sa derniere ligne. 🔴 Le decompte par etat est DERIVE sous `decomptes_derives` : cette ligne a annonce « vingt-et-un parametres, tous a l etat `hypothese` » alors qu il y en a douze, qu ils portent `estime` et `simule`, et qu `hypothese` ne fait plus partie du domaine ferme des six etats. Les vingt-et-un sont les DUREES du catalogue, pas des parametres -- deux grandeurs confondues dans une seule phrase.",
     "🔴 Le prix est ABSENT dans les trois jeux. Les economies nettes et le ROI sortent donc `non_calculable`, et c est un etat legitime, pas une panne.",
     "🔴 `granularite_de_preuve` et `part_incrementale_sur_preuve_partagee` sont a l etat `simule` : deux choix de modele, sans aucune source. Leur effet conjoint sur l economie annoncee atteint 70 %, et aucun rendu ne doit montrer un total sans eux.",
     "🔴 `part_incrementale_sur_preuve_partagee` est a l etat `simule` : c est un choix de modele, sans aucune source. C est le parametre le plus consequent du jeu apres les durees, et le premier a soumettre a un praticien.",
-    "⚠ Les trois jeux ne font varier que le taux horaire, les couts et le nombre de dossiers. Ils ne font PAS varier les durees du catalogue de taches : un scenario sur les durees exigerait de mesurer d abord, pour savoir de quoi on s ecarte.",
+    "⚠ Les trois jeux ne changent AUCUNE duree du catalogue : ils les mettent a l echelle par `facteur_duree_de_reference` et `facteur_residuel`, qui varient en sens OPPOSE. Les durees APPLIQUEES varient donc, et c est voulu -- l incertitude dominante porte sur elles, et une simulation parametrique qui ne fait pas varier l inconnue principale ne simule rien. 🔴 La version precedente de cette ligne affirmait l inverse, contredisant a la fois la donnee du present fichier et le document directeur.",
     "⚠ La regle de residuel par dossier est la MEME dans les trois jeux (`pondere_par_couverture`), pour la meme raison que la base ETP : faire varier une METHODE entre scenarios ferait bouger le resultat sans qu aucune hypothese de cout ne change.",
     "⚠ La base ETP est la MEME dans les trois jeux. Ce n est pas un oubli : faire varier la base ferait varier le resultat ETP sans qu aucune heure economisee ne change, ce qui serait trompeur. Pour comparer deux bases, il faut deux resultats, pas deux scenarios.",
     "🔴 Un chiffre presente sans son scenario est le scenario HAUT, toujours. Le moteur cite donc le jeu employe dans chaque resultat."

@@ -40,6 +40,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import sys
 from pathlib import Path
 from typing import Any
@@ -56,6 +57,16 @@ V1 = RACINE / "correspondances" / "eu-ai-act" / "2026-07-27" / "v1"
 TACHES = RACINE / "economie" / "taches" / "2026-12-01"
 HYPOTHESES = RACINE / "economie" / "hypotheses" / "2026-12-01"
 SORTIE = RACINE / "simulateur" / "prive" / "index.html"
+
+#: 🔴 `E3` / `EVIDENCE-PRODUIT-03`. La jointure existait, testee et
+#: reproductible, et AUCUNE surface lisible ne la lisait : ni ce script ni
+#: `rendre_calculateur.py` n ouvraient ce repertoire. La page repondait donc
+#: « pour ce profil, toutes sources supposees disponibles » quand le lecteur
+#: demande « pour MON infrastructure » -- et l ecart entre les deux reponses
+#: va de 0,00 h a 14,75 h sur le meme perimetre.
+JOINTURE = (
+    RACINE / "jointure" / "eu-ai-act" / "2026-12-02" / "jointure.json"
+)
 
 
 #: 🔴 Les blocs de la page dont la raison d etre est de DENIER.
@@ -74,6 +85,16 @@ BLOCS_DE_DENEGATION: tuple[str, ...] = (
     r'<ul class="limites">.*?</ul>',
     r'<p class="note">.*?</p>',
     r"<footer>.*?</footer>",
+    # 🔴 Ajoute par `E3`. La cellule `manque` dit CE QUE LE REGLEMENT ATTEND et
+    # que NeoMundi ne produit PAS : c est une declaration d ABSENCE, et elle
+    # cite donc necessairement le vocabulaire du texte. L article 42 presume
+    # « conforme » un systeme certifie en cybersecurite, et la cellule le
+    # rapporte en ajoutant « ce chemin est juridique, pas metrologique ».
+    #
+    # ⚠ L exclusion est NARROWE a dessein : seule `td.manque` en beneficie, et
+    # un test verifie qu elle ne s elargit pas. Exclure la table entiere
+    # aveuglerait le garde-fou sur les colonnes qui, elles, AFFIRMENT.
+    r'<td class="manque">.*?</td>',
 )
 
 #: 🔴 Les libelles des etats, et aucun n est flatteur.
@@ -85,6 +106,24 @@ LIBELLE_ETAT: dict[str, str] = {
     "mesure": "mesuré — chronométré",
     "valide": "validé par un tiers indépendant",
     "non_calculable": "non calculable",
+}
+
+#: Les libelles de source, et chacun dit POURQUOI il vaut ce qu il vaut.
+LIBELLE_SOURCE: dict[str, str] = {
+    "disponible": "disponible",
+    "indisponible": "absente",
+    "inconnu": "INCONNUE",
+}
+
+#: 🔴 Ce que chaque borne signifie, et pourquoi les deux sortent ensemble.
+SENS_DES_BORNES: dict[str, str] = {
+    "plancher": (
+        "ce qui est ACQUIS : toute source inconnue y est comptee comme absente"
+    ),
+    "plafond": (
+        "ce qui est AU MIEUX : toute source inconnue y est comptee comme "
+        "disponible"
+    ),
 }
 
 STYLE = """
@@ -126,6 +165,22 @@ STYLE = """
            font-size:.82rem; color:#5a564e; }
   code { font-family:ui-monospace,monospace; font-size:.86em; background:#f4f2ee;
          padding:.05rem .25rem; }
+  .lire { border:1px solid var(--trait); background:#f9f8f5; padding:1rem 1.1rem;
+          margin:1.5rem 0; font-size:.9rem; }
+  .lire ol { margin:.5rem 0 0; padding-left:1.3rem; }
+  .lire li { margin:.25rem 0; }
+  .src { display:inline-block; font-size:.76rem; font-family:ui-monospace,monospace;
+         padding:.05rem .35rem; border-radius:.2rem; border:1px solid var(--trait); }
+  .src-disponible { background:#eef7f1; color:var(--mesure); border-color:#b9ddc7; }
+  .src-indisponible { background:#f4f2ee; color:#5a564e; }
+  .src-inconnu { background:#fdf4f4; color:var(--absent); border-color:#e8c0c0; }
+  .fourchette { white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .serree { color:#5a564e; }
+  details { margin:.5rem 0 1rem; }
+  summary { cursor:pointer; font-size:.92rem; padding:.2rem 0; }
+  table.exig { font-size:.86rem; }
+  table.exig td { vertical-align:top; }
+  .manque { color:#6b4a0f; }
 """
 
 
@@ -327,7 +382,230 @@ def fiche(payload: dict[str, Any]) -> str:
     return "\n".join(morceaux)
 
 
-def rendre(payloads: list[dict[str, Any]], jeu: str) -> str:
+
+def heures_fourchette(bloc: dict[str, Any], scenario: str) -> str:
+    """Les deux bornes, TOUJOURS ensemble, avec leur etat.
+
+    🔴 Une borne ne se rend jamais seule. Publier le seul plafond ferait
+    paraitre la couverture plus grande qu elle n est ACQUISE ; le seul plancher,
+    plus petite qu elle ne peut ETRE. ⚠ Quand les deux coincident, on le DIT --
+    « fourchette serree » -- au lieu de laisser croire a une precision.
+    """
+    valeurs = bloc[scenario]
+    bas, haut = valeurs["plancher_h"], valeurs["plafond_h"]
+    etat = valeurs["plancher_etat"]
+    marque = (
+        f'<span class="etat etat-{e(etat)}">'
+        f"{e(LIBELLE_ETAT.get(etat, etat))}</span>"
+    )
+    fmt = lambda v: f"{v:,.2f}".replace(",", " ").replace(".", ",")  # noqa: E731
+    if bas == haut:
+        return (
+            f'<span class="fourchette serree">{e(fmt(bas))} h</span>{marque}'
+        )
+    return (
+        f'<span class="fourchette">{e(fmt(bas))} .. {e(fmt(haut))} h</span>'
+        f"{marque}"
+    )
+
+
+def bloc_situations(entree: dict[str, Any], scenarios: list[str]) -> str:
+    """🔴 LE bloc que `EVIDENCE-PRODUIT-03` reprochait a cette page d ignorer.
+
+    Il repond a « pour MA situation », et non a « pour ce profil, toutes
+    sources supposees disponibles ».
+    """
+    morceaux: list[str] = ["<h3>Selon la situation déclarée du client</h3>"]
+
+    if not entree["situations"]:
+        return ""
+
+    entetes = "".join(f"<th>{e(x)}</th>" for x in scenarios)
+    lignes: list[str] = []
+    for situation in entree["situations"]:
+        sources = "".join(
+            f'<span class="src src-{e(etat)}">{e(nom)} : '
+            f"{e(LIBELLE_SOURCE[etat])}</span> "
+            for nom, etat in situation["sources"].items()
+        )
+        plancher = situation["plancher"]
+        plafond = situation["plafond"]
+        mobilisables = (
+            f'{plancher["exigences_mobilisables"]}'
+            if plancher["exigences_mobilisables"]
+            == plafond["exigences_mobilisables"]
+            else f'{plancher["exigences_mobilisables"]}'
+            f' .. {plafond["exigences_mobilisables"]}'
+        )
+        capacites = (
+            f'{plancher["capacites_distinctes_mobilisables"]}'
+            if plancher["capacites_distinctes_mobilisables"]
+            == plafond["capacites_distinctes_mobilisables"]
+            else f'{plancher["capacites_distinctes_mobilisables"]}'
+            f' .. {plafond["capacites_distinctes_mobilisables"]}'
+        )
+        couv = plancher["couverture"]
+        couv_h = plafond["couverture"]
+        ventile = (
+            f'{couv["entierement_couvertes"]} / '
+            f'{couv["partiellement_couvertes"]} / '
+            f'{couv["non_couvertes"]} / '
+            f'{couv["hors_portee_technique"]}'
+        )
+        if couv != couv_h:
+            ventile += (
+                " &nbsp;..&nbsp; "
+                f'{couv_h["entierement_couvertes"]} / '
+                f'{couv_h["partiellement_couvertes"]} / '
+                f'{couv_h["non_couvertes"]} / '
+                f'{couv_h["hors_portee_technique"]}'
+            )
+        heures = "".join(
+            f'<td class="n">'
+            f'{heures_fourchette(situation["economie_par_scenario"], s)}</td>'
+            for s in scenarios
+        )
+        inconnues = situation["sources_inconnues"]
+        note = (
+            ""
+            if not inconnues
+            else (
+                '<div class="note">🔴 Source(s) <strong>'
+                + e(", ".join(inconnues))
+                + "</strong> non renseignée(s) : le résultat est une "
+                "<strong>fourchette</strong>, et elle n’est pas tranchée en "
+                "silence.</div>"
+            )
+        )
+        # 🔴 Le côté MATRICE de la convergence : quelles topologies le client
+        # câble réellement. Sans elles, « connecteur : disponible » ne dit pas
+        # D’OÙ vient l’observation — et `connecteur` est la seule des trois
+        # sources qui soit DÉRIVÉE, les deux autres étant déclarées.
+        cablees = "".join(
+            f'<div class="note"><code>{e(x)}</code></div>'
+            for x in situation["topologies_cablees"]
+        ) or '<span class="vide">aucune topologie câblée</span>'
+        lignes.append(
+            f"<tr><td><code>{e(situation['situation'])}</code>{note}"
+            f"{cablees}</td>"
+            f"<td>{sources}</td>"
+            f'<td class="n">{e(mobilisables)}</td>'
+            f'<td class="n">{e(capacites)}</td>'
+            f'<td class="n">{ventile}</td>'
+            f"{heures}</tr>"
+        )
+
+    morceaux.append(
+        "<table><tr><th>situation déclarée</th><th>sources d’observation</th>"
+        "<th>exigences mobilisables</th><th>capacités mobilisables</th>"
+        "<th>couverture : entière / partielle / non couverte / hors portée</th>"
+        f"{entetes}</tr>" + "".join(lignes) + "</table>"
+    )
+    morceaux.append(
+        '<p class="note">🔴 <strong>Les colonnes de scénario portent une '
+        "fourchette, jamais un nombre seul</strong> dès qu’une source est "
+        "inconnue : <em>plancher</em> = "
+        + e(SENS_DES_BORNES["plancher"])
+        + " ; <em>plafond</em> = "
+        + e(SENS_DES_BORNES["plafond"])
+        + ". Une situation sans aucune source rend <strong>0,00 h</strong>, et "
+        "c’est la bonne réponse — pas une panne.</p>"
+    )
+    morceaux.append(
+        '<p class="note">⚠ <strong>La situation change la couverture, jamais '
+        "l’état d’une durée.</strong> Toutes les durées restent au mieux "
+        "<code>estimé</code>, et le résultat sort <code>simulé</code> dès qu’un "
+        "paramètre de modèle change une valeur. Aucune heure de cette page n’a "
+        "été chronométrée.</p>"
+    )
+    return "\n".join(morceaux)
+
+
+def bloc_exigences(entree: dict[str, Any]) -> str:
+    """Les articles et exigences du périmètre, et ce qui reste à la charge.
+
+    ⚠ `ce_qui_manque` n est pas un ornement : sans lui, une couverture
+    PARTIELLE se lit comme une couverture.
+    """
+    if not entree["perimetre"]:
+        return ""
+    lignes = "".join(
+        "<tr>"
+        f"<td><code>{e(ligne['exigence'])}</code></td>"
+        f"<td class=\"n\">{e(ligne['annexe'] or ('art. ' + str(ligne['article'])))}</td>"
+        f"<td>{e(ligne['couverture_du_besoin'])}</td>"
+        f"<td>{e(len(ligne['capacites_candidates']))}</td>"
+        f"<td class=\"manque\">{e(ligne['ce_qui_manque'] or '—')}</td>"
+        "</tr>"
+        for ligne in entree["perimetre"]
+    )
+    return (
+        "<details><summary>Les "
+        f"{len(entree['perimetre'])} exigences du périmètre, et ce qui reste à "
+        "la charge du client</summary>"
+        '<table class="exig"><tr><th>exigence</th><th>source</th>'
+        "<th>couverture du besoin</th><th>capacités citées</th>"
+        "<th>ce qui reste à la charge du client</th></tr>"
+        f"{lignes}</table>"
+        '<p class="note">🔴 Aucune ligne ne dit « conforme », et le domaine des '
+        "niveaux n’en contient aucun. Une capacité <em>citée</em> est "
+        "<strong>candidate</strong> : rien n’établit qu’elle ait été mobilisée "
+        "sur un périmètre réel.</p></details>"
+    )
+
+
+
+def bloc_taches(derives: dict[str, Any], taches: list[dict[str, Any]]) -> str:
+    """Les tâches documentaires et leur part résiduelle — le travail humain.
+
+    🔴 Les décomptes sont DÉRIVÉS, jamais écrits : trois affirmations fausses
+    vivaient dans la prose du jeu d hypothèses, et une quatrième dans le
+    bandeau de cette page même — « vingt-et-une durées et vingt-quatre
+    paramètres ». C est `EVIDENCE-PRODUIT-04`.
+    """
+    lignes = "".join(
+        "<tr>"
+        f"<td><code>{e(tache['id'])}</code></td>"
+        f"<td>{e(tache['famille'])}</td>"
+        f"<td>{e(tache['unite'])}</td>"
+        f'<td class="n">{e(tache["frequence_par_an"])}</td>'
+        f'<td class="n">{e(tache["temps_de_reference_h"])}</td>'
+        f'<td class="n">{e(tache.get("temps_residuel_couverture_totale_h"))}</td>'
+        f'<td class="n">{e(tache.get("temps_residuel_couverture_partielle_h"))}</td>'
+        "</tr>"
+        for tache in taches
+    )
+    etats = ", ".join(
+        f"{nombre} × <code>{e(nom)}</code>"
+        for nom, nombre in derives["durees_par_etat"].items()
+    )
+    return (
+        "<h2>Le travail humain : ce qui reste à faire, tâche par tâche</h2>"
+        '<p class="note">Une tâche <strong>par exigence</strong> se répète avec '
+        "le périmètre ; une tâche <strong>par dossier</strong> ne s’y adapte "
+        "pas — elle a été estimée POUR un périmètre, et le moteur "
+        "<strong>alerte</strong> au-delà d’un facteur deux sans jamais "
+        "ajuster.</p>"
+        "<table><tr><th>tâche</th><th>famille</th><th>unité</th>"
+        "<th>fois / an</th><th>référence (h)</th><th>résiduel total (h)</th>"
+        "<th>résiduel partiel (h)</th></tr>"
+        f"{lignes}</table>"
+        f'<p class="note">🔴 <strong>'
+        f'{derives["durees_du_catalogue"]} durées</strong> au catalogue, '
+        f"réparties en {etats}. <strong>Aucune n’atteint "
+        f'<code>{e(derives["aucune_duree_ni_parametre_n_atteint"])}</code></strong> '
+        "— c’est l’objet du lot `C06`, qui demande un humain avec un "
+        "chronomètre, et qu’aucun script ne peut faire à sa place.</p>"
+    )
+
+
+def rendre(
+    payloads: list[dict[str, Any]],
+    jeu: str,
+    jointure: dict[str, Any],
+    derives: dict[str, Any],
+    taches: list[dict[str, Any]],
+) -> str:
     premier = payloads[0]
     limites = "".join(
         f"<li>{e(x.replace('🔴 ', '').replace('⚠ ', ''))}</li>"
@@ -336,7 +614,40 @@ def rendre(payloads: list[dict[str, Any]], jeu: str) -> str:
     denegations = "".join(
         f"<li>{e(x.replace('🔴 ', ''))}</li>" for x in premier["ce_qu_elle_ne_montre_PAS"]
     )
-    fiches = "\n".join(fiche(x) for x in payloads)
+    # 🔴 `E3`. Chaque fiche de profil est desormais suivie de SA jointure :
+    # la couverture potentielle, puis ce que la situation reelle du client en
+    # laisse. Les deux cote a cote, parce que l ecart EST l information.
+    scenarios = list(derives["facteurs_par_jeu"])
+    par_profil = {x["profil"]: x for x in jointure["jointures_par_profil"]}
+    assemblees: list[str] = []
+    for charge in payloads:
+        assemblees.append(fiche(charge))
+        entree = par_profil.get(charge["profil"]["libelle"])
+        if entree is not None:
+            assemblees.append(bloc_situations(entree, scenarios))
+            assemblees.append(bloc_exigences(entree))
+    fiches = "\n".join(x for x in assemblees if x)
+
+    # 🔴 `EVIDENCE-PRODUIT-04`, dans cette page meme. Le bandeau annoncait
+    # « vingt-et-une durees et vingt-quatre parametres » : les durees sont bien
+    # vingt-et-une, les parametres sont DOUZE par jeu, et aucun ne porte l etat
+    # `hypothese`, qui ne fait plus partie du domaine ferme. Un nombre recopie
+    # dans une prose ne bouge pas avec la donnee.
+    par_jeu = derives["hypotheses_par_jeu"][jeu]
+    etats_params = ", ".join(
+        f"{nombre} <code>{x}</code>" for x, nombre in par_jeu["par_etat"].items()
+    )
+    bloc_des_taches = bloc_taches(derives, taches)
+    bandeau_decomptes = (
+        f'La part mesurée de l’économie vaut <strong>'
+        f'{e(premier["economies"]["part_mesuree"])}</strong> : les '
+        f'<strong>{derives["durees_du_catalogue"]} durées</strong> du catalogue '
+        f'et les <strong>{par_jeu["parametres"]} paramètres</strong> du jeu '
+        f'<code>{e(jeu)}</code> ({etats_params}) sont des dires d’expert ou des '
+        f'sorties de modèle. 🔴 <strong>Aucun n’atteint '
+        f'<code>{e(derives["aucune_duree_ni_parametre_n_atteint"])}</code></strong>, '
+        f'et ces décomptes sont DÉRIVÉS de la donnée, pas écrits ici.'
+    )
     return f"""<!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -350,16 +661,33 @@ def rendre(payloads: list[dict[str, Any]], jeu: str) -> str:
 
 <div class="bandeau">
 <strong>Rien sur cette page n’est une mesure.</strong>
-La part mesurée de l’économie vaut <strong>0,0 %</strong> : vingt-et-une durées
-et vingt-quatre paramètres sont des dires d’expert. Les chiffres portant une
-trame hachurée et la mention <code>hypothèse</code> n’ont jamais été
-chronométrés.
+{bandeau_decomptes}
+</div>
+
+<div class="lire">
+<strong>Comment lire cette page, en quatre points.</strong>
+<ol>
+<li><strong>Un profil</strong> dit à quelles exigences le texte vous soumet.
+Il ne dépend pas de NeoMundi.</li>
+<li><strong>La couverture potentielle</strong> dit ce que NeoMundi
+<em>pourrait</em> documenter — toutes sources d’observation supposées
+disponibles.</li>
+<li><strong>La situation déclarée</strong> dit ce que NeoMundi peut documenter
+<em>chez vous</em>, selon les sources qui y existent réellement. 🔴 C’est le
+seul des deux qui vous concerne, et l’écart entre les deux va de
+<strong>0,00 h</strong> à la valeur pleine sur un périmètre identique.</li>
+<li><strong>Chaque nombre porte son état.</strong> Un nombre sans son état
+n’existe pas sur cette page : la fonction qui écrit une valeur écrit son état
+dans la même balise.</li>
+</ol>
 </div>
 
 <h2>Ce que cette page ne montre pas</h2>
 <ul class="limites">{denegations}</ul>
 
 {fiches}
+
+{bloc_des_taches}
 
 <h2>Les limites du modèle</h2>
 <ul class="limites">{limites}</ul>
@@ -426,7 +754,31 @@ def main() -> int:
         }
         payloads.append(contenu)
 
-    rendu = rendre(payloads, arguments.jeu)
+    # 🔴 `E3`. La jointure est LUE, pas recalculee : elle a son propre
+    # artefact reproductible (`joindre_topologies.py --verifier`), et la
+    # recalculer ici creerait une seconde implementation de la meme chose.
+    if not JOINTURE.is_file():
+        print(f"🔴 ABSENTE : {JOINTURE.relative_to(RACINE)}")
+        print("  Lancer d abord `python scripts/joindre_topologies.py`.")
+        return 2
+    jointure = json.loads(JOINTURE.read_text(encoding="utf-8"))
+    if "jointures_par_profil" not in jointure:
+        print(
+            "🔴 La jointure ne porte pas `jointures_par_profil` : elle est "
+            "anterieure a `E3`. Regenerer avec `joindre_topologies.py`."
+        )
+        return 2
+
+    derives = json.loads(
+        (
+            RACINE / "economie" / "resultats" / "2026-12-01" / "resultats.json"
+        ).read_text(encoding="utf-8")
+    )["decomptes_derives"]
+    taches = json.loads(
+        (TACHES / "taches.json").read_text(encoding="utf-8")
+    )["taches"]
+
+    rendu = rendre(payloads, arguments.jeu, jointure, derives, taches)
 
     if arguments.verifier:
         if not SORTIE.is_file():

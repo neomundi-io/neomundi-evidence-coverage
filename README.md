@@ -8,31 +8,56 @@ tâches documentaires, modèle économique.
 > aux couches 1 à 3, et les y laisser est la seule raison pour laquelle ce
 > dépôt peut exister sans dupliquer quoi que ce soit.
 
-**État au 2026-12-01 : `C00` socle · `C01` corpus, axe 1 et analyse · `C02`
-registre des capacités.** Le corpus est inventorié sur les octets du Journal
-officiel — **119 articles, 14 annexes** — et la **cascade des quatre niveaux**
-se mesure :
+**État au 2026-12-02 : `C00` → `C05` livrés, jointure `P7` livrée, et
+`E1`+`E2`+`E3` de la mission `EVIDENCE-002` livrés.** Le corpus est inventorié
+sur les octets du Journal officiel — **119 articles, 14 annexes** — et la
+**cascade des quatre niveaux** se mesure :
 
 | niveau | effectif |
 |---|---|
 | 1 — inventaire | **119** / 119 |
 | 2 — analyse *(mécanique, reproductible)* | **113** / 119 |
-| 3 — interprétation *(exigences atomiques tirées)* | **17** / 119 |
+| 3 — interprétation *(exigences atomiques tirées)* | **19** / 119 |
 | 4 — **validation juridique** | 🔴 **0** / 119 |
+
+> ⚠ **Cet en-tête annonçait `C00`→`C02` et une interprétation à `17 / 119`
+> jusqu'au 2026-12-02, et les deux étaient faux.** Les lots `C03` à `C07`
+> étaient fusionnés sur ce même `main`, et `analyse.json` restait épinglé à une
+> révision périmée du référentiel. C'est `EVIDENCE-PRODUIT-05` et
+> `EVIDENCE-PRODUIT-01` : un état d'avancement **écrit** ne bouge pas avec la
+> donnée, et il se lit comme un fait. 🟢 La porte qui le ferme est
+> `scripts/verifier_provenances.py`, et elle refuse **six** cas construits.
 
 🔴 **Le registre des capacités a quitté ce dépôt.** Il est devenu un **actif
 transversal** dans `neomundi-io/neomundi-capability-registry` — **41 capacités
 déclarées, 37 comptabilisées, 90 témoins résolus, 13 domaines**. Ce dépôt le
 **consomme** par une copie à empreinte déclarée, et un test interdit son retour
-ici. Le rapprochement exigence ↔ capacité est **préparé sans rien présumer** :
-🔴 **axe 2 = 0 / 30**, zéro capacité candidate. L'axe 3 (économie) n'est **pas**
-construit — sa spécification est consignée dans le document directeur.
+ici.
+
+🟢 **L'axe 2 est instruit, et l'axe 3 est construit.** Les
+**41** correspondances candidates se répartissent en
+**15** partiellement couvertes,
+**14** non couvertes et
+**12** hors portée technique —
+🔴 **zéro entièrement couverte**, et c'est le résultat, pas une modestie de
+rédaction. L'axe 3 rend les **neuf sorties** pour **8 profils × 3 scénarios**,
+et la jointure `P7` les rend pour **8 profils × 5 situations × 3 scénarios**.
+
+🔴 **Aucune heure n'est mesurée pour autant.** Toutes les durées sont `estime`,
+le résultat sort `simule`, et les sorties 8 et 9 — prix, économies nettes, ROI —
+restent `non_calculable` : le prix est une **décision commerciale** absente
+(`D-EVP-1`).
 
 🔴 **Deux files de travail, et la première est un plancher.** 44 articles
-nomment un opérateur, 33 d'entre eux ne sont pas interprétés. Mais les
+nomment un opérateur ; **31** d'entre eux ne sont pas interprétés. Mais les
 articles **10 à 15** — cœur des exigences haut risque — ne nomment **aucun**
 opérateur : le règlement y écrit *« High-risk AI systems shall… »* et c'est
-l'article 16 qui attribue. La file élargie compte donc **77** articles. Le plan, les décisions et les arbitrages vivent
+l'article 16 qui attribue. La file élargie compte donc **75** articles.
+
+⚠ **Les deux bornes ont baissé de deux le 2026-12-02** — 33 → 31 et 77 → 75 —
+parce que deux articles de plus sont interprétés. 🔴 Elles bougent **ensemble**,
+et un test l'exige : une borne qui bougerait seule signalerait que l'une des
+deux files a été calculée sur une autre source que l'autre. Le plan, les décisions et les arbitrages vivent
 dans `neomundi-io/neomundi-technical-architecture` — **pas ici**, parce qu'un
 plan recopié dans deux dépôts divergerait.
 
@@ -166,21 +191,27 @@ Il ne **recopie pas** le texte des articles non plus : une seconde copie du JO
 divergerait de la première. Les extraits d'amendement sont bornés, et la borne
 est annoncée.
 
-### 🔴 L'axe 1 aujourd'hui : **17 / 119**
+### 🔴 L'axe 1 aujourd'hui : **19 / 119**
 
 Le numérateur existe désormais, et il est bas.
 
 | | |
 |---|---|
-| articles portant **au moins une exigence atomique** extraite et sourcée | **17** |
+| articles portant **au moins une exigence atomique** extraite et sourcée | **19** |
 | articles du corpus versionné | **119** |
-| articles **non analysés** | **102** |
-| exigences atomiques | **30** |
+| articles **non analysés** | **100** |
+| exigences atomiques | **41** |
 | interprétations **relues par un juriste** | 🔴 **0 sur 119** |
 
-⚠ **Trente exigences sur dix-sept articles ne font pas « 30 / 119 ».** L'axe 1
-compte des **articles** ; mélanger les unités gonflerait le numérateur de treize
-sans qu'un seul article de plus ait été lu. Un test le tient.
+⚠ **41 exigences sur 19 articles ne font pas « 41 / 119 ».** L'axe 1
+compte des **articles** ; mélanger les unités gonflerait le numérateur sans
+qu'un seul article de plus ait été lu. Un test le tient.
+
+🔴 **Ce chiffre a été publié à `17 / 119` jusqu'au 2026-12-02, et c'était
+faux** : `analyse.json` était épinglé à la révision du référentiel d'avant son
+extension, alors que `exigences.json`, **dans le même répertoire**, pointait la
+révision courante. ⚠ L'erreur allait dans le sens qui **sous-estime** NeoMundi,
+et c'est pour cela qu'elle a survécu : personne ne relit un chiffre prudent.
 
 🔴 **Et `exigences_extraites` ne veut pas dire « article entièrement analysé ».**
 Il veut dire qu'au moins une exigence en a été tirée. Un article peut porter dix
