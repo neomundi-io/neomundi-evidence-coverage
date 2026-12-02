@@ -1,0 +1,61 @@
+{
+  "document": "declaration-de-campagne-experimentale",
+  "schema_version": 1,
+  "ce_que_ce_fichier_est": "La declaration d une campagne SYNTHETIQUE, qui sert a eprouver le dispositif d acquisition entier avant qu une campagne humaine existe.",
+  "ce_que_ce_fichier_N_EST_PAS": [
+    "🔴 Ce n est PAS une campagne reelle. Aucun professionnel n y a participe, et les deux `role-` ci-dessous ne designent personne. Les durees de la grille associee sont INVENTEES.",
+    "🔴 Ce n est donc PAS une mesure. Le dispositif la laisse traverser pour prouver que le CHEMIN fonctionne ; le catalogue des durees reste intact, et la bascule vers `mesure` est une decision humaine que rien ici n autorise.",
+    "⚠ Ce n est pas un modele a copier tel quel : une campagne reelle declarera `contrebalance`, au moins trois participants, et une latence entre les bras."
+  ],
+  "campagne": "CAMP-SYNTH-2026-12-02",
+  "nature": "synthetique",
+  "referentiel": "eu-ai-act/2026-07-27",
+  "taches": [
+    "TACHE-COLLECTE",
+    "TACHE-STRUCTURATION",
+    "TACHE-VERIFICATION"
+  ],
+  "exigences": [
+    "AIA-ART72-1",
+    "AIA-ANNEXIV-9",
+    "AIA-ART11"
+  ],
+  "participants": [
+    {
+      "role": "role-conf-1",
+      "profil": "consultant_conformite",
+      "competence": "confirme",
+      "connaissait_deja_neomundi": false,
+      "connaissait_deja_le_referentiel": true
+    },
+    {
+      "role": "role-conf-2",
+      "profil": "juriste",
+      "competence": "senior",
+      "connaissait_deja_neomundi": false,
+      "connaissait_deja_le_referentiel": true
+    }
+  ],
+  "ordre_des_bras": "manuel_d_abord",
+  "criteres_de_qualite": [
+    "elements_de_preuve_tous_presents",
+    "tracabilite_vers_la_source",
+    "livrable_presentable_a_un_auditeur"
+  ],
+  "ouverte_le": "2026-12-02",
+  "clos_le": "2026-12-02",
+  "latence_entre_bras_h": 24.0,
+  "biais_declares": {
+    "effet_d_apprentissage": "NON maitrise : l ordre est `manuel_d_abord`, donc l effet joue en faveur du bras assiste et SURESTIME le gain.",
+    "familiarite_avec_l_outil": "maitrise : aucun des deux participants synthetiques ne connaissait NeoMundi.",
+    "familiarite_avec_le_referentiel": "NON maitrise : les deux connaissaient le referentiel, ce qui rend le bras manuel anormalement rapide et SOUS-ESTIME le gain.",
+    "interruption_et_multitache": "maitrise : le temps HUMAIN ACTIF et le temps ECOULE sont collectes separement, et l import refuse un ecoule inferieur a l actif.",
+    "fatigue": "maitrise : 24 h de latence declaree entre les deux bras."
+  },
+  "exclusions": [
+    "🔴 Le temps d INSTALLATION et d instrumentation est exclu : il est un cout d integration, porte par le jeu d hypotheses, pas par une tache.",
+    "🔴 Le temps de FORMATION a NeoMundi est exclu du bras assiste : l inclure melangerait un cout unique a un temps recurrent.",
+    "⚠ Les taches `par_dossier` du catalogue sont exclues de cette campagne : elles demandent un dossier complet, donc une seance de plusieurs jours."
+  ],
+  "note": "Campagne d epreuve du dispositif. 🔴 Elle sort DEGRADEE a dessein : l ordre n est pas contrebalance et deux facteurs de biais restent non declares. Une campagne degradee doit pouvoir traverser le dispositif en portant son affaiblissement — c est ce que cette declaration demontre."
+}

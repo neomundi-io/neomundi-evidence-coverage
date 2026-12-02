@@ -444,6 +444,26 @@ def test_le_calculateur_rend_TOUTES_les_hypotheses_modifiables() -> None:
 # 6 · L'import des données réelles, éprouvé AVANT qu'elles existent
 # --------------------------------------------------------------------------
 
+#: 🔴 `E6` : l'import exige désormais une **campagne déclarée**. Une grille
+#: arrivait avec un `--source` en texte libre, et rien ne disait sur quel
+#: périmètre, dans quelles conditions, par des participants de quelle
+#: compétence. Des durées sans ces quatre choses ne sont pas un résultat
+#: expérimental — ce sont des nombres.
+CAMPAGNE_SYNTH = (
+    RACINE
+    / "experimentation"
+    / "campagnes"
+    / "2026-12-02"
+    / "CAMP-SYNTH-2026-12-02.json"
+)
+
+
+def _campagne_synthetique():
+    """La campagne d'épreuve, chargée avec son empreinte."""
+    from neomundi_coverage.campagne import charger
+
+    return charger(CAMPAGNE_SYNTH)
+
 
 def test_l_import_d_une_grille_fonctionne_et_la_grille_est_SYNTHETIQUE() -> None:
     """🔴 Éprouver un chemin d'import APRÈS avoir reçu les données, c'est
@@ -456,16 +476,43 @@ def test_l_import_d_une_grille_fonctionne_et_la_grille_est_SYNTHETIQUE() -> None
     sys.path.insert(0, str(RACINE / "scripts"))
     from importer_grille_c06 import importer
 
-    document = importer(GRILLE, "grille SYNTHETIQUE -- aucune mesure reelle")
+    document = importer(
+        GRILLE,
+        "grille SYNTHETIQUE -- aucune mesure reelle",
+        _campagne_synthetique(),
+    )
     decomptes = document["decomptes"]
     assert decomptes["lignes_retenues"] == 8
     assert decomptes["lignes_ecartees"] == 2
     assert decomptes["couples_tache_bras"] == 4
 
     etats = {m["etat"] for m in document["mesures"]}
-    # 🔴 Trois séances -> `mesure` ; une seule -> `declare`.
-    assert etats == {"mesure", "declare"}
+    # 🔴 `E6` a CORRIGÉ cette assertion, et c'est le défaut le plus grave que
+    # le lot a trouvé. Elle disait `{"mesure", "declare"}` : trois séances
+    # **inventées** suffisaient à produire un état qui garantit « chronométré,
+    # avec protocole et au moins trois répétitions ».
+    #
+    # ⚠ Le décompte de séances mesure l'**étendue** ; il ne dit rien de la
+    # **provenance** des nombres. La campagne déclare donc sa `nature`, et la
+    # nature **plafonne** l'état : `simule` pour une synthétique.
+    assert etats == {"simule"}, etats
     assert all(m["composante"] == "humain_actif" for m in document["mesures"])
+
+    # 🔴 Et le plafonnement est VISIBLE : un plafond qu'on ne voit pas se lit
+    # comme une faiblesse des données, alors que c'est une propriété de la
+    # campagne.
+    plafonnes = document["couples_plafonnes_par_la_nature"]
+    # 🔴 QUATRE, et non deux. `declare` est lui aussi AU-DESSUS de `simule`
+    # dans le domaine ordonné : les couples à une seule séance, qui auraient
+    # sorti `declare`, sont donc rabaissés eux aussi.
+    #
+    # ⚠ J'avais d'abord écrit `2`, en ne pensant qu'aux couples qui visaient
+    # `mesure`. Le plafond ne s'applique pas à l'état le plus fort : il
+    # s'applique à TOUS.
+    assert len(plafonnes) == 4, plafonnes
+    assert {p["etat_selon_l_etendue"] for p in plafonnes} == {"mesure", "declare"}
+    assert all(p["etat_retenu"] == "simule" for p in plafonnes)
+    assert all("SYNTHETIQUE" in p["raison"] for p in plafonnes)
 
 
 def test_l_import_ECARTE_avec_sa_raison_et_ne_comble_RIEN() -> None:
@@ -473,7 +520,7 @@ def test_l_import_ECARTE_avec_sa_raison_et_ne_comble_RIEN() -> None:
     sys.path.insert(0, str(RACINE / "scripts"))
     from importer_grille_c06 import importer
 
-    document = importer(GRILLE, "synthetique")
+    document = importer(GRILLE, "synthetique", _campagne_synthetique())
     raisons = " ".join(x["raison"] for x in document["lignes_ecartees"])
     assert "equivalence_tenue" in raisons
     assert "est vide" in raisons
@@ -493,7 +540,9 @@ def test_l_import_ne_touche_JAMAIS_au_catalogue() -> None:
     assert "charger_catalogue" in corps
     assert "taches.json" not in corps.replace("TACHES = ", "")
     document = json.dumps(
-        __import__("importer_grille_c06").importer(GRILLE, "s"),
+        __import__("importer_grille_c06").importer(
+            GRILLE, "s", _campagne_synthetique()
+        ),
         ensure_ascii=False,
     )
     assert "OPERATION HUMAINE" in document
@@ -509,7 +558,7 @@ def test_l_import_REFUSE_un_nom_de_personne(tmp_path: Path) -> None:
     cible = tmp_path / "grille.csv"
     cible.write_text("\n".join(lignes), encoding="utf-8")
     with pytest.raises(ImportRefuse, match="identite"):
-        importer(cible, "test")
+        importer(cible, "test", _campagne_synthetique())
 
 
 def test_l_import_REFUSE_une_colonne_INCONNUE(tmp_path: Path) -> None:
@@ -523,7 +572,7 @@ def test_l_import_REFUSE_une_colonne_INCONNUE(tmp_path: Path) -> None:
     cible = tmp_path / "grille.csv"
     cible.write_text("\n".join(lignes), encoding="utf-8")
     with pytest.raises(ImportRefuse, match="domaine est ferme"):
-        importer(cible, "test")
+        importer(cible, "test", _campagne_synthetique())
 
 
 def test_l_import_REFUSE_un_ecoule_INFERIEUR_a_l_actif(tmp_path: Path) -> None:
@@ -537,7 +586,7 @@ def test_l_import_REFUSE_un_ecoule_INFERIEUR_a_l_actif(tmp_path: Path) -> None:
     cible = tmp_path / "grille.csv"
     cible.write_text("\n".join(lignes), encoding="utf-8")
     with pytest.raises(ImportRefuse, match="l ecart est l attente"):
-        importer(cible, "test")
+        importer(cible, "test", _campagne_synthetique())
 
 
 # --------------------------------------------------------------------------

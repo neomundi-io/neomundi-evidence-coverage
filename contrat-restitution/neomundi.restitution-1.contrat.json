@@ -1,0 +1,60 @@
+{
+  "document": "contrat-de-restitution-vers-une-surface-de-presentation",
+  "contrat": "neomundi.restitution",
+  "version": 1,
+  "date": "2026-12-02",
+  "ce_que_ce_contrat_est": "La forme STABLE par laquelle une surface de presentation lit ce que NeoMundi peut apporter a une organisation donnee. Il est une PROJECTION de ce que la chaine produit deja : il n autorise aucun calcul, et le dire est sa clause la plus importante.",
+  "ce_que_ce_contrat_N_EST_PAS": [
+    "🔴 Ce n est PAS un front-end, ni sa maquette. Le chantier d interface commerciale n est pas ouvert, et ce contrat existe precisement pour qu il puisse l etre plus tard sans renegocier la forme des donnees.",
+    "🔴 Ce n est PAS un moteur. Recalculer un seul nombre ici creerait un SECOND moteur, et le jour ou les deux divergent, l un des deux a raison et personne ne sait lequel.",
+    "⚠ Ce n est pas un devis. Le prix NeoMundi est ABSENT du dispositif, donc les economies nettes et le ROI sortent `non_calculable`."
+  ],
+  "les_six_blocs": {
+    "regle": "🔴 SIX blocs, et le controle est EXACT. Un contrat qui verifierait « au moins ces blocs » laisserait disparaitre l un d eux sans rien dire — et le bloc qui disparait en silence est toujours celui des limites.",
+    "couverture_technique": "ce que NeoMundi peut documenter du referentiel, avec son DENOMINATEUR explicite et sa fourchette plancher/plafond",
+    "travail_restant": "ce qui reste a la charge du client. 🔴 « Non couverte » et « hors portee technique » sont DISTINCTS : la premiere veut dire que NeoMundi pourrait contribuer et ne le fait pas encore, la seconde qu aucun instrument ne peut y contribuer. Les confondre promettrait un travail impossible.",
+    "heures_potentiellement_evitees": "en fourchette, avec leur etat, et avec le temps de REFERENCE qui leur sert de denominateur",
+    "economie": "les fourchettes economiques LORSQUE CALCULABLES, et `non_calculable` nomme sinon",
+    "hypotheses_et_limites": "les reserves, les contradictions declaratives, les desaccords d inspection, les constats ECARTES avec leur raison, et la campagne experimentale s il y en a une",
+    "niveau_de_qualification": "UN mot pour dire ce que vaut ce qui est affiche, DERIVE de trois axes et accompagne de la contribution de chacun"
+  },
+  "niveau_de_qualification": {
+    "domaine_ferme": [
+      "simulation",
+      "estimation_interne",
+      "declaration_de_tiers",
+      "constat_inspecte",
+      "mesure_humaine",
+      "valide_par_un_tiers"
+    ],
+    "ordre": "du plus faible au plus fort, et le niveau retenu est le MINIMUM",
+    "les_trois_axes": {
+      "economique": "d ou vient le NOMBRE — `economie.ETATS`",
+      "connaissance": "d ou vient le FAIT sur l infrastructure — `diagnostic` et `inspection`, lots `E4` et `E5`",
+      "experimental": "d ou viennent les DUREES — la nature de la campagne, lot `E6`. ⚠ Absent si aucune campagne n est jointe : absent n est pas nul, et lui donner un plancher ferait tomber toute restitution au plus bas alors que l axe economique porte deja l information."
+    },
+    "pourquoi_le_minimum": "🔴 Un chiffre ne vaut pas mieux que le plus faible maillon de ce qui le compose. C est la regle de propagation du contrat `neomundi.valorisation-2`, appliquee un etage plus haut.",
+    "pourquoi_les_axes_LIMITANTS_sortent_aussi": "🔴 Rendre le seul minimum ferait chercher la faiblesse au mauvais endroit. Savoir qu un resultat est une `simulation` ne dit pas si c est le modele, la declaration du client ou l absence de campagne qui le limite.",
+    "niveaux_HORS_PORTEE_au_2026-12-02": {
+      "mesure_humaine": "🔴 Exige une campagne de TERRAIN recevable. Aucune n a eu lieu : le dispositif d acquisition est construit et qualifie, et il attend des participants.",
+      "valide_par_un_tiers": "🔴 Exige d abord une mesure humaine, puis sa relecture par un tiers independant.",
+      "pourquoi_les_nommer": "⚠ Le domaine decrit ce que le contrat sait PORTER, pas ce que le dispositif sait PRODUIRE. Sans cette liste, le domaine laisserait croire que le plafond est proche."
+    }
+  },
+  "refus_obligatoires": [
+    "🔴 Aucun verdict de conformite juridique. Le contrat porte une contribution DOCUMENTAIRE a une obligation, jamais un `compliant`.",
+    "🔴 Aucun pourcentage sans son denominateur et son perimetre. Un taux nu est le plus trompeur des chiffres honnetes.",
+    "🔴 Aucun nombre sans son etat. Un chiffre sorti d un modele a l air d une mesure quand rien ne le distingue, et d autant plus que le modele est soigne.",
+    "🔴 Aucune arithmetique sur les nombres transportes.",
+    "🔴 Aucun resultat MACHINE presente comme un gain de temps HUMAIN. Le temps machine est un PLANCHER du residuel, jamais le residuel : mesure sur le terrain MED, la chaine automatisee entiere tourne en 0,617 s contre 180 s de residuel suppose pour la seule verification.",
+    "🔴 Aucune hypothese presentee comme une mesure. Chaque parametre du jeu d hypotheses porte sa valeur, son etat et sa source.",
+    "🔴 Aucun prix invente, donc aucun ROI sur un cout suppose nul.",
+    "⚠ Aucun bloc replie. Une limite qu on ne voit pas est une limite qui ne protege personne."
+  ],
+  "comment_une_surface_se_declare_CONFORME": "Elle lit les six blocs, les rend TOUS, et n en calcule aucun. Un controle du depot verifie que l assemblage porte exactement six blocs et que chaque nombre transporte porte son etat.",
+  "limites": [
+    "🔴 Ce contrat ne garantit pas la VERACITE de ce qu il transporte : il garantit que chaque nombre arrive avec son etat, son perimetre et son denominateur. La veracite est l affaire des lots qui produisent les nombres.",
+    "⚠ Le niveau de qualification se lit sur UN scenario a la fois. Trois scenarios peuvent porter trois niveaux, et le contrat ne les moyenne pas — une moyenne d etats n a aucun sens.",
+    "🔴 Aucune surface ne consomme encore ce contrat. Il est donc `NON TESTE` du point de vue d un consommateur reel, et c est la condition de passage vers `EVIDENCE-PACKAGING`."
+  ]
+}
