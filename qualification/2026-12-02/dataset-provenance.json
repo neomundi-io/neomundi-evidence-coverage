@@ -1,0 +1,48 @@
+{
+  "document": "provenance-d-un-echantillon-deterministe",
+  "schema_version": 1,
+  "pourquoi": "Eprouver les douze maillons de la chaine experimentale sur un echantillon assez petit pour etre relu a la main, et assez reel pour n etre pas une fixture.",
+  "batit_le": "2026-12-02",
+  "source": {
+    "dataset_id": "tatqa",
+    "version": "v1",
+    "chemin": "C:\\Users\\Danielle\\Documents\\NEOMUNDI_PRIVATE\\dataset_library\\prepare\\tatqa\\v1",
+    "item_count": 16558,
+    "piece_count": 2758,
+    "items_sha256": "3f1c390815634b5e388ce9985b28488fbd3ef1dc107d04d65e5c447c6e7b1f01",
+    "pieces_sha256": "4f90cdebb7d0bfe216b6e4bd23061945da4f060a5b170b8d27429d25b913dd80",
+    "references_sha256": "eaecba6eeadb7d4b13864934f2c64b67ab55ed2be6834f16b51eef608feb2098"
+  },
+  "regle_de_selection": "🔴 DETERMINISTE : les items tries par `item_id` croissant, les 12 premiers. Aucun tirage aleatoire, aucune graine. Deux executions rendent les memes octets, et les trois empreintes de ce manifeste le prouvent.",
+  "items_retenus": [
+    "00019395-a0ff-5ee4-b33f-14902cecc99c",
+    "0002c2f8-35df-567e-a79f-36d2939dad2f",
+    "0003b3a4-b152-5626-a8fa-47d990738729",
+    "00048556-48be-50ac-835d-170e940cb435",
+    "0005382c-228b-59d6-81fe-8782668ae305",
+    "00078256-9641-596f-8e0d-c2d35312e78c",
+    "0007e935-08ab-56d4-a573-12054df3453f",
+    "0010027b-455d-53bb-a614-aaa1c46c779e",
+    "00187957-4dac-5ad9-a6cd-866d231b56e4",
+    "00196144-e521-5cb6-985c-01d4b182fb33",
+    "001b97d9-535a-5b5a-a096-767f7cd52f31",
+    "001f41c5-d091-5335-ba9b-4cb23d163c7b"
+  ],
+  "ce_que_cet_echantillon_ETABLIT": [
+    "🟢 Qu une chaine complete peut etre traversee sur des octets REELS d un dataset qualifie, et non sur une fixture."
+  ],
+  "ce_que_cet_echantillon_N_ETABLIT_PAS": [
+    "🔴 Aucune mesure sur TAT-QA ENTIER. C est un ECHANTILLON de 12 items sur 16558, soit 0.072 %. Le lire comme une mesure du dataset serait la meme faute qu `EVPACK-004` nomme pour un dossier : un echantillon n est jamais un corpus.",
+    "🔴 Aucun gain de temps HUMAIN. Une execution reelle sur ces items produit des mesures techniques reelles -- latence, jetons, justesse -- et jamais une duree de travail documentaire humain.",
+    "🔴 Aucune representativite. Les douze premiers par identifiant ne sont pas un tirage stratifie : le profil de reponses de l echantillon peut differer de celui du dataset."
+  ],
+  "diffusion": {
+    "etat": "interdite",
+    "motif": "🔴 La source porte `publication: interdite` (I-D1 non levee) et les pieces justificatives sont recopiees INTEGRALEMENT ici. Diffuser cet echantillon serait redistribuer le corpus amont."
+  },
+  "echantillon": {
+    "items_sha256": "750b1d7dbb7d7f12e62986b2953f1ced6318e26de95390ac6f356fa67485bd3b",
+    "pieces_sha256": "9f3bf96a148ab3296af4893f3620fb5663961a0c56e0f0df93f2a2dc8f033185",
+    "references_sha256": "a6b3796c8a5c460fa1e915ba27517e223cb0547c4f46939984d18cdddd92cf7a"
+  }
+}

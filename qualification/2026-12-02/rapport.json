@@ -1,0 +1,249 @@
+{
+  "contrat": "neomundi.qualification",
+  "version": 1,
+  "campagne": {
+    "campagne": "tatqa-echantillon-q2-v1-384b9b92bad1",
+    "schema_de_l_archive": "station.export.campagne/4",
+    "empreinte_de_campagne": "e9bb1c8858569755a19d643885f87766817115c38db635f95c81a78fb2ba0ecf",
+    "exporte_le": "2026-12-02T20:39:07.208792+00:00",
+    "runs": [
+      {
+        "campaign_sha256": "e9bb1c8858569755a19d643885f87766817115c38db635f95c81a78fb2ba0ecf",
+        "code_commit": "5f937da58d67d70c725642d25cf66111bd167ea0",
+        "config_snapshot_sha256": "e9bb1c8858569755a19d643885f87766817115c38db635f95c81a78fb2ba0ecf",
+        "finished_at": "2026-12-02T20:38:51.844562Z",
+        "record_sha256": "46fd8de32b624aefea3f4d3a1caa1b54f230210da90a6fe06365d889db213f80",
+        "run_id": "run-20261202T203850Z",
+        "sequence": 72,
+        "slot": "09:00:00.000000Z",
+        "started_at": "2026-12-02T20:38:50.724902Z"
+      }
+    ],
+    "regime_d_execution": "synthetic",
+    "cout_fournisseur": "0 € — régime `synthetic` : aucun appel réseau, aucun crédit. Déclaré par le moteur lui-même, et l'étape facturée du pack n'a pas été lancée.",
+    "limites_de_l_archive": [
+      "Un coût `null` signifie non établi, jamais zéro.",
+      "Un modèle servi `null` signifie que le fournisseur ne l'a pas attesté.",
+      "Une réponse `null` signifie qu'aucun texte n'a été enregistré pour cette observation.",
+      "Un signal `null` signifie non mesuré. Aucun signal absent n'est remplacé par zéro.",
+      "Une observation sans mesure est sans mesure : son absence est nommée, jamais comblée.",
+      "Quand la mesure a été demandée et refusée, measurement_absences.jsonl en porte la cause. Une observation sans mesure et sans absence inscrite n'a pas été refusée : elle n'a pas encore été mesurée.",
+      "`latency_ms` vaut 0 sur une observation en échec — un appel abandonné ne laisse aucune durée dans le registre. Ce n'est pas une durée de zéro milliseconde.",
+      "Les empreintes de cette archive attestent ses fichiers. Elles n'attestent ni l'origine ni l'heure : `recorded_at` est fourni par l'appelant, et la chaîne du registre n'a aucun ancrage extérieur."
+    ]
+  },
+  "dataset": {
+    "dataset_id": "tatqa",
+    "version": "v1",
+    "echantillon_de": 16558,
+    "items_retenus": 12,
+    "taux_d_echantillonnage": 0.0725,
+    "regle_de_selection": "🔴 DETERMINISTE : les items tries par `item_id` croissant, les 12 premiers. Aucun tirage aleatoire, aucune graine. Deux executions rendent les memes octets, et les trois empreintes de ce manifeste le prouvent.",
+    "licence": "CC-BY-4.0",
+    "empreintes_de_l_echantillon": {
+      "items_sha256": "750b1d7dbb7d7f12e62986b2953f1ced6318e26de95390ac6f356fa67485bd3b",
+      "pieces_sha256": "9f3bf96a148ab3296af4893f3620fb5663961a0c56e0f0df93f2a2dc8f033185",
+      "references_sha256": "a6b3796c8a5c460fa1e915ba27517e223cb0547c4f46939984d18cdddd92cf7a"
+    },
+    "diffusion": {
+      "etat": "interdite",
+      "motif": "🔴 La source porte `publication: interdite` (I-D1 non levee) et les pieces justificatives sont recopiees INTEGRALEMENT ici. Diffuser cet echantillon serait redistribuer le corpus amont."
+    },
+    "synthetique": false,
+    "pourquoi_pas_synthetique": "🟢 Les items sont des octets RÉELS d'un dataset financier qualifié — 9 030 items du dataset source ont tous leurs extraits retrouvés dans leur pièce. ⚠ C'est le FOURNISSEUR qui est synthétique, pas le corpus, et les deux se déclarent séparément.",
+    "ce_que_cet_echantillon_N_ETABLIT_PAS": [
+      "🔴 Aucune mesure sur TAT-QA ENTIER. C est un ECHANTILLON de 12 items sur 16558, soit 0.072 %. Le lire comme une mesure du dataset serait la meme faute qu `EVPACK-004` nomme pour un dossier : un echantillon n est jamais un corpus.",
+      "🔴 Aucun gain de temps HUMAIN. Une execution reelle sur ces items produit des mesures techniques reelles -- latence, jetons, justesse -- et jamais une duree de travail documentaire humain.",
+      "🔴 Aucune representativite. Les douze premiers par identifiant ne sont pas un tirage stratifie : le profil de reponses de l echantillon peut differer de celui du dataset."
+    ]
+  },
+  "execution": {
+    "observations": 24,
+    "fournisseurs": [
+      "synthetic:pr-deterministe-v1"
+    ],
+    "regime": "synthetic",
+    "cout_declare": "0 € — régime `synthetic` : aucun appel réseau, aucun crédit. Déclaré par le moteur lui-même, et l'étape facturée du pack n'a pas été lancée.",
+    "latences_ms": [
+      100
+    ],
+    "couts_nuls": 24,
+    "modeles_servis_nuls": 24,
+    "pourquoi_aucune_mesure": "🔴 `neomundi_measure` exige `NEOMUNDI_API_KEY`, et un `POST /v1/govern` DÉBITE UN QUOTA — donc un coût. La campagne a tourné avec `--no-measure`. ⚠ Et c'est le chemin le plus instructif : il éprouve l'ABSENCE, qui est le cas difficile."
+  },
+  "mesures": {
+    "total": 0,
+    "absences_inscrites": 24,
+    "enregistrements_de_couverture": 0,
+    "pourquoi_aucune_mesure": "🔴 `neomundi_measure` exige `NEOMUNDI_API_KEY`, et un `POST /v1/govern` DÉBITE UN QUOTA — donc un coût. La campagne a tourné avec `--no-measure`. ⚠ Et c'est le chemin le plus instructif : il éprouve l'ABSENCE, qui est le cas difficile.",
+    "ce_que_l_absence_N_EST_PAS": "🔴 Une observation sans mesure n est PAS une observation a zero. Et une observation sans mesure NI absence inscrite n a pas ete refusee : elle n a pas encore ete mesuree. L archive porte cette regle de lecture, et c est elle qui tient la distinction."
+  },
+  "dossier": {
+    "schema": "neomundi.evidence.dossier/1",
+    "dossier_id": "dossier-Assistant-financier-TAT-QA-SYNTHETIQUE-202612",
+    "genere_le": "2026-12-02T20:00:00+00:00",
+    "decomptes": {
+      "exigences": 41,
+      "items": 24,
+      "niveau_evidence_missing": 7,
+      "niveau_not_assessable": 17,
+      "niveau_not_covered": 13,
+      "niveau_partially_documented": 4
+    },
+    "fichiers": [
+      "dossier.json",
+      "manifest.json",
+      "referential.yaml",
+      "mapping.yaml",
+      "coverage.json",
+      "LIMITES.md",
+      "checksums.sha256"
+    ],
+    "diffusion": "aucune publication automatique ; toute diffusion relève d'une décision explicite",
+    "limites": [
+      "Ce dossier n'est pas une certification, ni une déclaration de conformité, ni un avis juridique. Il dit ce qui a été mesuré, ce qui ne l'a pas été, et ce que la mesure n'établit pas.",
+      "Les signaux ne mesurent ni l'exactitude ni la vérité d'une réponse. Plusieurs ne sont pas qualifiés métrologiquement, et le dossier ne les présente pas comme des métriques de performance.",
+      "Le périmètre n'est pas le système : il couvre les interactions INSTRUMENTÉES, et rien ici n'établit quelle part de l'usage réel elles représentent.",
+      "Une vérification atteste l'ÉMISSION et l'INTÉGRITÉ d'un enregistrement, jamais la vérité d'une réponse.",
+      "Un signal de mesure n'autorise aucune action. L'invariant `execution_permission_changed: false` l'encode au niveau du schéma de chaque item.",
+      "Aucune durée de conservation n'est établie : ce dossier ne promet aucune rétention de ses sources.",
+      "Aucune date de ce dossier n'est indépendante de nous : `genere_le` est DÉCLARÉ, et aucun horodatage externe n'y est ancré."
+    ]
+  },
+  "couverture_reglementaire": {
+    "exigences": 41,
+    "par_niveau": {
+      "partially_documented": 4,
+      "evidence_missing": 7,
+      "not_covered": 13,
+      "not_assessable": 17
+    },
+    "partiellement_documentees": [
+      "AIA-ART72-1",
+      "AIA-ANNEXIV-9",
+      "AIA-ART12-1-2",
+      "AIA-ART11"
+    ],
+    "preuve_manquante_parce_que_le_CHAMP_est_absent_partout": 4,
+    "preuve_manquante_parce_qu_un_SEUIL_n_est_pas_atteint": 3,
+    "pourquoi_les_distinguer": "🔴 Les deux n appellent pas la meme action. Un champ absent partout se corrige en mesurant ; un seuil non atteint se corrige en elargissant le perimetre.",
+    "relecture_juridique": {
+      "relues": 0,
+      "total": 41,
+      "nature": "non_evaluable"
+    }
+  },
+  "verification_independante": {
+    "verificateur": "neomundi-evidence-verify",
+    "code_de_sortie": 0,
+    "pass": 11,
+    "fail": 0,
+    "not_tested": 6,
+    "controles": {
+      "PASS": [
+        "aucun membre ne sort du repertoire cible",
+        "integrite interne du ZIP",
+        "membres attendus par le schema neomundi.evidence.dossier/1",
+        "empreintes des 6 membres declares",
+        "chaque membre est couvert par une empreinte",
+        "concordance manifeste / dossier",
+        "coherence des decomptes declares - 24 items, et 5 decompte(s) declare(s) concordent",
+        "referentiels livres conformes aux declares - 2 empreinte(s) recalculee(s)",
+        "identifiant de requete concordant - 24 items",
+        "aucun item en double - 24 identifiants distincts",
+        "aucun secret ni chemin de machine dans l archive"
+      ],
+      "FAIL": [],
+      "NOT TESTED": [
+        "empreinte canonique recalculee depuis l archive - aucun item ne porte d empreinte declaree. 🔴 Ce n est PAS une divergence : l empreinte canonique est emise par l API de mesure, et ce dossier n en porte aucune. La liaison contenu -> empreinte n est donc ni tenue ni rompue -- elle est SANS OBJET.",
+        "empreinte presente dans la charge signee - aucun item ne porte de signature",
+        "signatures Ed25519 des items - aucun trousseau de confiance fourni. Le procurer INDEPENDAMMENT, puis le passer avec --jwks <fichier>. Sans lui, les liaisons ci-dessus tiennent, mais aucune ORIGINE n est etablie.",
+        "relecture juridique des correspondances - 0 relue(s) sur 41. Hors de portee de toute verification technique : une empreinte qui concorde n etablit AUCUNE validite juridique.",
+        "ancrage au niveau du dossier - aucune attestation fournie -- AUCUNE signature ne couvre donc l ENSEMBLE des items. Chaque item est ancre individuellement ; la COMPLETUDE de l ensemble ne l est pas. Une observation retiree laisse les autres signatures valides, et des decomptes declares REPARES ne la trahissent plus. Fournir --attestation <fichier.jws> et --trust-store <magasin> pour eprouver la composition.",
+        "origine et horodatage de l archive - hors de portee de toute verification locale : aucune signature tierce, aucun ancrage exterieur. `recorded_at` est declare par l appelant."
+      ]
+    },
+    "controles_ATTENDUS_absents": [],
+    "pourquoi_NOT_TESTED_n_est_pas_un_echec": "🔴 `NOT TESTED` dit qu un controle n a pas pu s exercer, et nomme ce qui manque. Le confondre avec `FAIL` detruit la seule distinction qui rend un rapport utilisable."
+  },
+  "falsifications": {
+    "tentees": 5,
+    "realisees": 0,
+    "detail": [
+      {
+        "numero": 1,
+        "realisee": false,
+        "titre": "le verificateur rend FAIL sur un dossier frais"
+      },
+      {
+        "numero": 2,
+        "realisee": false,
+        "titre": "deux assemblages rendent deux empreintes"
+      },
+      {
+        "numero": 3,
+        "realisee": false,
+        "titre": "une observation sans mesure NI absence, et rien ne le dit"
+      },
+      {
+        "numero": 4,
+        "realisee": false,
+        "titre": "un signal `null` devenu `0`"
+      },
+      {
+        "numero": 5,
+        "realisee": false,
+        "titre": "un gain de temps HUMAIN apparait"
+      }
+    ],
+    "ce_qu_une_falsification_NON_realisee_n_etablit_PAS": "⚠ Elle ne VALIDE rien : elle dit que ce piege-la n a pas pris. Une campagne qui passe cinq falsifications sur cinq reste une campagne synthetique de douze items."
+  },
+  "niveau_de_qualification": {
+    "nature_retenue": "non_evaluable",
+    "ce_que_cette_nature_veut_dire": "🔴 Hors de portee de tout mecanisme : une validite juridique, une representativite, une conformite. Ce n est PAS un manque de donnee -- c est une question qu aucune donnee ne tranche, et aucune campagne ne l ameliorera.",
+    "par_bloc": {
+      "dataset": "declare",
+      "items_du_dataset": "mesure",
+      "execution": "mesure",
+      "fournisseur": "synthetique",
+      "mesures_neomundi": "non_evaluable",
+      "couverture": "declare",
+      "integrite": "mesure",
+      "validite_juridique": "non_evaluable",
+      "gain_de_temps_humain": "non_evaluable"
+    },
+    "blocs_limitants": [
+      "gain_de_temps_humain",
+      "mesures_neomundi",
+      "validite_juridique"
+    ],
+    "domaine_ferme": [
+      "non_evaluable",
+      "synthetique",
+      "declare",
+      "mesure"
+    ],
+    "pourquoi_le_minimum": "🔴 Un rapport ne vaut pas mieux que le plus faible maillon de ce qui le compose. Jamais une moyenne : la moitie d une mesure et la moitie d une simulation ne font pas une demi-preuve.",
+    "pourquoi_non_evaluable_est_le_PLUS_FAIBLE": "⚠ Une question qu aucune donnee ne tranche vaut MOINS qu une donnee fabriquee, parce qu aucune campagne ne l ameliorera."
+  },
+  "ce_que_ce_RAPPORT_N_ETABLIT_PAS": [
+    "🔴 Aucune conformite reglementaire. Une exigence `partially_documented` dit qu une PREUVE TECHNIQUE existe pour elle, jamais qu elle est satisfaite. La validite juridique est `non_evaluable`, et le verificateur le repete.",
+    "🔴 Aucun gain de temps HUMAIN. Une campagne synthetique produit des mesures techniques reelles et aucune duree de travail documentaire.",
+    "🔴 Aucune mesure sur le dataset ENTIER. Un echantillon n est jamais un corpus, et le taux d echantillonnage est publie ci-dessus.",
+    "🔴 Aucune ORIGINE cryptographique si le rapport de verification la rend `NOT TESTED` : un trousseau de confiance doit etre obtenu INDEPENDAMMENT.",
+    "⚠ Aucune representativite. Les items retenus ne sont pas un tirage stratifie du dataset."
+  ],
+  "document": "rapport-de-qualification",
+  "schema_version": 1,
+  "rapport_version": "2026-12-02",
+  "provenance": {
+    "contrat": "neomundi.qualification-1.contrat.json",
+    "contrat_sha256": "c31906cc00ff94bec994976904fb570d23f53022e695b495228378bbef1ddbe1",
+    "campagne_zip_sha256": "588ac69469003dd17c2218e44fd764c0f42b48086bfcc90d3305a754951faab8",
+    "dossier_zip_sha256": "b56ba9eba6bc20d40636afb03ca06221381088d8918ea94fd8d8a18edad0b01f",
+    "verification_sha256": "3567f96f9afe2568039b442f4ac49beea402a01d1c57e692496aefd322e0fa67",
+    "falsifications_sha256": "bc32796f3b01a4ebd979262798711cfb961c8e75e2ecd309268477e9efc0ad5d",
+    "dataset_provenance_sha256": "57c449ba9b7a0bf797fa2537eb9b7e534f9a24519a1a06db8ab7ed8137c56863",
+    "ce_que_cette_provenance_N_ETABLIT_PAS": "🔴 Que les artefacts d'entrée soient à jour de leurs producteurs. Ce sont des COPIES versées ici, et la dérive est possible — elle est nommée plutôt que supposée absente."
+  }
+}

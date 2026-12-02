@@ -1531,6 +1531,27 @@ jobs:
         run: python -m pytest -q tests/test_campagne_e6.py::test_le_PROTOCOLE_est_utilisable_par_les_QUATRE_profils
 
       # ---------------------------------------------------------------------
+      # `Q3` -- le RAPPORT DE QUALIFICATION, douzieme maillon de la chaine
+      # ---------------------------------------------------------------------
+      # 🔴 Neuf blocs exactement, quatre natures en domaine FERME, et le
+      # minimum les resume. ⚠ `non_evaluable` est le PLUS FAIBLE : une question
+      # qu aucune donnee ne tranche vaut moins qu une donnee fabriquee, parce
+      # qu aucune campagne ne l ameliorera.
+      - name: le rapport de qualification, seize epreuves
+        run: python -m pytest tests/test_qualification_q3.py -q
+
+      - name: le rapport de qualification se regenere a l identique
+        run: python scripts/assembler_qualification.py --verifier
+
+      # 🔴 Le controle le plus important : le rapport publie ne presente AUCUNE
+      # absence comme une preuve. Aucune mesure, et la CAUSE nommee ; les
+      # `NOT TESTED` comptes a part ; le taux d echantillonnage avec son
+      # DENOMINATEUR ; zero relecture juridique ; aucun montant autre que zero.
+      - name: le rapport ne presente aucune absence comme une preuve
+        run: |
+          python -m pytest -q             tests/test_qualification_q3.py::test_le_rapport_PUBLIE_ne_presente_aucune_absence_comme_une_preuve             tests/test_qualification_q3.py::test_non_evaluable_est_le_PLUS_FAIBLE_et_non_le_plus_fort             tests/test_qualification_q3.py::test_un_rapport_SANS_verification_est_refuse             tests/test_qualification_q3.py::test_un_rapport_SANS_falsification_est_refuse
+
+      # ---------------------------------------------------------------------
       # `E4` / consolidation -- deux avertissements qui disaient faux
       # ---------------------------------------------------------------------
       # 🔴 `EVIDENCE-PRODUIT-08` et son jumeau. Les deux etaient de criticite

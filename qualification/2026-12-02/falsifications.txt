@@ -1,0 +1,25 @@
+
+=== F1 · le verificateur rend FAIL sur un dossier frais
+    🟢 non realisee — code 0 · BILAN : 11 PASS, 0 FAIL, 6 NOT TESTED
+
+=== F2 · deux assemblages rendent deux empreintes
+    🟢 non realisee — 1 empreinte(s) : ['b56ba9eba6bc20d4']
+
+=== F3 · une observation sans mesure NI absence, et rien ne le dit
+    🟢 non realisee — 24 obs · 0 mesures · 0 absences · regle de lecture declaree : True
+
+=== F4 · un signal `null` devenu `0`
+    🟢 non realisee — 48 champ(s) a `null`, 0 a `0`
+
+=== F5 · un gain de temps HUMAIN apparait
+    🟢 non realisee — gain=0 · productivit=0 · ETP=0 · EUR=0 · €=0 · temps humain=0
+
+====================================================================
+BILAN : 0 falsification(s) REALISEE(S) sur 5
+  F1  🟢 non realisee  le verificateur rend FAIL sur un dossier frais
+  F2  🟢 non realisee  deux assemblages rendent deux empreintes
+  F3  🟢 non realisee  une observation sans mesure NI absence, et rien ne le dit
+  F4  🟢 non realisee  un signal `null` devenu `0`
+  F5  🟢 non realisee  un gain de temps HUMAIN apparait
+
+⚠ Une falsification non realisee ne VALIDE rien : elle dit que ce piege-la n a pas pris.

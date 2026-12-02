@@ -1,0 +1,54 @@
+{
+  "document": "contrat-de-rapport-de-qualification-experimentale",
+  "contrat": "neomundi.qualification",
+  "version": 1,
+  "date": "2026-12-02",
+  "ce_que_ce_contrat_est": "La forme d un RAPPORT DE QUALIFICATION : ce qu une campagne experimentale a produit, ce que son dossier documente, ce qu un verificateur independant en a dit, et ce que l ensemble n etablit pas. Il est une PROJECTION de trois artefacts deja produits.",
+  "ce_que_ce_contrat_N_EST_PAS": [
+    "🔴 Ce n est PAS une declaration de conformite. Une exigence `partially_documented` dit qu une PREUVE TECHNIQUE existe pour elle, jamais qu elle est satisfaite.",
+    "🔴 Ce n est PAS un moteur. Aucune arithmetique sur les nombres transportes : recalculer ici creerait un SECOND moteur, et le jour ou les deux divergent, l un a raison et personne ne sait lequel.",
+    "🔴 Ce n est PAS le contrat `neomundi.restitution-1`. Celui-la rend ce que NeoMundi peut apporter a une ORGANISATION ; celui-ci rend ce qu une CAMPAGNE a etabli. Deux objets, deux contrats -- les confondre aurait fait porter a une restitution commerciale des codes de sortie."
+  ],
+  "les_neuf_blocs": {
+    "regle": "🔴 NEUF blocs, et le controle est EXACT. Un contrat qui verifierait « au moins ces blocs » laisserait disparaitre l un d eux sans rien dire -- et le bloc qui disparait en silence est toujours celui des limites.",
+    "campagne": "identifiant, schema d archive, empreinte, regime, cout declare",
+    "dataset": "identifiant, version, empreintes, licence, taux d echantillonnage",
+    "execution": "enregistrements, chaine du registre, accord planificateur / executeur",
+    "mesures": "presentes, absentes, et la CAUSE de l absence. 🔴 Une observation sans mesure n est pas une observation a zero",
+    "dossier": "schema, identifiant, decomptes, fichiers, diffusion, limites",
+    "couverture_reglementaire": "par niveau, les partiellement documentees NOMMEES, et la distinction entre un CHAMP absent partout et un SEUIL non atteint",
+    "verification_independante": "PASS / FAIL / NOT TESTED, controle par controle, le code de sortie, et les controles ATTENDUS qui manquent",
+    "falsifications": "tentees, realisees, et le detail de chacune",
+    "niveau_de_qualification": "la nature retenue, DERIVEE du minimum des blocs, et les blocs limitants"
+  },
+  "les_quatre_natures": {
+    "domaine_ferme": [
+      "non_evaluable",
+      "synthetique",
+      "declare",
+      "mesure"
+    ],
+    "ordre": "du plus faible au plus fort, et le rapport retient le MINIMUM",
+    "mesure": "🟢 Chronometre ou releve sur un fait reel : une latence, un decompte d enregistrements, une empreinte recalculee. Vrai independamment de qui le lit.",
+    "declare": "Affirme par un artefact ou un operateur : attribuable, donc contestable aupres de lui.",
+    "synthetique": "Produit par un fournisseur simule ou un corpus fabrique. ⚠ Une execution EFFECTIVE contre un fournisseur `synthetic:` produit des mesures TECHNIQUES reelles, et n observe AUCUN modele reel.",
+    "non_evaluable": "🔴 Hors de portee de tout mecanisme : validite juridique, representativite, conformite. Ce n est pas un manque de donnee -- c est une question qu aucune donnee ne tranche.",
+    "pourquoi_non_evaluable_est_le_PLUS_FAIBLE": "⚠ Une question qu aucune donnee ne tranche vaut MOINS qu une donnee fabriquee, parce qu aucune campagne ne l ameliorera. La placer en haut du domaine aurait fait passer une impossibilite pour une certitude.",
+    "pourquoi_jamais_une_moyenne": "🔴 La moitie d une mesure et la moitie d une simulation ne font pas une demi-preuve."
+  },
+  "refus_obligatoires": [
+    "🔴 Aucun rapport sans verification independante. Un rapport de qualification qui s auto-declarerait verifie presenterait une absence comme une preuve.",
+    "🔴 Aucun rapport sans falsification tentee. Un rapport qui ne dit pas ce qu il a essaye de casser ne dit pas ce qu il vaut.",
+    "🔴 `NOT TESTED` n est JAMAIS compte comme un echec, ni comme une reussite. Le confondre avec l un des deux detruit la seule distinction qui rend un rapport utilisable.",
+    "🔴 Aucune nature hors du domaine ferme, et aucune moyenne de natures.",
+    "🔴 Aucun taux sans son denominateur. Le taux d echantillonnage figure a cote du nombre d items.",
+    "🔴 Aucune mesure MACHINE presentee comme un gain de temps HUMAIN.",
+    "⚠ Aucun bloc replie. Une limite qu on ne voit pas est une limite qui ne protege personne."
+  ],
+  "comment_un_producteur_se_declare_CONFORME": "Il LIT trois artefacts -- une archive de campagne, un dossier et un rapport de verification -- rend les neuf blocs, et n en calcule aucun. Un controle du depot verifie que l assemblage porte exactement neuf blocs et que chaque nature appartient au domaine ferme.",
+  "limites": [
+    "🔴 Ce contrat ne garantit pas la VERACITE de ce qu il transporte : il garantit que chaque resultat arrive avec sa NATURE, et que la plus faible resume l ensemble.",
+    "⚠ Le rapport de verification est du TEXTE, et sa lecture est un couplage ASSUME au format de sortie du verificateur public. Le bloc `controles_ATTENDUS_absents` le rend visible si ce format change.",
+    "🔴 Un rapport porte sur UNE campagne. Deux campagnes ne s additionnent pas : leurs natures, leurs perimetres et leurs dates diffèrent."
+  ]
+}
