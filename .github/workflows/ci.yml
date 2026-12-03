@@ -488,6 +488,19 @@ jobs:
 
       # ⚠ Le depot voisin n est pas joignable en CI : le script doit REFUSER
       # une file de candidats absente, et non produire une instruction muette.
+      # 🔴 C01 annexes. L instruction des annexes ne depend d AUCUN depot
+      # voisin -- elle lit les octets officiels archives ici -- donc son
+      # --verifier est exigible sans condition.
+      - name: l instruction des annexes se regenere a l identique
+        run: python scripts/instruire_annexes.py --corpus corpus/eu-ai-act/2026-07-27 --verifier
+
+      # ⚠ Le refus sur octets alteres est EPROUVE, pas seulement declare.
+      - name: l instruction des annexes REFUSE un corpus absent
+        run: |
+          code=0
+          python scripts/instruire_annexes.py --corpus corpus/inexistant || code=$?
+          test "$code" = "2" && echo "🟢 refus attendu, code 2"             || { echo "🔴 code $code au lieu de 2"; exit 1; }
+
       - name: l instruction REFUSE une file de candidats absente
         run: |
           python scripts/instruire_articles.py --corpus corpus/eu-ai-act/2026-07-27             --candidats /chemin/inexistant.json             && { echo "🔴 le script a ACCEPTE une file absente"; exit 1; }             || echo "🟢 refus attendu sur une file de candidats absente"
