@@ -141,13 +141,102 @@ def _commit_resolu(depot: Path, ref: str) -> str | None:
     return acheve.stdout.strip() if acheve.returncode == 0 else None
 
 
+AUTORITE_ATTENDUE = "neomundi-io/neomundi-evidence-dossiers"
+TYPE_DECLARATION_ATTENDU = "https://in-toto.io/Statement/v1"
+
+
+def _reference_est_independante(chemin: Path) -> bool:
+    """La reference vit-elle HORS de ce depot ?
+
+    🔴 L EXIGENCE QUI FONDE CE CONTROLE, posee le 2026-12-03 : « une empreinte
+    modifiable conjointement avec la copie qu elle controle ne constitue pas
+    une protection independante suffisante ». C est exactement l etat
+    anterieur : `contrat-l3/PROVENANCE.json` declare l empreinte, et il vit
+    dans le MEME depot que la copie -- un seul commit change les deux, et
+    aucun controle ne peut le voir.
+
+    ⚠ Ce garde ne rend pas la reference infalsifiable : il rend seulement
+    impossible de l alterer PAR LE MEME COMMIT que la copie. La detection
+    d une substitution deliberee demande une signature, et elle est declaree
+    comme une limite ouverte, jamais supposee acquise.
+    """
+    try:
+        chemin.resolve().relative_to(RACINE)
+    except ValueError:
+        return True
+    return False
+
+
+def _charger_reference(chemin: Path) -> tuple[dict | None, str | None]:
+    """Charger la declaration d empreintes amont, ou dire pourquoi on refuse.
+
+    Aucun des refus ci-dessous ne rend un accord : ils rendent tous un etat
+    NON TESTE ou un REFUS nomme. C est la regle de la maison -- « une
+    reconciliation sans source rend NON TESTE, jamais un accord ».
+    """
+    if not _reference_est_independante(chemin):
+        return None, (
+            f"[REFUS] {chemin} vit DANS ce depot : une empreinte modifiable par "
+            "le meme commit que la copie ne protege rien. Reference rejetee."
+        )
+    if not chemin.is_file():
+        return None, (
+            f"[NON TESTE] reference introuvable : {chemin}. Ce n est PAS un accord."
+        )
+    try:
+        declaration = json.loads(chemin.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as erreur:
+        return None, f"[NON TESTE] reference illisible : {erreur}. Ce n est PAS un accord."
+
+    if declaration.get("_type") != TYPE_DECLARATION_ATTENDU:
+        return None, (
+            f"[REFUS] la reference ne declare pas {TYPE_DECLARATION_ATTENDU} "
+            f"mais {declaration.get('_type')!r}."
+        )
+    autorite = (declaration.get("predicate") or {}).get("autorite")
+    if autorite != AUTORITE_ATTENDUE:
+        return None, (
+            f"[REFUS] la reference se declare emise par {autorite!r} et non par "
+            f"{AUTORITE_ATTENDUE!r} : substitution d autorite refusee."
+        )
+    sujets = declaration.get("subject")
+    if not isinstance(sujets, list) or not sujets:
+        return None, "[REFUS] la reference ne porte aucun sujet : un perimetre vide n est pas un accord."
+    for sujet in sujets:
+        empreinte = ((sujet or {}).get("digest") or {}).get("sha256")
+        if not isinstance(empreinte, str) or len(empreinte) != 64:
+            return None, (
+                f"[REFUS] empreinte malformee pour {(sujet or {}).get('name')!r} : "
+                "une valeur qui n est pas un sha256 de 64 caracteres est rejetee."
+            )
+    return declaration, None
+
+
+def _empreinte_declaree(declaration: dict, chemin_source: str) -> str | None:
+    for sujet in declaration.get("subject", []):
+        if sujet.get("name") == chemin_source:
+            return str(sujet["digest"]["sha256"])
+    return None
+
+
 def main(argv: list[str] | None = None) -> int:
     analyseur = argparse.ArgumentParser(description=__doc__)
     analyseur.add_argument(
         "--source",
         type=Path,
-        required=True,
+        default=None,
         help="chemin local du clone de neomundi-evidence-dossiers",
+    )
+    analyseur.add_argument(
+        "--reference",
+        type=Path,
+        default=None,
+        help=(
+            "declaration d empreintes emise par le depot d autorite "
+            "(in-toto Statement v1). Alternative a --source : elle compare des "
+            "EMPREINTES, jamais du contenu, et ne demande donc aucun acces au "
+            "contrat prive. 🔴 Refusee si elle vit dans ce depot."
+        ),
     )
     analyseur.add_argument(
         "--ref",
@@ -165,6 +254,29 @@ def main(argv: list[str] | None = None) -> int:
         ),
     )
     arguments = analyseur.parse_args(argv)
+
+    if (arguments.source is None) == (arguments.reference is None):
+        analyseur.error(
+            "fournir --source (clone local, compare des OCTETS) ou --reference "
+            "(declaration d empreintes amont, compare des EMPREINTES), et un seul des deux"
+        )
+
+    reference = None
+    if arguments.reference is not None:
+        reference, refus = _charger_reference(arguments.reference)
+        if reference is None:
+            print(refus)
+            # 🔴 Un refus de reference ne rend jamais 0. Il rend 3 -- NON TESTE --
+            # parce qu aucune comparaison n a eu lieu. L etat est l ignorance,
+            # pas le desaccord.
+            return 3
+        if arguments.actualiser_l_etiquette:
+            print(
+                "[REFUS] --actualiser-l-etiquette avec --reference : l etiquette "
+                "ne se rafraichit que contre une source dont le commit est VERIFIABLE. "
+                "Une declaration pourrait annoncer un commit qui n existe pas."
+            )
+            return 3
 
     provenance = json.loads((CONTRAT / "PROVENANCE.json").read_text(encoding="utf-8"))
     commit_declare = str(provenance["source"]["commit"])
@@ -186,6 +298,30 @@ def main(argv: list[str] | None = None) -> int:
             continue
 
         # 2. La source a-t-elle bouge ?
+        if reference is not None:
+            # Mode EMPREINTE : aucun octet du contrat prive n est lu ici.
+            empreinte_source = _empreinte_declaree(
+                reference, str(artefact["chemin_source"])
+            )
+            if empreinte_source is None:
+                print(
+                    f"[NON TESTE] {artefact['chemin']} -- "
+                    f"{artefact['chemin_source']} n est PAS couvert par la "
+                    "reference. Une reference incomplete n est pas un accord."
+                )
+                code = max(code, 3)
+                continue
+            if empreinte_source != empreinte_locale:
+                print(
+                    f"[EN RETARD] {artefact['chemin']} -- amont declare "
+                    f"{empreinte_source}, copie : {empreinte_locale}. "
+                    "🔴 Verifier si le DOMAINE FERME a change avant de recopier."
+                )
+                code = max(code, 1)
+            else:
+                print(f"[A JOUR] {artefact['chemin']} -- {empreinte_locale}")
+            continue
+
         octets_source = _octets_a_la_source(
             arguments.source, ref, str(artefact["chemin_source"])
         )
@@ -218,6 +354,29 @@ def main(argv: list[str] | None = None) -> int:
     #
     # 🟢 Le correctif RESOUT la reference avant de comparer. ⚠ Et si elle ne se
     # resout pas, on le DIT au lieu de supposer un accord.
+    if reference is not None:
+        # L etiquette en mode EMPREINTE : on compare le commit declare par la
+        # provenance a celui que l amont declare. 🔴 On ne peut pas VERIFIER que
+        # ce commit existe -- il faudrait la source -- donc l ecart est signale
+        # et ne declenche aucune reecriture.
+        commit_amont = (reference.get("predicate") or {}).get("commit")
+        if not isinstance(commit_amont, str) or len(commit_amont) != 40:
+            print(
+                "⚠ La reference ne declare pas de commit exploitable : "
+                "l etiquette n est pas JUGEABLE. Ce n est ni un accord ni une peremption."
+            )
+            return code
+        if code == 0 and commit_amont != commit_declare:
+            print(
+                f"[ETIQUETTE PERIMEE] Les {len(provenance['artefacts'])} copie(s) "
+                f"sont INTACTES, mais PROVENANCE.json declare "
+                f"{commit_declare[:8]} alors que l amont declare "
+                f"{commit_amont[:8]}. 🔴 Ce n est PAS un accord : reconcilier "
+                "depuis un poste qui voit les deux depots."
+            )
+            return 4
+        return code
+
     resolu = _commit_resolu(arguments.source, ref) if arguments.ref else None
     if arguments.ref and resolu is None:
         print(
