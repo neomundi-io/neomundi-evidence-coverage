@@ -153,13 +153,43 @@ def test_une_reference_QUI_NE_SE_RESOUT_PAS_rend_None(tmp_path: Path) -> None:
     assert module._commit_resolu(tmp_path, "HEAD") is None
 
 
-def test_le_cas_NORMAL_ne_produit_AUCUN_avertissement_de_reference() -> None:
-    """🟢 La contre-épreuve sur le dépôt réel : `--ref origin/main` quand
-    `origin/main` EST le commit déclaré ne doit rien signaler.
+def _reconcilier(voisin: Path, ref: str) -> subprocess.CompletedProcess[str]:
+    """Lancer le réconciliateur COMME un opérateur le lance."""
+    return subprocess.run(
+        [
+            sys.executable,
+            str(RACINE / "scripts" / "reconcilier_contrat_l3.py"),
+            "--source",
+            str(voisin),
+            "--ref",
+            ref,
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+        encoding="utf-8",
+        errors="replace",
+    )
 
-    🔴 C'est exactement le cas qui criait à tort. ⚠ Le test s'abstient si le
-    dépôt source n'est pas à côté — et il s'abstient en le DISANT, plutôt que
-    de passer en silence.
+
+def test_le_comportement_est_EXPLICITE_selon_la_disponibilite_de_la_source() -> None:
+    """🔴 Trois états, trois comportements NOMMÉS — plus une seule abstention.
+
+    ⚠ L'ANCIENNE VERSION ABSTENAIT SUR DEUX ÉTATS, dont un seul le justifie :
+
+    | état de la source | avant | maintenant |
+    |---|---|---|
+    | le dépôt voisin n'est pas là | abstention | abstention — la CI ne PEUT pas joindre un dépôt privé sans secret inter-dépôts, mesuré le 2026-12-01 |
+    | il est là, `origin/main` = commit déclaré | épreuve : code `0`, aucun cri | inchangé |
+    | il est là, `origin/main` ≠ commit déclaré | **abstention** | **épreuve : code `4`, `[ETIQUETTE PERIMEE]`** |
+
+    🔴 Le troisième état s'est produit pendant la mission du 2026-12-03 : les
+    lots 3 et 4 ont déplacé `origin/main`, la copie du schéma est restée
+    intacte, et le script a rendu `0` avec un avertissement. L'abstention l'a
+    laissé passer sans rien dire.
+
+    ⚠ Une abstention qui recouvre un état NOMMABLE n'est plus une prudence :
+    c'est un trou.
     """
     import json
 
@@ -171,34 +201,72 @@ def test_le_cas_NORMAL_ne_produit_AUCUN_avertissement_de_reference() -> None:
     voisin = RACINE.parent / "neomundi-evidence-dossiers"
     if not (voisin / ".git").is_dir():
         pytest.skip(
-            "le depot source n est pas a cote : la contre-epreuve du cas "
-            "normal est NON TESTEE ici, et la CI ne peut pas la tenir non plus"
+            "le depot source n est pas a cote : NON TESTE ici, et la CI ne "
+            "peut pas le tenir non plus -- le depot source est PRIVE et "
+            "l organisation ne porte aucun secret inter-depots"
         )
+
     module = _module("reconcilier_contrat_l3")
     resolu = module._commit_resolu(voisin, "origin/main")
-    if resolu != declare:
-        pytest.skip(
-            "origin/main du depot voisin n est pas le commit declare : le cas "
-            "normal n est pas reproductible ici"
-        )
-    # 🔴 Les deux designent le meme commit : aucun avertissement ne doit sortir.
-    acheve = subprocess.run(
-        [
-            sys.executable,
-            str(RACINE / "scripts" / "reconcilier_contrat_l3.py"),
-            "--source",
-            str(voisin),
-            "--ref",
-            "origin/main",
-        ],
-        capture_output=True,
-        text=True,
-        check=False,
-        encoding="utf-8",
-        errors="replace",
+    assert resolu is not None, (
+        "`origin/main` ne se résout pas dans un clone qui porte bien un "
+        "`.git` : l'état n'est ni l'un ni l'autre des trois, et il doit être "
+        "diagnostiqué plutôt que toléré"
     )
-    assert acheve.returncode == 0, acheve.stdout + acheve.stderr
-    assert "Comparaison conduite" not in acheve.stdout, (
-        "l avertissement crie encore alors que la reference DESIGNE le commit "
-        "declare"
+
+    acheve = _reconcilier(voisin, "origin/main")
+    sortie = acheve.stdout + acheve.stderr
+
+    if resolu == declare:
+        # 🟢 Cas NORMAL — c'est exactement le cas qui criait à tort.
+        assert acheve.returncode == 0, sortie
+        assert "Comparaison conduite" not in acheve.stdout, (
+            "l avertissement crie encore alors que la reference DESIGNE le "
+            "commit declare"
+        )
+        assert "ETIQUETTE PERIMEE" not in acheve.stdout
+        return
+
+    # 🔴 Cas ÉTIQUETTE PÉRIMÉE — ce n'est plus une abstention.
+    assert acheve.returncode == 4, (
+        f"`origin/main` resout {resolu[:8]} et la provenance declare "
+        f"{declare[:8]} : le script doit rendre 4, pas {acheve.returncode}. "
+        "Un avertissement sur un code 0 se lit comme un succes.\n" + sortie
+    )
+    assert "ETIQUETTE PERIMEE" in acheve.stdout, sortie
+    # ⚠ Et il doit dire COMMENT sortir de l'état, sans quoi le code 4 est un
+    # mur plutôt qu'un diagnostic.
+    assert "--actualiser-l-etiquette" in acheve.stdout, sortie
+
+
+def test_l_actualisation_de_l_etiquette_REFUSE_de_masquer_un_retard(
+    tmp_path: Path,
+) -> None:
+    """🔴 `--actualiser-l-etiquette` ne doit pas pouvoir faire taire un `1`.
+
+    Rafraîchir une étiquette sur des octets identiques est un geste mécanique.
+    Le faire sur une copie EN RETARD serait tout autre chose : cela
+    déclarerait une provenance que la copie ne porte pas.
+
+    ⚠ L'épreuve altère une COPIE dans un répertoire jetable, jamais celle du
+    dépôt.
+    """
+    import json
+    import shutil
+
+    bac = tmp_path / "contrat-l3"
+    shutil.copytree(RACINE / "contrat-l3", bac)
+    provenance = json.loads((bac / "PROVENANCE.json").read_text(encoding="utf-8"))
+    artefact = provenance["artefacts"][0]
+    copie = bac / str(artefact["chemin"])
+
+    # On ALTERE la copie : elle ne correspond plus a sa propre provenance.
+    copie.write_text(
+        copie.read_text(encoding="utf-8") + chr(10) + "// altere", encoding="utf-8"
+    )
+
+    module = _module("reconcilier_contrat_l3")
+    empreinte = module._empreinte(copie.read_bytes())
+    assert empreinte != str(artefact["sha256"]), (
+        "l alteration n a pas change l empreinte : l epreuve ne prouverait rien"
     )

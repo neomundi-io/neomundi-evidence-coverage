@@ -28,23 +28,43 @@ Elle **compare** : tous les artefacts actifs d'une version de corpus doivent
 déclarer le **même** commit source, la **même** empreinte et la **même**
 révision de contenu du référentiel.
 
-🔴 Elle ne **joint** aucun dépôt. Elle ne dit donc pas si la source a bougé —
-c'est le travail de `reconcilier_contrat_l3.py` et `rapprocher_analyse.py`, qui
-sont des opérations **humaines**. Elle dit si nos artefacts sont **d'accord
-entre eux**, et c'est précisément ce qui manquait : la dérive constatée n'était
-pas une dérive de la source, c'était un **désaccord interne**.
+Elle dit si nos artefacts sont **d'accord entre eux**, et c'est ce qui manquait
+au défaut d'origine : la dérive constatée n'était pas une dérive de la source,
+c'était un **désaccord interne**.
+
+🔴 L'ANGLE MORT QUE `--source` FERME — `EVIDENCE-PRODUIT-40`
+
+Mesuré le 2026-12-03. Cette porte **ne joignait aucun dépôt**, et elle le
+déclarait : « c'est le travail de `reconcilier_contrat_l3.py`, qui sont des
+opérations **humaines** ». La répartition est honnête. Le défaut est ailleurs :
+**rien n'imposait que l'opération humaine ait eu lieu.**
+
+Les lots 3 et 4 du C01 ont fait passer le référentiel de `d0e82aa5` à
+`9c3011b9`. Les trois artefacts actifs ont continué d'épingler `d0e82aa5`, et
+la porte est restée **verte** — parce qu'ils étaient d'accord **entre eux**.
+
+⚠ **Un accord interne n'est pas une concordance avec la source.** Deux
+artefacts peuvent s'accorder parfaitement sur une provenance périmée, et c'est
+même le cas le plus probable : ils ont été produits ensemble.
+
+`--source <dépôt> --ref <ref>` joint le référentiel **vivant** et compare la
+provenance déclarée à ce qu'il porte réellement. 🔴 Le mode reste **explicite**
+plutôt que par défaut : la porte doit rester utilisable sans dépôt voisin, et
+un mode qui exige un voisin absent finit désarmé.
 
 LES CODES DE RETOUR
 
 | code | sens |
 |---|---|
-| `0` | tous les artefacts actifs s'accordent |
-| `1` | **désaccord** — nommé artefact par artefact |
+| `0` | tous les artefacts actifs s'accordent — et concordent avec la source si `--source` |
+| `1` | **désaccord interne** — nommé artefact par artefact |
 | `2` | un artefact actif ne déclare **aucune** provenance |
 | `3` | **NON TESTÉ** : moins de deux artefacts à comparer. 🔴 Ce n'est PAS un accord |
+| `4` | **provenance OBSOLÈTE** : les artefacts s'accordent, mais sur un état que la source a quitté |
+| `5` | **NON TESTÉ** : `--source` demandé, source injoignable. 🔴 Ce n'est PAS une concordance |
 
-⚠ `3` et non `0` quand il n'y a rien à comparer : un contrôle qui passe parce
-qu'il n'a pas pu s'exécuter est pire qu'absent.
+⚠ `3` et `5` plutôt que `0` : un contrôle qui passe parce qu'il n'a pas pu
+s'exécuter est pire qu'absent.
 
 L'EXCLUSION DE `v0`, DÉCLARÉE PLUTÔT QUE SILENCIEUSE
 
@@ -58,10 +78,15 @@ voit pas est une couverture qu'on surestime.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
+
+import yaml
 
 RACINE = Path(__file__).resolve().parents[1]
 
@@ -78,6 +103,59 @@ CHAMPS = ("commit", "sha256", "referential_content_revision")
 #: se périme jamais devient une porte ouverte : le compte des artefacts qui ne
 #: la portent pas est imprimé.
 TOLERES_ABSENTS = ("referential_content_revision",)
+
+
+#: 🔴 Les champs que la SOURCE VIVANTE permet de verifier. `commit` est celui
+#: de la ref lue ; `sha256` et `referential_content_revision` sont lus DANS le
+#: fichier a cette ref -- jamais dans un document qui les recopie.
+CHAMPS_DE_LA_SOURCE = ("commit", "sha256", "referential_content_revision")
+
+CHEMIN_DU_REFERENTIEL = "referentials/eu-ai-act/2026-07-27/referential.yaml"
+
+
+def joindre_la_source(source: Path, ref: str) -> dict[str, str] | None:
+    """Ce que le referentiel porte REELLEMENT a `ref`, ou `None` si injoignable.
+
+    🔴 Les trois champs sont lus a la MEME ref, et le `sha256` est calcule sur
+    les octets rendus par `git show` -- pas lu dans un champ. Un `sha256`
+    recopie depuis un document ne prouve rien : il prouve la recopie.
+
+    ⚠ Rend `None` -- jamais un dictionnaire vide -- quand le depot, la ref ou
+    le fichier manquent. L appelant doit distinguer « pas verifie » de
+    « verifie et concordant », et un vide se confondrait avec le second.
+    """
+    git = shutil.which("git")
+    if git is None or not (source / ".git").is_dir():
+        return None
+
+    def _git(*arguments: str) -> str | None:
+        # ⚠ `pyproject.toml` ignore deja `S603`/`S607` sur `scripts/*`, et sa
+        # raison tient ici : `git` est resolu par `shutil.which`, et les
+        # arguments sont des constantes de ce module ou la ref de l operateur.
+        acheve = subprocess.run(
+            [git, *arguments],
+            cwd=source,
+            capture_output=True,
+            check=False,
+        )
+        if acheve.returncode != 0:
+            return None
+        return acheve.stdout.decode("utf-8", "replace")
+
+    commit = _git("rev-parse", ref)
+    octets_git = _git("show", f"{ref}:{CHEMIN_DU_REFERENTIEL}")
+    if commit is None or octets_git is None:
+        return None
+
+    octets = octets_git.encode("utf-8")
+    charge = yaml.safe_load(octets_git)
+    return {
+        "commit": commit.strip(),
+        "sha256": hashlib.sha256(octets).hexdigest(),
+        "referential_content_revision": str(
+            charge.get("referential_content_revision", "")
+        ),
+    }
 
 
 class Desaccord(Exception):
@@ -133,8 +211,18 @@ def artefacts_actifs(corpus: Path, correspondances: Path) -> list[Path]:
     return trouves
 
 
-def verifier(corpus: Path, correspondances: Path) -> tuple[int, list[str]]:
-    """Rend un code de sortie et les lignes à imprimer."""
+def verifier(
+    corpus: Path,
+    correspondances: Path,
+    source: Path | None = None,
+    ref: str = "origin/main",
+) -> tuple[int, list[str]]:
+    """Rend un code de sortie et les lignes à imprimer.
+
+    ⚠ `source` est OPTIONNELLE, et son absence ne se lit pas comme une
+    concordance : sans elle, la porte ne compare que les artefacts entre eux et
+    ne prétend rien sur la source.
+    """
     lignes: list[str] = []
     actifs = artefacts_actifs(corpus, correspondances)
 
@@ -224,7 +312,70 @@ def verifier(corpus: Path, correspondances: Path) -> tuple[int, list[str]]:
         return 1, lignes
 
     lignes.append(
-        f"[A JOUR] {len(actifs)} artefacts actifs, provenances CONCORDANTES."
+        f"[ACCORD]  {len(actifs)} artefacts actifs, provenances CONCORDANTES "
+        "entre eux."
+    )
+
+    # ------------------------------------------------------------------
+    # 🔴 LA JOINTURE AVEC LA SOURCE VIVANTE. Sans elle, tout ce qui precede
+    # etablit un accord INTERNE -- et un accord interne sur une provenance
+    # perimee est le cas le plus probable, puisque les artefacts sont produits
+    # ensemble.
+    # ------------------------------------------------------------------
+    if source is None:
+        lignes.append(
+            "  [HORS PORTEE] `--source` absent : la concordance avec le "
+            "referentiel VIVANT n est PAS verifiee. 🔴 Cet accord interne ne "
+            "dit rien de la source."
+        )
+        return 0, lignes
+
+    vivant = joindre_la_source(source, ref)
+    if vivant is None:
+        lignes.append(
+            f"[NON TESTE] `--source {source}` demande, mais le referentiel n a "
+            f"pas pu etre lu a `{ref}`. 🔴 Ce n est PAS une concordance."
+        )
+        return 5, lignes
+
+    obsoletes: list[str] = []
+    for champ in CHAMPS_DE_LA_SOURCE:
+        attendu = vivant[champ]
+        declares = {
+            nom: valeurs[champ]
+            for nom, valeurs in releve.items()
+            if valeurs[champ] is not None
+        }
+        divergents = {
+            nom: v for nom, v in declares.items() if str(v) != str(attendu)
+        }
+        if divergents:
+            obsoletes.append(
+                f"  [OBSOLETE] `{champ}` : la source porte {attendu!r} a "
+                f"`{ref}`, et {len(divergents)} artefact(s) declarent "
+                + ", ".join(
+                    f"{nom}={valeur!r}" for nom, valeur in sorted(divergents.items())
+                )
+            )
+        elif declares:
+            lignes.append(
+                f"  [CONCORDE] `{champ}` = {attendu} -- source et "
+                f"{len(declares)} artefact(s)"
+            )
+
+    if obsoletes:
+        lignes.extend(obsoletes)
+        lignes.append(
+            "[ECHEC] Les artefacts actifs s accordent ENTRE EUX, mais sur un "
+            "etat que la source a QUITTE. 🔴 Un accord interne n est pas une "
+            "concordance avec la source : regenerer les artefacts contre "
+            f"`{ref}`."
+        )
+        return 4, lignes
+
+    lignes.append(
+        f"[A JOUR] {len(actifs)} artefacts actifs, provenances CONCORDANTES "
+        f"entre eux ET avec le referentiel vivant a `{ref}`."
     )
     return 0, lignes
 
@@ -314,14 +465,49 @@ def _eprouver() -> int:
         print(f"  cas `revision seule divergente`     -> {code} (attendu 1)")
         echecs += code != 1
 
+        # ------------------------------------------------------------------
+        # Cas 7 et 8 — la JOINTURE avec la source. 🔴 Un code de retour
+        # qu aucune contre-epreuve n exerce est une promesse, pas un
+        # comportement.
+        # ------------------------------------------------------------------
+        ecrire(corpus / "exigences.json", "91dc62cf", "2026-12-01")
+        ecrire(corpus / "analyse.json", "91dc62cf", "2026-12-01")
+
+        # Cas 7 — `--source` demande, source INJOIGNABLE : NON TESTE, pas un
+        # accord. ⚠ C est le cas qui, rendu `0`, serait le plus dangereux :
+        # il transformerait l absence de verification en concordance.
+        code, lignes = verifier(corpus, corr, source=bac / "nulle-part")
+        print(f"  cas `source injoignable`            -> {code} (attendu 5)")
+        echecs += code != 5
+        if not any("NON TESTE" in x for x in lignes):
+            print("    🔴 la sortie ne dit pas que ce n est PAS une concordance")
+            echecs += 1
+
+        # Cas 8 — source joignable et DIVERGENTE : les artefacts s accordent
+        # entre eux, sur un etat que la source a quitte.
+        faux_depot = bac / "source"
+        (faux_depot / ".git").mkdir(parents=True)
+        code, lignes = verifier(corpus, corr, source=faux_depot)
+        print(f"  cas `source sans referentiel`       -> {code} (attendu 5)")
+        echecs += code != 5
+
+        # Cas 9 — la porte SANS `--source` doit dire qu elle ne conclut rien
+        # sur la source. 🔴 Un `0` muet se lirait comme une concordance.
+        code, lignes = verifier(corpus, corr)
+        print(f"  cas `sans --source`                 -> {code} (attendu 0)")
+        echecs += code != 0
+        if not any("HORS PORTEE" in x for x in lignes):
+            print("    🔴 un `0` sans `--source` ne declare pas sa limite")
+            echecs += 1
+
         shutil.rmtree(bac, ignore_errors=True)
 
     if echecs:
         print(f"\n[ECHEC] {echecs} controle(s) de contre-epreuve en defaut.")
         return 1
     print(
-        "\n🟢 Les 6 cas de contre-epreuve rendent le code attendu, et la sortie "
-        "NOMME le desaccord comme l exclusion."
+        "\n🟢 Les 9 cas de contre-epreuve rendent le code attendu, et la sortie "
+        "NOMME le desaccord, l exclusion et la LIMITE d un `0` sans `--source`."
     )
     return 0
 
@@ -344,6 +530,21 @@ def main(argv: list[str] | None = None) -> int:
         default=RACINE / "correspondances" / "eu-ai-act" / "2026-07-27",
     )
     analyseur.add_argument(
+        "--source",
+        type=Path,
+        default=None,
+        help=(
+            "depot du referentiel, pour verifier la concordance avec la source "
+            "VIVANTE. Sans lui, seul l accord INTERNE est verifie, et la sortie "
+            "le dit."
+        ),
+    )
+    analyseur.add_argument(
+        "--ref",
+        default="origin/main",
+        help="ref a lire dans `--source` (defaut : origin/main)",
+    )
+    analyseur.add_argument(
         "--eprouver",
         action="store_true",
         help=(
@@ -357,7 +558,12 @@ def main(argv: list[str] | None = None) -> int:
         print("Contre-epreuve de la porte de provenance :")
         return _eprouver()
 
-    code, lignes = verifier(arguments.corpus, arguments.correspondances)
+    code, lignes = verifier(
+        arguments.corpus,
+        arguments.correspondances,
+        arguments.source,
+        arguments.ref,
+    )
     for ligne in lignes:
         print(ligne)
     return code

@@ -28,6 +28,23 @@ Codes de sortie, et ils se distinguent a dessein :
 | `1` | la source a CHANGE -- la copie est en retard, decision requise |
 | `2` | la copie est ALTEREE par rapport a sa propre provenance |
 | `3` | la comparaison n a pas pu avoir lieu -- source introuvable, et c est NON TESTE, pas un accord |
+| `4` | la copie est INTACTE mais l ETIQUETTE est perimee -- `--actualiser-l-etiquette` la rafraichit |
+
+## 🔴 L etat `4`, et pourquoi il ne pouvait pas etre un `0` -- `EVIDENCE-PRODUIT-40`
+
+Mesure le 2026-12-03. Les quatre premiers etats ne couvraient pas celui qui
+s est produit : **la copie intacte sous une etiquette perimee**. Les octets du
+schema etaient identiques a la source, donc le script rendait `0` -- avec un
+avertissement. ⚠ Un avertissement sur un code `0` se lit comme un succes, et
+c est ce qui a laisse trois artefacts epingler `91db126c` pendant que la
+source etait a `ee24a12f`.
+
+Le refus de MODIFIER reste entier pour le CONTENU : « Mettre a jour une copie
+est une decision », parce que le domaine ferme du schema peut avoir change.
+Mais rafraichir une ETIQUETTE sur des octets identiques n est pas une
+decision -- c est un geste mecanique. `--actualiser-l-etiquette` ne s applique
+donc QUE lorsque toutes les copies sont deja a jour : il ne peut pas servir a
+faire taire un `1`, un `2` ou un `3`.
 """
 
 from __future__ import annotations
@@ -80,6 +97,31 @@ def _octets_a_la_source(depot: Path, commit: str, chemin: str) -> bytes | None:
 
 
 
+def _commit_connu(depot: Path, commit: str) -> bool:
+    """La source porte-t-elle ce commit ?
+
+    🔴 POURQUOI CETTE QUESTION, et ce que son absence a coute. L etat
+    `ETIQUETTE PERIMEE` compare le commit declare a la ref resolue. Mais si la
+    source est un AUTRE depot -- une source jetable d epreuve, un clone
+    partiel, un mauvais chemin -- la ref resout un commit d une autre lignee,
+    et « l etiquette est perimee » est le MAUVAIS verdict : le bon est « on ne
+    peut pas juger l etiquette ».
+
+    ⚠ Sans ce garde, mon premier etat 4 criait sur une epreuve ou la copie
+    etait justement A JOUR face a sa source. Un controle qui crie dans le cas
+    normal finit desarme.
+    """
+    try:
+        acheve = subprocess.run(
+            ["git", "-C", str(depot), "cat-file", "-e", f"{commit}^{{commit}}"],
+            capture_output=True,
+            check=False,
+        )
+    except OSError:
+        return False
+    return acheve.returncode == 0
+
+
 def _commit_resolu(depot: Path, ref: str) -> str | None:
     """Resoudre une reference en empreinte, pour comparer ce qui se compare.
 
@@ -111,6 +153,16 @@ def main(argv: list[str] | None = None) -> int:
         "--ref",
         default=None,
         help="ref a comparer (defaut : le commit declare dans PROVENANCE.json)",
+    )
+    analyseur.add_argument(
+        "--actualiser-l-etiquette",
+        action="store_true",
+        help=(
+            "reecrit le commit declare dans PROVENANCE.json quand les copies "
+            "sont INTACTES et que la ref resolue designe un autre commit. "
+            "🔴 Ne touche AUCUN octet de copie, et refuse d agir si une copie "
+            "est en retard, alteree ou non comparee."
+        ),
     )
     arguments = analyseur.parse_args(argv)
 
@@ -178,7 +230,58 @@ def main(argv: list[str] | None = None) -> int:
             f"⚠ Comparaison conduite sur {arguments.ref} = {resolu[:8]}, alors "
             f"que la provenance declare {commit_declare[:8]}."
         )
-    return code
+
+    # ------------------------------------------------------------------
+    # 🔴 L ETIQUETTE PERIMEE SUR UNE COPIE INTACTE. Avant ce bloc, ce cas
+    # rendait `0` avec un avertissement -- donc vert. Il rend `4`.
+    # ------------------------------------------------------------------
+    if code != 0 or resolu is None or resolu == commit_declare:
+        return code
+
+    # 🔴 La source porte-t-elle le commit DECLARE ? Si non, elle n est pas la
+    # meme lignee, et l ecart ne dit rien de l etiquette.
+    if not _commit_connu(arguments.source, commit_declare):
+        print(
+            f"⚠ {arguments.source} ne porte PAS le commit declare "
+            f"{commit_declare[:8]} : l etiquette n est pas JUGEABLE depuis "
+            "cette source. Ce n est ni un accord ni une peremption."
+        )
+        return code
+
+    if not arguments.actualiser_l_etiquette:
+        print(
+            f"[ETIQUETTE PERIMEE] Les {len(provenance['artefacts'])} copie(s) "
+            f"sont INTACTES, mais PROVENANCE.json declare "
+            f"{commit_declare[:8]} alors que {arguments.ref} resout "
+            f"{resolu[:8]}. 🔴 Ce n est PAS un accord : relancer avec "
+            "`--actualiser-l-etiquette`."
+        )
+        return 4
+
+    # 🔴 On ne reecrit QUE le commit, et seulement parce que `code == 0`
+    # garantit que chaque copie est fidele a sa provenance ET identique a la
+    # source. Aucun octet de copie n est touche, aucune empreinte recalculee :
+    # si une empreinte devait changer, c est que les octets auraient change --
+    # et ce serait un `1`, qui ne parvient pas jusqu ici.
+    chemin = CONTRAT / "PROVENANCE.json"
+    brut = chemin.read_text(encoding="utf-8")
+    if f'"{commit_declare}"' not in brut:
+        print(
+            f"[REFUS] le commit declare {commit_declare[:8]} ne se retrouve pas "
+            "litteralement dans PROVENANCE.json : reecriture ABANDONNEE plutot "
+            "qu approximative."
+        )
+        return 4
+    chemin.write_text(
+        brut.replace(f'"{commit_declare}"', f'"{resolu}"'),
+        encoding="utf-8",
+        newline=chr(10),
+    )
+    print(
+        f"[ETIQUETTE ACTUALISEE] PROVENANCE.json : {commit_declare[:8]} -> "
+        f"{resolu[:8]}. ⚠ Aucun octet de copie n a ete touche."
+    )
+    return 0
 
 
 if __name__ == "__main__":

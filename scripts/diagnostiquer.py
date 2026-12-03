@@ -448,6 +448,26 @@ def construire() -> dict[str, Any]:
         },
         "provenance": {
             "corpus": "eu-ai-act/2026-07-27",
+            # 🔴 LA TRIPLE DU REFERENTIEL, PROPAGEE. Ce bloc nommait le corpus
+            # par son CHEMIN -- `eu-ai-act/2026-07-27` -- donc il ne disait pas
+            # de quelle REVISION du referentiel ces diagnostics derivent. Le
+            # meme angle mort que `verifier_provenances` avait un etage plus
+            # haut : un accord de chemin n est pas une concordance de contenu.
+            #
+            # ⚠ Mesure le 2026-12-03 : les lots 3 et 4 du C01 ont change
+            # 32 lignes de cet artefact -- dix `annexe: null` devenus `"IV"` --
+            # sans qu aucun champ de provenance ne bouge. Un artefact qui change
+            # sans que sa provenance change est un artefact dont on ne peut pas
+            # dater le contenu.
+            #
+            # 🟢 La valeur n est pas recalculee ici : elle est RECOPIEE de
+            # `exigences.json`, qui la tient de la source. Une seconde lecture
+            # du referentiel donnerait une seconde verite.
+            "corpus_referentiel_commit": exigences.provenance.get("commit"),
+            "corpus_referentiel_sha256": exigences.provenance.get("sha256"),
+            "corpus_referentiel_revision": exigences.provenance.get(
+                "referential_content_revision"
+            ),
             "correspondances": rapprochement.version,
             "matrice": matrice.matrice_version,
             "matrice_commit": matrice.commit_source,
