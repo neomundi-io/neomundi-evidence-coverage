@@ -1125,22 +1125,45 @@ jobs:
       - name: la jointure se regenere a l identique
         run: python scripts/joindre_topologies.py --verifier
 
-      # 🔴 `EVPACK-040`. Le palier le plus fort reste VIDE.
-      - name: aucune topologie n atteint le palier gele par EVPACK-040
+      # 🔴 MIS A JOUR le 2026-12-03, AVEC la preuve. Ce pas etait le CINQUIEME
+      # endroit a affirmer que le palier le plus fort reste VIDE -- apres le
+      # chargeur de la matrice, deux tests du registre, un pas de SA CI et deux
+      # tests d ici. Une affirmation d ETAT DU MONDE se propage a chaque
+      # consommateur ; une RELATION ne se propage pas.
+      #
+      # ⚠ Il affirme desormais que le palier n est atteint QUE sur une
+      # situation qui cable une topologie que la MATRICE declare qualifiee.
+      - name: le palier le plus fort n est atteint que par une topologie QUALIFIEE
         run: |
           python -c "
           import json
           from pathlib import Path
-          from neomundi_coverage.jointure import PALIER_GELE
+          from neomundi_coverage.jointure import PALIER_DE_VERIFICATION_PAR_UN_TIERS as FORT
+          from neomundi_coverage.topologies import charger as charger_matrice
+          matrice = charger_matrice()
+          qualifiees = {
+              t.identifiant for t in matrice.topologies
+              if t.preuves.get('verification_autonome') == 'demontre'
+          }
           artefact = json.loads(Path('jointure/eu-ai-act/2026-12-02/jointure.json').read_text(encoding='utf-8'))
-          atteints = {}
+          atteints, situations = {}, []
           for ligne in artefact['jointures']:
               for borne in ('plancher', 'plafond'):
                   for palier, effectif in ligne[borne]['DIAGNOSTIC_exigences_par_palier'].items():
                       atteints[palier] = atteints.get(palier, 0) + effectif
+                      if palier == FORT and effectif:
+                          situations.append((ligne['situation'], tuple(ligne['topologies_cablees'])))
           for palier, effectif in sorted(atteints.items()):
-              print(f'{palier:32} {effectif}')
-          assert atteints[PALIER_GELE] == 0, 'palier gele atteint : EVPACK-040 a-t-il ete leve ?'
+              print(f'{palier:34} {effectif}')
+          for situation, cablees in situations:
+              assert any(t in qualifiees for t in cablees), (situation, cablees)
+              print(f'palier atteint sur {situation}, qui cable {cablees}')
+          if qualifiees:
+              assert atteints[FORT] > 0, (
+                  f'{len(qualifiees)} topologie(s) qualifiee(s) et le palier jamais atteint : '
+                  'aucune situation ne la cable, et le chemin n est pas exerce'
+              )
+          print(f'{len(qualifiees)} topologie(s) qualifiee(s) par la MATRICE :', sorted(qualifiees))
           "
 
       # 🔴 Aucun verdict de conformite, et aucun taux sans denominateur.

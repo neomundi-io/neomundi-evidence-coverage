@@ -29,7 +29,14 @@ et conduite ici pour qu'elle cesse d'être ponctuelle.
   * elle n'établit **AUCUNE** exhaustivité des interactions du système observé ;
   * elle n'autorise **AUCUNE** topologie à passer `verification_autonome` à
     `demontre` : ce facettage est une propriété d'une topologie, et le dossier
-    éprouvé ici n'est rattaché à aucune. La condition reste nommée, non remplie.
+    éprouvé **ici** est l'artefact PUBLIÉ, qui n'est rattaché à aucune.
+
+🟢 **Le rattachement, lui, a été fait le 2026-12-03 — ailleurs, et c'est la
+différence.** `verifier/qualification/qualifier_une_topologie.py` du dépôt
+`neomundi-evidence-gateway` éprouve un dossier assemblé depuis les
+observations d'**une topologie nommée**, et son relevé est cité par la
+matrice, qui en est l'autorité. ⚠ Cette porte-ci n'établit donc rien sur une
+topologie : elle établit que la **chaîne** tient sur l'artefact distribué.
 
 Codes de sortie :
   0  accord — le dossier publié est accepté, et les falsifications refusées
@@ -197,8 +204,15 @@ def main() -> int:
     print(
         "🔴 Et cela n autorise AUCUNE topologie a passer "
         "`verification_autonome` a `demontre` : ce facettage est une propriete "
-        "d une TOPOLOGIE, et le dossier eprouve ici n est rattache a aucune. "
-        "La condition reste nommee, non remplie."
+        "d une TOPOLOGIE, et le dossier eprouve ICI est l artefact PUBLIE, qui "
+        "n est rattache a aucune."
+    )
+    print(
+        "🟢 Le rattachement a ete fait AILLEURS, et c est la difference : "
+        "`qualifier_une_topologie.py` du depot gateway eprouve un dossier "
+        "assemble depuis les observations d UNE topologie nommee, et son relevé "
+        "est cite par la matrice. ⚠ Cette porte-ci n etablit donc rien sur une "
+        "topologie : elle etablit que la CHAINE tient sur l artefact distribue."
     )
     return 0
 

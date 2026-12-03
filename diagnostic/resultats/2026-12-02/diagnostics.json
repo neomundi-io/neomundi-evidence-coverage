@@ -21,10 +21,10 @@
     "corpus_referentiel_sha256": "0548035125dbc34108408f1cf0474924053d9033946e112fcf273fb279466f7e",
     "corpus_referentiel_revision": "2026-12-03",
     "correspondances": "v1",
-    "matrice": "2026-12-01",
-    "matrice_commit": "8c2d10e4ba0f720f859b0855d9cc32f1a27bed6f",
+    "matrice": "2026-12-03",
+    "matrice_commit": "32b98863cdbf5f7695d20d1121527ffb69522dc3",
     "registre": "2026-12-02",
-    "registre_commit": "8c2d10e4ba0f720f859b0855d9cc32f1a27bed6f",
+    "registre_commit": "32b98863cdbf5f7695d20d1121527ffb69522dc3",
     "catalogue_de_taches": "2026-12-01",
     "jeux_d_hypotheses": [
       "median",

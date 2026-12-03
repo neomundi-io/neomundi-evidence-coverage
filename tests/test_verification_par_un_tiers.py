@@ -82,14 +82,28 @@ def test_la_porte_DECLARE_ce_qu_elle_n_etablit_pas() -> None:
         assert negation in texte, f"negation manquante : {negation}"
 
 
-def test_la_porte_ne_PRETEND_PAS_qualifier_une_topologie() -> None:
-    """🔴 Le piège précis : une épreuve sur UN dossier ne qualifie aucune topologie.
+def test_la_porte_DISTINGUE_l_artefact_publie_d_une_topologie() -> None:
+    """🔴 Le piège précis, et il a changé de forme le 2026-12-03.
 
-    `verification_autonome` est une facette d'une TOPOLOGIE. Le dossier publié
+    `verification_autonome` est une facette d'une TOPOLOGIE. Le dossier PUBLIÉ
     n'est rattaché à aucune : le faire passer à `demontre` sur la foi de cette
     porte attribuerait à 34 topologies une propriété éprouvée sur zéro d'entre
     elles.
+
+    ⚠ La version précédente de ce test exigeait la phrase « la condition reste
+    nommée, non remplie ». Elle est devenue FAUSSE : la condition a été remplie
+    pour une topologie, par un dossier assemblé depuis SES observations et
+    éprouvé par `qualifier_une_topologie.py` du dépôt gateway.
+
+    🔴 Ce test exige donc désormais la DISTINCTION, qui est plus forte qu'une
+    négation : cette porte-ci éprouve l'artefact PUBLIÉ, le rattachement se
+    fait AILLEURS, et la page doit dire les deux.
     """
     texte = PORTE.read_text(encoding="utf-8")
     assert "n est rattache a aucune" in texte
-    assert "reste nommee, non remplie" in texte
+    # 🔴 Elle doit dire ce qu elle eprouve : l artefact PUBLIE.
+    assert "l artefact PUBLIE" in texte
+    # 🔴 Et ou le rattachement se fait, sinon un lecteur conclurait qu il
+    # n existe pas -- ce qui serait faux depuis le 2026-12-03.
+    assert "qualifier_une_topologie.py" in texte
+    assert "n etablit donc rien sur une" in texte

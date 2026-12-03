@@ -12,15 +12,15 @@
  "provenance": {
   "corpus": "eu-ai-act/2026-07-27",
   "correspondances": "v1",
-  "matrice": "2026-12-01",
-  "matrice_commit": "8c2d10e4ba0f720f859b0855d9cc32f1a27bed6f",
+  "matrice": "2026-12-03",
+  "matrice_commit": "32b98863cdbf5f7695d20d1121527ffb69522dc3",
   "matrice_empreintes": {
-   "topologies.json": "7912f97c74dfbd10333e0e7ba9d7b7b9922768249e0d322dc18fcc9dab5807de",
+   "topologies.json": "c73bf968ae5d48e325dc89055593c207dd6a963dfe450079f1603d9a72017b8d",
    "neomundi.topologies-1.schema.json": "549701c188db2cbb41d6474841d27439a4aa979de136a073f62d6fabbe97b209",
    "neomundi.topologies-raccord-1.contrat.json": "5d21378375ccd780be065e941056e43546aa8a8fb6da2abb69911c093d5913ce"
   },
   "registre": "2026-12-02",
-  "registre_commit": "8c2d10e4ba0f720f859b0855d9cc32f1a27bed6f",
+  "registre_commit": "32b98863cdbf5f7695d20d1121527ffb69522dc3",
   "registre_schema": 2,
   "catalogue_de_taches": "2026-12-01",
   "jeu_d_hypotheses": "prudent",
@@ -118,7 +118,7 @@
   ]
  },
  "decomptes": {
-  "situations": 9,
+  "situations": 10,
   "topologies_de_la_matrice": 34,
   "topologies_qui_observent": 12,
   "capacites_comptabilisees_au_registre": 37,
@@ -663,6 +663,115 @@
      "observe": 0,
      "demontre_par_preuve": 2,
      "verifiable_par_un_tiers": 0
+    },
+    "DIAGNOSTIC_couples_exigence_capacite_par_voie": {
+     "moteur_de_mesure": 38,
+     "campagne": 7,
+     "assemblage_de_dossier": 7,
+     "verification_de_dossier": 1,
+     "surface_de_lecture": 2
+    }
+   }
+  },
+  {
+   "situation": "topologie_verifiable_par_un_tiers",
+   "ce_que_ce_cas_montre": "🟢 LE PALIER GELE, EXERCE POUR LA PREMIERE FOIS. `TOPO-OTEL-INTERACTION-DECLAREE` a ete qualifiee le 2026-12-03 : un dossier assemble depuis ses quatre observations passe le verificateur public avec une racine de confiance obtenue HORS de l archive, et huit falsifications sont refusees. ⚠ Aucune des cinq situations d origine ne la cablait : la facette pouvait etre portee sans que la jointure n en voie rien. 🔴 Et cela n etablit NI l exactitude des decomptes, NI la validite juridique des correspondances, NI l ancrage de la COMPOSITION du dossier -- aucune attestation detachee n a ete produite.",
+   "topologies_cablees": [
+    "TOPO-OTEL-INTERACTION-DECLAREE"
+   ],
+   "sources": {
+    "connecteur": "disponible",
+    "campagne": "indisponible",
+    "dossier": "disponible"
+   },
+   "pourquoi_les_sources": {
+    "connecteur": "🟢 DERIVE de la matrice : 1 topologie(s) sur 1 produisent des observations soumises -- TOPO-OTEL-INTERACTION-DECLAREE.",
+    "campagne": "aucune campagne Station n est conduite",
+    "dossier": "un dossier Evidence est assemble depuis les quatre observations de cette topologie, et un tiers l a verifie"
+   },
+   "sources_inconnues": [],
+   "fourchette_serree": true,
+   "exigences_applicables": 26,
+   "ecart_exigences_mobilisables": 0,
+   "plancher": {
+    "exigences_mobilisables": 22,
+    "exigences_par_verdict": {
+     "non": 4,
+     "inconnu": 0,
+     "oui": 22
+    },
+    "exigences_degradees": [
+     "AIA-ART72-1",
+     "AIA-ANNEXIV-2G",
+     "AIA-ART15-4",
+     "AIA-ANNEXIV-6"
+    ],
+    "couverture": {
+     "entierement_couvertes": 0,
+     "partiellement_couvertes": 8,
+     "non_couvertes": 13,
+     "hors_portee_technique": 5
+    },
+    "heures_economisees_h": 9.21,
+    "etat": "simule",
+    "heures_par_etat": {
+     "simule": 9.21
+    },
+    "DIAGNOSTIC_exigences_par_palier": {
+     "aucune_topologie_cablee": 0,
+     "aucune_capacite_rapprochee": 14,
+     "hors_perimetre_de_la_matrice": 3,
+     "hors_jointure": 7,
+     "protege": 0,
+     "theorique": 0,
+     "qualifie": 0,
+     "observe": 0,
+     "demontre_par_preuve": 0,
+     "verifiable_par_un_tiers": 2
+    },
+    "DIAGNOSTIC_couples_exigence_capacite_par_voie": {
+     "moteur_de_mesure": 38,
+     "campagne": 7,
+     "assemblage_de_dossier": 7,
+     "verification_de_dossier": 1,
+     "surface_de_lecture": 2
+    }
+   },
+   "plafond": {
+    "exigences_mobilisables": 22,
+    "exigences_par_verdict": {
+     "non": 4,
+     "inconnu": 0,
+     "oui": 22
+    },
+    "exigences_degradees": [
+     "AIA-ART72-1",
+     "AIA-ANNEXIV-2G",
+     "AIA-ART15-4",
+     "AIA-ANNEXIV-6"
+    ],
+    "couverture": {
+     "entierement_couvertes": 0,
+     "partiellement_couvertes": 8,
+     "non_couvertes": 13,
+     "hors_portee_technique": 5
+    },
+    "heures_economisees_h": 9.21,
+    "etat": "simule",
+    "heures_par_etat": {
+     "simule": 9.21
+    },
+    "DIAGNOSTIC_exigences_par_palier": {
+     "aucune_topologie_cablee": 0,
+     "aucune_capacite_rapprochee": 14,
+     "hors_perimetre_de_la_matrice": 3,
+     "hors_jointure": 7,
+     "protege": 0,
+     "theorique": 0,
+     "qualifie": 0,
+     "observe": 0,
+     "demontre_par_preuve": 0,
+     "verifiable_par_un_tiers": 2
     },
     "DIAGNOSTIC_couples_exigence_capacite_par_voie": {
      "moteur_de_mesure": 38,
@@ -1501,6 +1610,97 @@
       "dossier"
      ],
      "fourchette_serree": false,
+     "exigences_applicables": 0,
+     "ecart_exigences_mobilisables": 0,
+     "plancher": {
+      "exigences_mobilisables": 0,
+      "exigences_par_verdict": {
+       "non": 0,
+       "inconnu": 0,
+       "oui": 0
+      },
+      "exigences_degradees": [],
+      "capacites_distinctes_mobilisables": 0,
+      "couverture": {
+       "entierement_couvertes": 0,
+       "partiellement_couvertes": 0,
+       "non_couvertes": 0,
+       "hors_portee_technique": 0
+      }
+     },
+     "plafond": {
+      "exigences_mobilisables": 0,
+      "exigences_par_verdict": {
+       "non": 0,
+       "inconnu": 0,
+       "oui": 0
+      },
+      "exigences_degradees": [],
+      "capacites_distinctes_mobilisables": 0,
+      "couverture": {
+       "entierement_couvertes": 0,
+       "partiellement_couvertes": 0,
+       "non_couvertes": 0,
+       "hors_portee_technique": 0
+      }
+     },
+     "economie_par_scenario": {
+      "prudent": {
+       "plancher_h": 0.0,
+       "plancher_etat": "simule",
+       "plancher_reference_h": 0.0,
+       "plancher_residuel_h": 0.0,
+       "plancher_alertes": [],
+       "plafond_h": 0.0,
+       "plafond_etat": "simule",
+       "plafond_reference_h": 0.0,
+       "plafond_residuel_h": 0.0,
+       "plafond_alertes": []
+      },
+      "median": {
+       "plancher_h": 0.0,
+       "plancher_etat": "estime",
+       "plancher_reference_h": 0.0,
+       "plancher_residuel_h": 0.0,
+       "plancher_alertes": [],
+       "plafond_h": 0.0,
+       "plafond_etat": "estime",
+       "plafond_reference_h": 0.0,
+       "plafond_residuel_h": 0.0,
+       "plafond_alertes": []
+      },
+      "optimiste": {
+       "plancher_h": 0.0,
+       "plancher_etat": "simule",
+       "plancher_reference_h": 0.0,
+       "plancher_residuel_h": 0.0,
+       "plancher_alertes": [],
+       "plafond_h": 0.0,
+       "plafond_etat": "simule",
+       "plafond_reference_h": 0.0,
+       "plafond_residuel_h": 0.0,
+       "plafond_alertes": []
+      }
+     }
+    },
+    {
+     "situation": "topologie_verifiable_par_un_tiers",
+     "ce_que_ce_cas_montre": "🟢 LE PALIER GELE, EXERCE POUR LA PREMIERE FOIS. `TOPO-OTEL-INTERACTION-DECLAREE` a ete qualifiee le 2026-12-03 : un dossier assemble depuis ses quatre observations passe le verificateur public avec une racine de confiance obtenue HORS de l archive, et huit falsifications sont refusees. ⚠ Aucune des cinq situations d origine ne la cablait : la facette pouvait etre portee sans que la jointure n en voie rien. 🔴 Et cela n etablit NI l exactitude des decomptes, NI la validite juridique des correspondances, NI l ancrage de la COMPOSITION du dossier -- aucune attestation detachee n a ete produite.",
+     "topologies_cablees": [
+      "TOPO-OTEL-INTERACTION-DECLAREE"
+     ],
+     "sources": {
+      "connecteur": "disponible",
+      "campagne": "indisponible",
+      "dossier": "disponible"
+     },
+     "pourquoi_les_sources": {
+      "connecteur": "🟢 DERIVE de la matrice : 1 topologie(s) sur 1 produisent des observations soumises -- TOPO-OTEL-INTERACTION-DECLAREE.",
+      "campagne": "aucune campagne Station n est conduite",
+      "dossier": "un dossier Evidence est assemble depuis les quatre observations de cette topologie, et un tiers l a verifie"
+     },
+     "sources_inconnues": [],
+     "fourchette_serree": true,
      "exigences_applicables": 0,
      "ecart_exigences_mobilisables": 0,
      "plancher": {
@@ -2766,6 +2966,107 @@
      }
     },
     {
+     "situation": "topologie_verifiable_par_un_tiers",
+     "ce_que_ce_cas_montre": "🟢 LE PALIER GELE, EXERCE POUR LA PREMIERE FOIS. `TOPO-OTEL-INTERACTION-DECLAREE` a ete qualifiee le 2026-12-03 : un dossier assemble depuis ses quatre observations passe le verificateur public avec une racine de confiance obtenue HORS de l archive, et huit falsifications sont refusees. ⚠ Aucune des cinq situations d origine ne la cablait : la facette pouvait etre portee sans que la jointure n en voie rien. 🔴 Et cela n etablit NI l exactitude des decomptes, NI la validite juridique des correspondances, NI l ancrage de la COMPOSITION du dossier -- aucune attestation detachee n a ete produite.",
+     "topologies_cablees": [
+      "TOPO-OTEL-INTERACTION-DECLAREE"
+     ],
+     "sources": {
+      "connecteur": "disponible",
+      "campagne": "indisponible",
+      "dossier": "disponible"
+     },
+     "pourquoi_les_sources": {
+      "connecteur": "🟢 DERIVE de la matrice : 1 topologie(s) sur 1 produisent des observations soumises -- TOPO-OTEL-INTERACTION-DECLAREE.",
+      "campagne": "aucune campagne Station n est conduite",
+      "dossier": "un dossier Evidence est assemble depuis les quatre observations de cette topologie, et un tiers l a verifie"
+     },
+     "sources_inconnues": [],
+     "fourchette_serree": true,
+     "exigences_applicables": 26,
+     "ecart_exigences_mobilisables": 0,
+     "plancher": {
+      "exigences_mobilisables": 22,
+      "exigences_par_verdict": {
+       "non": 4,
+       "inconnu": 0,
+       "oui": 22
+      },
+      "exigences_degradees": [
+       "AIA-ART72-1",
+       "AIA-ANNEXIV-2G",
+       "AIA-ART15-4",
+       "AIA-ANNEXIV-6"
+      ],
+      "capacites_distinctes_mobilisables": 24,
+      "couverture": {
+       "entierement_couvertes": 0,
+       "partiellement_couvertes": 8,
+       "non_couvertes": 13,
+       "hors_portee_technique": 5
+      }
+     },
+     "plafond": {
+      "exigences_mobilisables": 22,
+      "exigences_par_verdict": {
+       "non": 4,
+       "inconnu": 0,
+       "oui": 22
+      },
+      "exigences_degradees": [
+       "AIA-ART72-1",
+       "AIA-ANNEXIV-2G",
+       "AIA-ART15-4",
+       "AIA-ANNEXIV-6"
+      ],
+      "capacites_distinctes_mobilisables": 24,
+      "couverture": {
+       "entierement_couvertes": 0,
+       "partiellement_couvertes": 8,
+       "non_couvertes": 13,
+       "hors_portee_technique": 5
+      }
+     },
+     "economie_par_scenario": {
+      "prudent": {
+       "plancher_h": 9.21,
+       "plancher_etat": "simule",
+       "plancher_reference_h": 505.4,
+       "plancher_residuel_h": 496.19,
+       "plancher_alertes": [],
+       "plafond_h": 9.21,
+       "plafond_etat": "simule",
+       "plafond_reference_h": 505.4,
+       "plafond_residuel_h": 496.19,
+       "plafond_alertes": []
+      },
+      "median": {
+       "plancher_h": 55.77,
+       "plancher_etat": "simule",
+       "plancher_reference_h": 794.0,
+       "plancher_residuel_h": 738.23,
+       "plancher_alertes": [],
+       "plafond_h": 55.77,
+       "plafond_etat": "simule",
+       "plafond_reference_h": 794.0,
+       "plafond_residuel_h": 738.23,
+       "plafond_alertes": []
+      },
+      "optimiste": {
+       "plancher_h": 143.75,
+       "plancher_etat": "simule",
+       "plancher_reference_h": 1219.4,
+       "plancher_residuel_h": 1075.65,
+       "plancher_alertes": [],
+       "plafond_h": 143.75,
+       "plafond_etat": "simule",
+       "plafond_reference_h": 1219.4,
+       "plafond_residuel_h": 1075.65,
+       "plafond_alertes": []
+      }
+     }
+    },
+    {
      "situation": "aucune_topologie_cablee",
      "ce_que_ce_cas_montre": "🔴 LE PALIER QUE LES CINQ N ATTEIGNAIENT JAMAIS. `aucune_topologie_cablee` a ete ajoute pour corriger un PLANTAGE sur `max()` d une liste vide, et sa docstring dit que seul le fait que les cinq situations cablaient toutes une topologie l avait cache. Le correctif existait ; la situation qui l eprouve n avait jamais ete ecrite. ⚠ Et la couverture ne tombe PAS a zero : les capacites de campagne et de dossier restent mobilisables.",
      "topologies_cablees": [],
@@ -3981,6 +4282,107 @@
      }
     },
     {
+     "situation": "topologie_verifiable_par_un_tiers",
+     "ce_que_ce_cas_montre": "🟢 LE PALIER GELE, EXERCE POUR LA PREMIERE FOIS. `TOPO-OTEL-INTERACTION-DECLAREE` a ete qualifiee le 2026-12-03 : un dossier assemble depuis ses quatre observations passe le verificateur public avec une racine de confiance obtenue HORS de l archive, et huit falsifications sont refusees. ⚠ Aucune des cinq situations d origine ne la cablait : la facette pouvait etre portee sans que la jointure n en voie rien. 🔴 Et cela n etablit NI l exactitude des decomptes, NI la validite juridique des correspondances, NI l ancrage de la COMPOSITION du dossier -- aucune attestation detachee n a ete produite.",
+     "topologies_cablees": [
+      "TOPO-OTEL-INTERACTION-DECLAREE"
+     ],
+     "sources": {
+      "connecteur": "disponible",
+      "campagne": "indisponible",
+      "dossier": "disponible"
+     },
+     "pourquoi_les_sources": {
+      "connecteur": "🟢 DERIVE de la matrice : 1 topologie(s) sur 1 produisent des observations soumises -- TOPO-OTEL-INTERACTION-DECLAREE.",
+      "campagne": "aucune campagne Station n est conduite",
+      "dossier": "un dossier Evidence est assemble depuis les quatre observations de cette topologie, et un tiers l a verifie"
+     },
+     "sources_inconnues": [],
+     "fourchette_serree": true,
+     "exigences_applicables": 25,
+     "ecart_exigences_mobilisables": 0,
+     "plancher": {
+      "exigences_mobilisables": 21,
+      "exigences_par_verdict": {
+       "non": 4,
+       "inconnu": 0,
+       "oui": 21
+      },
+      "exigences_degradees": [
+       "AIA-ART72-1",
+       "AIA-ANNEXIV-2G",
+       "AIA-ART15-4",
+       "AIA-ANNEXIV-6"
+      ],
+      "capacites_distinctes_mobilisables": 24,
+      "couverture": {
+       "entierement_couvertes": 0,
+       "partiellement_couvertes": 8,
+       "non_couvertes": 12,
+       "hors_portee_technique": 5
+      }
+     },
+     "plafond": {
+      "exigences_mobilisables": 21,
+      "exigences_par_verdict": {
+       "non": 4,
+       "inconnu": 0,
+       "oui": 21
+      },
+      "exigences_degradees": [
+       "AIA-ART72-1",
+       "AIA-ANNEXIV-2G",
+       "AIA-ART15-4",
+       "AIA-ANNEXIV-6"
+      ],
+      "capacites_distinctes_mobilisables": 24,
+      "couverture": {
+       "entierement_couvertes": 0,
+       "partiellement_couvertes": 8,
+       "non_couvertes": 12,
+       "hors_portee_technique": 5
+      }
+     },
+     "economie_par_scenario": {
+      "prudent": {
+       "plancher_h": 9.48,
+       "plancher_etat": "simule",
+       "plancher_reference_h": 487.9,
+       "plancher_residuel_h": 478.42,
+       "plancher_alertes": [],
+       "plafond_h": 9.48,
+       "plafond_etat": "simule",
+       "plafond_reference_h": 487.9,
+       "plafond_residuel_h": 478.42,
+       "plafond_alertes": []
+      },
+      "median": {
+       "plancher_h": 57.0,
+       "plancher_etat": "simule",
+       "plancher_reference_h": 769.0,
+       "plancher_residuel_h": 712.0,
+       "plancher_alertes": [],
+       "plafond_h": 57.0,
+       "plafond_etat": "simule",
+       "plafond_reference_h": 769.0,
+       "plafond_residuel_h": 712.0,
+       "plafond_alertes": []
+      },
+      "optimiste": {
+       "plancher_h": 147.6,
+       "plancher_etat": "simule",
+       "plancher_reference_h": 1186.9,
+       "plancher_residuel_h": 1039.3,
+       "plancher_alertes": [],
+       "plafond_h": 147.6,
+       "plafond_etat": "simule",
+       "plafond_reference_h": 1186.9,
+       "plafond_residuel_h": 1039.3,
+       "plafond_alertes": []
+      }
+     }
+    },
+    {
      "situation": "aucune_topologie_cablee",
      "ce_que_ce_cas_montre": "🔴 LE PALIER QUE LES CINQ N ATTEIGNAIENT JAMAIS. `aucune_topologie_cablee` a ete ajoute pour corriger un PLANTAGE sur `max()` d une liste vide, et sa docstring dit que seul le fait que les cinq situations cablaient toutes une topologie l avait cache. Le correctif existait ; la situation qui l eprouve n avait jamais ete ecrite. ⚠ Et la couverture ne tombe PAS a zero : les capacites de campagne et de dossier restent mobilisables.",
      "topologies_cablees": [],
@@ -4995,6 +5397,121 @@
        "plancher_etat": "simule",
        "plancher_reference_h": 471.9,
        "plancher_residuel_h": 471.9,
+       "plancher_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ],
+       "plafond_h": 128.02,
+       "plafond_etat": "simule",
+       "plafond_reference_h": 471.9,
+       "plafond_residuel_h": 343.88,
+       "plafond_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ]
+      }
+     }
+    },
+    {
+     "situation": "topologie_verifiable_par_un_tiers",
+     "ce_que_ce_cas_montre": "🟢 LE PALIER GELE, EXERCE POUR LA PREMIERE FOIS. `TOPO-OTEL-INTERACTION-DECLAREE` a ete qualifiee le 2026-12-03 : un dossier assemble depuis ses quatre observations passe le verificateur public avec une racine de confiance obtenue HORS de l archive, et huit falsifications sont refusees. ⚠ Aucune des cinq situations d origine ne la cablait : la facette pouvait etre portee sans que la jointure n en voie rien. 🔴 Et cela n etablit NI l exactitude des decomptes, NI la validite juridique des correspondances, NI l ancrage de la COMPOSITION du dossier -- aucune attestation detachee n a ete produite.",
+     "topologies_cablees": [
+      "TOPO-OTEL-INTERACTION-DECLAREE"
+     ],
+     "sources": {
+      "connecteur": "disponible",
+      "campagne": "indisponible",
+      "dossier": "disponible"
+     },
+     "pourquoi_les_sources": {
+      "connecteur": "🟢 DERIVE de la matrice : 1 topologie(s) sur 1 produisent des observations soumises -- TOPO-OTEL-INTERACTION-DECLAREE.",
+      "campagne": "aucune campagne Station n est conduite",
+      "dossier": "un dossier Evidence est assemble depuis les quatre observations de cette topologie, et un tiers l a verifie"
+     },
+     "sources_inconnues": [],
+     "fourchette_serree": true,
+     "exigences_applicables": 3,
+     "ecart_exigences_mobilisables": 0,
+     "plancher": {
+      "exigences_mobilisables": 3,
+      "exigences_par_verdict": {
+       "non": 0,
+       "inconnu": 0,
+       "oui": 3
+      },
+      "exigences_degradees": [],
+      "capacites_distinctes_mobilisables": 4,
+      "couverture": {
+       "entierement_couvertes": 0,
+       "partiellement_couvertes": 1,
+       "non_couvertes": 1,
+       "hors_portee_technique": 1
+      }
+     },
+     "plafond": {
+      "exigences_mobilisables": 3,
+      "exigences_par_verdict": {
+       "non": 0,
+       "inconnu": 0,
+       "oui": 3
+      },
+      "exigences_degradees": [],
+      "capacites_distinctes_mobilisables": 4,
+      "couverture": {
+       "entierement_couvertes": 0,
+       "partiellement_couvertes": 1,
+       "non_couvertes": 1,
+       "hors_portee_technique": 1
+      }
+     },
+     "economie_par_scenario": {
+      "prudent": {
+       "plancher_h": 8.52,
+       "plancher_etat": "simule",
+       "plancher_reference_h": 102.9,
+       "plancher_residuel_h": 94.38,
+       "plancher_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ],
+       "plafond_h": 8.52,
+       "plafond_etat": "simule",
+       "plafond_reference_h": 102.9,
+       "plafond_residuel_h": 94.38,
+       "plafond_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ]
+      },
+      "median": {
+       "plancher_h": 45.83,
+       "plancher_etat": "estime",
+       "plancher_reference_h": 219.0,
+       "plancher_residuel_h": 173.17,
+       "plancher_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ],
+       "plafond_h": 45.83,
+       "plafond_etat": "estime",
+       "plafond_reference_h": 219.0,
+       "plafond_residuel_h": 173.17,
+       "plafond_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ]
+      },
+      "optimiste": {
+       "plancher_h": 128.02,
+       "plancher_etat": "simule",
+       "plancher_reference_h": 471.9,
+       "plancher_residuel_h": 343.88,
        "plancher_alertes": [
         "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
         "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
@@ -6097,6 +6614,121 @@
      }
     },
     {
+     "situation": "topologie_verifiable_par_un_tiers",
+     "ce_que_ce_cas_montre": "🟢 LE PALIER GELE, EXERCE POUR LA PREMIERE FOIS. `TOPO-OTEL-INTERACTION-DECLAREE` a ete qualifiee le 2026-12-03 : un dossier assemble depuis ses quatre observations passe le verificateur public avec une racine de confiance obtenue HORS de l archive, et huit falsifications sont refusees. ⚠ Aucune des cinq situations d origine ne la cablait : la facette pouvait etre portee sans que la jointure n en voie rien. 🔴 Et cela n etablit NI l exactitude des decomptes, NI la validite juridique des correspondances, NI l ancrage de la COMPOSITION du dossier -- aucune attestation detachee n a ete produite.",
+     "topologies_cablees": [
+      "TOPO-OTEL-INTERACTION-DECLAREE"
+     ],
+     "sources": {
+      "connecteur": "disponible",
+      "campagne": "indisponible",
+      "dossier": "disponible"
+     },
+     "pourquoi_les_sources": {
+      "connecteur": "🟢 DERIVE de la matrice : 1 topologie(s) sur 1 produisent des observations soumises -- TOPO-OTEL-INTERACTION-DECLAREE.",
+      "campagne": "aucune campagne Station n est conduite",
+      "dossier": "un dossier Evidence est assemble depuis les quatre observations de cette topologie, et un tiers l a verifie"
+     },
+     "sources_inconnues": [],
+     "fourchette_serree": true,
+     "exigences_applicables": 3,
+     "ecart_exigences_mobilisables": 0,
+     "plancher": {
+      "exigences_mobilisables": 3,
+      "exigences_par_verdict": {
+       "non": 0,
+       "inconnu": 0,
+       "oui": 3
+      },
+      "exigences_degradees": [],
+      "capacites_distinctes_mobilisables": 0,
+      "couverture": {
+       "entierement_couvertes": 0,
+       "partiellement_couvertes": 0,
+       "non_couvertes": 2,
+       "hors_portee_technique": 1
+      }
+     },
+     "plafond": {
+      "exigences_mobilisables": 3,
+      "exigences_par_verdict": {
+       "non": 0,
+       "inconnu": 0,
+       "oui": 3
+      },
+      "exigences_degradees": [],
+      "capacites_distinctes_mobilisables": 0,
+      "couverture": {
+       "entierement_couvertes": 0,
+       "partiellement_couvertes": 0,
+       "non_couvertes": 2,
+       "hors_portee_technique": 1
+      }
+     },
+     "economie_par_scenario": {
+      "prudent": {
+       "plancher_h": 0.0,
+       "plancher_etat": "simule",
+       "plancher_reference_h": 102.9,
+       "plancher_residuel_h": 102.9,
+       "plancher_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ],
+       "plafond_h": 0.0,
+       "plafond_etat": "simule",
+       "plafond_reference_h": 102.9,
+       "plafond_residuel_h": 102.9,
+       "plafond_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ]
+      },
+      "median": {
+       "plancher_h": 0.0,
+       "plancher_etat": "estime",
+       "plancher_reference_h": 219.0,
+       "plancher_residuel_h": 219.0,
+       "plancher_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ],
+       "plafond_h": 0.0,
+       "plafond_etat": "estime",
+       "plafond_reference_h": 219.0,
+       "plafond_residuel_h": 219.0,
+       "plafond_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ]
+      },
+      "optimiste": {
+       "plancher_h": 0.0,
+       "plancher_etat": "simule",
+       "plancher_reference_h": 471.9,
+       "plancher_residuel_h": 471.9,
+       "plancher_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ],
+       "plafond_h": 0.0,
+       "plafond_etat": "simule",
+       "plafond_reference_h": 471.9,
+       "plafond_residuel_h": 471.9,
+       "plafond_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ]
+      }
+     }
+    },
+    {
      "situation": "aucune_topologie_cablee",
      "ce_que_ce_cas_montre": "🔴 LE PALIER QUE LES CINQ N ATTEIGNAIENT JAMAIS. `aucune_topologie_cablee` a ete ajoute pour corriger un PLANTAGE sur `max()` d une liste vide, et sa docstring dit que seul le fait que les cinq situations cablaient toutes une topologie l avait cache. Le correctif existait ; la situation qui l eprouve n avait jamais ete ecrite. ⚠ Et la couverture ne tombe PAS a zero : les capacites de campagne et de dossier restent mobilisables.",
      "topologies_cablees": [],
@@ -7070,6 +7702,121 @@
       "dossier"
      ],
      "fourchette_serree": false,
+     "exigences_applicables": 2,
+     "ecart_exigences_mobilisables": 0,
+     "plancher": {
+      "exigences_mobilisables": 2,
+      "exigences_par_verdict": {
+       "non": 0,
+       "inconnu": 0,
+       "oui": 2
+      },
+      "exigences_degradees": [],
+      "capacites_distinctes_mobilisables": 0,
+      "couverture": {
+       "entierement_couvertes": 0,
+       "partiellement_couvertes": 0,
+       "non_couvertes": 0,
+       "hors_portee_technique": 2
+      }
+     },
+     "plafond": {
+      "exigences_mobilisables": 2,
+      "exigences_par_verdict": {
+       "non": 0,
+       "inconnu": 0,
+       "oui": 2
+      },
+      "exigences_degradees": [],
+      "capacites_distinctes_mobilisables": 0,
+      "couverture": {
+       "entierement_couvertes": 0,
+       "partiellement_couvertes": 0,
+       "non_couvertes": 0,
+       "hors_portee_technique": 2
+      }
+     },
+     "economie_par_scenario": {
+      "prudent": {
+       "plancher_h": 0.0,
+       "plancher_etat": "simule",
+       "plancher_reference_h": 85.4,
+       "plancher_residuel_h": 85.4,
+       "plancher_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 2. 🔴 Ecart d un facteur 10.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 2. 🔴 Ecart d un facteur 10.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 2. 🔴 Ecart d un facteur 10.0 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ],
+       "plafond_h": 0.0,
+       "plafond_etat": "simule",
+       "plafond_reference_h": 85.4,
+       "plafond_residuel_h": 85.4,
+       "plafond_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 2. 🔴 Ecart d un facteur 10.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 2. 🔴 Ecart d un facteur 10.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 2. 🔴 Ecart d un facteur 10.0 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ]
+      },
+      "median": {
+       "plancher_h": 0.0,
+       "plancher_etat": "estime",
+       "plancher_reference_h": 194.0,
+       "plancher_residuel_h": 194.0,
+       "plancher_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 2. 🔴 Ecart d un facteur 10.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 2. 🔴 Ecart d un facteur 10.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 2. 🔴 Ecart d un facteur 10.0 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ],
+       "plafond_h": 0.0,
+       "plafond_etat": "estime",
+       "plafond_reference_h": 194.0,
+       "plafond_residuel_h": 194.0,
+       "plafond_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 2. 🔴 Ecart d un facteur 10.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 2. 🔴 Ecart d un facteur 10.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 2. 🔴 Ecart d un facteur 10.0 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ]
+      },
+      "optimiste": {
+       "plancher_h": 0.0,
+       "plancher_etat": "simule",
+       "plancher_reference_h": 439.4,
+       "plancher_residuel_h": 439.4,
+       "plancher_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 2. 🔴 Ecart d un facteur 10.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 2. 🔴 Ecart d un facteur 10.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 2. 🔴 Ecart d un facteur 10.0 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ],
+       "plafond_h": 0.0,
+       "plafond_etat": "simule",
+       "plafond_reference_h": 439.4,
+       "plafond_residuel_h": 439.4,
+       "plafond_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 2. 🔴 Ecart d un facteur 10.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 2. 🔴 Ecart d un facteur 10.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 2. 🔴 Ecart d un facteur 10.0 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ]
+      }
+     }
+    },
+    {
+     "situation": "topologie_verifiable_par_un_tiers",
+     "ce_que_ce_cas_montre": "🟢 LE PALIER GELE, EXERCE POUR LA PREMIERE FOIS. `TOPO-OTEL-INTERACTION-DECLAREE` a ete qualifiee le 2026-12-03 : un dossier assemble depuis ses quatre observations passe le verificateur public avec une racine de confiance obtenue HORS de l archive, et huit falsifications sont refusees. ⚠ Aucune des cinq situations d origine ne la cablait : la facette pouvait etre portee sans que la jointure n en voie rien. 🔴 Et cela n etablit NI l exactitude des decomptes, NI la validite juridique des correspondances, NI l ancrage de la COMPOSITION du dossier -- aucune attestation detachee n a ete produite.",
+     "topologies_cablees": [
+      "TOPO-OTEL-INTERACTION-DECLAREE"
+     ],
+     "sources": {
+      "connecteur": "disponible",
+      "campagne": "indisponible",
+      "dossier": "disponible"
+     },
+     "pourquoi_les_sources": {
+      "connecteur": "🟢 DERIVE de la matrice : 1 topologie(s) sur 1 produisent des observations soumises -- TOPO-OTEL-INTERACTION-DECLAREE.",
+      "campagne": "aucune campagne Station n est conduite",
+      "dossier": "un dossier Evidence est assemble depuis les quatre observations de cette topologie, et un tiers l a verifie"
+     },
+     "sources_inconnues": [],
+     "fourchette_serree": true,
      "exigences_applicables": 2,
      "ecart_exigences_mobilisables": 0,
      "plancher": {
@@ -8273,6 +9020,125 @@
      }
     },
     {
+     "situation": "topologie_verifiable_par_un_tiers",
+     "ce_que_ce_cas_montre": "🟢 LE PALIER GELE, EXERCE POUR LA PREMIERE FOIS. `TOPO-OTEL-INTERACTION-DECLAREE` a ete qualifiee le 2026-12-03 : un dossier assemble depuis ses quatre observations passe le verificateur public avec une racine de confiance obtenue HORS de l archive, et huit falsifications sont refusees. ⚠ Aucune des cinq situations d origine ne la cablait : la facette pouvait etre portee sans que la jointure n en voie rien. 🔴 Et cela n etablit NI l exactitude des decomptes, NI la validite juridique des correspondances, NI l ancrage de la COMPOSITION du dossier -- aucune attestation detachee n a ete produite.",
+     "topologies_cablees": [
+      "TOPO-OTEL-INTERACTION-DECLAREE"
+     ],
+     "sources": {
+      "connecteur": "disponible",
+      "campagne": "indisponible",
+      "dossier": "disponible"
+     },
+     "pourquoi_les_sources": {
+      "connecteur": "🟢 DERIVE de la matrice : 1 topologie(s) sur 1 produisent des observations soumises -- TOPO-OTEL-INTERACTION-DECLAREE.",
+      "campagne": "aucune campagne Station n est conduite",
+      "dossier": "un dossier Evidence est assemble depuis les quatre observations de cette topologie, et un tiers l a verifie"
+     },
+     "sources_inconnues": [],
+     "fourchette_serree": true,
+     "exigences_applicables": 4,
+     "ecart_exigences_mobilisables": 0,
+     "plancher": {
+      "exigences_mobilisables": 3,
+      "exigences_par_verdict": {
+       "non": 1,
+       "inconnu": 0,
+       "oui": 3
+      },
+      "exigences_degradees": [
+       "AIA-ART55-1A"
+      ],
+      "capacites_distinctes_mobilisables": 5,
+      "couverture": {
+       "entierement_couvertes": 0,
+       "partiellement_couvertes": 0,
+       "non_couvertes": 2,
+       "hors_portee_technique": 2
+      }
+     },
+     "plafond": {
+      "exigences_mobilisables": 3,
+      "exigences_par_verdict": {
+       "non": 1,
+       "inconnu": 0,
+       "oui": 3
+      },
+      "exigences_degradees": [
+       "AIA-ART55-1A"
+      ],
+      "capacites_distinctes_mobilisables": 5,
+      "couverture": {
+       "entierement_couvertes": 0,
+       "partiellement_couvertes": 0,
+       "non_couvertes": 2,
+       "hors_portee_technique": 2
+      }
+     },
+     "economie_par_scenario": {
+      "prudent": {
+       "plancher_h": 0.0,
+       "plancher_etat": "simule",
+       "plancher_reference_h": 120.4,
+       "plancher_residuel_h": 120.4,
+       "plancher_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ],
+       "plafond_h": 0.0,
+       "plafond_etat": "simule",
+       "plafond_reference_h": 120.4,
+       "plafond_residuel_h": 120.4,
+       "plafond_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ]
+      },
+      "median": {
+       "plancher_h": 0.0,
+       "plancher_etat": "estime",
+       "plancher_reference_h": 244.0,
+       "plancher_residuel_h": 244.0,
+       "plancher_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ],
+       "plafond_h": 0.0,
+       "plafond_etat": "estime",
+       "plafond_reference_h": 244.0,
+       "plafond_residuel_h": 244.0,
+       "plafond_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ]
+      },
+      "optimiste": {
+       "plancher_h": 0.0,
+       "plancher_etat": "simule",
+       "plancher_reference_h": 504.4,
+       "plancher_residuel_h": 504.4,
+       "plancher_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ],
+       "plafond_h": 0.0,
+       "plafond_etat": "simule",
+       "plafond_reference_h": 504.4,
+       "plafond_residuel_h": 504.4,
+       "plafond_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 4. 🔴 Ecart d un facteur 5.0 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ]
+      }
+     }
+    },
+    {
      "situation": "aucune_topologie_cablee",
      "ce_que_ce_cas_montre": "🔴 LE PALIER QUE LES CINQ N ATTEIGNAIENT JAMAIS. `aucune_topologie_cablee` a ete ajoute pour corriger un PLANTAGE sur `max()` d une liste vide, et sa docstring dit que seul le fait que les cinq situations cablaient toutes une topologie l avait cache. Le correctif existait ; la situation qui l eprouve n avait jamais ete ecrite. ⚠ Et la couverture ne tombe PAS a zero : les capacites de campagne et de dossier restent mobilisables.",
      "topologies_cablees": [],
@@ -9360,6 +10226,125 @@
      }
     },
     {
+     "situation": "topologie_verifiable_par_un_tiers",
+     "ce_que_ce_cas_montre": "🟢 LE PALIER GELE, EXERCE POUR LA PREMIERE FOIS. `TOPO-OTEL-INTERACTION-DECLAREE` a ete qualifiee le 2026-12-03 : un dossier assemble depuis ses quatre observations passe le verificateur public avec une racine de confiance obtenue HORS de l archive, et huit falsifications sont refusees. ⚠ Aucune des cinq situations d origine ne la cablait : la facette pouvait etre portee sans que la jointure n en voie rien. 🔴 Et cela n etablit NI l exactitude des decomptes, NI la validite juridique des correspondances, NI l ancrage de la COMPOSITION du dossier -- aucune attestation detachee n a ete produite.",
+     "topologies_cablees": [
+      "TOPO-OTEL-INTERACTION-DECLAREE"
+     ],
+     "sources": {
+      "connecteur": "disponible",
+      "campagne": "indisponible",
+      "dossier": "disponible"
+     },
+     "pourquoi_les_sources": {
+      "connecteur": "🟢 DERIVE de la matrice : 1 topologie(s) sur 1 produisent des observations soumises -- TOPO-OTEL-INTERACTION-DECLAREE.",
+      "campagne": "aucune campagne Station n est conduite",
+      "dossier": "un dossier Evidence est assemble depuis les quatre observations de cette topologie, et un tiers l a verifie"
+     },
+     "sources_inconnues": [],
+     "fourchette_serree": true,
+     "exigences_applicables": 1,
+     "ecart_exigences_mobilisables": 0,
+     "plancher": {
+      "exigences_mobilisables": 0,
+      "exigences_par_verdict": {
+       "non": 1,
+       "inconnu": 0,
+       "oui": 0
+      },
+      "exigences_degradees": [
+       "AIA-ART53-1A"
+      ],
+      "capacites_distinctes_mobilisables": 4,
+      "couverture": {
+       "entierement_couvertes": 0,
+       "partiellement_couvertes": 0,
+       "non_couvertes": 1,
+       "hors_portee_technique": 0
+      }
+     },
+     "plafond": {
+      "exigences_mobilisables": 0,
+      "exigences_par_verdict": {
+       "non": 1,
+       "inconnu": 0,
+       "oui": 0
+      },
+      "exigences_degradees": [
+       "AIA-ART53-1A"
+      ],
+      "capacites_distinctes_mobilisables": 4,
+      "couverture": {
+       "entierement_couvertes": 0,
+       "partiellement_couvertes": 0,
+       "non_couvertes": 1,
+       "hors_portee_technique": 0
+      }
+     },
+     "economie_par_scenario": {
+      "prudent": {
+       "plancher_h": 0.0,
+       "plancher_etat": "simule",
+       "plancher_reference_h": 67.9,
+       "plancher_residuel_h": 67.9,
+       "plancher_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ],
+       "plafond_h": 0.0,
+       "plafond_etat": "simule",
+       "plafond_reference_h": 67.9,
+       "plafond_residuel_h": 67.9,
+       "plafond_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ]
+      },
+      "median": {
+       "plancher_h": 0.0,
+       "plancher_etat": "estime",
+       "plancher_reference_h": 169.0,
+       "plancher_residuel_h": 169.0,
+       "plancher_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ],
+       "plafond_h": 0.0,
+       "plafond_etat": "estime",
+       "plafond_reference_h": 169.0,
+       "plafond_residuel_h": 169.0,
+       "plafond_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ]
+      },
+      "optimiste": {
+       "plancher_h": 0.0,
+       "plancher_etat": "simule",
+       "plancher_reference_h": 406.9,
+       "plancher_residuel_h": 406.9,
+       "plancher_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ],
+       "plafond_h": 0.0,
+       "plafond_etat": "simule",
+       "plafond_reference_h": 406.9,
+       "plafond_residuel_h": 406.9,
+       "plafond_alertes": [
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 1. 🔴 Ecart d un facteur 20.0 -- le chiffre ne doit pas etre presente sans cette alerte."
+       ]
+      }
+     }
+    },
+    {
      "situation": "aucune_topologie_cablee",
      "ce_que_ce_cas_montre": "🔴 LE PALIER QUE LES CINQ N ATTEIGNAIENT JAMAIS. `aucune_topologie_cablee` a ete ajoute pour corriger un PLANTAGE sur `max()` d une liste vide, et sa docstring dit que seul le fait que les cinq situations cablaient toutes une topologie l avait cache. Le correctif existait ; la situation qui l eprouve n avait jamais ete ecrite. ⚠ Et la couverture ne tombe PAS a zero : les capacites de campagne et de dossier restent mobilisables.",
      "topologies_cablees": [],
@@ -9836,7 +10821,7 @@
  "limites": [
   "🔴 Aucune duree n est mesuree. Le resultat economique est `simule`, et la situation n y change rien : elle agit sur la COUVERTURE.",
   "🔴 Les situations sont DECLAREES. `campagne` et `dossier` ne sont pas derivables du code : ce sont des faits d engagement. Seule la source `connecteur` est derivee de la matrice.",
-  "🔴 Le palier 'verifiable_par_un_tiers' est GELE par `EVPACK-040` et reste vide.",
+  "🔴 Le palier 'verifiable_par_un_tiers' n est atteint que par une topologie dont la MATRICE declare `verification_autonome: demontre` -- UNE seule le fait au 2026-12-03. ⚠ Il ne dit NI l exactitude des mesures, NI leur validite juridique, NI l ancrage de la COMPOSITION du dossier.",
   "⚠ Les champs prefixes `DIAGNOSTIC_` ne s additionnent PAS avec les effectifs d exigences : une exigence y tombe dans plusieurs cases.",
   "⚠ Un seul profil de reference et un seul jeu d hypotheses. Les huit profils et les trois jeux restent dans `economie/resultats/`.",
   "⚠ La table `voie -> prerequis` est une REGLE de ce moteur, revisable. Elle dit ce qu une voie exige chez un client, et le registre ne la connait pas -- a dessein.",

@@ -1,7 +1,7 @@
 {
  "document": "matrice-des-topologies-et-capacites-neomundi",
  "schema_version": 1,
- "matrice_version": "2026-12-01",
+ "matrice_version": "2026-12-03",
  "contrat": "../../../contrats/neomundi.topologies-1.schema.json",
  "ce_que_cette_matrice_est": "L inventaire des TOPOLOGIES D EXECUTION des integrations NeoMundi : pour chaque couple (integration, topologie), ce qui a ete demontre contre la production, ce qui est refuse par conception, et ce que personne n a jamais execute. Chaque topologie qualifiee E2 cite une PHASE SOUMISE d un releve d execution copie a l octet, et le chargeur refuse de charger sinon.",
  "ce_que_cette_matrice_N_EST_PAS": [
@@ -2970,10 +2970,10 @@
     "generation": "demontre",
     "persistance": "demontre",
     "relecture": "demontre",
-    "integrite": "non_teste",
-    "authenticite": "non_teste",
-    "verification_autonome": "non_teste",
-    "note": "4/4 relues comme persistees -- une soumission acquittee n est pas une soumission persistee. ⚠ Aucun relevé de contrat RGC dans l artefact."
+    "integrite": "demontre",
+    "authenticite": "demontre",
+    "verification_autonome": "demontre",
+    "note": "4/4 relues comme persistees. 🟢 Et le 2026-12-03, QUALIFIEE pour la verification autonome : un dossier Evidence assemble depuis les quatre `request_id` des quatre phases citees ici, confronte au verificateur public avec une racine de confiance obtenue HORS de l archive -- `GET /v1/rgc/jwks`, route publique, aucune cle d API. 14 PASS / 0 FAIL, signatures des items 4/4, et huit falsifications refusees sur 8. 🔴 CE QUE CELA N ETABLIT PAS : ni l exactitude des decomptes -- une signature valide sur un decompte faux reste valide, et `ne_signifie_pas` le dit deja pour E2 -- ni la validite juridique des correspondances, ni l ancrage de la COMPOSITION du dossier : AUCUNE attestation detachee n a ete produite, donc une observation RETIREE laisserait les autres signatures valides. ⚠ `integrite` et `authenticite` passent `demontre` pour la meme epreuve et pas une autre : l integrite du ZIP et des empreintes canoniques, et l origine des items contre une cle externe."
    },
    "limites": [
     "🔴 Ce n est PAS zero-touch, et le fichier de limites le dit : la cible etait de mesurer une application instrumentee « sans seconde instrumentation ». C est atteint pour le CHRONOMETRE et pour la TRACE ; ce n est pas atteint pour le SITE D APPEL -- vous delimitez chaque appel mesure et vous declarez son decompte.",
@@ -3017,7 +3017,24 @@
     ],
     "documents": [
      "neomundi-integrations:integrations/otel/LIMITATIONS.md"
-    ]
+    ],
+    "verification_rgc": {
+     "fichier": "preuves/otel.verification_autonome_20261203.json",
+     "criteres": [
+      "dossier bati depuis les observations de la topologie",
+      "verificateur independant sans FAIL",
+      "racine de confiance hors de l archive",
+      "signatures des items verifiees",
+      "falsifications refusees",
+      "aucun secret exige du verificateur"
+     ],
+     "racine_de_confiance": {
+      "origine": "GET https://api.neomundi.io/v1/rgc/jwks",
+      "sha256": "35bff3919ee4c68e93edba0f94da2abe555da1d71de0cbee9fc3e242528e12c3",
+      "⚠": "route PUBLIQUE sans cle d API. Le pas CI « le pack publie passe le verificateur distribue » du depot gateway la recupere deja ainsi : la methode est l etablie, pas une invention."
+     },
+     "n_etablit_pas": "l ancrage de la COMPOSITION : aucune attestation detachee n a ete produite, et une observation retiree laisserait les autres signatures valides."
+    }
    }
   },
   {
@@ -3209,5 +3226,6 @@
   "🔴 Et un angle mort MESURE du collecteur de temoins, independant de la peremption : son motif Python est `^\\s*def ((?:test|cas|controle)_...)` et il ne reconnait PAS `async def`. Mesure sur `neomundi-integrations` : l index porte 7 cas pour `agent-framework` alors que le fichier en contient 21, dont 14 en `async def test_`. Le collecteur ne rendait pas une erreur : il rendait MOINS de temoins, en silence.",
   "⚠ Les versions d hote de cette matrice sont confrontees au manifeste collecte a chaque chargement, mais le manifeste lui-meme est une COPIE : une derive du depot source est possible, et la reconciliation est une operation humaine outillee.",
   "⚠ Aucune des dix integrations n a plus d UN fournisseur eprouve en reel, et neuf sur dix l ont eprouve contre un Ollama LOCAL. Aucun fournisseur paye n est couvert par une execution reelle."
- ]
+ ],
+ "ce_qui_change_de_la_version_2026_12_01": "🔴 UN SEUL changement, et il porte sur UNE topologie. `TOPO-OTEL-INTERACTION-DECLAREE` passe `integrite`, `authenticite` et `verification_autonome` de `non_teste` a `demontre`, et cite le relevé de l epreuve conduite le 2026-12-03. Aucune autre topologie ne bouge, aucune capacite n est ajoutee ni retiree, aucun niveau de preuve ne change : un controle compare les deux versions champ par champ et refuse tout autre ecart. ⚠ La version 2026-12-01 reste en place et reste chargeable -- une preuve ne se modifie pas retroactivement."
 }

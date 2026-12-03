@@ -63,10 +63,28 @@ DEPOT = "neomundi-io/neomundi-capability-registry"
 #: ⚠ Le schema n est pas une commodite : c est de LUI que `topologies.py` lit
 #: les domaines fermes, au lieu de les retaper. C est la lecon `EVPACK-028`,
 #: deja payee par le contrat L3.
+#: 🔴 La version de la matrice COPIEE. ⚠ Elle n est pas la verite : c est
+#: `VERSION_EN_SERVICE` de la source qui l est, et `_version_a_la_source` la
+#: lit. Celle-ci ne sert qu a dire ce que la copie porte AUJOURD HUI.
+VERSION_COPIEE: str = "2026-12-03"
+
+
+def chemin_de_la_matrice(version: str) -> str:
+    """Le chemin d une version de la matrice, DERIVE et non fige.
+
+    🔴 Il etait fige a `2026-12-01` en deux endroits. Quand la source a publie
+    `2026-12-03`, le fichier du 2026-12-01 n a pas bouge -- il reste en place
+    a dessein -- et le reconciliateur a annonce `[A JOUR]` alors que
+    l autorite avait avance. Il gardait contre la DERIVE d un fichier epingle,
+    pas contre l OBSOLESCENCE de l epinglage.
+    """
+    return f"topologies/neomundi/{version}/topologies.json"
+
+
 ARTEFACTS: tuple[tuple[str, str, str], ...] = (
     (
         "topologies.json",
-        "topologies/neomundi/2026-12-01/topologies.json",
+        chemin_de_la_matrice(VERSION_COPIEE),
         "la matrice elle-meme : 34 topologies, leur etat et leurs preuves",
     ),
     (
@@ -241,6 +259,33 @@ def _copier(depot: Path, ref: str) -> int:
     return 0
 
 
+def _version_a_la_source(depot: Path, ref: str) -> str | None:
+    """Lire `VERSION_EN_SERVICE` dans le module de la source, au `ref` demande.
+
+    🔴 LU, et non devine. Deduire la version du nom d un repertoire present
+    obligerait a choisir entre plusieurs -- les anciennes versions restent en
+    place a dessein -- et choisir la plus recente serait une hypothese, pas une
+    lecture. La source DECLARE celle qu elle sert ; c est elle qui compte.
+
+    Rend `None` si le module est illisible : alors la version est NON TESTEE,
+    et surtout pas supposee egale a celle de la copie.
+    """
+    # ⚠ `_octets_a_la_source` rend un COUPLE (octets, cause) : lire sa valeur
+    # comme des octets levait `AttributeError`. La cause n est pas jetee -- elle
+    # est ce qui distingue « illisible » de « absent ».
+    octets, _cause = _octets_a_la_source(
+        depot, ref, "src/neomundi_capacites/topologies.py"
+    )
+    if octets is None:
+        return None
+    for ligne in octets.decode("utf-8", errors="replace").splitlines():
+        depouillee = ligne.strip()
+        if depouillee.startswith("VERSION_EN_SERVICE"):
+            _, _, valeur = depouillee.partition("=")
+            return valeur.strip().strip('"').strip("'") or None
+    return None
+
+
 def main(argv: list[str] | None = None) -> int:
     analyseur = argparse.ArgumentParser(description="reconcilier la matrice copiee")
     analyseur.add_argument("--source", type=Path, required=True)
@@ -306,8 +351,38 @@ def main(argv: list[str] | None = None) -> int:
                 (str(artefact["fichier"]), empreinte_source, str(artefact["sha256"]))
             )
 
+    # 🔴 LA VERSION, confrontee AVANT de conclure `[A JOUR]`. L angle mort
+    # mesure le 2026-12-03 : la source avait publie `2026-12-03` et le fichier
+    # du `2026-12-01` n avait pas bouge d un octet -- il reste en place a
+    # dessein. Les empreintes concordaient donc, et ce programme a annonce
+    # `[A JOUR] identiques a main` alors que l autorite avait avance.
+    #
+    # ⚠ Un `[A JOUR]` est exactement ce qu on lit avant de conclure qu il n y a
+    # rien a faire. Il ne doit jamais sortir sur une version perimee.
+    version_source = _version_a_la_source(arguments.source, ref)
+    if version_source is None:
+        print(
+            "[NON TESTE] `VERSION_EN_SERVICE` illisible a la source : la "
+            "VERSION de la matrice n est pas confrontee. 🔴 Les empreintes "
+            "peuvent concorder sur une version PERIMEE, et ce programme ne "
+            "conclut donc PAS."
+        )
+        return 3
+    if version_source != VERSION_COPIEE:
+        print(
+            f"[VERSION PERIMEE] la source sert {version_source!r}, la copie "
+            f"porte {VERSION_COPIEE!r}. 🔴 Les empreintes du chemin epingle "
+            "concordent peut-etre -- l ancienne version reste en place a "
+            "dessein -- mais la copie ne porte plus ce que l autorite sert. "
+            "Avancer `VERSION_COPIEE`, puis recopier avec `--copier`."
+        )
+        return 1
+
     if not en_retard:
-        print(f"[A JOUR] {len(fiche['artefacts'])} artefacts -- identiques a {ref}")
+        print(
+            f"[A JOUR] {len(fiche['artefacts'])} artefacts -- identiques a "
+            f"{ref}, version {version_source}"
+        )
         return 0
 
     for nom, a_la_source, en_copie in en_retard:
@@ -319,7 +394,7 @@ def main(argv: list[str] | None = None) -> int:
     # le moins visible dans une comparaison d empreintes.
     locaux = (COPIE / "topologies.json").read_bytes()
     distants = _octets_a_la_source(
-        arguments.source, ref, "topologies/neomundi/2026-12-01/topologies.json"
+        arguments.source, ref, chemin_de_la_matrice(VERSION_COPIEE)
     )
     if distants is not None:
         avant = _etats_des_topologies(locaux)

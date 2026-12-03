@@ -42,7 +42,7 @@ from neomundi_coverage.economie import calculer, charger_catalogue, charger_jeux
 from neomundi_coverage.experimentation import charger as charger_experimentation
 from neomundi_coverage.jointure import (
     BORNES,
-    PALIER_GELE,
+    PALIER_DE_VERIFICATION_PAR_UN_TIERS,
     PREREQUIS_PAR_VOIE,
     Situation,
     contribution_sous_situation,
@@ -74,6 +74,12 @@ PROFIL_DE_REFERENCE: tuple[str, str, date] = (
 JEU_DE_REFERENCE: str = "prudent"
 
 OBSERVE = "TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR"
+#: 🟢 La topologie QUALIFIEE pour la verification autonome le 2026-12-03.
+#: ⚠ Elle n est pas `OBSERVE` : les cinq situations d origine ne la
+#: cablaient pas, et le palier `verifiable_par_un_tiers` restait donc a
+#: zero meme apres la qualification. Une facette portee que personne ne
+#: cable ne change rien a une jointure.
+QUALIFIEE = "TOPO-OTEL-INTERACTION-DECLAREE"
 REFUSE = "TOPO-N8N-AI-AGENT-ET-SOUS-NOEUD"
 
 #: 🔴 Les situations declarees. Chacune porte son motif, source par source.
@@ -155,6 +161,29 @@ SITUATIONS: tuple[dict[str, Any], ...] = (
     # choisies pour faire reussir quoi que ce soit : deux rendent des
     # resultats MOINS flatteurs que les cinq.
     # -----------------------------------------------------------------------
+    {
+        "libelle": "topologie_verifiable_par_un_tiers",
+        "topologies": (QUALIFIEE,),
+        "campagne": "indisponible",
+        "dossier": "disponible",
+        "pourquoi_campagne": "aucune campagne Station n est conduite",
+        "pourquoi_dossier": (
+            "un dossier Evidence est assemble depuis les quatre observations de "
+            "cette topologie, et un tiers l a verifie"
+        ),
+        "ce_que_ce_cas_montre": (
+            "🟢 LE PALIER GELE, EXERCE POUR LA PREMIERE FOIS. "
+            "`TOPO-OTEL-INTERACTION-DECLAREE` a ete qualifiee le 2026-12-03 : "
+            "un dossier assemble depuis ses quatre observations passe le "
+            "verificateur public avec une racine de confiance obtenue HORS de "
+            "l archive, et huit falsifications sont refusees. "
+            "⚠ Aucune des cinq situations d origine ne la cablait : la facette "
+            "pouvait etre portee sans que la jointure n en voie rien. "
+            "🔴 Et cela n etablit NI l exactitude des decomptes, NI la validite "
+            "juridique des correspondances, NI l ancrage de la COMPOSITION du "
+            "dossier -- aucune attestation detachee n a ete produite."
+        ),
+    },
     {
         "libelle": "aucune_topologie_cablee",
         # 🔴 `connecteur` DECLARE, et non derive : `depuis_topologies` REFUSE
@@ -664,7 +693,11 @@ def construire() -> dict[str, Any]:
             "🔴 Les situations sont DECLAREES. `campagne` et `dossier` ne sont pas "
             "derivables du code : ce sont des faits d engagement. Seule la source "
             "`connecteur` est derivee de la matrice.",
-            f"🔴 Le palier {PALIER_GELE!r} est GELE par `EVPACK-040` et reste vide.",
+            f"🔴 Le palier {PALIER_DE_VERIFICATION_PAR_UN_TIERS!r} n est "
+            "atteint que par une topologie dont la MATRICE declare "
+            "`verification_autonome: demontre` -- UNE seule le fait au "
+            "2026-12-03. ⚠ Il ne dit NI l exactitude des mesures, NI leur "
+            "validite juridique, NI l ancrage de la COMPOSITION du dossier.",
             "⚠ Les champs prefixes `DIAGNOSTIC_` ne s additionnent PAS avec les "
             "effectifs d exigences : une exigence y tombe dans plusieurs cases.",
             "⚠ Un seul profil de reference et un seul jeu d hypotheses. Les huit "
