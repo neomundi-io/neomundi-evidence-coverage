@@ -42,9 +42,67 @@
     },
     "acteur_propose": 9,
     "acteur_indetermine": 16,
-    "questions_posees": 65,
-    "decisions_renseignees": 0
+    "groupes_de_chapeau": 1,
+    "questions_MUTUALISEES": 1,
+    "questions_retirees_des_fiches_par_mutualisation": 25,
+    "questions_posees": 40,
+    "decisions_renseignees": 0,
+    "decisions_de_chapeau_renseignees": 0
   },
+  "groupes_de_chapeau": [
+    {
+      "annexe": "IV",
+      "intitule_officiel": null,
+      "chapeau": "ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following information, as applicable to the relevant AI system:",
+      "nature_du_chapeau": "obligation",
+      "forme_qui_a_tranche": "shall contain",
+      "empreinte_du_texte_de_l_annexe": "b3f3a330d95d68d5afe691d1615c1968092bab42e428520dccccdd1ea8d30beb",
+      "question_MUTUALISEE": "Les points de cette annexe sont-ils des elements ATTENDUS de la documentation imposee par son chapeau, ou portent-ils des obligations AUTONOMES ? La reponse vaut pour TOUS les points de l annexe, et decide s ils comptent comme des exigences distinctes au denominateur de couverture.",
+      "elements_gouvernes": 25,
+      "identifiants_gouvernes": [
+        "AIA-ANXIV-P1",
+        "AIA-ANXIV-P1A",
+        "AIA-ANXIV-P1B",
+        "AIA-ANXIV-P1C",
+        "AIA-ANXIV-P1D",
+        "AIA-ANXIV-P1E",
+        "AIA-ANXIV-P1F",
+        "AIA-ANXIV-P1G",
+        "AIA-ANXIV-P1H",
+        "AIA-ANXIV-P2",
+        "AIA-ANXIV-P2A",
+        "AIA-ANXIV-P2B",
+        "AIA-ANXIV-P2C",
+        "AIA-ANXIV-P2D",
+        "AIA-ANXIV-P2E",
+        "AIA-ANXIV-P2F",
+        "AIA-ANXIV-P2G",
+        "AIA-ANXIV-P2H",
+        "AIA-ANXIV-P3",
+        "AIA-ANXIV-P4",
+        "AIA-ANXIV-P5",
+        "AIA-ANXIV-P6",
+        "AIA-ANXIV-P7",
+        "AIA-ANXIV-P8",
+        "AIA-ANXIV-P9"
+      ],
+      "decision_de_chapeau": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction, comme toute decision. ⚠ Une decision de chapeau ne DECIDE PAS les points : elle fixe la question commune. Chaque point garde ses questions propres."
+      }
+    }
+  ],
   "fiches": [
     {
       "identifiant_stable": "AIA-ANXIV-P1",
@@ -55,7 +113,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "1",
           "sous_point": null
         },
@@ -88,11 +146,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P1 dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P1 dans la hierarchie du Journal officiel.",
             "La forme du texte fait pencher vers une preuve `mesurable` -- indices : instructions for use."
           ],
           "difficulte_de_revue": "simple",
@@ -108,9 +166,7 @@
         },
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
-      "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture."
-      ],
+      "questions_au_relecteur": [],
       "decision_juridique": {
         "decision": null,
         "vocabulaire_ferme": [
@@ -139,7 +195,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "1",
           "sous_point": "a"
         },
@@ -169,11 +225,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P1A dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P1A dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -192,8 +248,10 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture.",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -223,7 +281,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "1",
           "sous_point": "b"
         },
@@ -251,11 +309,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P1B dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P1B dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -274,9 +332,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -306,7 +369,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "1",
           "sous_point": "c"
         },
@@ -334,11 +397,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P1C dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P1C dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -357,9 +420,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -389,7 +457,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "1",
           "sous_point": "d"
         },
@@ -417,11 +485,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P1D dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P1D dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -440,9 +508,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -472,7 +545,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "1",
           "sous_point": "e"
         },
@@ -500,11 +573,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P1E dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P1E dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -523,9 +596,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -555,7 +633,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "1",
           "sous_point": "f"
         },
@@ -583,11 +661,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P1F dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P1F dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -606,9 +684,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -638,7 +721,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "1",
           "sous_point": "g"
         },
@@ -668,11 +751,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P1G dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P1G dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -691,8 +774,10 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture.",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -722,7 +807,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "1",
           "sous_point": "h"
         },
@@ -754,11 +839,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P1H dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P1H dans la hierarchie du Journal officiel.",
             "La forme du texte fait pencher vers une preuve `mesurable` -- indices : instructions for use."
           ],
           "difficulte_de_revue": "simple",
@@ -774,9 +859,7 @@
         },
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
-      "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture."
-      ],
+      "questions_au_relecteur": [],
       "decision_juridique": {
         "decision": null,
         "vocabulaire_ferme": [
@@ -805,7 +888,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "2",
           "sous_point": null
         },
@@ -856,11 +939,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P2 dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P2 dans la hierarchie du Journal officiel.",
             "La forme du texte fait pencher vers une preuve `appreciation_juridique` -- indices : test, testing, metrics, accuracy, robustness."
           ],
           "difficulte_de_revue": "ambigu",
@@ -879,9 +962,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture.",
-        "Le renvoi a 14 (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?",
-        "Le renvoi a 13(3) (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a 14 (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        },
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a 13(3) (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -911,7 +999,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "2",
           "sous_point": "a"
         },
@@ -943,11 +1031,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P2A dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P2A dans la hierarchie du Journal officiel.",
             "La forme du texte fait pencher vers une preuve `appreciation_juridique` -- indices : where relevant."
           ],
           "difficulte_de_revue": "ambigu",
@@ -965,9 +1053,7 @@
         },
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
-      "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture."
-      ],
+      "questions_au_relecteur": [],
       "decision_juridique": {
         "decision": null,
         "vocabulaire_ferme": [
@@ -996,7 +1082,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "2",
           "sous_point": "b"
         },
@@ -1024,11 +1110,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P2B dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P2B dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -1047,9 +1133,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -1079,7 +1170,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "2",
           "sous_point": "c"
         },
@@ -1110,11 +1201,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P2C dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P2C dans la hierarchie du Journal officiel.",
             "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : test, train."
           ],
           "difficulte_de_revue": "simple",
@@ -1131,8 +1222,10 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?"
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -1162,7 +1255,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "2",
           "sous_point": "d"
         },
@@ -1194,11 +1287,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P2D dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P2D dans la hierarchie du Journal officiel.",
             "La forme du texte fait pencher vers une preuve `appreciation_juridique` -- indices : training, procedures, where relevant."
           ],
           "difficulte_de_revue": "ambigu",
@@ -1217,8 +1310,10 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?"
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -1248,7 +1343,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "2",
           "sous_point": "e"
         },
@@ -1287,11 +1382,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P2E dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P2E dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -1311,10 +1406,18 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture.",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack.",
-        "Le renvoi a 14 (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?",
-        "Le renvoi a 13(3) (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        },
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a 14 (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        },
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a 13(3) (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -1344,7 +1447,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "2",
           "sous_point": "f"
         },
@@ -1372,11 +1475,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P2F dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P2F dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -1395,9 +1498,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -1427,7 +1535,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "2",
           "sous_point": "g"
         },
@@ -1463,11 +1571,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P2G dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P2G dans la hierarchie du Journal officiel.",
             "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : testing, metrics, accuracy, robustness, test."
           ],
           "difficulte_de_revue": "simple",
@@ -1484,8 +1592,10 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?"
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -1515,7 +1625,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "2",
           "sous_point": "h"
         },
@@ -1543,11 +1653,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P2H dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P2H dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -1566,9 +1676,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -1598,7 +1713,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "3",
           "sous_point": null
         },
@@ -1636,11 +1751,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P3 dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P3 dans la hierarchie du Journal officiel.",
             "La forme du texte fait pencher vers une preuve `appreciation_juridique` -- indices : accuracy, appropriate."
           ],
           "difficulte_de_revue": "simple",
@@ -1657,8 +1772,10 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture.",
-        "Le renvoi a 14 (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a 14 (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -1688,7 +1805,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "4",
           "sous_point": null
         },
@@ -1718,11 +1835,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P4 dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P4 dans la hierarchie du Journal officiel.",
             "La forme du texte fait pencher vers une preuve `mesurable` -- indices : metrics."
           ],
           "difficulte_de_revue": "simple",
@@ -1739,8 +1856,10 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?"
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -1770,7 +1889,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "5",
           "sous_point": null
         },
@@ -1803,11 +1922,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P5 dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P5 dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -1826,10 +1945,18 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack.",
-        "Le renvoi a 9 (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        },
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a 9 (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -1859,7 +1986,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "6",
           "sous_point": null
         },
@@ -1889,11 +2016,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P6 dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P6 dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -1912,8 +2039,10 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture.",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -1943,7 +2072,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "7",
           "sous_point": null
         },
@@ -1971,11 +2100,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P7 dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P7 dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -1994,9 +2123,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -2026,7 +2160,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "8",
           "sous_point": null
         },
@@ -2061,11 +2195,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P8 dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P8 dans la hierarchie du Journal officiel.",
             "La forme du texte fait pencher vers une preuve `mesurable` -- indices : declaration."
           ],
           "difficulte_de_revue": "simple",
@@ -2082,9 +2216,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Le renvoi a 47 (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a 47 (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -2114,7 +2253,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "IV",
-          "intitule_officiel_de_l_annexe": "Technical documentation referred to in Article 11(1)",
+          "intitule_officiel": "Technical documentation referred to in Article 11(1)",
           "point": "9",
           "sous_point": null
         },
@@ -2151,11 +2290,11 @@
           "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
         },
         "proposition_d_interpretation": {
-          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau de l annexe IV.",
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe IV est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
-            "Cet element occupe la position AIA-ANXIV-P9 dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IV Technical documentation referred to in Article 11(1) The technical documentation referred to in Article 11(1) shall contain at least the following info »",
             "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIV-P9 dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -2175,11 +2314,22 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element est-il un element ATTENDU de la documentation imposee par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse decide s il compte comme une exigence distincte au denominateur de couverture.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack.",
-        "Le renvoi a 72 (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?",
-        "Le renvoi a 72(3) (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        },
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a 72 (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        },
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a 72(3) (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        }
       ],
       "decision_juridique": {
         "decision": null,

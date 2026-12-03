@@ -42,9 +42,74 @@
     },
     "acteur_propose": 2,
     "acteur_indetermine": 30,
-    "questions_posees": 92,
-    "decisions_renseignees": 0
+    "groupes_de_chapeau": 1,
+    "questions_MUTUALISEES": 1,
+    "questions_retirees_des_fiches_par_mutualisation": 32,
+    "questions_posees": 60,
+    "decisions_renseignees": 0,
+    "decisions_de_chapeau_renseignees": 0
   },
+  "groupes_de_chapeau": [
+    {
+      "annexe": "III",
+      "intitule_officiel": null,
+      "chapeau": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+      "nature_du_chapeau": "definition",
+      "forme_qui_a_tranche": "are the AI",
+      "empreinte_du_texte_de_l_annexe": "533e5a42fcfe7f472c346374f5139b4152aa59a15bbc02068a33cdb751609fdf",
+      "question_MUTUALISEE": "Les points de cette annexe fixent-ils des bornes d APPLICABILITE, ou imposent-ils une conduite ? La reponse vaut pour TOUS les points, et decide s ils entrent au denominateur des exigences ou au perimetre des systemes concernes.",
+      "elements_gouvernes": 32,
+      "identifiants_gouvernes": [
+        "AIA-ANXIII-P1",
+        "AIA-ANXIII-P1A",
+        "AIA-ANXIII-P1B",
+        "AIA-ANXIII-P1C",
+        "AIA-ANXIII-P2",
+        "AIA-ANXIII-P3",
+        "AIA-ANXIII-P3A",
+        "AIA-ANXIII-P3B",
+        "AIA-ANXIII-P3C",
+        "AIA-ANXIII-P3D",
+        "AIA-ANXIII-P4",
+        "AIA-ANXIII-P4A",
+        "AIA-ANXIII-P4B",
+        "AIA-ANXIII-P5",
+        "AIA-ANXIII-P5A",
+        "AIA-ANXIII-P5B",
+        "AIA-ANXIII-P5C",
+        "AIA-ANXIII-P5D",
+        "AIA-ANXIII-P6",
+        "AIA-ANXIII-P6A",
+        "AIA-ANXIII-P6B",
+        "AIA-ANXIII-P6C",
+        "AIA-ANXIII-P6D",
+        "AIA-ANXIII-P6E",
+        "AIA-ANXIII-P7",
+        "AIA-ANXIII-P7A",
+        "AIA-ANXIII-P7B",
+        "AIA-ANXIII-P7C",
+        "AIA-ANXIII-P7D",
+        "AIA-ANXIII-P8",
+        "AIA-ANXIII-P8A",
+        "AIA-ANXIII-P8B"
+      ],
+      "decision_de_chapeau": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction, comme toute decision. ⚠ Une decision de chapeau ne DECIDE PAS les points : elle fixe la question commune. Chaque point garde ses questions propres."
+      }
+    }
+  ],
   "fiches": [
     {
       "identifiant_stable": "AIA-ANXIII-P1",
@@ -55,7 +120,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "1",
           "sous_point": null
         },
@@ -85,9 +150,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P1 dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P1 dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -107,9 +172,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -139,7 +209,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "1",
           "sous_point": "a"
         },
@@ -169,9 +239,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P1A dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P1A dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -191,9 +261,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -223,7 +298,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "1",
           "sous_point": "b"
         },
@@ -253,9 +328,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P1B dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P1B dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -275,9 +350,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -307,7 +387,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "1",
           "sous_point": "c"
         },
@@ -337,9 +417,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P1C dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P1C dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -359,9 +439,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -391,7 +476,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "2",
           "sous_point": null
         },
@@ -421,9 +506,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P2 dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P2 dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -443,9 +528,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -475,7 +565,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "3",
           "sous_point": null
         },
@@ -508,9 +598,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P3 dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P3 dans la hierarchie du Journal officiel.",
             "La forme du texte fait pencher vers une preuve `appreciation_juridique` -- indices : training, appropriate."
           ],
           "difficulte_de_revue": "simple",
@@ -529,8 +619,10 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?"
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -560,7 +652,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "3",
           "sous_point": "a"
         },
@@ -592,9 +684,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P3A dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P3A dans la hierarchie du Journal officiel.",
             "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : training."
           ],
           "difficulte_de_revue": "simple",
@@ -613,8 +705,10 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?"
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -644,7 +738,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "3",
           "sous_point": "b"
         },
@@ -676,9 +770,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P3B dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P3B dans la hierarchie du Journal officiel.",
             "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : training."
           ],
           "difficulte_de_revue": "simple",
@@ -697,8 +791,10 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?"
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -728,7 +824,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "3",
           "sous_point": "c"
         },
@@ -761,9 +857,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P3C dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P3C dans la hierarchie du Journal officiel.",
             "La forme du texte fait pencher vers une preuve `appreciation_juridique` -- indices : training, appropriate."
           ],
           "difficulte_de_revue": "simple",
@@ -782,8 +878,10 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?"
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -813,7 +911,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "3",
           "sous_point": "d"
         },
@@ -845,9 +943,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P3D dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P3D dans la hierarchie du Journal officiel.",
             "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : training."
           ],
           "difficulte_de_revue": "simple",
@@ -866,8 +964,10 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?"
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -897,7 +997,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "4",
           "sous_point": null
         },
@@ -927,9 +1027,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P4 dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P4 dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -949,9 +1049,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -981,7 +1086,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "4",
           "sous_point": "a"
         },
@@ -1011,9 +1116,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P4A dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P4A dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -1033,9 +1138,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -1065,7 +1175,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "4",
           "sous_point": "b"
         },
@@ -1095,9 +1205,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P4B dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P4B dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -1117,9 +1227,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -1149,7 +1264,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "5",
           "sous_point": null
         },
@@ -1181,9 +1296,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P5 dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P5 dans la hierarchie du Journal officiel.",
             "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : establish."
           ],
           "difficulte_de_revue": "simple",
@@ -1202,8 +1317,10 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?"
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -1233,7 +1350,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "5",
           "sous_point": "a"
         },
@@ -1263,9 +1380,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P5A dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P5A dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -1285,9 +1402,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -1317,7 +1439,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "5",
           "sous_point": "b"
         },
@@ -1349,9 +1471,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P5B dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P5B dans la hierarchie du Journal officiel.",
             "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : establish."
           ],
           "difficulte_de_revue": "simple",
@@ -1370,8 +1492,10 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?"
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -1401,7 +1525,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "5",
           "sous_point": "c"
         },
@@ -1431,9 +1555,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P5C dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P5C dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -1453,9 +1577,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -1485,7 +1614,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "5",
           "sous_point": "d"
         },
@@ -1517,9 +1646,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P5D dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P5D dans la hierarchie du Journal officiel.",
             "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : establish."
           ],
           "difficulte_de_revue": "simple",
@@ -1538,8 +1667,10 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?"
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -1569,7 +1700,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "6",
           "sous_point": null
         },
@@ -1608,9 +1739,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P6 dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P6 dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -1631,11 +1762,22 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack.",
-        "Le renvoi a 3(4) (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?",
-        "Le renvoi a Directive (EU) 2016/680 (autre_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        },
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a 3(4) (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        },
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a Directive (EU) 2016/680 (autre_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -1665,7 +1807,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "6",
           "sous_point": "a"
         },
@@ -1695,9 +1837,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P6A dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P6A dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -1717,9 +1859,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -1749,7 +1896,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "6",
           "sous_point": "b"
         },
@@ -1779,9 +1926,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P6B dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P6B dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -1801,9 +1948,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -1833,7 +1985,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "6",
           "sous_point": "c"
         },
@@ -1863,9 +2015,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P6C dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P6C dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -1885,9 +2037,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -1917,7 +2074,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "6",
           "sous_point": "d"
         },
@@ -1956,9 +2113,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P6D dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P6D dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -1979,11 +2136,22 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack.",
-        "Le renvoi a 3(4) (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?",
-        "Le renvoi a Directive (EU) 2016/680 (autre_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        },
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a 3(4) (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        },
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a Directive (EU) 2016/680 (autre_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -2013,7 +2181,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "6",
           "sous_point": "e"
         },
@@ -2052,9 +2220,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P6E dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P6E dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -2075,11 +2243,22 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack.",
-        "Le renvoi a 3(4) (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?",
-        "Le renvoi a Directive (EU) 2016/680 (autre_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        },
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a 3(4) (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        },
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a Directive (EU) 2016/680 (autre_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -2109,7 +2288,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "7",
           "sous_point": null
         },
@@ -2141,9 +2320,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P7 dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P7 dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -2163,8 +2342,10 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -2194,7 +2375,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "7",
           "sous_point": "a"
         },
@@ -2224,9 +2405,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P7A dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P7A dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -2246,9 +2427,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -2278,7 +2464,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "7",
           "sous_point": "b"
         },
@@ -2310,9 +2496,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P7B dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P7B dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -2332,8 +2518,10 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -2363,7 +2551,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "7",
           "sous_point": "c"
         },
@@ -2393,9 +2581,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P7C dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P7C dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -2415,9 +2603,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -2447,7 +2640,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "7",
           "sous_point": "d"
         },
@@ -2477,9 +2670,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P7D dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P7D dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -2499,9 +2692,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -2531,7 +2729,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "8",
           "sous_point": null
         },
@@ -2561,9 +2759,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P8 dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P8 dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -2583,9 +2781,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -2615,7 +2818,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "8",
           "sous_point": "a"
         },
@@ -2645,9 +2848,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P8A dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P8A dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -2667,9 +2870,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,
@@ -2699,7 +2907,7 @@
         "fichier_source": "base-32024R1689.xhtml",
         "position_hierarchique": {
           "annexe": "III",
-          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "intitule_officiel": "High-risk AI systems referred to in Article 6(2)",
           "point": "8",
           "sous_point": "b"
         },
@@ -2729,9 +2937,9 @@
         "proposition_d_interpretation": {
           "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
           "chaine_d_argumentation": [
-            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
-            "Cet element occupe la position AIA-ANXIII-P8B dans la hierarchie du Journal officiel.",
+            "Le chapeau de l annexe est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
             "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Cet element occupe la position AIA-ANXIII-P8B dans la hierarchie du Journal officiel.",
             "Aucun indice de forme ne fait pencher sur la nature de la preuve."
           ],
           "difficulte_de_revue": "complexe",
@@ -2751,9 +2959,14 @@
         "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
       },
       "questions_au_relecteur": [
-        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
-        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
-        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
       ],
       "decision_juridique": {
         "decision": null,

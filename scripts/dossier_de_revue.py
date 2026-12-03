@@ -101,6 +101,87 @@ LOTS: dict[str, dict[str, Any]] = {
             "du regime haut risque, et non une obligation."
         ),
     },
+    "3": {
+        "titre": "annexes de documentation GPAI — XI, XII, XIII",
+        "source": "annexes",
+        "filtre": {"annexe": ("XI", "XII", "XIII")},
+        "pourquoi_ce_lot_d_abord": (
+            "Trois chapeaux `obligation` qui portent la documentation des "
+            "modeles a usage general et les criteres de risque systemique. Leur "
+            "regime est distinct de celui des systemes a haut risque."
+        ),
+    },
+    "4": {
+        "titre": "annexes de procedure d evaluation — V, VI, VII, IX",
+        "source": "annexes",
+        "filtre": {"annexe": ("V", "VI", "VII", "IX")},
+        "pourquoi_ce_lot_d_abord": (
+            "Deux chapeaux `obligation` et deux `autre` -- des titres NUS dont "
+            "la force normative est a ETABLIR. C est la seule question qui "
+            "commande leurs 31 elements."
+        ),
+    },
+    "5": {
+        "titre": "annexes d enumeration et de registre — I, II, VIII, X, XIV",
+        "source": "annexes",
+        "filtre": {"annexe": ("I", "II", "VIII", "X", "XIV")},
+        "pourquoi_ce_lot_d_abord": (
+            "Deux chapeaux `enumeration`, deux `autre`, un `obligation`. Les "
+            "enumerations renvoient a des actes de l Union : la question est de "
+            "savoir si un renvoi engendre une exigence, et elle se pose UNE "
+            "fois pour 77 elements."
+        ),
+    },
+    "6": {
+        "titre": "articles — les exigences a destinataire NOMME",
+        "source": "articles",
+        "filtre": {"acteurs_contient": "operateur"},
+        "pourquoi_ce_lot_d_abord": (
+            "Les phrases dont le destinataire grammatical est l operateur SEUL. "
+            "Leur porteur n est pas a lire : il est ecrit."
+        ),
+    },
+    "7": {
+        "titre": "articles — les exigences a destinataire INDETERMINE",
+        "source": "articles",
+        "filtre": {"acteurs_contient": "indetermine"},
+        "pourquoi_ce_lot_d_abord": (
+            "🔴 Le lot le plus lourd et le plus consequent : 340 phrases dont "
+            "le porteur se LIT. Les articles 10 a 15 -- le coeur haut risque -- "
+            "y sont, et c est l article 16 qui designe leur porteur."
+        ),
+    },
+    "8": {
+        "titre": "articles — les exigences pesant sur les AUTRES acteurs",
+        "source": "articles",
+        "filtre": {
+            "acteurs_contient_l_un_de": (
+                "institution_union",
+                "organisme_notifie",
+                "autorite_nationale",
+                "plusieurs_classes",
+                "etat_membre",
+            )
+        },
+        "pourquoi_ce_lot_d_abord": (
+            "🔴 CE LOT EXISTE PARCE QUE LES SEPT PRECEDENTS LAISSAIENT 328 "
+            "ELEMENTS HORS DE TOUT LOT -- mesure du 2026-12-03. Les lots 6 et 7 "
+            "ne prennent que `operateur` et `indetermine` ; restaient "
+            "institution_union (146), organisme_notifie (57), "
+            "autorite_nationale (47), plusieurs_classes (45) et etat_membre "
+            "(33). "
+            "⚠ Un plan de revue qui laisse 328 elements hors lot est un "
+            "denominateur ampute, et c est le defaut que ce depot nomme depuis "
+            "les six articles inseres. L invariant "
+            "`test_les_lots_COUVRENT_les_993_elements` l interdit desormais. "
+            "🔴 Et ces exigences ne pesent PAS sur NeoMundi ni sur ses clients : "
+            "elles pesent sur la Commission, le Bureau de l IA, les organismes "
+            "notifies, les autorites nationales et les Etats membres. Les "
+            "instruire sert a savoir ce qui N EST PAS une obligation "
+            "d operateur -- et donc ce qui ne doit JAMAIS entrer au "
+            "denominateur de couverture."
+        ),
+    },
 }
 
 
@@ -111,6 +192,83 @@ class RevueRefusee(Exception):
 def _exiger(condition: bool, message: str) -> None:
     if not condition:
         raise RevueRefusee(message)
+
+
+#: 🔴 Domaine FERMÉ des genres de question. La mutualisation se fait par GENRE,
+#: jamais par ressemblance de texte.
+#:
+#: ⚠ Ma première version rapprochait les 48 premiers caractères de deux
+#: formulations de la même question de fond — « Cet element est-il un element
+#: ATTENDU… » et « Les points de cette annexe sont-ils des elements ATTENDUS… ».
+#: Elle ne retirait **rien**, et j'annonçais pourtant une mutualisation. Un
+#: rapprochement par le TEXTE de deux formulations est fragile par nature.
+GENRES_DE_QUESTION: tuple[str, ...] = (
+    "nature_du_chapeau",
+    "porteur_de_l_obligation",
+    "nature_de_la_preuve",
+    "portee_d_une_condition",
+    "portee_d_un_renvoi",
+)
+
+
+def normaliser(element: dict[str, Any], source: str) -> dict[str, Any]:
+    """Ramener un élément d'annexe OU une exigence d'article à une forme unique.
+
+    🔴 POURQUOI UN NORMALISEUR, ET NON DEUX BÂTISSEURS. Les deux instructions
+    portent la même substance sous des noms différents :
+
+    | notion | annexes | articles |
+    |---|---|---|
+    | le texte | `texte` | `phrase` |
+    | son empreinte | `empreinte_du_texte` | `empreinte_de_phrase` |
+    | la position | `annexe`·`point`·`sous_point` | `article`·`rang_de_la_disposition` |
+    | la force | `force_normative_heritee` | *(propre à la phrase)* |
+
+    ⚠ Écrire deux bâtisseurs garantirait qu'ils divergent un jour, et un
+    relecteur recevrait deux dossiers aux champs différents pour le même
+    exercice. Le normaliseur déclare la correspondance **une** fois.
+
+    🔴 Et il ne FABRIQUE rien : une exigence d'article n'a pas de chapeau, donc
+    sa force est déclarée `propre_a_la_phrase` — pas héritée d'un chapeau qui
+    n'existe pas.
+    """
+    if source == "annexes":
+        return {
+            "texte": element["texte"],
+            "empreinte": element["empreinte_du_texte"],
+            "position": {
+                "annexe": element["annexe"],
+                "intitule_officiel": element.get("intitule_officiel_de_l_annexe"),
+                "point": element["point"],
+                "sous_point": element["sous_point"],
+            },
+            "force": element["force_normative_heritee"],
+        }
+    return {
+        "texte": element["phrase"],
+        "empreinte": element["empreinte_de_phrase"],
+        "position": {
+            "article": element["article"],
+            "intitule_officiel": element.get("intitule_officiel_de_l_article"),
+            "rang_de_la_disposition": element["rang_de_la_disposition"],
+        },
+        # 🔴 Une phrase d article porte son marqueur normatif ELLE-MEME. Rien
+        # n est herite, et le dire evite de laisser croire qu un chapeau manque.
+        "force": {
+            "origine": "propre_a_la_phrase",
+            "nature": (
+                "interdiction"
+                if element["marqueur_normatif"] == "shall not"
+                else "obligation"
+            ),
+            "marqueur_normatif": element["marqueur_normatif"],
+            "obligations_dans_la_phrase": element["obligations_dans_la_phrase"],
+            "⚠": (
+                "Une phrase d article porte son marqueur normatif. Aucune force "
+                "n est heritee, et la nature est lue sur la FORME du marqueur."
+            ),
+        },
+    }
 
 
 def difficulte(element: dict[str, Any]) -> tuple[str, list[str]]:
@@ -155,7 +313,7 @@ def difficulte(element: dict[str, Any]) -> tuple[str, list[str]]:
     return "simple", ["aucun_critere_de_difficulte_releve"]
 
 
-def _acteur_propose(element: dict[str, Any]) -> dict[str, Any]:
+def _acteur_propose(norme: dict[str, Any]) -> dict[str, Any]:
     """L'acteur concerné — proposé, ou déclaré indéterminé.
 
     🔴 Un élément d'annexe ne nomme presque jamais son acteur : c'est l'article
@@ -163,9 +321,8 @@ def _acteur_propose(element: dict[str, Any]) -> dict[str, Any]:
     11(1), dont l'obligation pèse sur le FOURNISSEUR — mais écrire
     « fournisseur » ici serait une **lecture**, pas une mesure.
 
-    ⚠ Donc : on relève les classes d'acteur que le TEXTE de l'élément nomme, et
-    on dit d'où viendrait l'acteur s'il fallait le déduire. Le relecteur
-    tranche.
+    ⚠ Donc : on relève les classes d'acteur que le TEXTE nomme, et on dit d'où
+    viendrait l'acteur s'il fallait le déduire. Le relecteur tranche.
     """
     motif = (
         r"\b(providers?|deployers?|importers?|distributors?"
@@ -173,7 +330,9 @@ def _acteur_propose(element: dict[str, Any]) -> dict[str, Any]:
         r"|market surveillance authorit(?:y|ies)|Commission|AI Office"
         r"|Member States?|conformity assessment bod(?:y|ies))\b"
     )
-    nommes = sorted({t.group(1).lower() for t in re.finditer(motif, element["texte"], re.I)})
+    nommes = sorted(
+        {t.group(1).lower() for t in re.finditer(motif, norme["texte"], re.I)}
+    )
     return {
         "nommes_dans_le_texte_de_l_element": nommes,
         "statut": "propose" if nommes else "indetermine",
@@ -183,55 +342,74 @@ def _acteur_propose(element: dict[str, Any]) -> dict[str, Any]:
             "renvoi est une LECTURE, et elle appartient au relecteur."
         ),
     }
-
-
-def _proposition(element: dict[str, Any], difficulte_nom: str) -> dict[str, Any]:
-    """Une proposition d'interprétation ARGUMENTÉE, et jamais présentée comme acquise.
+def _proposition(
+    norme: dict[str, Any], element: dict[str, Any], difficulte_nom: str
+) -> dict[str, Any]:
+    """Une proposition d'interprétation ARGUMENTÉE, jamais présentée comme acquise.
 
     🔴 L'argument est la CHAÎNE qui mène du texte à la proposition, et chacun de
     ses maillons est vérifiable : le chapeau cité, la nature classée, les formes
     relevées. ⚠ Une proposition sans argument vérifiable est une opinion.
     """
-    heritee = element["force_normative_heritee"]
-    chaine: list[str] = [
-        f"Le chapeau de l annexe {element['annexe']} est de nature "
-        f"`{heritee['nature']}` : « {heritee['du_chapeau_de_l_annexe'][:160]} »",
-        f"Cet element occupe la position {element['exigence_candidate_id']} dans "
-        "la hierarchie du Journal officiel.",
-    ]
-    if heritee["nature"] == "obligation":
-        formulation = (
-            f"L element pourrait constituer un ELEMENT ATTENDU de la "
-            f"documentation imposee par le chapeau de l annexe "
-            f"{element['annexe']}."
-        )
-        chaine.append(
-            "Le chapeau imposant un contenu, ses points en sont les elements "
-            "attendus -- et non des obligations autonomes."
-        )
-    elif heritee["nature"] == "definition":
-        formulation = (
-            "L element pourrait constituer un CRITERE DE QUALIFICATION, et non "
-            "une obligation."
-        )
-        chaine.append(
-            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les "
-            "bornes. Les compter comme des obligations ferait apparaitre des "
-            "exigences la ou le texte qualifie."
-        )
-    elif heritee["nature"] == "enumeration":
-        formulation = "L element pourrait constituer un RENVOI a un acte de l Union."
-        chaine.append("Le chapeau enumerant, ses points sont des references.")
-    else:
-        formulation = (
-            "Aucune proposition n est formulee : la force normative du chapeau "
-            "n est pas attribuee."
-        )
-        chaine.append(
-            "🔴 Le chapeau est un titre NU, sans verbe. Lui preter une force "
-            "serait l inventer."
-        )
+    force = norme["force"]
+    chaine: list[str] = []
 
+    if force.get("origine") == "propre_a_la_phrase":
+        chaine.append(
+            f"La phrase porte son marqueur normatif : "
+            f"`{force['marqueur_normatif']}`, soit une {force['nature']}."
+        )
+        if force["obligations_dans_la_phrase"] > 1:
+            chaine.append(
+                f"🔴 Elle porte {force['obligations_dans_la_phrase']} marqueurs : "
+                "la phrase n est PAS decoupee, et savoir quel marqueur gouverne "
+                "quoi est une lecture."
+            )
+        formulation = (
+            f"La phrase pourrait constituer une {force['nature']} autonome, "
+            "portee par l acteur que son prefixe designe."
+        )
+    else:
+        chaine.append(
+            f"Le chapeau de l annexe est de nature `{force['nature']}` : "
+            f"« {str(force['du_chapeau_de_l_annexe'])[:160]} »"
+        )
+        if force["nature"] == "obligation":
+            formulation = (
+                "L element pourrait constituer un ELEMENT ATTENDU de la "
+                "documentation imposee par le chapeau."
+            )
+            chaine.append(
+                "Le chapeau imposant un contenu, ses points en sont les "
+                "elements attendus -- et non des obligations autonomes."
+            )
+        elif force["nature"] == "definition":
+            formulation = (
+                "L element pourrait constituer un CRITERE DE QUALIFICATION, et "
+                "non une obligation."
+            )
+            chaine.append(
+                "Le chapeau DEFINISSANT un perimetre, ses points en fixent les "
+                "bornes. Les compter comme des obligations ferait apparaitre "
+                "des exigences la ou le texte qualifie."
+            )
+        elif force["nature"] == "enumeration":
+            formulation = "L element pourrait constituer un RENVOI a un acte de l Union."
+            chaine.append("Le chapeau enumerant, ses points sont des references.")
+        else:
+            formulation = (
+                "Aucune proposition n est formulee : la force normative du "
+                "chapeau n est pas attribuee."
+            )
+            chaine.append(
+                "🔴 Le chapeau est un titre NU, sans verbe. Lui preter une force "
+                "serait l inventer."
+            )
+
+    chaine.append(
+        f"Cet element occupe la position {element['exigence_candidate_id']} dans "
+        "la hierarchie du Journal officiel."
+    )
     if element["nature_de_preuve_proposee"] != "indeterminee":
         chaine.append(
             f"La forme du texte fait pencher vers une preuve "
@@ -253,62 +431,235 @@ def _proposition(element: dict[str, Any], difficulte_nom: str) -> dict[str, Any]
             "peut l accepter, la corriger ou la refuser."
         ),
     }
+def _questions(
+    element: dict[str, Any], acteur: dict[str, Any], norme: dict[str, Any]
+) -> list[dict[str, str]]:
+    """Les questions PRÉCISES soumises au relecteur, chacune avec son GENRE.
 
+    🔴 Une question vague fait perdre du temps au relecteur : « cet élément
+    est-il clair ? » n'oriente rien. Chaque question nomme ce qui manque **et ce
+    que la réponse déciderait**.
 
-def _questions(element: dict[str, Any], acteur: dict[str, Any]) -> list[str]:
-    """Les questions PRÉCISES soumises au relecteur.
-
-    🔴 Une question vague fait perdre du temps au relecteur : « cet élément est-il
-    clair ? » n'oriente rien. Chaque question nomme ce qui manque et ce que la
-    réponse déciderait.
+    🔴 Et chacune porte un GENRE, parce que la mutualisation se fait par genre —
+    jamais par ressemblance de texte.
     """
-    posees: list[str] = []
-    heritee = element["force_normative_heritee"]
+    posees: list[dict[str, str]] = []
+    force = norme["force"]
 
-    if heritee["nature"] == "obligation":
-        posees.append(
-            "Cet element est-il un element ATTENDU de la documentation imposee "
-            "par le chapeau, ou porte-t-il une obligation AUTONOME ? La reponse "
-            "decide s il compte comme une exigence distincte au denominateur de "
-            "couverture."
-        )
-    elif heritee["nature"] == "definition":
-        posees.append(
-            "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une "
-            "conduite ? La reponse decide s il entre au denominateur des "
-            "exigences ou au perimetre des systemes concernes."
-        )
-    elif heritee["nature"] == "autre":
-        posees.append(
-            "Le chapeau de cette annexe est un titre NU. De quelle disposition "
-            "cet element tire-t-il sa force normative -- l article qui renvoie a "
-            "l annexe, ou une autre ?"
-        )
+    # 🔴 La question de NATURE DU CHAPEAU ne se pose que pour un element
+    # d annexe : une phrase d article porte sa force elle-meme.
+    if force.get("origine") != "propre_a_la_phrase":
+        if force["nature"] == "obligation":
+            posees.append(
+                {
+                    "genre": "nature_du_chapeau",
+                    "question": (
+                        "Cet element est-il un element ATTENDU de la "
+                        "documentation imposee par le chapeau, ou porte-t-il "
+                        "une obligation AUTONOME ? La reponse decide s il compte "
+                        "comme une exigence distincte au denominateur de "
+                        "couverture."
+                    ),
+                }
+            )
+        elif force["nature"] == "definition":
+            posees.append(
+                {
+                    "genre": "nature_du_chapeau",
+                    "question": (
+                        "Cet element fixe-t-il une borne d APPLICABILITE, ou "
+                        "impose-t-il une conduite ?"
+                    ),
+                }
+            )
+        else:
+            posees.append(
+                {
+                    "genre": "nature_du_chapeau",
+                    "question": (
+                        "De quelle disposition cet element tire-t-il sa force "
+                        "normative -- l article qui renvoie a l annexe, ou une "
+                        "autre ?"
+                    ),
+                }
+            )
 
+    # 🔴 LA QUESTION DU PORTEUR SE POSE DANS DEUX CAS, et le second est le plus
+    # instructif :
+    #
+    #   1. aucun acteur n est nomme dans le texte               -> statut `indetermine`
+    #   2. le classement du niveau 2 dit `indetermine` alors que
+    #      le texte NOMME un acteur -- parce qu il le nomme APRES
+    #      le marqueur, et non dans le prefixe
+    #
+    # ⚠ Mesure : `AIA-ART9-D08` etait classe ambigu pour destinataire
+    # indetermine, nommait pourtant un acteur dans son texte, et ne recevait
+    # AUCUNE question. C est exactement le cas qui en merite une : le texte
+    # nomme quelqu un, mais pas la ou la grammaire designe le porteur.
+    ambigu_sur_le_porteur = "destinataire_indetermine" in " ".join(
+        element["ambiguites_conservees"]
+    )
     if acteur["statut"] == "indetermine":
         posees.append(
-            "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese "
-            "l obligation -- le fournisseur par l article qui renvoie a l annexe, "
-            "ou un autre operateur ?"
+            {
+                "genre": "porteur_de_l_obligation",
+                "question": (
+                    "Aucun acteur n est nomme dans le texte de cet element. Sur "
+                    "qui pese l obligation ?"
+                ),
+            }
+        )
+    elif ambigu_sur_le_porteur:
+        posees.append(
+            {
+                "genre": "porteur_de_l_obligation",
+                "question": (
+                    "Le texte nomme "
+                    + ", ".join(acteur["nommes_dans_le_texte_de_l_element"])
+                    + ", mais APRES le marqueur normatif : la grammaire ne "
+                    "designe donc aucun porteur. L un de ces acteurs porte-t-il "
+                    "l obligation, ou le porteur est-il designe ailleurs -- par "
+                    "l article 16, par exemple ?"
+                ),
+            }
         )
     if element["nature_de_preuve_proposee"] == "indeterminee":
         posees.append(
-            "Par quoi cet element se documente-t-il : une mesure technique, une "
-            "piece organisationnelle, ou une appreciation ? La reponse decide s il "
-            "est couvrable par un Evidence Pack."
+            {
+                "genre": "nature_de_la_preuve",
+                "question": (
+                    "Par quoi cet element se documente-t-il : une mesure "
+                    "technique, une piece organisationnelle, ou une "
+                    "appreciation ? La reponse decide s il est couvrable par un "
+                    "Evidence Pack."
+                ),
+            }
         )
     for condition in element["conditions_d_applicabilite"]:
         posees.append(
-            f"La condition « {condition['extrait'][:110]} » restreint-elle "
-            "l applicabilite de cet element, ou seulement sa formulation ?"
+            {
+                "genre": "portee_d_une_condition",
+                "question": (
+                    f"La condition « {condition['extrait'][:110]} » "
+                    "restreint-elle l applicabilite de cet element, ou "
+                    "seulement sa formulation ?"
+                ),
+            }
         )
     for dependance in element["dependances_reglementaires"][:3]:
         posees.append(
-            f"Le renvoi a {dependance['cible']} ({dependance['genre']}) "
-            "conditionne-t-il le contenu de cet element, ou l eclaire-t-il "
-            "seulement ?"
+            {
+                "genre": "portee_d_un_renvoi",
+                "question": (
+                    f"Le renvoi a {dependance['cible']} ({dependance['genre']}) "
+                    "conditionne-t-il le contenu de cet element, ou "
+                    "l eclaire-t-il seulement ?"
+                ),
+            }
         )
     return posees
+#: 🔴 Le GENRE que la question de chapeau mutualise. La fiche retire ce
+#: genre, et SEULEMENT lui.
+GENRE_MUTUALISE_PAR_LE_CHAPEAU = "nature_du_chapeau"
+
+
+def _question_de_chapeau(nature: str) -> str | None:
+    """La question que la NATURE d un chapeau pose, et qui vaut pour tous ses points.
+
+    🔴 C EST LE LEVIER DU PLAN. Mesure : **14 chapeaux gouvernent 199
+    elements** d annexe. Une decision sur la nature d un chapeau vaut pour tous
+    ses points -- donc 14 lectures ouvrent 199 elements.
+
+    ⚠ Et elle ne remplace AUCUNE question propre. Un element peut partager la
+    question de son chapeau et porter en plus une condition, une exception ou
+    un renvoi qui n appartiennent qu a lui. Mutualiser une question propre
+    serait perdre une difficulte, et le volume paraitrait plus petit qu il est.
+    """
+    if nature == "obligation":
+        return (
+            "Les points de cette annexe sont-ils des elements ATTENDUS de la "
+            "documentation imposee par son chapeau, ou portent-ils des "
+            "obligations AUTONOMES ? La reponse vaut pour TOUS les points de "
+            "l annexe, et decide s ils comptent comme des exigences distinctes "
+            "au denominateur de couverture."
+        )
+    if nature == "definition":
+        return (
+            "Les points de cette annexe fixent-ils des bornes d APPLICABILITE, "
+            "ou imposent-ils une conduite ? La reponse vaut pour TOUS les "
+            "points, et decide s ils entrent au denominateur des exigences ou "
+            "au perimetre des systemes concernes."
+        )
+    if nature == "enumeration":
+        return (
+            "Un renvoi a un acte de l Union engendre-t-il une exigence propre, "
+            "ou se lit-il seulement comme une reference ? La reponse vaut pour "
+            "TOUS les points de cette annexe."
+        )
+    if nature == "autre":
+        return (
+            "🔴 Le chapeau de cette annexe est un titre NU, sans verbe "
+            "normatif. De quelle disposition ses points tirent-ils leur force "
+            "-- l article qui renvoie a l annexe, ou une autre ? La reponse "
+            "vaut pour TOUS les points, et sans elle aucun ne peut etre "
+            "qualifie."
+        )
+    return None
+
+
+def _grouper_par_chapeau(
+    fiches: list[dict[str, Any]], annexes: dict[str, Any]
+) -> list[dict[str, Any]]:
+    """Les groupes de chapeau d un lot, avec leur question MUTUALISEE.
+
+    🔴 Le groupe porte la question COMMUNE ; la fiche garde les siennes. Et le
+    groupe DIT combien d elements il gouverne : un groupe qui ne le dirait pas
+    laisserait croire qu une decision coute autant qu une autre.
+    """
+    from collections import defaultdict
+
+    par_annexe: dict[str, list[str]] = defaultdict(list)
+    for fiche in fiches:
+        numero = fiche["texte_source"]["position_hierarchique"].get("annexe")
+        if numero is None:
+            # ⚠ Un lot d ARTICLES n a pas de chapeau d annexe : on ne le groupe
+            # pas, et le groupage ne s applique qu aux lots d annexes.
+            continue
+        par_annexe[str(numero)].append(fiche["identifiant_stable"])
+
+    groupes: list[dict[str, Any]] = []
+    for numero in sorted(par_annexe, key=lambda n: (len(n), n)):
+        annexe = annexes.get(numero, {})
+        nature = str(annexe.get("nature_du_chapeau", "autre"))
+        groupes.append(
+            {
+                "annexe": numero,
+                "intitule_officiel": annexe.get("intitule_officiel"),
+                "chapeau": annexe.get("chapeau"),
+                "nature_du_chapeau": nature,
+                "forme_qui_a_tranche": annexe.get("forme_qui_a_tranche"),
+                "empreinte_du_texte_de_l_annexe": annexe.get("empreinte_du_texte"),
+                # 🔴 LA QUESTION MUTUALISEE, hissee au niveau du groupe.
+                "question_MUTUALISEE": _question_de_chapeau(nature),
+                "elements_gouvernes": len(par_annexe[numero]),
+                "identifiants_gouvernes": par_annexe[numero],
+                "decision_de_chapeau": {
+                    "decision": None,
+                    "vocabulaire_ferme": list(DECISIONS),
+                    "justification": None,
+                    "auteur": None,
+                    "date": None,
+                    "referential_content_revision_visee": None,
+                    "🔴": (
+                        "VIDE par construction, comme toute decision. ⚠ Une "
+                        "decision de chapeau ne DECIDE PAS les points : elle "
+                        "fixe la question commune. Chaque point garde ses "
+                        "questions propres."
+                    ),
+                },
+            }
+        )
+    return groupes
 
 
 def batir(corpus: Path, lot: str) -> dict[str, Any]:
@@ -328,11 +679,37 @@ def batir(corpus: Path, lot: str) -> dict[str, Any]:
     instruction = json.loads(source.read_text(encoding="utf-8"))
 
     clef = "elements_candidats" if description["source"] == "annexes" else "exigences_candidates"
-    retenus = [
-        element
-        for element in instruction[clef]
-        if all(element.get(c) == v for c, v in description["filtre"].items())
-    ]
+    def _retenu(element: dict[str, Any]) -> bool:
+        """🔴 Trois formes de filtre, et aucune n est devinee.
+
+        * `{"annexe": "IV"}`                    egalite
+        * `{"annexe": ("XI", "XII", "XIII")}`   appartenance
+        * `{"acteurs_contient": "operateur"}`   la liste `acteurs` le contient
+        * `{"acteurs_contient_l_un_de": (...)}`  elle en contient l un quelconque
+
+        ⚠ La troisieme existe parce qu une exigence d article porte ses acteurs
+        dans une LISTE : comparer la liste a une chaine ne rendrait jamais vrai,
+        et le lot sortirait VIDE sans erreur.
+        """
+        for clef_filtre, attendu in description["filtre"].items():
+            if clef_filtre == "acteurs_contient":
+                if attendu not in element.get("acteurs", []):
+                    return False
+            elif clef_filtre == "acteurs_contient_l_un_de":
+                # 🔴 QUATRIEME forme : l un quelconque d un ensemble. Elle
+                # existe pour le lot 8, qui ramasse tout ce que les lots 6 et 7
+                # ne prennent pas -- et sans elle 328 elements restaient hors
+                # de tout lot.
+                if not set(element.get("acteurs", [])) & set(attendu):
+                    return False
+            elif isinstance(attendu, tuple):
+                if element.get("annexe") not in attendu:
+                    return False
+            elif element.get(clef_filtre) != attendu:
+                return False
+        return True
+
+    retenus = [element for element in instruction[clef] if _retenu(element)]
     _exiger(
         bool(retenus),
         f"le lot {lot} ne retient AUCUN element avec le filtre "
@@ -342,32 +719,28 @@ def batir(corpus: Path, lot: str) -> dict[str, Any]:
     fiches: list[dict[str, Any]] = []
     for element in retenus:
         difficulte_nom, criteres = difficulte(element)
-        acteur = _acteur_propose(element)
+        # 🔴 LA FORME NORMALISEE, et non le dictionnaire brut. Une exigence
+        # d article porte `phrase` la ou un element d annexe porte `texte` : le
+        # normaliseur declare la correspondance UNE fois, et tout ce qui suit
+        # travaille sur une seule forme.
+        norme = normaliser(element, description["source"])
+        acteur = _acteur_propose(norme)
         fiches.append(
             {
                 "identifiant_stable": element["exigence_candidate_id"],
                 # ---------- colonne 1 : LE TEXTE SOURCE, intouchable
                 "texte_source": {
-                    "texte_reglementaire_exact": element["texte"],
+                    "texte_reglementaire_exact": norme["texte"],
                     "reference_officielle_eli": element["localisateur_officiel"],
-                    "empreinte_sha256": element["empreinte_du_texte"],
+                    "empreinte_sha256": norme["empreinte"],
                     "fichier_source": element["source_fichier"],
-                    "position_hierarchique": {
-                        "annexe": element.get("annexe"),
-                        "intitule_officiel_de_l_annexe": element.get(
-                            "intitule_officiel_de_l_annexe"
-                        ),
-                        "point": element.get("point"),
-                        "sous_point": element.get("sous_point"),
-                    },
+                    "position_hierarchique": norme["position"],
                     "⚠": "Octets du Journal officiel. Personne ne les modifie.",
                 },
                 # ---------- colonne 2 : L ANALYSE PRODUITE, revisable
                 "analyse_produite": {
-                    "force_normative_et_heritage": element["force_normative_heritee"],
-                    "nature_de_l_exigence_proposee": element[
-                        "force_normative_heritee"
-                    ]["nature"],
+                    "force_normative_et_heritage": norme["force"],
+                    "nature_de_l_exigence_proposee": norme["force"]["nature"],
                     "acteur_concerne": acteur,
                     "conditions_d_applicabilite": element[
                         "conditions_d_applicabilite"
@@ -386,7 +759,7 @@ def batir(corpus: Path, lot: str) -> dict[str, Any]:
                         ),
                     },
                     "proposition_d_interpretation": _proposition(
-                        element, difficulte_nom
+                        norme, element, difficulte_nom
                     ),
                     "ambiguites_residuelles": element["ambiguites_conservees"],
                     "difficulte_de_revue": {
@@ -403,7 +776,7 @@ def batir(corpus: Path, lot: str) -> dict[str, Any]:
                     ),
                 },
                 # ---------- colonne 3 : LA DÉCISION, vide par construction
-                "questions_au_relecteur": _questions(element, acteur),
+                "questions_au_relecteur": _questions(element, acteur, norme),
                 "decision_juridique": {
                     "decision": None,
                     "vocabulaire_ferme": list(DECISIONS),
@@ -425,6 +798,51 @@ def batir(corpus: Path, lot: str) -> dict[str, Any]:
                 "checked_on": None,
             }
         )
+
+    # 🔴 LE GROUPAGE PAR CHAPEAU, et il ne s applique qu aux lots d annexes :
+    # une exigence d article n a pas de chapeau d annexe.
+    groupes = (
+        _grouper_par_chapeau(fiches, instruction.get("annexes", {}))
+        if description["source"] == "annexes"
+        else []
+    )
+
+    # 🔴 LA MUTUALISATION RETIRE DE LA FICHE ce que le GROUPE porte desormais,
+    # et SEULEMENT cela. Une question propre -- une condition, une exception, un
+    # renvoi -- reste sur la fiche.
+    #
+    # ⚠ Mutualiser une question propre serait perdre une difficulte, et le
+    # volume paraitrait plus petit qu il est.
+    gouvernees = {
+        identifiant
+        for groupe in groupes
+        if groupe["question_MUTUALISEE"]
+        for identifiant in groupe["identifiants_gouvernes"]
+    }
+    retirees = 0
+    for fiche in fiches:
+        if fiche["identifiant_stable"] not in gouvernees:
+            continue
+        avant = len(fiche["questions_au_relecteur"])
+        # 🔴 LA MUTUALISATION SE FAIT PAR GENRE, exactement.
+        #
+        # ⚠ Ma premiere version rapprochait les 48 premiers caracteres de deux
+        # formulations de la meme question de fond. Elle ne retirait RIEN, et
+        # j annonçais pourtant une mutualisation : la question de fiche dit
+        # « Cet element est-il... » et celle du groupe « Les points de cette
+        # annexe sont-ils... ». Un rapprochement par le TEXTE de deux
+        # formulations est fragile par nature.
+        #
+        # 🔴 Et SEUL le genre `nature_du_chapeau` est retire. Les conditions,
+        # les exceptions et les renvois restent sur la fiche : mutualiser une
+        # question propre serait perdre une difficulte, et le volume paraitrait
+        # plus petit qu il est.
+        fiche["questions_au_relecteur"] = [
+            q
+            for q in fiche["questions_au_relecteur"]
+            if q["genre"] != GENRE_MUTUALISE_PAR_LE_CHAPEAU
+        ]
+        retirees += avant - len(fiche["questions_au_relecteur"])
 
     difficultes = Counter(f["analyse_produite"]["difficulte_de_revue"]["classe"] for f in fiches)
     acteurs = Counter(f["analyse_produite"]["acteur_concerne"]["statut"] for f in fiches)
@@ -470,11 +888,20 @@ def batir(corpus: Path, lot: str) -> dict[str, Any]:
             },
             "acteur_propose": acteurs.get("propose", 0),
             "acteur_indetermine": acteurs.get("indetermine", 0),
+            "groupes_de_chapeau": len(groupes),
+            "questions_MUTUALISEES": len(
+                [g for g in groupes if g["question_MUTUALISEE"]]
+            ),
+            "questions_retirees_des_fiches_par_mutualisation": retirees,
             "questions_posees": sum(len(f["questions_au_relecteur"]) for f in fiches),
             "decisions_renseignees": sum(
                 1 for f in fiches if f["decision_juridique"]["decision"] is not None
             ),
+            "decisions_de_chapeau_renseignees": sum(
+                1 for g in groupes if g["decision_de_chapeau"]["decision"] is not None
+            ),
         },
+        "groupes_de_chapeau": groupes,
         "fiches": fiches,
         "limites": [
             "🔴 `decisions_renseignees` vaut ZERO, et doit valoir zero dans tout "

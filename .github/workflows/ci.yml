@@ -497,11 +497,36 @@ jobs:
       # ⚠ Le refus sur octets alteres est EPROUVE, pas seulement declare.
       # 🔴 C01 revue juridique. Les dossiers des lots 1 et 2 se regenerent a
       # l identique, et leur TROISIEME colonne est VIDE par construction.
-      - name: le dossier de revue du lot 1 se regenere a l identique
-        run: python scripts/dossier_de_revue.py --corpus corpus/eu-ai-act/2026-07-27 --lot 1 --verifier
+      - name: les HUIT dossiers de revue se regenerent a l identique
+        run: |
+          for lot in 1 2 3 4 5 6 7 8; do
+            python scripts/dossier_de_revue.py               --corpus corpus/eu-ai-act/2026-07-27 --lot "$lot" --verifier
+          done
 
-      - name: le dossier de revue du lot 2 se regenere a l identique
-        run: python scripts/dossier_de_revue.py --corpus corpus/eu-ai-act/2026-07-27 --lot 2 --verifier
+      # 🔴 L INVARIANT DE COUVERTURE : les huit lots ne laissent AUCUN element
+      # instruit dehors. Un plan de revue qui en laisse est un denominateur
+      # ampute -- c est le defaut que ce depot nomme depuis les six articles
+      # inseres, et les SEPT premiers lots laissaient 328 elements dehors.
+      - name: les huit lots COUVRENT tous les elements instruits
+        run: |
+          python - <<'FIN'
+          import json
+          from pathlib import Path
+          C = Path("corpus/eu-ai-act/2026-07-27")
+          art = json.loads((C / "instruction-couche-3.json").read_text(encoding="utf-8"))
+          anx = json.loads((C / "instruction-annexes-couche-3.json").read_text(encoding="utf-8"))
+          tous = {x["exigence_candidate_id"] for x in art["exigences_candidates"]}
+          tous |= {x["exigence_candidate_id"] for x in anx["elements_candidats"]}
+          dans = set()
+          for lot in "12345678":
+              d = json.loads((C / f"revue-lot-{lot}.json").read_text(encoding="utf-8"))
+              dans |= {f["identifiant_stable"] for f in d["fiches"]}
+          hors = sorted(tous - dans)
+          assert not hors, f"{len(hors)} element(s) hors de tout lot : {hors[:8]}"
+          inventes = sorted(dans - tous)
+          assert not inventes, f"fiche(s) sans element d origine : {inventes[:8]}"
+          print(f"{len(tous)} elements instruits, {len(dans)} couverts, 0 dehors")
+          FIN
 
       # 🔴 AUCUNE decision dans un dossier produit par ce depot, et AUCUN
       # `checked_on`. C est la propriete dont tout le reste depend.
