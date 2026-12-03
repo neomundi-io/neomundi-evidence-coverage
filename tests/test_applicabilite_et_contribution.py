@@ -80,18 +80,40 @@ def test_chaque_exigence_porte_un_besoin_de_preuve(exigences) -> None:
 
 
 def test_les_exigences_d_annexe_sont_rattachees_a_leur_article(exigences) -> None:
-    """⚠ Les HUIT exigences d annexe sont rattachees a leur article.
+    """⚠ Les DIX exigences d annexe sont rattachees a leur article.
 
-    Porte de 2 a 8 le 2026-12-01 : l annexe IV est passee de 4 points
-    instruits a 10, dont 8 portent desormais le champ `annex`.
+    | date | compte | cause |
+    |---|---|---|
+    | avant le 2026-12-01 | 2 | deux points d annexe instruits |
+    | 2026-12-01 | 8 | l annexe IV passe a 10 points instruits, dont 8 portent le champ `annex` |
+    | 2026-12-03 | **10** | lot 4 du C01 -- `AIA-ANNEXIV-3` et `-4` portaient leur localisateur en PROSE (`paragraph: "annexe IV §3"`), normalise en `annex` / `point` |
+
+    🔴 Et l epreuve ne compte plus seulement : elle exige l EGALITE entre les
+    exigences QUI VIVENT dans l annexe IV et celles qui PORTENT le champ. Un
+    simple compte se satisfaisait de huit sur dix, et c est exactement ce qui
+    a laisse deux localisateurs en prose invisibles a la collation.
     """
     annexes = [x for x in exigences.lignes if x["annexe"]]
-    assert len(annexes) == 8
+    assert len(annexes) == 10
     # 🔴 Et toutes sont rattachees a l article qui les appelle -- l annexe IV
     # est appelee par l article 11(1).
     assert {x["article"] for x in annexes} == {"11"}
     assert {x["annexe"] for x in annexes} == {"IV"}
-    assert {x["article"] for x in annexes} == {"11"}
+
+    # 🔴 L INVARIANT qui vaut mieux qu un compte : aucune exigence d annexe IV
+    # ne reste sans le champ. L identifiant `AIA-ANNEXIV-*` dit ou elle vit ;
+    # le champ `annexe` dit ce que la machine en lit. Les deux doivent coincider.
+    vivent_dans_l_annexe = {
+        x["exigence"] for x in exigences.lignes
+        if str(x["exigence"]).startswith("AIA-ANNEXIV")
+    }
+    portent_le_champ = {x["exigence"] for x in annexes}
+    assert vivent_dans_l_annexe == portent_le_champ, (
+        "exigence(s) d annexe IV sans le champ `annexe` : "
+        f"{sorted(vivent_dans_l_annexe - portent_le_champ)}"
+    )
+    # ⚠ Et chacune porte son POINT : une annexe sans point ne localise rien.
+    assert all(x["point"] for x in annexes)
 
 
 def test_un_profil_hors_du_vocabulaire_ferme_est_refuse(exigences) -> None:

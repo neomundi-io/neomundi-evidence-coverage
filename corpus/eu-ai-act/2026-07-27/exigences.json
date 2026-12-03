@@ -35,10 +35,10 @@
     "depot": "neomundi-io/neomundi-evidence-dossiers",
     "visibilite": "prive",
     "ref": "origin/main",
-    "commit": "91db126c3aa29dd9314f2e03b04c5b7fb80778a8",
+    "commit": "ee24a12f2f061d5419be804d906bf3638be48c7b",
     "chemin": "referentials/eu-ai-act/2026-07-27/referential.yaml",
-    "octets": 31079,
-    "sha256": "d0e82aa518ea1d77091d2ef4689647933b0d3ccb7c39cf8656792997085fe6e8",
+    "octets": 31238,
+    "sha256": "9c3011b95b4f4d983a25c91748bbf604e9183ad187ddaef0255e1885228dc883",
     "referential_version": "2026-07-27",
     "referential_content_revision": "2026-12-01",
     "status_du_referentiel": "proposed"
@@ -46,7 +46,7 @@
   "decomptes": {
     "exigences": 41,
     "articles_distincts": 19,
-    "exigences_tirees_d_une_annexe": 8,
+    "exigences_tirees_d_une_annexe": 10,
     "annexes_distinctes": 1,
     "exigences_sans_date_pour_une_categorie": 1
   },
@@ -72,7 +72,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Que le fournisseur a établi et documenté un système de surveillance après commercialisation, proportionné à la nature des technologies employées et aux risques du système.",
-      "source_texte": "https://artificialintelligenceact.eu/article/72/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_72",
       "relu_le": "2026-11-27"
     },
     {
@@ -100,7 +100,7 @@
         "analyse"
       ],
       "besoin_de_preuve": "Que des données pertinentes sur la performance du système ont été collectées de façon active et systématique, documentées et analysées tout au long du cycle de vie, permettant d'évaluer la conformité continue aux exigences du chapitre III section 2.",
-      "source_texte": "https://artificialintelligenceact.eu/article/72/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_72",
       "relu_le": "2026-11-27"
     },
     {
@@ -124,7 +124,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Un plan de surveillance après commercialisation, faisant partie de la documentation technique de l'annexe IV.",
-      "source_texte": "https://artificialintelligenceact.eu/article/72/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_72",
       "relu_le": "2026-11-27"
     },
     {
@@ -148,7 +148,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Description détaillée du système en place pour évaluer la performance du système d'IA en phase post-commercialisation, dont le plan.",
-      "source_texte": "https://artificialintelligenceact.eu/annex/4/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
       "relu_le": "2026-11-27"
     },
     {
@@ -172,7 +172,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Les procédures de validation et d'essai employées, les données d'essai et leurs principales caractéristiques, et les métriques employées pour mesurer l'exactitude, la robustesse et la conformité.",
-      "source_texte": "https://artificialintelligenceact.eu/annex/4/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
       "relu_le": "2026-11-27"
     },
     {
@@ -196,7 +196,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Que le déployeur a surveillé le fonctionnement du système sur la base de la notice d'utilisation, et informé le fournisseur puis les autorités en cas de risque ou d'incident grave.",
-      "source_texte": "https://artificialintelligenceact.eu/article/26/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_26",
       "relu_le": "2026-11-27"
     },
     {
@@ -220,7 +220,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Conservation des journaux générés automatiquement par le système, dans la mesure où ils sont sous le contrôle du déployeur, pour une durée appropriée et d'au moins six mois.",
-      "source_texte": "https://artificialintelligenceact.eu/article/26/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_26",
       "relu_le": "2026-11-27"
     },
     {
@@ -244,7 +244,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Les niveaux d'exactitude et les métriques d'exactitude pertinentes sont déclarés dans la notice d'utilisation accompagnant le système.",
-      "source_texte": "https://artificialintelligenceact.eu/article/15/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_15",
       "relu_le": "2026-11-27"
     },
     {
@@ -268,13 +268,13 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Résilience aux erreurs, défaillances et incohérences pouvant survenir, et pour les systèmes à apprentissage continu, atténuation des boucles de rétroaction.",
-      "source_texte": "https://artificialintelligenceact.eu/article/15/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_15",
       "relu_le": "2026-11-27"
     },
     {
       "exigence": "AIA-ART14",
       "article": "14",
-      "paragraphe": null,
+      "paragraphe": "1",
       "point": null,
       "annexe": null,
       "intitule": "Surveillance humaine effective",
@@ -292,7 +292,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Que le système est conçu et développé de façon à permettre une surveillance humaine effective pendant son utilisation.",
-      "source_texte": "https://artificialintelligenceact.eu/article/14/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_14",
       "relu_le": "2026-11-27"
     },
     {
@@ -316,13 +316,13 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Que le système permet techniquement l'enregistrement automatique d'événements sur sa durée de vie, aux fins d'identifier les situations à risque, de faciliter la surveillance post-commercialisation et de surveiller le fonctionnement.",
-      "source_texte": "https://artificialintelligenceact.eu/article/12/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_12",
       "relu_le": "2026-11-27"
     },
     {
       "exigence": "AIA-ART19",
       "article": "19",
-      "paragraphe": null,
+      "paragraphe": "1",
       "point": null,
       "annexe": null,
       "intitule": "Le fournisseur conserve les journaux générés automatiquement",
@@ -340,13 +340,13 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Conservation par le fournisseur des journaux générés automatiquement par ses systèmes à haut risque.",
-      "source_texte": "https://artificialintelligenceact.eu/article/19/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_19",
       "relu_le": "2026-11-27"
     },
     {
       "exigence": "AIA-ART73",
       "article": "73",
-      "paragraphe": null,
+      "paragraphe": "1, 2, 3, 4",
       "point": null,
       "annexe": null,
       "intitule": "Signalement des incidents graves",
@@ -364,13 +364,13 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Signalement de tout incident grave aux autorités de surveillance du marché, dans les délais prescrits.",
-      "source_texte": "https://artificialintelligenceact.eu/article/73/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_73",
       "relu_le": "2026-11-27"
     },
     {
       "exigence": "AIA-ART9",
       "article": "9",
-      "paragraphe": null,
+      "paragraphe": "1, 2",
       "point": null,
       "annexe": null,
       "intitule": "Système de gestion des risques",
@@ -388,7 +388,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Un système de gestion des risques établi, mis en œuvre, documenté et maintenu, itératif sur tout le cycle de vie.",
-      "source_texte": "https://artificialintelligenceact.eu/article/9/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_9",
       "relu_le": "2026-11-27"
     },
     {
@@ -410,7 +410,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Évaluation du modèle selon des protocoles et outils normalisés reflétant l'état de l'art, dont la conduite et la documentation d'essais contradictoires.",
-      "source_texte": "https://artificialintelligenceact.eu/article/55/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_55",
       "relu_le": "2026-11-27"
     },
     {
@@ -432,7 +432,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Suivi, documentation et signalement sans délai injustifié au Bureau de l'IA des informations pertinentes sur les incidents graves.",
-      "source_texte": "https://artificialintelligenceact.eu/article/55/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_55",
       "relu_le": "2026-11-27"
     },
     {
@@ -457,15 +457,15 @@
       ],
       "verbes": [],
       "besoin_de_preuve": "Documentation technique du modèle, dont le processus d'entraînement et d'essai et les résultats de son évaluation.",
-      "source_texte": "https://artificialintelligenceact.eu/article/53/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_53",
       "relu_le": "2026-11-27"
     },
     {
       "exigence": "AIA-ANNEXIV-3",
       "article": "11",
-      "paragraphe": "annexe IV §3",
-      "point": null,
-      "annexe": null,
+      "paragraphe": null,
+      "point": "3",
+      "annexe": "IV",
       "intitule": "Capacités, limites de performance et résultats non intentionnels prévisibles",
       "roles": [
         "provider"
@@ -481,15 +481,15 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Description des capacités et des limites de performance du système, des degrés d'exactitude pour les personnes ou groupes visés, et des résultats non intentionnels raisonnablement prévisibles.",
-      "source_texte": "https://artificialintelligenceact.eu/annex/4/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
       "relu_le": "2026-11-27"
     },
     {
       "exigence": "AIA-ANNEXIV-4",
       "article": "11",
-      "paragraphe": "annexe IV §4",
-      "point": null,
-      "annexe": null,
+      "paragraphe": null,
+      "point": "4",
+      "annexe": "IV",
       "intitule": "Pertinence des métriques de performance pour ce système",
       "roles": [
         "provider"
@@ -505,7 +505,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Démonstration que les métriques de performance retenues sont pertinentes pour le système considéré et pour son usage prévu.",
-      "source_texte": "https://artificialintelligenceact.eu/annex/4/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
       "relu_le": "2026-11-27"
     },
     {
@@ -529,7 +529,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Documentation technique établie avant la mise sur le marché, tenue à jour, contenant au minimum les éléments de l'annexe IV.",
-      "source_texte": "https://artificialintelligenceact.eu/article/11/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
       "relu_le": "2026-11-27"
     },
     {
@@ -553,7 +553,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Que le système atteint un niveau approprié d'exactitude, de robustesse et de cybersécurité, et qu'il se comporte de façon constante à cet égard sur tout son cycle de vie.",
-      "source_texte": "https://artificialintelligenceact.eu/article/15/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_15",
       "relu_le": "2026-11-27"
     },
     {
@@ -575,7 +575,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Pour les systèmes de l'annexe III point 1(a) : période d'usage, base de données de référence utilisée, données d'entrée appariées, et identité des personnes ayant vérifié les résultats.",
-      "source_texte": "https://artificialintelligenceact.eu/article/12/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_12",
       "relu_le": "2026-11-27"
     },
     {
@@ -597,7 +597,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Évaluation et atténuation des risques systémiques possibles à l'échelle de l'Union, y compris leurs sources, découlant du modèle.",
-      "source_texte": "https://artificialintelligenceact.eu/article/55/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_55",
       "relu_le": "2026-11-27"
     },
     {
@@ -621,7 +621,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Système de management de la qualité documenté, couvrant notamment les stratégies de conformité, la conception, la vérification, le contrôle qualité et le système de surveillance après commercialisation.",
-      "source_texte": "https://artificialintelligenceact.eu/article/17/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_17",
       "relu_le": "2026-11-27"
     },
     {
@@ -643,7 +643,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Niveau adéquat de protection de cybersécurité du modèle et de l'infrastructure physique qui le sert.",
-      "source_texte": "https://artificialintelligenceact.eu/article/55/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_55",
       "relu_le": "2026-11-27"
     },
     {
@@ -667,7 +667,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Pratiques de gouvernance et de gestion des jeux de données d'entraînement, de validation et d'essai, portant notamment sur leur pertinence, leur représentativité et l'examen des biais.",
-      "source_texte": "https://artificialintelligenceact.eu/article/10/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_10",
       "relu_le": "2026-11-27"
     },
     {
@@ -691,7 +691,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Conception et notice d'utilisation permettant aux déployeurs d'interpréter la sortie du système et de l'utiliser de façon appropriée.",
-      "source_texte": "https://artificialintelligenceact.eu/article/13/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_13",
       "relu_le": "2026-11-27"
     },
     {
@@ -713,7 +713,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Pour les déployeurs visés : analyse de l'impact sur les droits fondamentaux, préalable au déploiement, décrivant les processus, les catégories de personnes concernées et les risques spécifiques.",
-      "source_texte": "https://artificialintelligenceact.eu/article/27/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_27",
       "relu_le": "2026-11-27"
     },
     {
@@ -736,7 +736,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Information de la personne qu'elle interagit avec un système d'IA ; marquage lisible par machine des contenus générés ; divulgation des contenus constituant des hypertrucages.",
-      "source_texte": "https://artificialintelligenceact.eu/article/50/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_50",
       "relu_le": "2026-11-27"
     },
     {
@@ -758,7 +758,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Détermination de la qualification du système au regard des critères des paragraphes 1a à 1c, introduits par le règlement (UE) 2026/1744.",
-      "source_texte": "https://artificialintelligenceact.eu/article/6/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_6",
       "relu_le": "2026-11-27"
     },
     {
@@ -782,7 +782,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Que l'importateur a indiqué son nom, sa raison sociale ou sa marque déposée, et une adresse de contact, sur le système à haut risque et sur son emballage ou la documentation qui l'accompagne.",
-      "source_texte": "https://artificialintelligenceact.eu/article/23/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_23",
       "relu_le": "2026-12-01"
     },
     {
@@ -806,7 +806,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Que l'importateur conserve, pendant dix ans à compter de la mise sur le marché ou de la mise en service, une copie du certificat délivré par l'organisme notifié le cas échéant, des instructions d'utilisation et de la déclaration UE de conformité.",
-      "source_texte": "https://artificialintelligenceact.eu/article/23/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_23",
       "relu_le": "2026-12-01"
     },
     {
@@ -830,7 +830,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Que l'importateur a fourni aux autorités compétentes, sur demande motivée, toute information et documentation nécessaires à démontrer la conformité du système, et qu'il assure que la documentation technique peut leur être mise à disposition.",
-      "source_texte": "https://artificialintelligenceact.eu/article/23/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_23",
       "relu_le": "2026-12-01"
     },
     {
@@ -854,7 +854,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Que le distributeur a vérifié, AVANT de rendre le système disponible, qu'il porte le marquage CE requis, qu'il est accompagné d'une copie de la déclaration UE de conformité et des instructions d'utilisation, et que le fournisseur et l'importateur ont rempli leurs obligations respectives.",
-      "source_texte": "https://artificialintelligenceact.eu/article/24/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_24",
       "relu_le": "2026-12-01"
     },
     {
@@ -878,7 +878,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Que le distributeur a fourni à l'autorité compétente, sur demande motivée, toute information et documentation relatives à son action de distribution, et qu'il coopère à toute mesure prise au sujet du système.",
-      "source_texte": "https://artificialintelligenceact.eu/article/24/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_24",
       "relu_le": "2026-12-01"
     },
     {
@@ -902,7 +902,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Que la documentation technique porte une description générale du système : finalité prévue, fournisseur et version ; interactions avec du matériel ou du logiciel extérieurs ; versions de logiciel ou de micrologiciel et exigences de mise à jour ; formes de mise sur le marché ; matériel visé ; aspect externe lorsque le système est un composant de produit ; interface fournie au déployeur et instructions d'utilisation.",
-      "source_texte": "https://artificialintelligenceact.eu/annex/4/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
       "relu_le": "2026-12-01"
     },
     {
@@ -926,7 +926,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Que la documentation technique décrit les méthodes et étapes de développement, y compris le recours à des systèmes pré-entraînés ; les spécifications de conception, la logique générale et les choix clés avec leur justification ; l'architecture du système ; les exigences de données sous forme de fiches décrivant les jeux d'entraînement ; l'évaluation des mesures de surveillance humaine requises par l'article 14 ; et, le cas échéant, les changements prédéterminés du système et de sa performance.",
-      "source_texte": "https://artificialintelligenceact.eu/annex/4/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
       "relu_le": "2026-12-01"
     },
     {
@@ -950,7 +950,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Que la documentation technique porte une description détaillée du système de gestion des risques établi conformément à l'article 9.",
-      "source_texte": "https://artificialintelligenceact.eu/annex/4/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
       "relu_le": "2026-12-01"
     },
     {
@@ -974,7 +974,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Que la documentation technique décrit les changements pertinents apportés au système par le fournisseur au long de son cycle de vie.",
-      "source_texte": "https://artificialintelligenceact.eu/annex/4/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
       "relu_le": "2026-12-01"
     },
     {
@@ -998,7 +998,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Que la documentation technique porte la liste des normes harmonisées appliquées en tout ou en partie, avec leurs références publiées au Journal officiel de l'Union européenne — et, lorsqu'aucune n'est appliquée, la description des solutions retenues pour satisfaire aux exigences.",
-      "source_texte": "https://artificialintelligenceact.eu/annex/4/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
       "relu_le": "2026-12-01"
     },
     {
@@ -1022,7 +1022,7 @@
       "categories_sans_date": [],
       "verbes": [],
       "besoin_de_preuve": "Que la documentation technique contient une copie de la déclaration UE de conformité visée à l'article 47.",
-      "source_texte": "https://artificialintelligenceact.eu/annex/4/",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
       "relu_le": "2026-12-01"
     }
   ],
