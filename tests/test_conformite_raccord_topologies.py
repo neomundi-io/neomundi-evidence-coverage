@@ -412,6 +412,55 @@ def test_les_paliers_exclus_du_minimum_sont_JUSTIFIES_par_le_contrat(contrat) ->
     assert PALIERS_EXCLUS_DU_MINIMUM == ("hors_perimetre_de_la_matrice",)
 
 
+def test_UN_PALIER_NE_RECOUVRE_PAS_DEUX_ABSENCES(chaine, matrice, registre) -> None:
+    """🔴 `aucune_capacite_rapprochee` et `hors_perimetre_de_la_matrice` ne
+    disent PAS la meme chose, et une ligne doit porter celui qui est vrai.
+
+    ⚠ Ce controle existe parce que le compte etait JUSTE et la lecture FAUSSE.
+    Avant la scission du 2026-12-03, les deux cas tombaient sur le meme nom :
+    17 exigences etaient dites « hors perimetre de la matrice » alors que 14
+    n avaient AUCUNE capacite rapprochee -- la matrice n y avait aucune part.
+    Un defaut qui ne fait bouger aucun total ne se rattrape par aucun controle
+    de total.
+    """
+    perim, rapprochement, _, _ = chaine
+    situation = _situation(
+        matrice, (QUI_OBSERVE, QUI_REFUSE), "disponible", "disponible"
+    )
+    fourchette = joindre(situation, perim, rapprochement, matrice, registre)
+
+    vus = {"aucune_capacite_rapprochee": 0, "hors_perimetre_de_la_matrice": 0}
+    for borne in BORNES:
+        for ligne in fourchette.borne(borne).lignes:
+            if ligne.palier_atteint == "aucune_capacite_rapprochee":
+                # 🔴 LA propriete : ce palier exige l absence TOTALE de
+                # mobilisation. Une seule mobilisation suffit a le rendre faux.
+                assert not ligne.mobilisations, (
+                    f"{ligne.exigence} porte {len(ligne.mobilisations)} "
+                    "mobilisation(s) et serait dite sans capacite rapprochee"
+                )
+                vus["aucune_capacite_rapprochee"] += 1
+            elif ligne.palier_atteint == "hors_perimetre_de_la_matrice":
+                # 🔴 Et celui-ci exige l INVERSE : des capacites existent, et
+                # toutes ont ete exclues du minimum.
+                assert ligne.mobilisations, (
+                    f"{ligne.exigence} ne porte AUCUNE mobilisation et serait "
+                    "dite hors perimetre de la matrice -- la matrice n y est "
+                    "pour rien"
+                )
+                assert all(
+                    m.palier in PALIERS_EXCLUS_DU_MINIMUM
+                    for m in ligne.mobilisations
+                ), f"{ligne.exigence} porte une mobilisation NON exclue"
+                vus["hors_perimetre_de_la_matrice"] += 1
+
+    # ⚠ Les DEUX doivent etre atteints par le corpus en service, sinon le
+    # controle est vert sans avoir rien eprouve -- la panne silencieuse que ce
+    # depot a deja payee.
+    assert vus["aucune_capacite_rapprochee"] > 0, "cas jamais atteint"
+    assert vus["hors_perimetre_de_la_matrice"] > 0, "cas jamais atteint"
+
+
 def test_le_cas_intouchable_traverse_toutes_les_disponibilites(
     contrat, chaine, matrice, registre
 ) -> None:

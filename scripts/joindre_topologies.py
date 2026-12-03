@@ -147,6 +147,91 @@ SITUATIONS: tuple[dict[str, Any], ...] = (
             "nommer comme telle."
         ),
     },
+    # -----------------------------------------------------------------------
+    # 🔴 LES QUATRE SITUATIONS DISCRIMINANTES, ajoutees le 2026-12-03.
+    #
+    # Les cinq ci-dessus partagent trois proprietes que rien n obligeait, et
+    # qui rendaient quatre chemins du moteur invisibles. ⚠ Elles ne sont pas
+    # choisies pour faire reussir quoi que ce soit : deux rendent des
+    # resultats MOINS flatteurs que les cinq.
+    # -----------------------------------------------------------------------
+    {
+        "libelle": "aucune_topologie_cablee",
+        # 🔴 `connecteur` DECLARE, et non derive : `depuis_topologies` REFUSE
+        # une liste vide a dessein -- « l absence de liste ne dit pas si
+        # l integration manque ou si l information manque ». Ce cas dit que
+        # l integration manque.
+        "connecteur": "indisponible",
+        "topologies": (),
+        "campagne": "disponible",
+        "dossier": "disponible",
+        "pourquoi_connecteur": (
+            "🔴 Le client ne cable AUCUNE integration de la matrice. C est un "
+            "fait sur son infrastructure, pas une information manquante."
+        ),
+        "pourquoi_campagne": "une campagne Station est conduite pour ce client",
+        "pourquoi_dossier": "un dossier Evidence est assemble",
+        "ce_que_ce_cas_montre": (
+            "🔴 LE PALIER QUE LES CINQ N ATTEIGNAIENT JAMAIS. "
+            "`aucune_topologie_cablee` a ete ajoute pour corriger un PLANTAGE "
+            "sur `max()` d une liste vide, et sa docstring dit que seul le fait "
+            "que les cinq situations cablaient toutes une topologie l avait "
+            "cache. Le correctif existait ; la situation qui l eprouve n avait "
+            "jamais ete ecrite. ⚠ Et la couverture ne tombe PAS a zero : les "
+            "capacites de campagne et de dossier restent mobilisables."
+        ),
+    },
+    {
+        "libelle": "dossier_sans_campagne",
+        "topologies": (OBSERVE,),
+        "campagne": "indisponible",
+        "dossier": "disponible",
+        "pourquoi_campagne": "aucune campagne Station n est conduite",
+        "pourquoi_dossier": (
+            "un dossier Evidence est assemble a partir des observations du "
+            "connecteur, sans aucune campagne"
+        ),
+        "ce_que_ce_cas_montre": (
+            "🔴 LES DEUX SOURCES DISSOCIEES, pour la premiere fois. Les cinq "
+            "donnaient TOUJOURS la meme valeur a `campagne` et a `dossier` : le "
+            "prerequis `dossier_assemble` n avait donc jamais ete eprouve "
+            "independamment de `observation_par_campagne`. ⚠ Un prerequis qui "
+            "n est jamais eprouve seul peut etre faux sans que rien ne le dise."
+        ),
+    },
+    {
+        "libelle": "une_seule_source_inconnue",
+        "topologies": (OBSERVE,),
+        "campagne": "inconnu",
+        "dossier": "disponible",
+        "pourquoi_campagne": (
+            "🔴 INCONNU : rien ne sait si une campagne tourne pour ce client."
+        ),
+        "pourquoi_dossier": "un dossier Evidence est assemble",
+        "ce_que_ce_cas_montre": (
+            "🔴 UNE FOURCHETTE PARTIELLEMENT RESSERREE. Les cinq etaient soit "
+            "toutes connues, soit toutes inconnues : l ecart entre les bornes "
+            "etait donc soit nul, soit maximal. Ici il est INTERMEDIAIRE, et "
+            "c est le seul cas qui montre que l ecart mesure ce qu on ignore "
+            "plutot qu un etat binaire."
+        ),
+    },
+    {
+        "libelle": "deux_topologies_dont_une_refuse",
+        "topologies": (OBSERVE, REFUSE),
+        "campagne": "indisponible",
+        "dossier": "indisponible",
+        "pourquoi_campagne": "aucune campagne",
+        "pourquoi_dossier": "aucun dossier",
+        "ce_que_ce_cas_montre": (
+            "🔴 DEUX TOPOLOGIES CABLEES, et un refus parmi elles. Aucune des "
+            "cinq n en cablait deux : le minimum des verdicts entre une "
+            "topologie qui observe et une qui REFUSE n avait jamais ete pris "
+            "sur un cas publie. ⚠ Et un refus demontre n apporte aucune source "
+            "-- il ne doit donc RIEN ajouter a la couverture, et ce cas le "
+            "mesure contre le cas `connecteur_mesurable_seul`."
+        ),
+    },
 )
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -154,6 +239,45 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
+
+
+def _batir_la_situation(matrice: Any, declaration: dict[str, Any]) -> Situation:
+    """Batir une situation, DERIVEE des topologies ou DECLAREE sans aucune.
+
+    🔴 Pourquoi deux chemins et non un. `depuis_topologies` refuse une liste
+    vide a dessein : « l absence de liste ne dit pas si l integration manque ou
+    si l information manque ». Un client qui ne cable RIEN doit donc declarer
+    `connecteur` explicitement, avec son motif -- et c est precisement ce que la
+    docstring du palier `aucune_topologie_cablee` PRESCRIT.
+
+    ⚠ Le chemin declare n est pas un raccourci : il exige `connecteur` ET
+    `pourquoi_connecteur`, et `Situation.__post_init__` refuse une source sans
+    motif ecrit.
+    """
+    if "connecteur" not in declaration:
+        return Situation.depuis_topologies(
+            matrice,
+            declaration["topologies"],
+            campagne=declaration["campagne"],
+            dossier=declaration["dossier"],
+            libelle=declaration["libelle"],
+            pourquoi_campagne=declaration["pourquoi_campagne"],
+            pourquoi_dossier=declaration["pourquoi_dossier"],
+        )
+    return Situation(
+        libelle=declaration["libelle"],
+        sources={
+            "connecteur": declaration["connecteur"],
+            "campagne": declaration["campagne"],
+            "dossier": declaration["dossier"],
+        },
+        pourquoi={
+            "connecteur": declaration["pourquoi_connecteur"],
+            "campagne": declaration["pourquoi_campagne"],
+            "dossier": declaration["pourquoi_dossier"],
+        },
+        topologies=tuple(declaration["topologies"]),
+    )
 
 
 def _situations_d_un_profil(
@@ -176,15 +300,7 @@ def _situations_d_un_profil(
     """
     rendu: list[dict[str, Any]] = []
     for declaration in SITUATIONS:
-        situation = Situation.depuis_topologies(
-            matrice,
-            declaration["topologies"],
-            campagne=declaration["campagne"],
-            dossier=declaration["dossier"],
-            libelle=declaration["libelle"],
-            pourquoi_campagne=declaration["pourquoi_campagne"],
-            pourquoi_dossier=declaration["pourquoi_dossier"],
-        )
+        situation = _batir_la_situation(matrice, declaration)
         fourchette = joindre(situation, perim, rapprochement, matrice, registre)
         decomptes = fourchette.decomptes()
 
@@ -335,15 +451,7 @@ def construire() -> dict[str, Any]:
 
     lignes: list[dict[str, Any]] = []
     for declaration in SITUATIONS:
-        situation = Situation.depuis_topologies(
-            matrice,
-            declaration["topologies"],
-            campagne=declaration["campagne"],
-            dossier=declaration["dossier"],
-            libelle=declaration["libelle"],
-            pourquoi_campagne=declaration["pourquoi_campagne"],
-            pourquoi_dossier=declaration["pourquoi_dossier"],
-        )
+        situation = _batir_la_situation(matrice, declaration)
         fourchette = joindre(situation, perim, rapprochement, matrice, registre)
         decomptes = fourchette.decomptes()
 

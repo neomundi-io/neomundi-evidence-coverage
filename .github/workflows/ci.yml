@@ -1301,8 +1301,18 @@ jobs:
                          .read_text(encoding='utf-8'))
           pp = d['jointures_par_profil']
           assert len(pp) == 8, len(pp)
+          # 🔴 Un INVARIANT, et non un compte fige. La version precedente
+          # exigeait exactement 5 situations : elle a rougi le 2026-12-03 des
+          # que quatre situations DISCRIMINANTES ont ete ajoutees, alors que
+          # rien d anormal ne s etait produit. Un nombre fige dans un controle
+          # est un FAIT dans le controle, et il perime.
+          #
+          # ⚠ La relation garde ce que le compte voulait garder, et davantage :
+          # un profil qui perdrait une situation est toujours attrape.
+          assert len(pp) > 0 and d['jointures'], 'jointure vide'
           for entree in pp:
-              assert len(entree['situations']) == 5, entree['profil']
+              assert len(entree['situations']) == len(d['jointures']), (
+                  entree['profil'], len(entree['situations']), len(d['jointures']))
               for s in entree['situations']:
                   assert set(s['economie_par_scenario']) == {
                       'prudent', 'median', 'optimiste'}, s['situation']
@@ -1670,6 +1680,29 @@ jobs:
       # credibilite. Un avertissement qui crie a tort finit ignore.
       - name: la cause d un echec de git est relayee, et une reference est resolue
         run: python -m pytest tests/test_consolidation_e4.py -q
+
+      - name: la verification par un tiers, et ses trois refus
+        run: |
+          # 🔴 SANS «--source», et c est voulu. La verification par un tiers
+          # vit dans neomundi-evidence-gateway, un depot PRIVE voisin. Une
+          # porte qui l exigerait casserait la propriete mesuree que TOUTES
+          # les portes de ce depot passent le voisin RETIRE du disque -- c est
+          # la reproductibilite externe, et un nombre fige ici perimerait.
+          # Elle vaut plus que ce pas-ci.
+          #
+          # ⚠ La porte eprouve donc ses REFUS : [HORS PORTEE] sans source, et
+          # code 3 NON TESTE sur une source injoignable. L epreuve reelle se
+          # lance a la main avec --source ../neomundi-evidence-gateway, et
+          # son resultat du 2026-12-03 est consigne dans
+          # EVIDENCE-PRODUIT-48.
+          set -uo pipefail
+          code=0
+          python scripts/eprouver_verification_par_un_tiers.py || code=$?
+          test "$code" = "0" || { echo "sans --source doit rendre 0, rendu $code"; exit 1; }
+          code=0
+          python scripts/eprouver_verification_par_un_tiers.py --source ./absent || code=$?
+          test "$code" = "3" || { echo "source injoignable doit rendre 3 NON TESTE, rendu $code"; exit 1; }
+          echo "🟢 les deux refus sont tenus : 0 hors portee, 3 non teste"
 
       - name: ruff
         run: python -m ruff check .
