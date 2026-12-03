@@ -383,7 +383,7 @@
    "properties": {
     "dossier_signe": {
      "const": false,
-     "description": "🔴 `false` en V1, et c'est un invariant de schéma, pas un défaut d'implémentation. La clé d'attestation d'archive Evidence est de statut `test` et éphémère (EVPACK-009) : signer avec elle montrerait une DÉCLARATION, pas une vérification d'identité. Les items, eux, sont signés individuellement par RGC avec une clé réelle."
+     "description": "🔴 `false`, TOUJOURS, et c'est une nécessité STRUCTURELLE — pas un défaut d'implémentation, et pas une conséquence du statut d'une clé. L'attestation de dossier est DÉTACHÉE : elle s'engage sur `bundle_sha256`. Déclarer `true` ICI changerait les octets de l'archive APRÈS la signature, et romprait l'attestation que ce champ prétendrait annoncer — mesuré le 2026-12-03 sur l'artefact publié : `9912647a…` devient `3c75530d…`, et la concordance échoue. ⚠ Un `true` ne pourrait donc être qu'une DÉCLARATION écrite avant que la signature n'existe. 🟢 L'ancrage au niveau du dossier n'en est pas empêché : le vérificateur reçoit l'attestation HORS de l'archive, et une attestation livrée DANS l'archive est refusée — c'est la bonne conduite. Les items, eux, sont signés individuellement par RGC."
     },
     "items_signes": {
      "type": "integer",
@@ -438,7 +438,9 @@
      "type": "string",
      "minLength": 1,
      "description": "🔴 La révision de NOTRE contenu, distincte de `version` qui date le TEXTE. Décision `D-EVP-2` : une seule étiquette désignait deux contenus — 30 exigences servies publiquement et 41 dans le référentiel — et les deux dénominateurs étaient plausibles, donc aucun ne se lisait. ⚠ OPTIONNELLE ici, et c'est délibéré : un dossier HISTORIQUE n'en porte pas, et la rendre obligatoire invaliderait des pièces datées que la maison ne réécrit pas. Le moteur, lui, l'émet TOUJOURS pour le référentiel — son chargeur refuse un référentiel qui ne la déclare pas. Schéma permissif, moteur strict.",
-     "examples": ["2026-12-01"]
+     "examples": [
+      "2026-12-01"
+     ]
     },
     "relecture_juridique": {
      "type": "object",
