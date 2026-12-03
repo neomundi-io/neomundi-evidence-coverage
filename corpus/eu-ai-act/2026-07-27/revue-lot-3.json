@@ -1,0 +1,3143 @@
+{
+  "document": "dossier-de-revue-juridique",
+  "schema_version": 1,
+  "corpus_id": "eu-ai-act",
+  "corpus_version": "2026-07-27",
+  "engendre_par": "scripts/dossier_de_revue.py",
+  "lot": "3",
+  "titre_du_lot": "annexes de documentation GPAI — XI, XII, XIII",
+  "pourquoi_ce_lot": "Trois chapeaux `obligation` qui portent la documentation des modeles a usage general et les criteres de risque systemique. Leur regime est distinct de celui des systemes a haut risque.",
+  "les_trois_colonnes": {
+    "texte_source": "les octets du Journal officiel -- personne ne les modifie",
+    "analyse_produite": "ce depot, par lecture de FORME -- revisable",
+    "decision_juridique": "le relecteur -- lui seul, et VIDE ici",
+    "🔴": "Une analyse rendue dans la meme colonne qu une decision se lit comme une decision."
+  },
+  "ce_que_ce_dossier_N_EST_PAS": [
+    "🔴 Ce n est AUCUNE validation juridique. Les trois colonnes sont separees, et la troisieme est vide.",
+    "🔴 Aucune valeur du vocabulaire de decision ne signifie « juridiquement valide » -- pas meme `accepter`.",
+    "⚠ `difficulte_de_revue` est une CLASSE, jamais une duree. Aucun cout ni delai de validation juridique n est avance.",
+    "⚠ Les propositions d interpretation sont produites par lecture de FORME. Un juriste peut les renverser toutes."
+  ],
+  "provenance": {
+    "instruction_source": "instruction-annexes-couche-3.json",
+    "empreinte_de_l_instruction": "78983ef5796f18d1b993a231d06a81de79f0f6ec9865adc2e4b837f574f681f9",
+    "octets_officiels": [
+      {
+        "fichier": "base-32024R1689.xhtml",
+        "sha256": "8f0b656302f9864cc87e040c371f209a9d65ae1a6cecc25ca5eb737e872d721a"
+      },
+      {
+        "fichier": "amend-32026R1744.xhtml",
+        "sha256": "9d754652b867722807e4219c85912ce354233e58a1b4eb8c7752b4d1922993db"
+      }
+    ]
+  },
+  "decomptes": {
+    "elements_du_lot": 34,
+    "par_difficulte": {
+      "simple": 13,
+      "complexe": 19,
+      "ambigu": 2
+    },
+    "acteur_propose": 2,
+    "acteur_indetermine": 32,
+    "groupes_de_chapeau": 3,
+    "questions_MUTUALISEES": 3,
+    "questions_retirees_des_fiches_par_mutualisation": 34,
+    "questions_posees": 53,
+    "decisions_renseignees": 0,
+    "decisions_de_chapeau_renseignees": 0
+  },
+  "groupes_de_chapeau": [
+    {
+      "annexe": "XI",
+      "intitule_officiel": null,
+      "chapeau": "ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Information to be provided by all providers of general-purpose AI models The technical documentation referred to in Article 53(1), point (a) shall contain at least the following information as appropriate to the size and risk profile of the model:",
+      "nature_du_chapeau": "obligation",
+      "forme_qui_a_tranche": "shall contain",
+      "empreinte_du_texte_de_l_annexe": "d568cb895bccd01786a8528778367f7ffec796b55cf4f5f0fe5c67fc7b612c89",
+      "question_MUTUALISEE": "Les points de cette annexe sont-ils des elements ATTENDUS de la documentation imposee par son chapeau, ou portent-ils des obligations AUTONOMES ? La reponse vaut pour TOUS les points de l annexe, et decide s ils comptent comme des exigences distinctes au denominateur de couverture.",
+      "elements_gouvernes": 14,
+      "identifiants_gouvernes": [
+        "AIA-ANXXI-P1",
+        "AIA-ANXXI-P1A",
+        "AIA-ANXXI-P1B",
+        "AIA-ANXXI-P1C",
+        "AIA-ANXXI-P1D",
+        "AIA-ANXXI-P1E",
+        "AIA-ANXXI-P1F",
+        "AIA-ANXXI-P2",
+        "AIA-ANXXI-P2A",
+        "AIA-ANXXI-P2B",
+        "AIA-ANXXI-P2C",
+        "AIA-ANXXI-P2D",
+        "AIA-ANXXI-P2E",
+        "AIA-ANXXI-P3"
+      ],
+      "decision_de_chapeau": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction, comme toute decision. ⚠ Une decision de chapeau ne DECIDE PAS les points : elle fixe la question commune. Chaque point garde ses questions propres."
+      }
+    },
+    {
+      "annexe": "XII",
+      "intitule_officiel": null,
+      "chapeau": "ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system The information referred to in Article 53(1), point (b) shall contain at least the following:",
+      "nature_du_chapeau": "obligation",
+      "forme_qui_a_tranche": "shall contain",
+      "empreinte_du_texte_de_l_annexe": "7256ccefa872f3310db361fa2484eb8514d294002af676d59cf7711e5f3ab3e2",
+      "question_MUTUALISEE": "Les points de cette annexe sont-ils des elements ATTENDUS de la documentation imposee par son chapeau, ou portent-ils des obligations AUTONOMES ? La reponse vaut pour TOUS les points de l annexe, et decide s ils comptent comme des exigences distinctes au denominateur de couverture.",
+      "elements_gouvernes": 13,
+      "identifiants_gouvernes": [
+        "AIA-ANXXII-P1",
+        "AIA-ANXXII-P1A",
+        "AIA-ANXXII-P1B",
+        "AIA-ANXXII-P1C",
+        "AIA-ANXXII-P1D",
+        "AIA-ANXXII-P1E",
+        "AIA-ANXXII-P1F",
+        "AIA-ANXXII-P1G",
+        "AIA-ANXXII-P1H",
+        "AIA-ANXXII-P2",
+        "AIA-ANXXII-P2A",
+        "AIA-ANXXII-P2B",
+        "AIA-ANXXII-P2C"
+      ],
+      "decision_de_chapeau": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction, comme toute decision. ⚠ Une decision de chapeau ne DECIDE PAS les points : elle fixe la question commune. Chaque point garde ses questions propres."
+      }
+    },
+    {
+      "annexe": "XIII",
+      "intitule_officiel": null,
+      "chapeau": "ANNEX XIII Criteria for the designation of general-purpose AI models with systemic risk referred to in Article 51 For the purpose of determining that a general-purpose AI model has capabilities or an impact equivalent to those set out in Article 51(1), point (a), the Commission shall take into account the following criteria:",
+      "nature_du_chapeau": "obligation",
+      "forme_qui_a_tranche": "shall take into account",
+      "empreinte_du_texte_de_l_annexe": "4a053fea76253a31975f664b2896c817d9e5b4192d5949083a22c93aecafbd7e",
+      "question_MUTUALISEE": "Les points de cette annexe sont-ils des elements ATTENDUS de la documentation imposee par son chapeau, ou portent-ils des obligations AUTONOMES ? La reponse vaut pour TOUS les points de l annexe, et decide s ils comptent comme des exigences distinctes au denominateur de couverture.",
+      "elements_gouvernes": 7,
+      "identifiants_gouvernes": [
+        "AIA-ANXXIII-Pa",
+        "AIA-ANXXIII-Pb",
+        "AIA-ANXXIII-Pc",
+        "AIA-ANXXIII-Pd",
+        "AIA-ANXXIII-Pe",
+        "AIA-ANXXIII-Pf",
+        "AIA-ANXXIII-Pg"
+      ],
+      "decision_de_chapeau": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction, comme toute decision. ⚠ Une decision de chapeau ne DECIDE PAS les points : elle fixe la question commune. Chaque point garde ses questions propres."
+      }
+    }
+  ],
+  "fiches": [
+    {
+      "identifiant_stable": "AIA-ANXXI-P1",
+      "texte_source": {
+        "texte_reglementaire_exact": "1. A general description of the general-purpose AI model including: (a) the tasks that the model is intended to perform and the type and nature of AI systems in which it can be integrated; (b) the acceptable use policies applicable; (c) the date of release and methods of distribution; (d) the architecture and number of parameters; (e) the modality (e.g. text, image) and format of inputs and outputs; (f) the licence.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XI",
+        "empreinte_sha256": "c7695463108a4b735927c0da79460f81ab57c113cca1958719b00c3aff024679",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XI",
+          "intitule_officiel": "Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models",
+          "point": "1",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Information to be provided by all providers of general-purpose AI models The technical documentation referred to in Article 53(1), point (a) shall contain at least the following information as appropriate to the size and risk profile of the model:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "policies"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Informat »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXI-P1 dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : policies."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXI-P1A",
+      "texte_source": {
+        "texte_reglementaire_exact": "(a) the tasks that the model is intended to perform and the type and nature of AI systems in which it can be integrated;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XI",
+        "empreinte_sha256": "f95c80b2d087febe90f4e0168d59556cc7f30351566e3af975813f8ca92e5a3d",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XI",
+          "intitule_officiel": "Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models",
+          "point": "1",
+          "sous_point": "a"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Information to be provided by all providers of general-purpose AI models The technical documentation referred to in Article 53(1), point (a) shall contain at least the following information as appropriate to the size and risk profile of the model:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Informat »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXI-P1A dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXI-P1B",
+      "texte_source": {
+        "texte_reglementaire_exact": "(b) the acceptable use policies applicable;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XI",
+        "empreinte_sha256": "2053c9e847463f22a701a0a545bc9272f9f98a02d3bfab67bbb0d3e25bf27dd5",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XI",
+          "intitule_officiel": "Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models",
+          "point": "1",
+          "sous_point": "b"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Information to be provided by all providers of general-purpose AI models The technical documentation referred to in Article 53(1), point (a) shall contain at least the following information as appropriate to the size and risk profile of the model:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "policies"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Informat »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXI-P1B dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : policies."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXI-P1C",
+      "texte_source": {
+        "texte_reglementaire_exact": "(c) the date of release and methods of distribution;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XI",
+        "empreinte_sha256": "4222276ac33e34cfb9135059e372238122f2ef64452df90f97009fad297dce85",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XI",
+          "intitule_officiel": "Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models",
+          "point": "1",
+          "sous_point": "c"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Information to be provided by all providers of general-purpose AI models The technical documentation referred to in Article 53(1), point (a) shall contain at least the following information as appropriate to the size and risk profile of the model:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Informat »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXI-P1C dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXI-P1D",
+      "texte_source": {
+        "texte_reglementaire_exact": "(d) the architecture and number of parameters;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XI",
+        "empreinte_sha256": "d234742e845f929872aa2682ea961628492acd7b5befc49e765b5e8a38bf6534",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XI",
+          "intitule_officiel": "Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models",
+          "point": "1",
+          "sous_point": "d"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Information to be provided by all providers of general-purpose AI models The technical documentation referred to in Article 53(1), point (a) shall contain at least the following information as appropriate to the size and risk profile of the model:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Informat »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXI-P1D dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXI-P1E",
+      "texte_source": {
+        "texte_reglementaire_exact": "(e) the modality (e.g. text, image) and format of inputs and outputs;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XI",
+        "empreinte_sha256": "f12d88bf9ac4fbd2eb3308a555b572c04be32c49a2b22478c952efe17f9516fa",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XI",
+          "intitule_officiel": "Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models",
+          "point": "1",
+          "sous_point": "e"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Information to be provided by all providers of general-purpose AI models The technical documentation referred to in Article 53(1), point (a) shall contain at least the following information as appropriate to the size and risk profile of the model:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Informat »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXI-P1E dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXI-P1F",
+      "texte_source": {
+        "texte_reglementaire_exact": "(f) the licence.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XI",
+        "empreinte_sha256": "4c07fbc1b47fb6507a56bd897f8c13c18d88979a4f4572dd5acd1f9300189f64",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XI",
+          "intitule_officiel": "Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models",
+          "point": "1",
+          "sous_point": "f"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Information to be provided by all providers of general-purpose AI models The technical documentation referred to in Article 53(1), point (a) shall contain at least the following information as appropriate to the size and risk profile of the model:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Informat »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXI-P1F dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXI-P2",
+      "texte_source": {
+        "texte_reglementaire_exact": "2. A detailed description of the elements of the model referred to in point 1, and relevant information of the process for the development, including the following elements: (a) the technical means (e.g. instructions of use, infrastructure, tools) required for the general-purpose AI model to be integrated in AI systems; (b) the design specifications of the model and training process, including training methodologies and techniques, the key design choices including the rationale and assumptions made; what the model is designed to optimise for and the relevance of the different parameters, as applicable; (c) information on the data used for training, testing and validation, where applicable, including the type and provenance of data and curation methodologies (e.g. cleaning, filtering, etc.), the number of data points, their scope and main characteristics; how the data was obtained and selected as well as all other measures to detect the unsuitability of data sources and methods to detect identifiable biases, where applicable; (d) the computational resources used to train the model (e.g. number of floating point operations), training time, and other relevant details related to the training; (e) known or estimated energy consumption of the model. With regard to point (e), where the energy consumption of the model is unknown, the energy consumption may be based on information about computational resources used. Section 2 Additional information to be provided by providers of general-purpose AI models with systemic risk 1. A detailed description of the evaluation strategies, including evaluation results, on the basis of available public evaluation protocols and tools or otherwise of other evaluation methodologies. Evaluation strategies shall include evaluation criteria, metrics and the methodology on the identification of limitations. 2. Where applicable, a detailed description of the measures put in place for the purpose of conducting internal and/or external adversarial testing (e.g. red teaming), model adaptations, including alignment and fine-tuning.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XI",
+        "empreinte_sha256": "b172ae9f1332f7f1ea3980353b41d2c0cd584a1e63f769408f167fd3716b8d0a",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XI",
+          "intitule_officiel": "Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models",
+          "point": "2",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Information to be provided by all providers of general-purpose AI models The technical documentation referred to in Article 53(1), point (a) shall contain at least the following information as appropriate to the size and risk profile of the model:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [
+            "providers"
+          ],
+          "statut": "propose",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [
+          {
+            "forme": "where",
+            "extrait": "Where applicable, a detailed description of the measures put in place for the purpose of conducting internal and/or external adversarial testing (e"
+          }
+        ],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "appreciation_juridique",
+          "indices_de_forme": [
+            "testing",
+            "metrics",
+            "training",
+            "train",
+            "as applicable"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Informat »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXI-P2 dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `appreciation_juridique` -- indices : testing, metrics, training, train, as applicable."
+          ],
+          "difficulte_de_revue": "ambigu",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "portee_CONDITIONNELLE_non_resolue : l element porte « as applicable » ou equivalent. Ce qui le rend applicable n est pas dit par la forme."
+        ],
+        "difficulte_de_revue": {
+          "classe": "ambigu",
+          "criteres_releves": [
+            "portee_conditionnelle_non_resolue"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "portee_d_une_condition",
+          "question": "La condition « Where applicable, a detailed description of the measures put in place for the purpose of conducting internal a » restreint-elle l applicabilite de cet element, ou seulement sa formulation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXI-P2A",
+      "texte_source": {
+        "texte_reglementaire_exact": "(a) the technical means (e.g. instructions of use, infrastructure, tools) required for the general-purpose AI model to be integrated in AI systems;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XI",
+        "empreinte_sha256": "613e1d630952a05352ac8589c1ec2f5820c22a9f278089d4d10ec15ca40906af",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XI",
+          "intitule_officiel": "Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models",
+          "point": "2",
+          "sous_point": "a"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Information to be provided by all providers of general-purpose AI models The technical documentation referred to in Article 53(1), point (a) shall contain at least the following information as appropriate to the size and risk profile of the model:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Informat »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXI-P2A dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXI-P2B",
+      "texte_source": {
+        "texte_reglementaire_exact": "(b) the design specifications of the model and training process, including training methodologies and techniques, the key design choices including the rationale and assumptions made; what the model is designed to optimise for and the relevance of the different parameters, as applicable;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XI",
+        "empreinte_sha256": "31cca906a53ba19bc6599a17abf3d4c5c0b0288d62bc16eab8bd20b42bcf3f38",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XI",
+          "intitule_officiel": "Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models",
+          "point": "2",
+          "sous_point": "b"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Information to be provided by all providers of general-purpose AI models The technical documentation referred to in Article 53(1), point (a) shall contain at least the following information as appropriate to the size and risk profile of the model:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "appreciation_juridique",
+          "indices_de_forme": [
+            "training",
+            "as applicable"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Informat »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXI-P2B dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `appreciation_juridique` -- indices : training, as applicable."
+          ],
+          "difficulte_de_revue": "ambigu",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "portee_CONDITIONNELLE_non_resolue : l element porte « as applicable » ou equivalent. Ce qui le rend applicable n est pas dit par la forme."
+        ],
+        "difficulte_de_revue": {
+          "classe": "ambigu",
+          "criteres_releves": [
+            "portee_conditionnelle_non_resolue"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXI-P2C",
+      "texte_source": {
+        "texte_reglementaire_exact": "(c) information on the data used for training, testing and validation, where applicable, including the type and provenance of data and curation methodologies (e.g. cleaning, filtering, etc.), the number of data points, their scope and main characteristics; how the data was obtained and selected as well as all other measures to detect the unsuitability of data sources and methods to detect identifiable biases, where applicable;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XI",
+        "empreinte_sha256": "c1526c0be72ed9ea4a696385511ee39f7ba249f170a51e8d32e4128341eb841f",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XI",
+          "intitule_officiel": "Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models",
+          "point": "2",
+          "sous_point": "c"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Information to be provided by all providers of general-purpose AI models The technical documentation referred to in Article 53(1), point (a) shall contain at least the following information as appropriate to the size and risk profile of the model:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "testing",
+            "training"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Informat »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXI-P2C dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : testing, training."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXI-P2D",
+      "texte_source": {
+        "texte_reglementaire_exact": "(d) the computational resources used to train the model (e.g. number of floating point operations), training time, and other relevant details related to the training;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XI",
+        "empreinte_sha256": "c4e375a99210e864f1a3b8a37bea5d9185c9b6c50b11b3d1ce5dd99c26c16a96",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XI",
+          "intitule_officiel": "Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models",
+          "point": "2",
+          "sous_point": "d"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Information to be provided by all providers of general-purpose AI models The technical documentation referred to in Article 53(1), point (a) shall contain at least the following information as appropriate to the size and risk profile of the model:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "train",
+            "training"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Informat »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXI-P2D dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : train, training."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXI-P2E",
+      "texte_source": {
+        "texte_reglementaire_exact": "(e) known or estimated energy consumption of the model. With regard to point (e), where the energy consumption of the model is unknown, the energy consumption may be based on information about computational resources used. Section 2 Additional information to be provided by providers of general-purpose AI models with systemic risk 1. A detailed description of the evaluation strategies, including evaluation results, on the basis of available public evaluation protocols and tools or otherwise of other evaluation methodologies. Evaluation strategies shall include evaluation criteria, metrics and the methodology on the identification of limitations. 2. Where applicable, a detailed description of the measures put in place for the purpose of conducting internal and/or external adversarial testing (e.g. red teaming), model adaptations, including alignment and fine-tuning.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XI",
+        "empreinte_sha256": "376777b46344bf296fbb345a2b12a6a65cfdd7c8fe51f8ad49b002bfffc90ba9",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XI",
+          "intitule_officiel": "Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models",
+          "point": "2",
+          "sous_point": "e"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Information to be provided by all providers of general-purpose AI models The technical documentation referred to in Article 53(1), point (a) shall contain at least the following information as appropriate to the size and risk profile of the model:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [
+            "providers"
+          ],
+          "statut": "propose",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [
+          {
+            "forme": "where",
+            "extrait": "Where applicable, a detailed description of the measures put in place for the purpose of conducting internal and/or external adversarial testing (e"
+          }
+        ],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "mesurable",
+          "indices_de_forme": [
+            "metrics",
+            "testing"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Informat »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXI-P2E dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `mesurable` -- indices : metrics, testing."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "porte_une_condition_d_applicabilite"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "portee_d_une_condition",
+          "question": "La condition « Where applicable, a detailed description of the measures put in place for the purpose of conducting internal a » restreint-elle l applicabilite de cet element, ou seulement sa formulation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXI-P3",
+      "texte_source": {
+        "texte_reglementaire_exact": "3. Where applicable, a detailed description of the system architecture explaining how software components build or feed into each other and integrate into the overall processing.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XI",
+        "empreinte_sha256": "727d65d20bde4816537fc4904968208ff58480c5030a4e79f5a4581f7c941f3d",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XI",
+          "intitule_officiel": "Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models",
+          "point": "3",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Information to be provided by all providers of general-purpose AI models The technical documentation referred to in Article 53(1), point (a) shall contain at least the following information as appropriate to the size and risk profile of the model:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [
+          {
+            "forme": "where",
+            "extrait": "Where applicable, a detailed description of the system architecture explaining how software components build or feed into each other and integrate into the overall processing"
+          }
+        ],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XI Technical documentation referred to in Article 53(1), point (a) — technical documentation for providers of general-purpose AI models Section 1 Informat »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXI-P3 dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee",
+            "porte_une_condition_d_applicabilite"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        },
+        {
+          "genre": "portee_d_une_condition",
+          "question": "La condition « Where applicable, a detailed description of the system architecture explaining how software components build o » restreint-elle l applicabilite de cet element, ou seulement sa formulation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXII-P1",
+      "texte_source": {
+        "texte_reglementaire_exact": "1. A general description of the general-purpose AI model including: (a) the tasks that the model is intended to perform and the type and nature of AI systems into which it can be integrated; (b) the acceptable use policies applicable; (c) the date of release and methods of distribution; (d) how the model interacts, or can be used to interact, with hardware or software that is not part of the model itself, where applicable; (e) the versions of relevant software related to the use of the general-purpose AI model, where applicable; (f) the architecture and number of parameters; (g) the modality (e.g. text, image) and format of inputs and outputs; (h) the licence for the model.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XII",
+        "empreinte_sha256": "e177f5982457608503b0fea1a4bc90739260860affd0ed43e2226bf2119b081d",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XII",
+          "intitule_officiel": "Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system",
+          "point": "1",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system The information referred to in Article 53(1), point (b) shall contain at least the following:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "policies"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream pr »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXII-P1 dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : policies."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXII-P1A",
+      "texte_source": {
+        "texte_reglementaire_exact": "(a) the tasks that the model is intended to perform and the type and nature of AI systems into which it can be integrated;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XII",
+        "empreinte_sha256": "1bdf08f7565a5d102c132022e72a0d3c213c50da9c6e788f7a565685e78e2b0c",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XII",
+          "intitule_officiel": "Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system",
+          "point": "1",
+          "sous_point": "a"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system The information referred to in Article 53(1), point (b) shall contain at least the following:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream pr »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXII-P1A dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXII-P1B",
+      "texte_source": {
+        "texte_reglementaire_exact": "(b) the acceptable use policies applicable;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XII",
+        "empreinte_sha256": "2053c9e847463f22a701a0a545bc9272f9f98a02d3bfab67bbb0d3e25bf27dd5",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XII",
+          "intitule_officiel": "Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system",
+          "point": "1",
+          "sous_point": "b"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system The information referred to in Article 53(1), point (b) shall contain at least the following:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "policies"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream pr »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXII-P1B dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : policies."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXII-P1C",
+      "texte_source": {
+        "texte_reglementaire_exact": "(c) the date of release and methods of distribution;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XII",
+        "empreinte_sha256": "4222276ac33e34cfb9135059e372238122f2ef64452df90f97009fad297dce85",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XII",
+          "intitule_officiel": "Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system",
+          "point": "1",
+          "sous_point": "c"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system The information referred to in Article 53(1), point (b) shall contain at least the following:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream pr »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXII-P1C dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXII-P1D",
+      "texte_source": {
+        "texte_reglementaire_exact": "(d) how the model interacts, or can be used to interact, with hardware or software that is not part of the model itself, where applicable;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XII",
+        "empreinte_sha256": "aee8fce49fc9153dca334e49f46c60d2d2484c0f1a2d05d9480d7d48e676bdb5",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XII",
+          "intitule_officiel": "Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system",
+          "point": "1",
+          "sous_point": "d"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system The information referred to in Article 53(1), point (b) shall contain at least the following:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream pr »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXII-P1D dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXII-P1E",
+      "texte_source": {
+        "texte_reglementaire_exact": "(e) the versions of relevant software related to the use of the general-purpose AI model, where applicable;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XII",
+        "empreinte_sha256": "3a47cc1be6f9c6b96bc1207a24b6f5ecf8f199faa8e7bfe01d83313b83068117",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XII",
+          "intitule_officiel": "Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system",
+          "point": "1",
+          "sous_point": "e"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system The information referred to in Article 53(1), point (b) shall contain at least the following:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream pr »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXII-P1E dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXII-P1F",
+      "texte_source": {
+        "texte_reglementaire_exact": "(f) the architecture and number of parameters;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XII",
+        "empreinte_sha256": "7c9eca59a73d4030037e36c2795ddd9511c10f21a7870ac7e705fe240e691554",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XII",
+          "intitule_officiel": "Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system",
+          "point": "1",
+          "sous_point": "f"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system The information referred to in Article 53(1), point (b) shall contain at least the following:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream pr »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXII-P1F dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXII-P1G",
+      "texte_source": {
+        "texte_reglementaire_exact": "(g) the modality (e.g. text, image) and format of inputs and outputs;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XII",
+        "empreinte_sha256": "be8f01bb700273f596a60617aa9085699c73a49978aff1b1a1116068ff9cc5e1",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XII",
+          "intitule_officiel": "Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system",
+          "point": "1",
+          "sous_point": "g"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system The information referred to in Article 53(1), point (b) shall contain at least the following:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream pr »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXII-P1G dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXII-P1H",
+      "texte_source": {
+        "texte_reglementaire_exact": "(h) the licence for the model.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XII",
+        "empreinte_sha256": "762d822fced24481c011e8907aae957d39b971ec58fdbe70d19bf6a423337897",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XII",
+          "intitule_officiel": "Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system",
+          "point": "1",
+          "sous_point": "h"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system The information referred to in Article 53(1), point (b) shall contain at least the following:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream pr »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXII-P1H dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXII-P2",
+      "texte_source": {
+        "texte_reglementaire_exact": "2. A description of the elements of the model and of the process for its development, including: (a) the technical means (e.g. instructions for use, infrastructure, tools) required for the general-purpose AI model to be integrated into AI systems; (b) the modality (e.g. text, image, etc.) and format of the inputs and outputs and their maximum size (e.g. context window length, etc.); (c) information on the data used for training, testing and validation, where applicable, including the type and provenance of data and curation methodologies.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XII",
+        "empreinte_sha256": "bd2698e4e2d16b292f735222f0222e434578cd72adb45e0a74c814757ecd0aee",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XII",
+          "intitule_officiel": "Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system",
+          "point": "2",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system The information referred to in Article 53(1), point (b) shall contain at least the following:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "instructions for use",
+            "testing",
+            "training"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream pr »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXII-P2 dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : instructions for use, testing, training."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXII-P2A",
+      "texte_source": {
+        "texte_reglementaire_exact": "(a) the technical means (e.g. instructions for use, infrastructure, tools) required for the general-purpose AI model to be integrated into AI systems;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XII",
+        "empreinte_sha256": "38a3e9821b7888939db49a3844ff4eefc621c49314c78bb8831edb7f5356115f",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XII",
+          "intitule_officiel": "Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system",
+          "point": "2",
+          "sous_point": "a"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system The information referred to in Article 53(1), point (b) shall contain at least the following:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "mesurable",
+          "indices_de_forme": [
+            "instructions for use"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream pr »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXII-P2A dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `mesurable` -- indices : instructions for use."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXII-P2B",
+      "texte_source": {
+        "texte_reglementaire_exact": "(b) the modality (e.g. text, image, etc.) and format of the inputs and outputs and their maximum size (e.g. context window length, etc.);",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XII",
+        "empreinte_sha256": "82512cdbc56725c1dc448e1e30d64911f83651687120304502e97fa7dd2c22bc",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XII",
+          "intitule_officiel": "Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system",
+          "point": "2",
+          "sous_point": "b"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system The information referred to in Article 53(1), point (b) shall contain at least the following:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream pr »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXII-P2B dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXII-P2C",
+      "texte_source": {
+        "texte_reglementaire_exact": "(c) information on the data used for training, testing and validation, where applicable, including the type and provenance of data and curation methodologies.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XII",
+        "empreinte_sha256": "5eb0cdcf32dd4c3d12a198fa038f73b05a6b82207f0581d86f5bfd138a600d80",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XII",
+          "intitule_officiel": "Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system",
+          "point": "2",
+          "sous_point": "c"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream providers that integrate the model into their AI system The information referred to in Article 53(1), point (b) shall contain at least the following:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "testing",
+            "training"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XII Transparency information referred to in Article 53(1), point (b) — technical documentation for providers of general-purpose AI models to downstream pr »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXII-P2C dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : testing, training."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXIII-Pa",
+      "texte_source": {
+        "texte_reglementaire_exact": "(a) the number of parameters of the model;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XIII",
+        "empreinte_sha256": "373ab3952be6c46cf7cf6c96caf27e7327aee5be1485e288a6bf3716df5c7fb5",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XIII",
+          "intitule_officiel": "Criteria for the designation of general-purpose AI models with systemic risk referred to in Article 51",
+          "point": "a",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XIII Criteria for the designation of general-purpose AI models with systemic risk referred to in Article 51 For the purpose of determining that a general-purpose AI model has capabilities or an impact equivalent to those set out in Article 51(1), point (a), the Commission shall take into account the following criteria:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XIII Criteria for the designation of general-purpose AI models with systemic risk referred to in Article 51 For the purpose of determining that a general- »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXIII-Pa dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXIII-Pb",
+      "texte_source": {
+        "texte_reglementaire_exact": "(b) the quality or size of the data set, for example measured through tokens;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XIII",
+        "empreinte_sha256": "9c823e983a7c43d6599e256af848823de73e945b47f0d02f5c59486bffdf1cfe",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XIII",
+          "intitule_officiel": "Criteria for the designation of general-purpose AI models with systemic risk referred to in Article 51",
+          "point": "b",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XIII Criteria for the designation of general-purpose AI models with systemic risk referred to in Article 51 For the purpose of determining that a general-purpose AI model has capabilities or an impact equivalent to those set out in Article 51(1), point (a), the Commission shall take into account the following criteria:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XIII Criteria for the designation of general-purpose AI models with systemic risk referred to in Article 51 For the purpose of determining that a general- »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXIII-Pb dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXIII-Pc",
+      "texte_source": {
+        "texte_reglementaire_exact": "(c) the amount of computation used for training the model, measured in floating point operations or indicated by a combination of other variables such as estimated cost of training, estimated time required for the training, or estimated energy consumption for the training;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XIII",
+        "empreinte_sha256": "1d7086bbe2452a51fa04d94f2dd269ace11cf0f4ac06608c28a860cbe5c446af",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XIII",
+          "intitule_officiel": "Criteria for the designation of general-purpose AI models with systemic risk referred to in Article 51",
+          "point": "c",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XIII Criteria for the designation of general-purpose AI models with systemic risk referred to in Article 51 For the purpose of determining that a general-purpose AI model has capabilities or an impact equivalent to those set out in Article 51(1), point (a), the Commission shall take into account the following criteria:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "training"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XIII Criteria for the designation of general-purpose AI models with systemic risk referred to in Article 51 For the purpose of determining that a general- »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXIII-Pc dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : training."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXIII-Pd",
+      "texte_source": {
+        "texte_reglementaire_exact": "(d) the input and output modalities of the model, such as text to text (large language models), text to image, multi-modality, and the state of the art thresholds for determining high-impact capabilities for each modality, and the specific type of inputs and outputs (e.g. biological sequences);",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XIII",
+        "empreinte_sha256": "08745e63ee11ceeb4ade7a6a83b631890743c8ef7f7652d666b0ba55dec2fd66",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XIII",
+          "intitule_officiel": "Criteria for the designation of general-purpose AI models with systemic risk referred to in Article 51",
+          "point": "d",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XIII Criteria for the designation of general-purpose AI models with systemic risk referred to in Article 51 For the purpose of determining that a general-purpose AI model has capabilities or an impact equivalent to those set out in Article 51(1), point (a), the Commission shall take into account the following criteria:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XIII Criteria for the designation of general-purpose AI models with systemic risk referred to in Article 51 For the purpose of determining that a general- »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXIII-Pd dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXIII-Pe",
+      "texte_source": {
+        "texte_reglementaire_exact": "(e) the benchmarks and evaluations of capabilities of the model, including considering the number of tasks without additional training, adaptability to learn new, distinct tasks, its level of autonomy and scalability, the tools it has access to;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XIII",
+        "empreinte_sha256": "95e3bf6ded0f346a44056980e5d5620b293b854dfbe765f651d7c0ff245309c1",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XIII",
+          "intitule_officiel": "Criteria for the designation of general-purpose AI models with systemic risk referred to in Article 51",
+          "point": "e",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XIII Criteria for the designation of general-purpose AI models with systemic risk referred to in Article 51 For the purpose of determining that a general-purpose AI model has capabilities or an impact equivalent to those set out in Article 51(1), point (a), the Commission shall take into account the following criteria:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "training"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XIII Criteria for the designation of general-purpose AI models with systemic risk referred to in Article 51 For the purpose of determining that a general- »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXIII-Pe dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : training."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXIII-Pf",
+      "texte_source": {
+        "texte_reglementaire_exact": "(f) whether it has a high impact on the internal market due to its reach, which shall be presumed when it has been made available to at least 10 000 registered business users established in the Union;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XIII",
+        "empreinte_sha256": "59144c6324db7bccc9007d724334facc1136191f04d0dda40d6d445d0ef1cc58",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XIII",
+          "intitule_officiel": "Criteria for the designation of general-purpose AI models with systemic risk referred to in Article 51",
+          "point": "f",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XIII Criteria for the designation of general-purpose AI models with systemic risk referred to in Article 51 For the purpose of determining that a general-purpose AI model has capabilities or an impact equivalent to those set out in Article 51(1), point (a), the Commission shall take into account the following criteria:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "mesurable",
+          "indices_de_forme": [
+            "registered"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XIII Criteria for the designation of general-purpose AI models with systemic risk referred to in Article 51 For the purpose of determining that a general- »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXIII-Pf dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `mesurable` -- indices : registered."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXXIII-Pg",
+      "texte_source": {
+        "texte_reglementaire_exact": "(g) the number of registered end-users. ELI: http://data.europa.eu/eli/reg/2024/1689/oj ISSN 1977-0677 (electronic edition)",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XIII",
+        "empreinte_sha256": "1388be360ac511388249154f0c53af1fcefd81e21409c0bcf631f34b8e297f22",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "XIII",
+          "intitule_officiel": "Criteria for the designation of general-purpose AI models with systemic risk referred to in Article 51",
+          "point": "g",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX XIII Criteria for the designation of general-purpose AI models with systemic risk referred to in Article 51 For the purpose of determining that a general-purpose AI model has capabilities or an impact equivalent to those set out in Article 51(1), point (a), the Commission shall take into account the following criteria:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "mesurable",
+          "indices_de_forme": [
+            "registered"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX XIII Criteria for the designation of general-purpose AI models with systemic risk referred to in Article 51 For the purpose of determining that a general- »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXXIII-Pg dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `mesurable` -- indices : registered."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    }
+  ],
+  "limites": [
+    "🔴 `decisions_renseignees` vaut ZERO, et doit valoir zero dans tout dossier produit par ce module. Une epreuve l exige.",
+    "⚠ Les questions sont deduites de la FORME de l element. Une question que la forme ne suggere pas n est pas posee, et l absence de question ne prouve pas l absence de difficulte.",
+    "⚠ L acteur d un element d annexe est presque toujours `indetermine` : c est l article qui RENVOIE a l annexe qui le porte, et ce renvoi est une lecture."
+  ]
+}

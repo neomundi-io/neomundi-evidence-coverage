@@ -1,0 +1,3122 @@
+{
+  "document": "dossier-de-revue-juridique",
+  "schema_version": 1,
+  "corpus_id": "eu-ai-act",
+  "corpus_version": "2026-07-27",
+  "engendre_par": "scripts/dossier_de_revue.py",
+  "lot": "4",
+  "titre_du_lot": "annexes de procedure d evaluation — V, VI, VII, IX",
+  "pourquoi_ce_lot": "Deux chapeaux `obligation` et deux `autre` -- des titres NUS dont la force normative est a ETABLIR. C est la seule question qui commande leurs 31 elements.",
+  "les_trois_colonnes": {
+    "texte_source": "les octets du Journal officiel -- personne ne les modifie",
+    "analyse_produite": "ce depot, par lecture de FORME -- revisable",
+    "decision_juridique": "le relecteur -- lui seul, et VIDE ici",
+    "🔴": "Une analyse rendue dans la meme colonne qu une decision se lit comme une decision."
+  },
+  "ce_que_ce_dossier_N_EST_PAS": [
+    "🔴 Ce n est AUCUNE validation juridique. Les trois colonnes sont separees, et la troisieme est vide.",
+    "🔴 Aucune valeur du vocabulaire de decision ne signifie « juridiquement valide » -- pas meme `accepter`.",
+    "⚠ `difficulte_de_revue` est une CLASSE, jamais une duree. Aucun cout ni delai de validation juridique n est avance.",
+    "⚠ Les propositions d interpretation sont produites par lecture de FORME. Un juriste peut les renverser toutes."
+  ],
+  "provenance": {
+    "instruction_source": "instruction-annexes-couche-3.json",
+    "empreinte_de_l_instruction": "78983ef5796f18d1b993a231d06a81de79f0f6ec9865adc2e4b837f574f681f9",
+    "octets_officiels": [
+      {
+        "fichier": "base-32024R1689.xhtml",
+        "sha256": "8f0b656302f9864cc87e040c371f209a9d65ae1a6cecc25ca5eb737e872d721a"
+      },
+      {
+        "fichier": "amend-32026R1744.xhtml",
+        "sha256": "9d754652b867722807e4219c85912ce354233e58a1b4eb8c7752b4d1922993db"
+      }
+    ]
+  },
+  "decomptes": {
+    "elements_du_lot": 31,
+    "par_difficulte": {
+      "simple": 6,
+      "complexe": 6,
+      "ambigu": 19
+    },
+    "acteur_propose": 15,
+    "acteur_indetermine": 16,
+    "groupes_de_chapeau": 4,
+    "questions_MUTUALISEES": 4,
+    "questions_retirees_des_fiches_par_mutualisation": 31,
+    "questions_posees": 50,
+    "decisions_renseignees": 0,
+    "decisions_de_chapeau_renseignees": 0
+  },
+  "groupes_de_chapeau": [
+    {
+      "annexe": "V",
+      "intitule_officiel": null,
+      "chapeau": "ANNEX V EU declaration of conformity The EU declaration of conformity referred to in Article 47, shall contain all of the following information:",
+      "nature_du_chapeau": "obligation",
+      "forme_qui_a_tranche": "shall contain",
+      "empreinte_du_texte_de_l_annexe": "a7ad26bf2879a04f0e5e6c8fcd54547c99e455aa21265e5200de1061edebb2ad",
+      "question_MUTUALISEE": "Les points de cette annexe sont-ils des elements ATTENDUS de la documentation imposee par son chapeau, ou portent-ils des obligations AUTONOMES ? La reponse vaut pour TOUS les points de l annexe, et decide s ils comptent comme des exigences distinctes au denominateur de couverture.",
+      "elements_gouvernes": 8,
+      "identifiants_gouvernes": [
+        "AIA-ANXV-P1",
+        "AIA-ANXV-P2",
+        "AIA-ANXV-P3",
+        "AIA-ANXV-P4",
+        "AIA-ANXV-P5",
+        "AIA-ANXV-P6",
+        "AIA-ANXV-P7",
+        "AIA-ANXV-P8"
+      ],
+      "decision_de_chapeau": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction, comme toute decision. ⚠ Une decision de chapeau ne DECIDE PAS les points : elle fixe la question commune. Chaque point garde ses questions propres."
+      }
+    },
+    {
+      "annexe": "IX",
+      "intitule_officiel": null,
+      "chapeau": "ANNEX IX Information to be submitted upon the registration of high-risk AI systems listed in Annex III in relation to testing in real world conditions in accordance with Article 60 The following information shall be provided and thereafter kept up to date with regard to testing in real world conditions to be registered in accordance with Article 60:",
+      "nature_du_chapeau": "obligation",
+      "forme_qui_a_tranche": "shall be provided",
+      "empreinte_du_texte_de_l_annexe": "26e962deba606a57b021506368fd16f06a37ccf824264ddbd2d9e2dd450f8fb5",
+      "question_MUTUALISEE": "Les points de cette annexe sont-ils des elements ATTENDUS de la documentation imposee par son chapeau, ou portent-ils des obligations AUTONOMES ? La reponse vaut pour TOUS les points de l annexe, et decide s ils comptent comme des exigences distinctes au denominateur de couverture.",
+      "elements_gouvernes": 5,
+      "identifiants_gouvernes": [
+        "AIA-ANXIX-P1",
+        "AIA-ANXIX-P2",
+        "AIA-ANXIX-P3",
+        "AIA-ANXIX-P4",
+        "AIA-ANXIX-P5"
+      ],
+      "decision_de_chapeau": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction, comme toute decision. ⚠ Une decision de chapeau ne DECIDE PAS les points : elle fixe la question commune. Chaque point garde ses questions propres."
+      }
+    },
+    {
+      "annexe": "VI",
+      "intitule_officiel": null,
+      "chapeau": "ANNEX VI Conformity assessment procedure based on internal control",
+      "nature_du_chapeau": "autre",
+      "forme_qui_a_tranche": null,
+      "empreinte_du_texte_de_l_annexe": "ac696cc4b8f9d31c8cea87f45983475cf6d6140e492933cbc6b4563dac8cc205",
+      "question_MUTUALISEE": "🔴 Le chapeau de cette annexe est un titre NU, sans verbe normatif. De quelle disposition ses points tirent-ils leur force -- l article qui renvoie a l annexe, ou une autre ? La reponse vaut pour TOUS les points, et sans elle aucun ne peut etre qualifie.",
+      "elements_gouvernes": 4,
+      "identifiants_gouvernes": [
+        "AIA-ANXVI-P1",
+        "AIA-ANXVI-P2",
+        "AIA-ANXVI-P3",
+        "AIA-ANXVI-P4"
+      ],
+      "decision_de_chapeau": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction, comme toute decision. ⚠ Une decision de chapeau ne DECIDE PAS les points : elle fixe la question commune. Chaque point garde ses questions propres."
+      }
+    },
+    {
+      "annexe": "VII",
+      "intitule_officiel": null,
+      "chapeau": "ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+      "nature_du_chapeau": "autre",
+      "forme_qui_a_tranche": null,
+      "empreinte_du_texte_de_l_annexe": "80e770bb2bfcb5ca4f011a188d9f7af96502e263712a295f7725254962d73e3f",
+      "question_MUTUALISEE": "🔴 Le chapeau de cette annexe est un titre NU, sans verbe normatif. De quelle disposition ses points tirent-ils leur force -- l article qui renvoie a l annexe, ou une autre ? La reponse vaut pour TOUS les points, et sans elle aucun ne peut etre qualifie.",
+      "elements_gouvernes": 14,
+      "identifiants_gouvernes": [
+        "AIA-ANXVII-P1",
+        "AIA-ANXVII-P2",
+        "AIA-ANXVII-P3",
+        "AIA-ANXVII-P3A",
+        "AIA-ANXVII-P3B",
+        "AIA-ANXVII-P3C",
+        "AIA-ANXVII-P3D",
+        "AIA-ANXVII-P3E",
+        "AIA-ANXVII-P3F",
+        "AIA-ANXVII-P4",
+        "AIA-ANXVII-P4A",
+        "AIA-ANXVII-P4B",
+        "AIA-ANXVII-P4C",
+        "AIA-ANXVII-P5"
+      ],
+      "decision_de_chapeau": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction, comme toute decision. ⚠ Une decision de chapeau ne DECIDE PAS les points : elle fixe la question commune. Chaque point garde ses questions propres."
+      }
+    }
+  ],
+  "fiches": [
+    {
+      "identifiant_stable": "AIA-ANXV-P1",
+      "texte_source": {
+        "texte_reglementaire_exact": "1. AI system name and type and any additional unambiguous reference allowing the identification and traceability of the AI system;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_V",
+        "empreinte_sha256": "6d8c1d92475706d48f245369db283d4c6ed54597bb13ec9b34dc8b6a4b737138",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "V",
+          "intitule_officiel": "EU declaration of conformity",
+          "point": "1",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX V EU declaration of conformity The EU declaration of conformity referred to in Article 47, shall contain all of the following information:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX V EU declaration of conformity The EU declaration of conformity referred to in Article 47, shall contain all of the following information: »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXV-P1 dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXV-P2",
+      "texte_source": {
+        "texte_reglementaire_exact": "2. The name and address of the provider or, where applicable, of their authorised representative;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_V",
+        "empreinte_sha256": "786324168fa49ac2fc97c0b763e0f42de46f2aee6652bb57959f7152ea0ec77c",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "V",
+          "intitule_officiel": "EU declaration of conformity",
+          "point": "2",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX V EU declaration of conformity The EU declaration of conformity referred to in Article 47, shall contain all of the following information:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [
+            "authorised representative",
+            "provider"
+          ],
+          "statut": "propose",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX V EU declaration of conformity The EU declaration of conformity referred to in Article 47, shall contain all of the following information: »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXV-P2 dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXV-P3",
+      "texte_source": {
+        "texte_reglementaire_exact": "3. A statement that the EU declaration of conformity referred to in Article 47 is issued under the sole responsibility of the provider;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_V",
+        "empreinte_sha256": "a106c0897d29833b3fa40b6e2e7d0d4e6dee79834ed97bc3f885cbabcdd06c14",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "V",
+          "intitule_officiel": "EU declaration of conformity",
+          "point": "3",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX V EU declaration of conformity The EU declaration of conformity referred to in Article 47, shall contain all of the following information:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [
+            "provider"
+          ],
+          "statut": "propose",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [
+          {
+            "genre": "article_du_meme_acte",
+            "cible": "47"
+          }
+        ],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "mesurable",
+          "indices_de_forme": [
+            "declaration"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX V EU declaration of conformity The EU declaration of conformity referred to in Article 47, shall contain all of the following information: »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXV-P3 dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `mesurable` -- indices : declaration."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a 47 (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXV-P4",
+      "texte_source": {
+        "texte_reglementaire_exact": "4. A statement that the AI system is in conformity with this Regulation and, if applicable, with any other relevant Union law that provides for the issuing of the EU declaration of conformity referred to in Article 47;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_V",
+        "empreinte_sha256": "834ba6dde947f7ccaf67bd35a866c082d305007848d73bdd4fc2d514a6470c80",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "V",
+          "intitule_officiel": "EU declaration of conformity",
+          "point": "4",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX V EU declaration of conformity The EU declaration of conformity referred to in Article 47, shall contain all of the following information:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [
+          {
+            "genre": "article_du_meme_acte",
+            "cible": "47"
+          }
+        ],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "mesurable",
+          "indices_de_forme": [
+            "declaration"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX V EU declaration of conformity The EU declaration of conformity referred to in Article 47, shall contain all of the following information: »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXV-P4 dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `mesurable` -- indices : declaration."
+          ],
+          "difficulte_de_revue": "ambigu",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "portee_CONDITIONNELLE_non_resolue : l element porte « as applicable » ou equivalent. Ce qui le rend applicable n est pas dit par la forme."
+        ],
+        "difficulte_de_revue": {
+          "classe": "ambigu",
+          "criteres_releves": [
+            "portee_conditionnelle_non_resolue"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a 47 (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXV-P5",
+      "texte_source": {
+        "texte_reglementaire_exact": "5. Where an AI system involves the processing of personal data, a statement that that AI system complies with Regulations (EU) 2016/679 and (EU) 2018/1725 and Directive (EU) 2016/680;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_V",
+        "empreinte_sha256": "b2a010b34d4550cf40742f7f594391919977a0f98cc57d49c43550e13986f0b5",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "V",
+          "intitule_officiel": "EU declaration of conformity",
+          "point": "5",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX V EU declaration of conformity The EU declaration of conformity referred to in Article 47, shall contain all of the following information:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [
+          {
+            "forme": "where",
+            "extrait": "Where an AI system involves the processing of personal data, a statement that that AI system complies with Regulations (EU) 2016/679 and (EU) 2018/1725 and Directive (EU) 2016/680"
+          }
+        ],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [
+          {
+            "genre": "autre_acte",
+            "cible": "Directive (EU) 2016/680"
+          }
+        ],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX V EU declaration of conformity The EU declaration of conformity referred to in Article 47, shall contain all of the following information: »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXV-P5 dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee",
+            "porte_une_condition_d_applicabilite"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        },
+        {
+          "genre": "portee_d_une_condition",
+          "question": "La condition « Where an AI system involves the processing of personal data, a statement that that AI system complies with Reg » restreint-elle l applicabilite de cet element, ou seulement sa formulation ?"
+        },
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a Directive (EU) 2016/680 (autre_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXV-P6",
+      "texte_source": {
+        "texte_reglementaire_exact": "6. References to any relevant harmonised standards used or any other common specification in relation to which conformity is declared;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_V",
+        "empreinte_sha256": "69e2efe74d6fa5553db78e4dd383f610f306933e23eebe23790961c8c6b4a24b",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "V",
+          "intitule_officiel": "EU declaration of conformity",
+          "point": "6",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX V EU declaration of conformity The EU declaration of conformity referred to in Article 47, shall contain all of the following information:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX V EU declaration of conformity The EU declaration of conformity referred to in Article 47, shall contain all of the following information: »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXV-P6 dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXV-P7",
+      "texte_source": {
+        "texte_reglementaire_exact": "7. Where applicable, the name and identification number of the notified body, a description of the conformity assessment procedure performed, and identification of the certificate issued;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_V",
+        "empreinte_sha256": "6d88f3d407ec0301a030413d598f36760f065e5e6420bde8c5c61a0d40798372",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "V",
+          "intitule_officiel": "EU declaration of conformity",
+          "point": "7",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX V EU declaration of conformity The EU declaration of conformity referred to in Article 47, shall contain all of the following information:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [
+            "notified body"
+          ],
+          "statut": "propose",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [
+          {
+            "forme": "where",
+            "extrait": "Where applicable, the name and identification number of the notified body, a description of the conformity assessment procedure performed, and identification of the certificate issued"
+          }
+        ],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "procedure"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX V EU declaration of conformity The EU declaration of conformity referred to in Article 47, shall contain all of the following information: »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXV-P7 dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : procedure."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "porte_une_condition_d_applicabilite"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "portee_d_une_condition",
+          "question": "La condition « Where applicable, the name and identification number of the notified body, a description of the conformity ass » restreint-elle l applicabilite de cet element, ou seulement sa formulation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXV-P8",
+      "texte_source": {
+        "texte_reglementaire_exact": "8. The place and date of issue of the declaration, the name and function of the person who signed it, as well as an indication for, or on behalf of whom, that person signed, a signature.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_V",
+        "empreinte_sha256": "a6566a900679123d450c9d4de1e724f21489876f678af9666a283de97063558a",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "V",
+          "intitule_officiel": "EU declaration of conformity",
+          "point": "8",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX V EU declaration of conformity The EU declaration of conformity referred to in Article 47, shall contain all of the following information:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "mesurable",
+          "indices_de_forme": [
+            "declaration"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX V EU declaration of conformity The EU declaration of conformity referred to in Article 47, shall contain all of the following information: »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXV-P8 dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `mesurable` -- indices : declaration."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIX-P1",
+      "texte_source": {
+        "texte_reglementaire_exact": "1. A Union-wide unique single identification number of the testing in real world conditions;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IX",
+        "empreinte_sha256": "7d2e07f44c04b9e8109b67426594a546e1be8e1831c84f63e6a8d53f84a54776",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "IX",
+          "intitule_officiel": "Information to be submitted upon the registration of high-risk AI systems listed in Annex III in relation to testing in real world conditions in accordance with Article 60",
+          "point": "1",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX IX Information to be submitted upon the registration of high-risk AI systems listed in Annex III in relation to testing in real world conditions in accordance with Article 60 The following information shall be provided and thereafter kept up to date with regard to testing in real world conditions to be registered in accordance with Article 60:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "mesurable",
+          "indices_de_forme": [
+            "testing"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IX Information to be submitted upon the registration of high-risk AI systems listed in Annex III in relation to testing in real world conditions in accord »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIX-P1 dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `mesurable` -- indices : testing."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIX-P2",
+      "texte_source": {
+        "texte_reglementaire_exact": "2. The name and contact details of the provider or prospective provider and of the deployers involved in the testing in real world conditions;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IX",
+        "empreinte_sha256": "d405fb52654f89dcf2878ecd9ff7fab571a36ed1d6a78cba23e4194a8139a681",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "IX",
+          "intitule_officiel": "Information to be submitted upon the registration of high-risk AI systems listed in Annex III in relation to testing in real world conditions in accordance with Article 60",
+          "point": "2",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX IX Information to be submitted upon the registration of high-risk AI systems listed in Annex III in relation to testing in real world conditions in accordance with Article 60 The following information shall be provided and thereafter kept up to date with regard to testing in real world conditions to be registered in accordance with Article 60:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [
+            "deployers",
+            "provider"
+          ],
+          "statut": "propose",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "mesurable",
+          "indices_de_forme": [
+            "testing"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IX Information to be submitted upon the registration of high-risk AI systems listed in Annex III in relation to testing in real world conditions in accord »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIX-P2 dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `mesurable` -- indices : testing."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIX-P3",
+      "texte_source": {
+        "texte_reglementaire_exact": "3. A brief description of the AI system, its intended purpose, and other information necessary for the identification of the system;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IX",
+        "empreinte_sha256": "daf231434afb7cb251c997dd933e0ca29e504e53bba3fb63119bb8700abfa8dd",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "IX",
+          "intitule_officiel": "Information to be submitted upon the registration of high-risk AI systems listed in Annex III in relation to testing in real world conditions in accordance with Article 60",
+          "point": "3",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX IX Information to be submitted upon the registration of high-risk AI systems listed in Annex III in relation to testing in real world conditions in accordance with Article 60 The following information shall be provided and thereafter kept up to date with regard to testing in real world conditions to be registered in accordance with Article 60:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IX Information to be submitted upon the registration of high-risk AI systems listed in Annex III in relation to testing in real world conditions in accord »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIX-P3 dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIX-P4",
+      "texte_source": {
+        "texte_reglementaire_exact": "4. A summary of the main characteristics of the plan for testing in real world conditions;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IX",
+        "empreinte_sha256": "6590af7cf5a299706f6065273c5c87df152421cc6996ca0e850d946f66c25dfb",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "IX",
+          "intitule_officiel": "Information to be submitted upon the registration of high-risk AI systems listed in Annex III in relation to testing in real world conditions in accordance with Article 60",
+          "point": "4",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX IX Information to be submitted upon the registration of high-risk AI systems listed in Annex III in relation to testing in real world conditions in accordance with Article 60 The following information shall be provided and thereafter kept up to date with regard to testing in real world conditions to be registered in accordance with Article 60:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "mesurable",
+          "indices_de_forme": [
+            "testing"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IX Information to be submitted upon the registration of high-risk AI systems listed in Annex III in relation to testing in real world conditions in accord »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIX-P4 dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `mesurable` -- indices : testing."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIX-P5",
+      "texte_source": {
+        "texte_reglementaire_exact": "5. Information on the suspension or termination of the testing in real world conditions.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IX",
+        "empreinte_sha256": "c20a61c37074fd7a59a4f0f5524aea506d0bf431c7341d3613583c1d39825c34",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "IX",
+          "intitule_officiel": "Information to be submitted upon the registration of high-risk AI systems listed in Annex III in relation to testing in real world conditions in accordance with Article 60",
+          "point": "5",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX IX Information to be submitted upon the registration of high-risk AI systems listed in Annex III in relation to testing in real world conditions in accordance with Article 60 The following information shall be provided and thereafter kept up to date with regard to testing in real world conditions to be registered in accordance with Article 60:",
+          "nature": "obligation",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "obligation",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "mesurable",
+          "indices_de_forme": [
+            "testing"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un ELEMENT ATTENDU de la documentation imposee par le chapeau.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `obligation` : « ANNEX IX Information to be submitted upon the registration of high-risk AI systems listed in Annex III in relation to testing in real world conditions in accord »",
+            "Le chapeau imposant un contenu, ses points en sont les elements attendus -- et non des obligations autonomes.",
+            "Cet element occupe la position AIA-ANXIX-P5 dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `mesurable` -- indices : testing."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXVI-P1",
+      "texte_source": {
+        "texte_reglementaire_exact": "1. The conformity assessment procedure based on internal control is the conformity assessment procedure based on points 2, 3 and 4.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_VI",
+        "empreinte_sha256": "2f3463518b0c739efb4751f70918c0127f602f70f2500b3cd47a4afe805fcb4f",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "VI",
+          "intitule_officiel": "Conformity assessment procedure based on internal control",
+          "point": "1",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX VI Conformity assessment procedure based on internal control",
+          "nature": "autre",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "autre",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "procedure"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "Aucune proposition n est formulee : la force normative du chapeau n est pas attribuee.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `autre` : « ANNEX VI Conformity assessment procedure based on internal control »",
+            "🔴 Le chapeau est un titre NU, sans verbe. Lui preter une force serait l inventer.",
+            "Cet element occupe la position AIA-ANXVI-P1 dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : procedure."
+          ],
+          "difficulte_de_revue": "ambigu",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "ambigu",
+          "criteres_releves": [
+            "force_normative_non_attribuee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXVI-P2",
+      "texte_source": {
+        "texte_reglementaire_exact": "2. The provider verifies that the established quality management system is in compliance with the requirements of Article 17.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_VI",
+        "empreinte_sha256": "946309674acd9c101a6a479d3d4db13344e6a2cd6daf3a40acc9076db3f23f17",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "VI",
+          "intitule_officiel": "Conformity assessment procedure based on internal control",
+          "point": "2",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX VI Conformity assessment procedure based on internal control",
+          "nature": "autre",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "autre",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [
+            "provider"
+          ],
+          "statut": "propose",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [
+          {
+            "genre": "article_du_meme_acte",
+            "cible": "17"
+          }
+        ],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "quality management"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "Aucune proposition n est formulee : la force normative du chapeau n est pas attribuee.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `autre` : « ANNEX VI Conformity assessment procedure based on internal control »",
+            "🔴 Le chapeau est un titre NU, sans verbe. Lui preter une force serait l inventer.",
+            "Cet element occupe la position AIA-ANXVI-P2 dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : quality management."
+          ],
+          "difficulte_de_revue": "ambigu",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "ambigu",
+          "criteres_releves": [
+            "force_normative_non_attribuee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a 17 (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXVI-P3",
+      "texte_source": {
+        "texte_reglementaire_exact": "3. The provider examines the information contained in the technical documentation in order to assess the compliance of the AI system with the relevant essential requirements set out in Chapter III, Section 2.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_VI",
+        "empreinte_sha256": "807da383ef38ebbd2bc3284c2826c795fbb6095165b5416deb2efaa594f56eab",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "VI",
+          "intitule_officiel": "Conformity assessment procedure based on internal control",
+          "point": "3",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX VI Conformity assessment procedure based on internal control",
+          "nature": "autre",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "autre",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [
+            "provider"
+          ],
+          "statut": "propose",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "mesurable",
+          "indices_de_forme": [
+            "technical documentation"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "Aucune proposition n est formulee : la force normative du chapeau n est pas attribuee.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `autre` : « ANNEX VI Conformity assessment procedure based on internal control »",
+            "🔴 Le chapeau est un titre NU, sans verbe. Lui preter une force serait l inventer.",
+            "Cet element occupe la position AIA-ANXVI-P3 dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `mesurable` -- indices : technical documentation."
+          ],
+          "difficulte_de_revue": "ambigu",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "ambigu",
+          "criteres_releves": [
+            "force_normative_non_attribuee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXVI-P4",
+      "texte_source": {
+        "texte_reglementaire_exact": "4. The provider also verifies that the design and development process of the AI system and its post-market monitoring as referred to in Article 72 is consistent with the technical documentation.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_VI",
+        "empreinte_sha256": "93cda805d1a90993c405ad5f3ab2e6106f639c30204c77182bd35b93c0386396",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "VI",
+          "intitule_officiel": "Conformity assessment procedure based on internal control",
+          "point": "4",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX VI Conformity assessment procedure based on internal control",
+          "nature": "autre",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "autre",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [
+            "provider"
+          ],
+          "statut": "propose",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [
+          {
+            "genre": "article_du_meme_acte",
+            "cible": "72"
+          }
+        ],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "mesurable",
+          "indices_de_forme": [
+            "technical documentation"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "Aucune proposition n est formulee : la force normative du chapeau n est pas attribuee.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `autre` : « ANNEX VI Conformity assessment procedure based on internal control »",
+            "🔴 Le chapeau est un titre NU, sans verbe. Lui preter une force serait l inventer.",
+            "Cet element occupe la position AIA-ANXVI-P4 dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `mesurable` -- indices : technical documentation."
+          ],
+          "difficulte_de_revue": "ambigu",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "ambigu",
+          "criteres_releves": [
+            "force_normative_non_attribuee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a 72 (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXVII-P1",
+      "texte_source": {
+        "texte_reglementaire_exact": "1. Introduction Conformity based on an assessment of the quality management system and an assessment of the technical documentation is the conformity assessment procedure based on points 2 to 5.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_VII",
+        "empreinte_sha256": "9dd6deaf98e725c1eb99941231533e496dc7f9c396918b4135d4d4a1de7e2912",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "VII",
+          "intitule_officiel": "Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "point": "1",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "nature": "autre",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "autre",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "technical documentation",
+            "quality management",
+            "procedure"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "Aucune proposition n est formulee : la force normative du chapeau n est pas attribuee.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `autre` : « ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation »",
+            "🔴 Le chapeau est un titre NU, sans verbe. Lui preter une force serait l inventer.",
+            "Cet element occupe la position AIA-ANXVII-P1 dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : technical documentation, quality management, procedure."
+          ],
+          "difficulte_de_revue": "ambigu",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "ambigu",
+          "criteres_releves": [
+            "force_normative_non_attribuee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXVII-P2",
+      "texte_source": {
+        "texte_reglementaire_exact": "2. Overview The approved quality management system for the design, development and testing of AI systems pursuant to Article 17 shall be examined in accordance with point 3 and shall be subject to surveillance as specified in point 5. The technical documentation of the AI system shall be examined in accordance with point 4.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_VII",
+        "empreinte_sha256": "04d92ec28c20816d3e66ae315fd9470a2aa154266ce7904837775f5d3ed03365",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "VII",
+          "intitule_officiel": "Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "point": "2",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "nature": "autre",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "autre",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [
+          {
+            "genre": "article_du_meme_acte",
+            "cible": "17"
+          }
+        ],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "testing",
+            "technical documentation",
+            "quality management"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "Aucune proposition n est formulee : la force normative du chapeau n est pas attribuee.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `autre` : « ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation »",
+            "🔴 Le chapeau est un titre NU, sans verbe. Lui preter une force serait l inventer.",
+            "Cet element occupe la position AIA-ANXVII-P2 dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : testing, technical documentation, quality management."
+          ],
+          "difficulte_de_revue": "ambigu",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "ambigu",
+          "criteres_releves": [
+            "force_normative_non_attribuee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a 17 (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXVII-P3",
+      "texte_source": {
+        "texte_reglementaire_exact": "3. Quality management system 3.1. The application of the provider shall include: (a) the name and address of the provider and, if the application is lodged by an authorised representative, also their name and address; (b) the list of AI systems covered under the same quality management system; (c) the technical documentation for each AI system covered under the same quality management system; (d) the documentation concerning the quality management system which shall cover all the aspects listed under Article 17; (e) a description of the procedures in place to ensure that the quality management system remains adequate and effective; (f) a written declaration that the same application has not been lodged with any other notified body. 3.2. The quality management system shall be assessed by the notified body, which shall determine whether it satisfies the requirements referred to in Article 17. The decision shall be notified to the provider or its authorised representative. The notification shall contain the conclusions of the assessment of the quality management system and the reasoned assessment decision. 3.3. The quality management system as approved shall continue to be implemented and maintained by the provider so that it remains adequate and efficient. 3.4. Any intended change to the approved quality management system or the list of AI systems covered by the latter shall be brought to the attention of the notified body by the provider. The proposed changes shall be examined by the notified body, which shall decide whether the modified quality management system continues to satisfy the requirements referred to in point 3.2 or whether a reassessment is necessary. The notified body shall notify the provider of its decision. The notification shall contain the conclusions of the examination of the changes and the reasoned assessment decision.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_VII",
+        "empreinte_sha256": "36e56599b8726d790e87417a381d92a08049512cdf9662918a8fc06e0fe6f763",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "VII",
+          "intitule_officiel": "Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "point": "3",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "nature": "autre",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "autre",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [
+            "authorised representative",
+            "notified body",
+            "provider"
+          ],
+          "statut": "propose",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [
+          {
+            "genre": "article_du_meme_acte",
+            "cible": "17"
+          }
+        ],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "appreciation_juridique",
+          "indices_de_forme": [
+            "technical documentation",
+            "documentation",
+            "declaration",
+            "quality management",
+            "procedures",
+            "notify",
+            "adequate"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "Aucune proposition n est formulee : la force normative du chapeau n est pas attribuee.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `autre` : « ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation »",
+            "🔴 Le chapeau est un titre NU, sans verbe. Lui preter une force serait l inventer.",
+            "Cet element occupe la position AIA-ANXVII-P3 dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `appreciation_juridique` -- indices : technical documentation, documentation, declaration, quality management, procedures."
+          ],
+          "difficulte_de_revue": "ambigu",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "ambigu",
+          "criteres_releves": [
+            "force_normative_non_attribuee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a 17 (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXVII-P3A",
+      "texte_source": {
+        "texte_reglementaire_exact": "(a) the name and address of the provider and, if the application is lodged by an authorised representative, also their name and address;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_VII",
+        "empreinte_sha256": "24b28cee90e43d3896546cf387593ebae9cff6c247717dce91565f53651c37a5",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "VII",
+          "intitule_officiel": "Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "point": "3",
+          "sous_point": "a"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "nature": "autre",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "autre",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [
+            "authorised representative",
+            "provider"
+          ],
+          "statut": "propose",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "Aucune proposition n est formulee : la force normative du chapeau n est pas attribuee.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `autre` : « ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation »",
+            "🔴 Le chapeau est un titre NU, sans verbe. Lui preter une force serait l inventer.",
+            "Cet element occupe la position AIA-ANXVII-P3A dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "ambigu",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "ambigu",
+          "criteres_releves": [
+            "force_normative_non_attribuee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXVII-P3B",
+      "texte_source": {
+        "texte_reglementaire_exact": "(b) the list of AI systems covered under the same quality management system;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_VII",
+        "empreinte_sha256": "c8e953f76d4f750c2370be823cb7a043da8c917610846b147fb206dabd902081",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "VII",
+          "intitule_officiel": "Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "point": "3",
+          "sous_point": "b"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "nature": "autre",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "autre",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "quality management"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "Aucune proposition n est formulee : la force normative du chapeau n est pas attribuee.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `autre` : « ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation »",
+            "🔴 Le chapeau est un titre NU, sans verbe. Lui preter une force serait l inventer.",
+            "Cet element occupe la position AIA-ANXVII-P3B dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : quality management."
+          ],
+          "difficulte_de_revue": "ambigu",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "ambigu",
+          "criteres_releves": [
+            "force_normative_non_attribuee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXVII-P3C",
+      "texte_source": {
+        "texte_reglementaire_exact": "(c) the technical documentation for each AI system covered under the same quality management system;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_VII",
+        "empreinte_sha256": "d12c785a051477f6c411ac7f8fc8b367a56ae0b326f9e9c02e524a606f749a71",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "VII",
+          "intitule_officiel": "Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "point": "3",
+          "sous_point": "c"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "nature": "autre",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "autre",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "technical documentation",
+            "quality management"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "Aucune proposition n est formulee : la force normative du chapeau n est pas attribuee.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `autre` : « ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation »",
+            "🔴 Le chapeau est un titre NU, sans verbe. Lui preter une force serait l inventer.",
+            "Cet element occupe la position AIA-ANXVII-P3C dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : technical documentation, quality management."
+          ],
+          "difficulte_de_revue": "ambigu",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "ambigu",
+          "criteres_releves": [
+            "force_normative_non_attribuee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXVII-P3D",
+      "texte_source": {
+        "texte_reglementaire_exact": "(d) the documentation concerning the quality management system which shall cover all the aspects listed under Article 17;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_VII",
+        "empreinte_sha256": "8b35001f9a06757c5c6c6e2b08436ad969c9819d6acbf6b2cf7ad0d8f3047d89",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "VII",
+          "intitule_officiel": "Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "point": "3",
+          "sous_point": "d"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "nature": "autre",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "autre",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [
+          {
+            "genre": "article_du_meme_acte",
+            "cible": "17"
+          }
+        ],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "documentation",
+            "quality management"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "Aucune proposition n est formulee : la force normative du chapeau n est pas attribuee.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `autre` : « ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation »",
+            "🔴 Le chapeau est un titre NU, sans verbe. Lui preter une force serait l inventer.",
+            "Cet element occupe la position AIA-ANXVII-P3D dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : documentation, quality management."
+          ],
+          "difficulte_de_revue": "ambigu",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "ambigu",
+          "criteres_releves": [
+            "force_normative_non_attribuee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        },
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a 17 (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXVII-P3E",
+      "texte_source": {
+        "texte_reglementaire_exact": "(e) a description of the procedures in place to ensure that the quality management system remains adequate and effective;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_VII",
+        "empreinte_sha256": "c44c387a740de239749f00f4342bcd806d1f5fc882c805ecab613e79a469d921",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "VII",
+          "intitule_officiel": "Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "point": "3",
+          "sous_point": "e"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "nature": "autre",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "autre",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "appreciation_juridique",
+          "indices_de_forme": [
+            "procedures",
+            "quality management",
+            "adequate"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "Aucune proposition n est formulee : la force normative du chapeau n est pas attribuee.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `autre` : « ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation »",
+            "🔴 Le chapeau est un titre NU, sans verbe. Lui preter une force serait l inventer.",
+            "Cet element occupe la position AIA-ANXVII-P3E dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `appreciation_juridique` -- indices : procedures, quality management, adequate."
+          ],
+          "difficulte_de_revue": "ambigu",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "ambigu",
+          "criteres_releves": [
+            "force_normative_non_attribuee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "porteur_de_l_obligation",
+          "question": "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXVII-P3F",
+      "texte_source": {
+        "texte_reglementaire_exact": "(f) a written declaration that the same application has not been lodged with any other notified body. 3.2. The quality management system shall be assessed by the notified body, which shall determine whether it satisfies the requirements referred to in Article 17. The decision shall be notified to the provider or its authorised representative. The notification shall contain the conclusions of the assessment of the quality management system and the reasoned assessment decision. 3.3. The quality management system as approved shall continue to be implemented and maintained by the provider so that it remains adequate and efficient. 3.4. Any intended change to the approved quality management system or the list of AI systems covered by the latter shall be brought to the attention of the notified body by the provider. The proposed changes shall be examined by the notified body, which shall decide whether the modified quality management system continues to satisfy the requirements referred to in point 3.2 or whether a reassessment is necessary. The notified body shall notify the provider of its decision. The notification shall contain the conclusions of the examination of the changes and the reasoned assessment decision.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_VII",
+        "empreinte_sha256": "058b858617c1f630357ed72c4ded09848b46792f3e76704317e63ff962651c1b",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "VII",
+          "intitule_officiel": "Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "point": "3",
+          "sous_point": "f"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "nature": "autre",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "autre",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [
+            "authorised representative",
+            "notified body",
+            "provider"
+          ],
+          "statut": "propose",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [
+          {
+            "genre": "article_du_meme_acte",
+            "cible": "17"
+          }
+        ],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "appreciation_juridique",
+          "indices_de_forme": [
+            "declaration",
+            "quality management",
+            "notify",
+            "adequate"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "Aucune proposition n est formulee : la force normative du chapeau n est pas attribuee.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `autre` : « ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation »",
+            "🔴 Le chapeau est un titre NU, sans verbe. Lui preter une force serait l inventer.",
+            "Cet element occupe la position AIA-ANXVII-P3F dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `appreciation_juridique` -- indices : declaration, quality management, notify, adequate."
+          ],
+          "difficulte_de_revue": "ambigu",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "ambigu",
+          "criteres_releves": [
+            "force_normative_non_attribuee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a 17 (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXVII-P4",
+      "texte_source": {
+        "texte_reglementaire_exact": "4. Control of the technical documentation. 4.1. In addition to the application referred to in point 3, an application with a notified body of their choice shall be lodged by the provider for the assessment of the technical documentation relating to the AI system which the provider intends to place on the market or put into service and which is covered by the quality management system referred to under point 3. 4.2. The application shall include: (a) the name and address of the provider; (b) a written declaration that the same application has not been lodged with any other notified body; (c) the technical documentation referred to in Annex IV. 4.3. The technical documentation shall be examined by the notified body. Where relevant, and limited to what is necessary to fulfil its tasks, the notified body shall be granted full access to the training, validation, and testing data sets used, including, where appropriate and subject to security safeguards, through API or other relevant technical means and tools enabling remote access. 4.4. In examining the technical documentation, the notified body may require that the provider supply further evidence or carry out further tests so as to enable a proper assessment of the conformity of the AI system with the requirements set out in Chapter III, Section 2. Where the notified body is not satisfied with the tests carried out by the provider, the notified body shall itself directly carry out adequate tests, as appropriate. 4.5. Where necessary to assess the conformity of the high-risk AI system with the requirements set out in Chapter III, Section 2, after all other reasonable means to verify conformity have been exhausted and have proven to be insufficient, and upon a reasoned request, the notified body shall also be granted access to the training and trained models of the AI system, including its relevant parameters. Such access shall be subject to existing Union law on the protection of intellectual property and trade secrets. 4.6. The decision of the notified body shall be notified to the provider or its authorised representative. The notification shall contain the conclusions of the assessment of the technical documentation and the reasoned assessment decision. Where the AI system is in conformity with the requirements set out in Chapter III, Section 2, the notified body shall issue a Union technical documentation assessment certificate. The certificate shall indicate the name and address of the provider, the conclusions of the examination, the conditions (if any) for its validity and the data necessary for the identification of the AI system. The certificate and its annexes shall contain all relevant information to allow the conformity of the AI system to be evaluated, and to allow for control of the AI system while in use, where applicable. Where the AI system is not in conformity with the requirements set out in Chapter III, Section 2, the notified body shall refuse to issue a Union technical documentation assessment certificate and shall inform the applicant accordingly, giving detailed reasons for its refusal. Where the AI system does not meet the requirement relating to the data used to train it, re-training of the AI system will be needed prior to the application for a new conformity assessment. In this case, the reasoned assessment decision of the notified body refusing to issue the Union technical documentation assessment certificate shall contain specific considerations on the quality data used to train the AI system, in particular on the reasons for non-compliance. 4.7. Any change to the AI system that could affect the compliance of the AI system with the requirements or its intended purpose shall be assessed by the notified body which issued the Union technical documentation assessment certificate. The provider shall inform such notified body of its intention to introduce any of the abovementioned changes, or if it otherwise becomes aware of the occurrence of such changes. The intended changes shall be assessed by the notified body, which shall decide whether those changes require a new conformity assessment in accordance with Article 43(4) or whether they could be addressed by means of a supplement to the Union technical documentation assessment certificate. In the latter case, the notified body shall assess the changes, notify the provider of its decision and, where the changes are approved, issue to the provider a supplement to the Union technical documentation assessment certificate.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_VII",
+        "empreinte_sha256": "b62acf92a59d54cbf3b86c4ea4453745b35ade57bf207972a4c58399a4274ef0",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "VII",
+          "intitule_officiel": "Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "point": "4",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "nature": "autre",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "autre",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [
+            "authorised representative",
+            "notified body",
+            "provider"
+          ],
+          "statut": "propose",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [
+          {
+            "forme": "where",
+            "extrait": "Where relevant, and limited to what is necessary to fulfil its tasks, the notified body shall be granted full access to the training, validation, and testing data sets used, including, where appropriate an"
+          },
+          {
+            "forme": "where",
+            "extrait": "Where the notified body is not satisfied with the tests carried out by the provider, the notified body shall itself directly carry out adequate tests, as appropriate"
+          },
+          {
+            "forme": "where",
+            "extrait": "Where necessary to assess the conformity of the high-risk AI system with the requirements set out in Chapter III, Section 2, after all other reasonable means to verify conformity have been exhausted and ha"
+          },
+          {
+            "forme": "where",
+            "extrait": "Where the AI system is in conformity with the requirements set out in Chapter III, Section 2, the notified body shall issue a Union technical documentation assessment certificate"
+          },
+          {
+            "forme": "where",
+            "extrait": "Where the AI system is not in conformity with the requirements set out in Chapter III, Section 2, the notified body shall refuse to issue a Union technical documentation assessment certificate and shall in"
+          },
+          {
+            "forme": "where",
+            "extrait": "Where the AI system does not meet the requirement relating to the data used to train it, re-training of the AI system will be needed prior to the application for a new conformity assessment"
+          }
+        ],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [
+          {
+            "genre": "article_du_meme_acte",
+            "cible": "43(4)"
+          },
+          {
+            "genre": "annexe_du_meme_acte",
+            "cible": "IV"
+          }
+        ],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "appreciation_juridique",
+          "indices_de_forme": [
+            "technical documentation",
+            "declaration",
+            "testing",
+            "quality management",
+            "training",
+            "inform",
+            "train",
+            "notify",
+            "where relevant",
+            "appropriate",
+            "adequate"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "Aucune proposition n est formulee : la force normative du chapeau n est pas attribuee.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `autre` : « ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation »",
+            "🔴 Le chapeau est un titre NU, sans verbe. Lui preter une force serait l inventer.",
+            "Cet element occupe la position AIA-ANXVII-P4 dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `appreciation_juridique` -- indices : technical documentation, declaration, testing, quality management, training."
+          ],
+          "difficulte_de_revue": "ambigu",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer.",
+          "portee_CONDITIONNELLE_non_resolue : l element porte « as applicable » ou equivalent. Ce qui le rend applicable n est pas dit par la forme.",
+          "conditions_imbriquees : 6 formes conditionnelles dans un meme element."
+        ],
+        "difficulte_de_revue": {
+          "classe": "ambigu",
+          "criteres_releves": [
+            "force_normative_non_attribuee",
+            "portee_conditionnelle_non_resolue"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "portee_d_une_condition",
+          "question": "La condition « Where relevant, and limited to what is necessary to fulfil its tasks, the notified body shall be granted full  » restreint-elle l applicabilite de cet element, ou seulement sa formulation ?"
+        },
+        {
+          "genre": "portee_d_une_condition",
+          "question": "La condition « Where the notified body is not satisfied with the tests carried out by the provider, the notified body shall i » restreint-elle l applicabilite de cet element, ou seulement sa formulation ?"
+        },
+        {
+          "genre": "portee_d_une_condition",
+          "question": "La condition « Where necessary to assess the conformity of the high-risk AI system with the requirements set out in Chapter I » restreint-elle l applicabilite de cet element, ou seulement sa formulation ?"
+        },
+        {
+          "genre": "portee_d_une_condition",
+          "question": "La condition « Where the AI system is in conformity with the requirements set out in Chapter III, Section 2, the notified bod » restreint-elle l applicabilite de cet element, ou seulement sa formulation ?"
+        },
+        {
+          "genre": "portee_d_une_condition",
+          "question": "La condition « Where the AI system is not in conformity with the requirements set out in Chapter III, Section 2, the notified » restreint-elle l applicabilite de cet element, ou seulement sa formulation ?"
+        },
+        {
+          "genre": "portee_d_une_condition",
+          "question": "La condition « Where the AI system does not meet the requirement relating to the data used to train it, re-training of the AI » restreint-elle l applicabilite de cet element, ou seulement sa formulation ?"
+        },
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a 43(4) (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        },
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a IV (annexe_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXVII-P4A",
+      "texte_source": {
+        "texte_reglementaire_exact": "(a) the name and address of the provider;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_VII",
+        "empreinte_sha256": "f6952d30ad46e1b00f38d61a3094f5a8cf14d0707369e99fd9b7cedbac954265",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "VII",
+          "intitule_officiel": "Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "point": "4",
+          "sous_point": "a"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "nature": "autre",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "autre",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [
+            "provider"
+          ],
+          "statut": "propose",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "Aucune proposition n est formulee : la force normative du chapeau n est pas attribuee.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `autre` : « ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation »",
+            "🔴 Le chapeau est un titre NU, sans verbe. Lui preter une force serait l inventer.",
+            "Cet element occupe la position AIA-ANXVII-P4A dans la hierarchie du Journal officiel.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "ambigu",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "ambigu",
+          "criteres_releves": [
+            "force_normative_non_attribuee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "nature_de_la_preuve",
+          "question": "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXVII-P4B",
+      "texte_source": {
+        "texte_reglementaire_exact": "(b) a written declaration that the same application has not been lodged with any other notified body;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_VII",
+        "empreinte_sha256": "d1180227accc4172ed6e82dc12c06627f4aee2827f5e4b2179c13c63805a1321",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "VII",
+          "intitule_officiel": "Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "point": "4",
+          "sous_point": "b"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "nature": "autre",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "autre",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [
+            "notified body"
+          ],
+          "statut": "propose",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "mesurable",
+          "indices_de_forme": [
+            "declaration"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "Aucune proposition n est formulee : la force normative du chapeau n est pas attribuee.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `autre` : « ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation »",
+            "🔴 Le chapeau est un titre NU, sans verbe. Lui preter une force serait l inventer.",
+            "Cet element occupe la position AIA-ANXVII-P4B dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `mesurable` -- indices : declaration."
+          ],
+          "difficulte_de_revue": "ambigu",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "ambigu",
+          "criteres_releves": [
+            "force_normative_non_attribuee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXVII-P4C",
+      "texte_source": {
+        "texte_reglementaire_exact": "(c) the technical documentation referred to in Annex IV. 4.3. The technical documentation shall be examined by the notified body. Where relevant, and limited to what is necessary to fulfil its tasks, the notified body shall be granted full access to the training, validation, and testing data sets used, including, where appropriate and subject to security safeguards, through API or other relevant technical means and tools enabling remote access. 4.4. In examining the technical documentation, the notified body may require that the provider supply further evidence or carry out further tests so as to enable a proper assessment of the conformity of the AI system with the requirements set out in Chapter III, Section 2. Where the notified body is not satisfied with the tests carried out by the provider, the notified body shall itself directly carry out adequate tests, as appropriate. 4.5. Where necessary to assess the conformity of the high-risk AI system with the requirements set out in Chapter III, Section 2, after all other reasonable means to verify conformity have been exhausted and have proven to be insufficient, and upon a reasoned request, the notified body shall also be granted access to the training and trained models of the AI system, including its relevant parameters. Such access shall be subject to existing Union law on the protection of intellectual property and trade secrets. 4.6. The decision of the notified body shall be notified to the provider or its authorised representative. The notification shall contain the conclusions of the assessment of the technical documentation and the reasoned assessment decision. Where the AI system is in conformity with the requirements set out in Chapter III, Section 2, the notified body shall issue a Union technical documentation assessment certificate. The certificate shall indicate the name and address of the provider, the conclusions of the examination, the conditions (if any) for its validity and the data necessary for the identification of the AI system. The certificate and its annexes shall contain all relevant information to allow the conformity of the AI system to be evaluated, and to allow for control of the AI system while in use, where applicable. Where the AI system is not in conformity with the requirements set out in Chapter III, Section 2, the notified body shall refuse to issue a Union technical documentation assessment certificate and shall inform the applicant accordingly, giving detailed reasons for its refusal. Where the AI system does not meet the requirement relating to the data used to train it, re-training of the AI system will be needed prior to the application for a new conformity assessment. In this case, the reasoned assessment decision of the notified body refusing to issue the Union technical documentation assessment certificate shall contain specific considerations on the quality data used to train the AI system, in particular on the reasons for non-compliance. 4.7. Any change to the AI system that could affect the compliance of the AI system with the requirements or its intended purpose shall be assessed by the notified body which issued the Union technical documentation assessment certificate. The provider shall inform such notified body of its intention to introduce any of the abovementioned changes, or if it otherwise becomes aware of the occurrence of such changes. The intended changes shall be assessed by the notified body, which shall decide whether those changes require a new conformity assessment in accordance with Article 43(4) or whether they could be addressed by means of a supplement to the Union technical documentation assessment certificate. In the latter case, the notified body shall assess the changes, notify the provider of its decision and, where the changes are approved, issue to the provider a supplement to the Union technical documentation assessment certificate.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_VII",
+        "empreinte_sha256": "1ee645cea1a60f83e04b11960d0f6caf8ffcc11261191a4e0f4b3fb9f1e36b46",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "VII",
+          "intitule_officiel": "Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "point": "4",
+          "sous_point": "c"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "nature": "autre",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "autre",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [
+            "authorised representative",
+            "notified body",
+            "provider"
+          ],
+          "statut": "propose",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [
+          {
+            "forme": "where",
+            "extrait": "Where relevant, and limited to what is necessary to fulfil its tasks, the notified body shall be granted full access to the training, validation, and testing data sets used, including, where appropriate an"
+          },
+          {
+            "forme": "where",
+            "extrait": "Where the notified body is not satisfied with the tests carried out by the provider, the notified body shall itself directly carry out adequate tests, as appropriate"
+          },
+          {
+            "forme": "where",
+            "extrait": "Where necessary to assess the conformity of the high-risk AI system with the requirements set out in Chapter III, Section 2, after all other reasonable means to verify conformity have been exhausted and ha"
+          },
+          {
+            "forme": "where",
+            "extrait": "Where the AI system is in conformity with the requirements set out in Chapter III, Section 2, the notified body shall issue a Union technical documentation assessment certificate"
+          },
+          {
+            "forme": "where",
+            "extrait": "Where the AI system is not in conformity with the requirements set out in Chapter III, Section 2, the notified body shall refuse to issue a Union technical documentation assessment certificate and shall in"
+          },
+          {
+            "forme": "where",
+            "extrait": "Where the AI system does not meet the requirement relating to the data used to train it, re-training of the AI system will be needed prior to the application for a new conformity assessment"
+          }
+        ],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [
+          {
+            "genre": "article_du_meme_acte",
+            "cible": "43(4)"
+          },
+          {
+            "genre": "annexe_du_meme_acte",
+            "cible": "IV"
+          }
+        ],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "appreciation_juridique",
+          "indices_de_forme": [
+            "technical documentation",
+            "testing",
+            "training",
+            "inform",
+            "train",
+            "notify",
+            "where relevant",
+            "appropriate",
+            "adequate"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "Aucune proposition n est formulee : la force normative du chapeau n est pas attribuee.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `autre` : « ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation »",
+            "🔴 Le chapeau est un titre NU, sans verbe. Lui preter une force serait l inventer.",
+            "Cet element occupe la position AIA-ANXVII-P4C dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `appreciation_juridique` -- indices : technical documentation, testing, training, inform, train."
+          ],
+          "difficulte_de_revue": "ambigu",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer.",
+          "portee_CONDITIONNELLE_non_resolue : l element porte « as applicable » ou equivalent. Ce qui le rend applicable n est pas dit par la forme.",
+          "conditions_imbriquees : 6 formes conditionnelles dans un meme element."
+        ],
+        "difficulte_de_revue": {
+          "classe": "ambigu",
+          "criteres_releves": [
+            "force_normative_non_attribuee",
+            "portee_conditionnelle_non_resolue"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        {
+          "genre": "portee_d_une_condition",
+          "question": "La condition « Where relevant, and limited to what is necessary to fulfil its tasks, the notified body shall be granted full  » restreint-elle l applicabilite de cet element, ou seulement sa formulation ?"
+        },
+        {
+          "genre": "portee_d_une_condition",
+          "question": "La condition « Where the notified body is not satisfied with the tests carried out by the provider, the notified body shall i » restreint-elle l applicabilite de cet element, ou seulement sa formulation ?"
+        },
+        {
+          "genre": "portee_d_une_condition",
+          "question": "La condition « Where necessary to assess the conformity of the high-risk AI system with the requirements set out in Chapter I » restreint-elle l applicabilite de cet element, ou seulement sa formulation ?"
+        },
+        {
+          "genre": "portee_d_une_condition",
+          "question": "La condition « Where the AI system is in conformity with the requirements set out in Chapter III, Section 2, the notified bod » restreint-elle l applicabilite de cet element, ou seulement sa formulation ?"
+        },
+        {
+          "genre": "portee_d_une_condition",
+          "question": "La condition « Where the AI system is not in conformity with the requirements set out in Chapter III, Section 2, the notified » restreint-elle l applicabilite de cet element, ou seulement sa formulation ?"
+        },
+        {
+          "genre": "portee_d_une_condition",
+          "question": "La condition « Where the AI system does not meet the requirement relating to the data used to train it, re-training of the AI » restreint-elle l applicabilite de cet element, ou seulement sa formulation ?"
+        },
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a 43(4) (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        },
+        {
+          "genre": "portee_d_un_renvoi",
+          "question": "Le renvoi a IV (annexe_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+        }
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXVII-P5",
+      "texte_source": {
+        "texte_reglementaire_exact": "5. Surveillance of the approved quality management system. 5.1. The purpose of the surveillance carried out by the notified body referred to in Point 3 is to make sure that the provider duly complies with the terms and conditions of the approved quality management system. 5.2. For assessment purposes, the provider shall allow the notified body to access the premises where the design, development, testing of the AI systems is taking place. The provider shall further share with the notified body all necessary information. 5.3. The notified body shall carry out periodic audits to make sure that the provider maintains and applies the quality management system and shall provide the provider with an audit report. In the context of those audits, the notified body may carry out additional tests of the AI systems for which a Union technical documentation assessment certificate was issued.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_VII",
+        "empreinte_sha256": "1934fcd30f27804f4be3c9b523ae159912f42f02f2d90cc4668c416114cc9c76",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "VII",
+          "intitule_officiel": "Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "point": "5",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation",
+          "nature": "autre",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "autre",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [
+            "notified body",
+            "provider"
+          ],
+          "statut": "propose",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "testing",
+            "technical documentation",
+            "quality management",
+            "report"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "Aucune proposition n est formulee : la force normative du chapeau n est pas attribuee.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe est de nature `autre` : « ANNEX VII Conformity based on an assessment of the quality management system and an assessment of the technical documentation »",
+            "🔴 Le chapeau est un titre NU, sans verbe. Lui preter une force serait l inventer.",
+            "Cet element occupe la position AIA-ANXVII-P5 dans la hierarchie du Journal officiel.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : testing, technical documentation, quality management, report."
+          ],
+          "difficulte_de_revue": "ambigu",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "ambigu",
+          "criteres_releves": [
+            "force_normative_non_attribuee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    }
+  ],
+  "limites": [
+    "🔴 `decisions_renseignees` vaut ZERO, et doit valoir zero dans tout dossier produit par ce module. Une epreuve l exige.",
+    "⚠ Les questions sont deduites de la FORME de l element. Une question que la forme ne suggere pas n est pas posee, et l absence de question ne prouve pas l absence de difficulte.",
+    "⚠ L acteur d un element d annexe est presque toujours `indetermine` : c est l article qui RENVOIE a l annexe qui le porte, et ce renvoi est une lecture."
+  ]
+}

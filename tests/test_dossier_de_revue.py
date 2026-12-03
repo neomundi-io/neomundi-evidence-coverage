@@ -36,7 +36,7 @@ def _module(nom: str):
     return module
 
 
-@pytest.fixture(params=["1", "2"])
+@pytest.fixture(params=["1", "2", "3", "4", "5", "6", "7", "8"])
 def dossier(request) -> dict:
     chemin = CORPUS / f"revue-lot-{request.param}.json"
     if not chemin.is_file():
@@ -130,13 +130,20 @@ def test_le_texte_source_est_FIDELE_a_l_instruction(dossier) -> None:
     """🔴 Le dossier ne reformule RIEN : il recopie et vérifie l'empreinte."""
     source = CORPUS / dossier["provenance"]["instruction_source"]
     instruction = json.loads(source.read_text(encoding="utf-8"))
-    clef = "elements_candidats" if "annexes" in source.name else "exigences_candidates"
+    # 🔴 LA COMPARAISON PASSE PAR LE NORMALISEUR, et non par un nom de champ.
+    # Une exigence d article porte `phrase` la ou un element d annexe porte
+    # `texte` : comparer au champ `texte` echouait sur les lots d articles.
+    module = _module("dossier_de_revue")
+    genre = "annexes" if "annexes" in source.name else "articles"
+    clef = "elements_candidats" if genre == "annexes" else "exigences_candidates"
     par_identifiant = {x["exigence_candidate_id"]: x for x in instruction[clef]}
     for fiche in dossier["fiches"]:
-        origine = par_identifiant[fiche["identifiant_stable"]]
+        origine = module.normaliser(par_identifiant[fiche["identifiant_stable"]], genre)
         texte = fiche["texte_source"]
         assert texte["texte_reglementaire_exact"] == origine["texte"]
-        assert texte["reference_officielle_eli"] == origine["localisateur_officiel"]
+        assert texte["reference_officielle_eli"] == par_identifiant[
+            fiche["identifiant_stable"]
+        ]["localisateur_officiel"]
         attendue = hashlib.sha256(
             texte["texte_reglementaire_exact"].encode("utf-8")
         ).hexdigest()
@@ -155,10 +162,20 @@ def test_la_provenance_remonte_aux_OCTETS_officiels(dossier) -> None:
 
 
 def test_la_hierarchie_est_PORTEE_par_chaque_fiche(dossier) -> None:
+    # 🔴 DEUX formes de hierarchie, et chacune doit etre COMPLETE dans la sienne.
+    #
+    # ⚠ Ma premiere version exigeait `annexe` et `point` : elle echouait sur les
+    # lots d articles, dont la position est `article` + rang de disposition.
+    # Exiger la forme d un genre sur l autre genre ne mesure pas la hierarchie :
+    # cela mesure le genre.
     for fiche in dossier["fiches"]:
         position = fiche["texte_source"]["position_hierarchique"]
-        assert position["annexe"], fiche["identifiant_stable"]
-        assert position["point"], fiche["identifiant_stable"]
+        if "annexe" in position:
+            assert position["annexe"], fiche["identifiant_stable"]
+            assert position["point"], fiche["identifiant_stable"]
+        else:
+            assert position["article"], fiche["identifiant_stable"]
+            assert position["rang_de_la_disposition"], fiche["identifiant_stable"]
 
 
 # ======================================================================
@@ -237,10 +254,27 @@ def test_les_decomptes_CONSERVENT_les_effectifs(dossier) -> None:
 
 def test_chaque_fiche_pose_au_moins_une_QUESTION_ou_est_simple(dossier) -> None:
     """⚠ Une fiche sans question laisse le relecteur deviner ce qu'on attend."""
+    # 🔴 UNE FICHE PEUT N AVOIR AUCUNE QUESTION PROPRE, et ce n est pas un
+    # defaut : sa seule question etait celle du chapeau, et le GROUPE la porte
+    # desormais. L epreuve exige donc qu une fiche non simple soit couverte par
+    # une question PROPRE **ou** par un groupe.
+    #
+    # ⚠ Ma premiere version exigeait une question propre a chaque fiche non
+    # simple. Elle echouait apres la mutualisation -- c est-a-dire qu elle
+    # refusait exactement ce que la mutualisation produit.
+    gouvernes = {
+        identifiant
+        for groupe in dossier["groupes_de_chapeau"]
+        if groupe["question_MUTUALISEE"]
+        for identifiant in groupe["identifiants_gouvernes"]
+    }
     for fiche in dossier["fiches"]:
         if fiche["analyse_produite"]["difficulte_de_revue"]["classe"] == "simple":
             continue
-        assert fiche["questions_au_relecteur"], fiche["identifiant_stable"]
+        assert (
+            fiche["questions_au_relecteur"]
+            or fiche["identifiant_stable"] in gouvernes
+        ), fiche["identifiant_stable"]
 
 
 # ======================================================================
@@ -464,3 +498,140 @@ def test_les_instructions_ne_sont_PAS_touchees_par_la_revue() -> None:
     assert articles["clauses_normatives"] == 877
     assert annexes["annexes_instruites"] == 14
     assert annexes["elements_candidats"] == 199
+
+
+# ======================================================================
+# 🔴 L'INVARIANT DE COUVERTURE — le plan de revue ne laisse rien dehors
+# ======================================================================
+
+
+def test_les_lots_COUVRENT_tous_les_elements_instruits() -> None:
+    """🔴 L'ÉPREUVE QUI A FAIT NAÎTRE LE LOT 8.
+
+    Mesure du 2026-12-03 : les **sept** premiers lots laissaient **328
+    éléments hors de tout lot** — `institution_union` (146),
+    `organisme_notifie` (57), `autorite_nationale` (47), `plusieurs_classes`
+    (45), `etat_membre` (33). Les lots 6 et 7 ne prennent que `operateur` et
+    `indetermine`.
+
+    ⚠ **Un plan de revue qui laisse des éléments hors lot est un dénominateur
+    amputé**, et c'est le défaut que ce dépôt nomme depuis les six articles
+    insérés : *« les omettre les ferait disparaître du dénominateur, et un
+    dénominateur amputé surévalue tout taux au-dessus »*.
+
+    🔴 L'invariant l'interdit désormais, et il est vérifié dans les **deux**
+    sens : aucun élément hors lot, et aucune fiche sans élément d'origine.
+    """
+    module = _module("dossier_de_revue")
+    articles = json.loads(
+        (CORPUS / "instruction-couche-3.json").read_text(encoding="utf-8")
+    )["exigences_candidates"]
+    annexes = json.loads(
+        (CORPUS / "instruction-annexes-couche-3.json").read_text(encoding="utf-8")
+    )["elements_candidats"]
+    tous = {x["exigence_candidate_id"] for x in articles} | {
+        x["exigence_candidate_id"] for x in annexes
+    }
+
+    dans_un_lot: set[str] = set()
+    manquants: list[str] = []
+    for lot in sorted(module.LOTS):
+        chemin = CORPUS / f"revue-lot-{lot}.json"
+        if not chemin.is_file():
+            manquants.append(lot)
+            continue
+        charge = json.loads(chemin.read_text(encoding="utf-8"))
+        dans_un_lot |= {f["identifiant_stable"] for f in charge["fiches"]}
+
+    if manquants:
+        pytest.skip(
+            f"lot(s) {manquants} non bati(s) : la couverture est NON TESTEE "
+            "ici, et elle le declare"
+        )
+
+    hors = sorted(tous - dans_un_lot)
+    assert not hors, (
+        f"{len(hors)} element(s) instruit(s) hors de TOUT lot de revue : "
+        f"{hors[:8]}. 🔴 Un plan de revue qui laisse des elements dehors est "
+        "un denominateur ampute."
+    )
+    # 🔴 Et dans l AUTRE sens : aucune fiche ne porte un identifiant qui
+    # n existe pas dans les instructions.
+    inventes = sorted(dans_un_lot - tous)
+    assert not inventes, (
+        f"fiche(s) sans element d origine : {inventes[:8]}. Une fiche inventee "
+        "serait pire qu un element manquant."
+    )
+
+
+def test_les_lots_d_ARTICLES_ne_se_recouvrent_pas() -> None:
+    """🔴 Un élément dans deux lots serait relu deux fois, et compté deux fois.
+
+    ⚠ Les lots 6, 7 et 8 partitionnent les 794 exigences d'articles par classe
+    d'acteur. Un recouvrement signalerait qu'une classe apparaît dans deux
+    filtres.
+    """
+    module = _module("dossier_de_revue")
+    vus: dict[str, str] = {}
+    doublons: list[tuple[str, str, str]] = []
+    for lot in sorted(module.LOTS):
+        chemin = CORPUS / f"revue-lot-{lot}.json"
+        if not chemin.is_file():
+            pytest.skip(f"lot {lot} non bati : NON TESTE ici")
+        charge = json.loads(chemin.read_text(encoding="utf-8"))
+        for fiche in charge["fiches"]:
+            identifiant = fiche["identifiant_stable"]
+            if identifiant in vus:
+                doublons.append((identifiant, vus[identifiant], lot))
+            vus[identifiant] = lot
+    assert not doublons, f"element(s) dans deux lots : {doublons[:6]}"
+
+
+def test_une_question_MUTUALISEE_retire_son_genre_et_RIEN_de_plus(dossier) -> None:
+    """🔴 Mutualiser une question propre serait perdre une difficulté.
+
+    Le groupe de chapeau hisse la question de genre `nature_du_chapeau`. Les
+    conditions, les exceptions et les renvois restent sur la fiche.
+
+    ⚠ Et ma première version de la mutualisation ne retirait **rien** : elle
+    rapprochait les 48 premiers caractères de deux formulations de la même
+    question de fond. J'annonçais pourtant une mutualisation. Un rapprochement
+    par le TEXTE de deux formulations est fragile par nature — la mutualisation
+    se fait par **genre**, exactement.
+    """
+    module = _module("dossier_de_revue")
+    gouvernes = {
+        identifiant
+        for groupe in dossier["groupes_de_chapeau"]
+        if groupe["question_MUTUALISEE"]
+        for identifiant in groupe["identifiants_gouvernes"]
+    }
+    for fiche in dossier["fiches"]:
+        genres = {q["genre"] for q in fiche["questions_au_relecteur"]}
+        assert genres <= set(module.GENRES_DE_QUESTION), genres
+        if fiche["identifiant_stable"] in gouvernes:
+            assert module.GENRE_MUTUALISE_PAR_LE_CHAPEAU not in genres, (
+                f"{fiche['identifiant_stable']} est gouverne par un groupe et "
+                "garde pourtant la question de chapeau"
+            )
+    # 🔴 Le decompte de retraits se boucle avec le nombre d elements gouvernes.
+    assert dossier["decomptes"][
+        "questions_retirees_des_fiches_par_mutualisation"
+    ] == len(gouvernes)
+
+
+def test_une_decision_de_CHAPEAU_est_vide_elle_aussi(dossier) -> None:
+    """🔴 Un groupe porte une décision, et elle est vide par construction.
+
+    ⚠ Une décision de chapeau ne DÉCIDE PAS les points : elle fixe la question
+    commune. Chaque point garde ses questions propres.
+    """
+    module = _module("dossier_de_revue")
+    for groupe in dossier["groupes_de_chapeau"]:
+        decision = groupe["decision_de_chapeau"]
+        assert decision["decision"] is None, groupe["annexe"]
+        assert decision["auteur"] is None and decision["date"] is None
+        assert decision["vocabulaire_ferme"] == list(module.DECISIONS)
+        assert "ne DECIDE PAS les points" in decision["🔴"]
+        assert groupe["elements_gouvernes"] == len(groupe["identifiants_gouvernes"])
+    assert dossier["decomptes"]["decisions_de_chapeau_renseignees"] == 0
