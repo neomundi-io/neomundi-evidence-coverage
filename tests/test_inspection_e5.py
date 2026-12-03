@@ -21,6 +21,7 @@ elle-même.
 
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
 import re
@@ -62,6 +63,10 @@ from neomundi_coverage.registre_capacites import charger as charger_registre
 from neomundi_coverage.topologies import charger as charger_matrice
 
 RACINE = Path(__file__).resolve().parents[1]
+
+#: 🔴 La date est DECLAREE, jamais lue sur l horloge : une epreuve qui lit
+#: l heure devient rouge a minuit sans qu une ligne ne change.
+DATE_DECLAREE = "2026-12-02"
 RELEVES = RACINE / "inspection" / "releves-temoins"
 DOSSIER = RACINE / "inspection" / "dossier-temoin" / "observations.json"
 PROVENANCE_RELEVES = RELEVES / "PROVENANCE.json"
@@ -99,9 +104,13 @@ def constats_reels(socle: dict[str, Any]) -> tuple[Constat, ...]:
     """🟢 REEL — les constats tirés des octets versés, avec leur empreinte."""
     return (
         *inspecter_releves(
-            RELEVES, integrations=tuple(sorted(socle["matrice"].integrations))
+            RELEVES,
+            integrations=tuple(sorted(socle["matrice"].integrations)),
+            date_declaree=DATE_DECLAREE,
         ),
-        inspecter_dossier(DOSSIER, identifiant="eu-ai-act-v1-2026-11"),
+        inspecter_dossier(
+            DOSSIER, identifiant="eu-ai-act-v1-2026-11", date_declaree=DATE_DECLAREE
+        ),
     )
 
 
@@ -127,9 +136,7 @@ def _declarer(
     }
     if artefacts is not None:
         reponses["artefacts_du_client"] = artefacts
-    return depuis_reponses(
-        reponses, exigences=socle["exigences"], matrice=socle["matrice"]
-    )
+    return depuis_reponses(reponses, exigences=socle["exigences"], matrice=socle["matrice"])
 
 
 def _constat_synthetique(**remplacements: Any) -> Constat:
@@ -147,9 +154,7 @@ def _constat_synthetique(**remplacements: Any) -> Constat:
             "quoi": "SYNTHETIQUE : ne demontre rien sur la production",
         },
         "etendue": "echantillon",
-        "n_etablit_pas": (
-            "🔴 SYNTHETIQUE : ne demontre rien sur la production.",
-        ),
+        "n_etablit_pas": ("🔴 SYNTHETIQUE : ne demontre rien sur la production.",),
     }
     base.update(remplacements)
     return Constat(**base)
@@ -215,9 +220,7 @@ def test_REEL_les_releves_sont_verses_avec_leur_empreinte() -> None:
     assert fiche["ce_que_ces_releves_N_ETABLISSENT_PAS"]
     for artefact in fiche["artefacts"]:
         octets = (RELEVES / artefact["fichier"]).read_bytes()
-        assert hashlib.sha256(octets).hexdigest() == artefact["sha256"], (
-            artefact["fichier"]
-        )
+        assert hashlib.sha256(octets).hexdigest() == artefact["sha256"], artefact["fichier"]
     assert len(fiche["artefacts"]) == 20
 
 
@@ -306,7 +309,9 @@ def test_REEL_le_dossier_est_un_ECHANTILLON_et_jamais_une_periode() -> None:
     sur une durée — et le constat le dit dans ses limites, pas seulement dans
     un commentaire de code.
     """
-    constat = inspecter_dossier(DOSSIER, identifiant="eu-ai-act-v1-2026-11")
+    constat = inspecter_dossier(
+        DOSSIER, identifiant="eu-ai-act-v1-2026-11", date_declaree=DATE_DECLAREE
+    )
     assert constat.etendue == "echantillon"
     assert constat.detail["exhaustivite_declaree"] is None
     assert any("ÉCHANTILLON" in limite for limite in constat.n_etablit_pas)
@@ -324,7 +329,9 @@ def test_REEL_le_dossier_ne_dit_RIEN_du_connecteur() -> None:
     ⚠ C'est le fait qui interdit d'inspecter la source `connecteur` depuis un
     dossier. La déduire serait exactement le proxy supprimé le 2026-12-02.
     """
-    constat = inspecter_dossier(DOSSIER, identifiant="eu-ai-act-v1-2026-11")
+    constat = inspecter_dossier(
+        DOSSIER, identifiant="eu-ai-act-v1-2026-11", date_declaree=DATE_DECLAREE
+    )
     assert constat.detail["observations_attribuees_a_une_integration"] == 0
     assert any("connecteur" in limite for limite in constat.n_etablit_pas)
 
@@ -359,9 +366,7 @@ def test_un_constat_sur_un_AUTRE_SUJET_est_ECARTE(socle: dict[str, Any]) -> None
     changer.
     """
     mien = _constat_synthetique(sujet="le-mien", identifiant="SYNTH-MIEN")
-    autre = _constat_synthetique(
-        sujet="celui-d-un-autre", identifiant="SYNTH-AUTRE"
-    )
+    autre = _constat_synthetique(sujet="celui-d-un-autre", identifiant="SYNTH-AUTRE")
     declaree = _declarer(socle, dossier="inconnu")
 
     fusion = fusionner(
@@ -395,9 +400,7 @@ def test_SANS_artefacts_du_client_AUCUN_constat_ne_s_applique(
     """
     constat = _constat_synthetique(sujet="un-dossier")
     declaree = _declarer(socle, dossier="inconnu")
-    fusion = fusionner(
-        declaree, (constat,), matrice=socle["matrice"], aujourd_hui=AUJOURD_HUI
-    )
+    fusion = fusionner(declaree, (constat,), matrice=socle["matrice"], aujourd_hui=AUJOURD_HUI)
     assert not fusion.surclassees
     assert any("AUCUN" in e for e in fusion.ecartes)
     assert declaree.dossier.niveau == "declare"
@@ -618,9 +621,7 @@ def test_une_integration_EXERCEE_EN_BLANC_ne_TRANCHE_rien(
     assert not fusion.surclassees
     assert fusion.declaration.campagne.niveau == "declare"
     assert fusion.situation.sources["campagne"] == "inconnu"
-    assert any(
-        "SYNTH-BLANC" in e and "exercee_en_blanc" in e for e in fusion.ecartes
-    )
+    assert any("SYNTH-BLANC" in e and "exercee_en_blanc" in e for e in fusion.ecartes)
     # 🔴 Et la contre-epreuve qui separe les deux absences :
     # `absence_constatee` TRANCHE, lui. Une absence constatee est un fait ; un
     # essai a blanc n en est pas un.
@@ -653,9 +654,7 @@ def test_un_champ_INSPECTE_sans_temoin_est_refuse() -> None:
     """
     with pytest.raises(DiagnosticRefuse, match="temoin"):
         Champ(valeur="disponible", source="x", niveau="inspecte")
-    champ = Champ(
-        valeur="disponible", source="x", niveau="inspecte", temoin="UN-CONSTAT"
-    )
+    champ = Champ(valeur="disponible", source="x", niveau="inspecte", temoin="UN-CONSTAT")
     assert champ.temoin == "UN-CONSTAT"
 
 
@@ -704,9 +703,7 @@ def _rendus(
     return rendus
 
 
-def _heures(
-    socle: dict[str, Any], declaration: Any, situation: Any
-) -> tuple[float, float]:
+def _heures(socle: dict[str, Any], declaration: Any, situation: Any) -> tuple[float, float]:
     rendus = _rendus(socle, declaration, situation)
     return (
         float(rendus["plancher"]["5_heures_economisees_h"]["valeur"] or 0.0),
@@ -822,11 +819,7 @@ def test_la_FRONTIERE_reel_synthetique_est_explicite() -> None:
     d'un niveau au-dessus.
     """
     source = Path(__file__).read_text(encoding="utf-8")
-    reelles = [
-        ligne
-        for ligne in source.splitlines()
-        if ligne.startswith("def test_REEL_")
-    ]
+    reelles = [ligne for ligne in source.splitlines() if ligne.startswith("def test_REEL_")]
     assert len(reelles) >= 5, reelles
 
     # 🔴 Tout constat fabrique le DIT, dans son identifiant et dans ses
@@ -838,11 +831,11 @@ def test_la_FRONTIERE_reel_synthetique_est_explicite() -> None:
 
     # ⚠ Et un constat REEL ne porte JAMAIS ce mot : sa provenance est un
     # fichier verse avec son empreinte, recalculable.
-    reel = inspecter_dossier(DOSSIER, identifiant="eu-ai-act-v1-2026-11")
+    reel = inspecter_dossier(
+        DOSSIER, identifiant="eu-ai-act-v1-2026-11", date_declaree=DATE_DECLAREE
+    )
     assert "SYNTHETIQUE" not in reel.identifiant
-    assert reel.provenance["sha256"] == hashlib.sha256(
-        DOSSIER.read_bytes()
-    ).hexdigest()
+    assert reel.provenance["sha256"] == hashlib.sha256(DOSSIER.read_bytes()).hexdigest()
 
 
 def test_aucun_tri_de_PATH_ne_decide_de_l_ordre_d_un_artefact() -> None:
@@ -875,22 +868,15 @@ def test_aucun_tri_de_PATH_ne_decide_de_l_ordre_d_un_artefact() -> None:
     # 2. le controle : aucun tri de `Path` sans clef dans le code d artefact.
     #    ⚠ `tests/` est hors perimetre a dessein -- une epreuve qui enumere des
     #    modules ne publie pas d artefact, et son ordre n engage personne.
-    motif = re.compile(
-        r"sorted\(\s*[A-Za-z_][\w.]*\.(?:glob|rglob|iterdir)\([^)]*\)\s*\)"
-    )
+    motif = re.compile(r"sorted\(\s*[A-Za-z_][\w.]*\.(?:glob|rglob|iterdir)\([^)]*\)\s*\)")
     fautifs: list[str] = []
     for repertoire in ("src", "scripts"):
-        for chemin in sorted(
-            (RACINE / repertoire).rglob("*.py"), key=lambda c: c.as_posix()
-        ):
-            for numero, ligne in enumerate(
-                chemin.read_text(encoding="utf-8").splitlines(), 1
-            ):
+        for chemin in sorted((RACINE / repertoire).rglob("*.py"), key=lambda c: c.as_posix()):
+            for numero, ligne in enumerate(chemin.read_text(encoding="utf-8").splitlines(), 1):
                 if motif.search(ligne):
                     fautifs.append(f"{chemin.name}:{numero} — {ligne.strip()}")
     assert not fautifs, (
-        "tri de `Path` sans `key=` : l ordre dependra de la plateforme.\n"
-        + "\n".join(fautifs)
+        "tri de `Path` sans `key=` : l ordre dependra de la plateforme.\n" + "\n".join(fautifs)
     )
 
 
@@ -903,14 +889,18 @@ def test_une_source_ABSENTE_rend_NON_TESTE_et_jamais_un_accord(
     illisible n'est pas un dossier vide. Les deux se refusent, bruyamment.
     """
     with pytest.raises(InspectionRefusee, match="NON TESTEE"):
-        inspecter_releves(tmp_path / "nulle-part", integrations=("n8n",))
+        inspecter_releves(
+            tmp_path / "nulle-part", integrations=("n8n",), date_declaree=DATE_DECLAREE
+        )
     with pytest.raises(InspectionRefusee, match="NON TESTEE"):
-        inspecter_dossier(tmp_path / "absent.json", identifiant="x")
+        inspecter_dossier(
+            tmp_path / "absent.json", identifiant="x", date_declaree=DATE_DECLAREE
+        )
 
     vide = tmp_path / "vide.json"
     vide.write_text(json.dumps({"observations": []}), encoding="utf-8")
     with pytest.raises(InspectionRefusee, match="aucune observation"):
-        inspecter_dossier(vide, identifiant="x")
+        inspecter_dossier(vide, identifiant="x", date_declaree=DATE_DECLAREE)
 
 
 def test_la_PROVENANCE_du_dossier_temoin_borne_ce_qu_il_etablit() -> None:
@@ -930,3 +920,42 @@ def test_la_PROVENANCE_du_dossier_temoin_borne_ce_qu_il_etablit() -> None:
     for mot in ("EVPACK-004", "PERIODE", "client"):
         assert mot in nie, mot
     assert "ECHANTILLON" in nie
+
+
+def test_aucun_module_d_inspection_ne_lit_l_horloge() -> None:
+    """🔴 La barriere qui manquait, et qui a coute un `main` ROUGE.
+
+    `inspection.py` portait TROIS `date.today()` en repli, alors que
+    `scripts/diagnostiquer.py` disait dans son propre commentaire : « `date.today()`
+    : un artefact qui lit l horloge n est pas reproductible ». Son auteur avait
+    epingle sa date ; le module lisait l horloge quand la source n en portait pas.
+
+    ⚠ Le 2026-12-02 le repli coincidait avec la date epinglee, et la barriere de
+    reproductibilite etait VERTE. Elle est devenue ROUGE a minuit, sans qu une
+    ligne ne change.
+
+    🔴 La date d un constat est une propriete du CONSTAT, pas du moment ou on le
+    regenere. Elle se declare.
+    """
+    chemin = RACINE / "src" / "neomundi_coverage" / "inspection.py"
+    source = chemin.read_text(encoding="utf-8")
+
+    # 🔴 On cherche l APPEL, pas la MENTION. La premiere version de cette epreuve
+    # echouait sur la docstring du correctif lui-meme, qui ecrit le nom du defaut
+    # entre accents graves pour dire ce qu elle remplace. Une garde qui refuse
+    # qu on NOMME le defaut qu elle garde est une mauvaise garde.
+    arbre = ast.parse(source)
+    horloge = [
+        noeud
+        for noeud in ast.walk(arbre)
+        if isinstance(noeud, ast.Call)
+        and isinstance(noeud.func, ast.Attribute)
+        and noeud.func.attr in {"today", "now"}
+    ]
+    assert not horloge, f"appel(s) a l horloge en {[n.lineno for n in horloge]}"
+
+    # Et la raison doit etre ECRITE, sans quoi la garde se lira comme un caprice.
+    assert "se déclare" in source
+    assert "datetime.now(" not in source
+    # Et la raison doit etre ECRITE, sans quoi la garde se lira comme un caprice.
+    assert "pas du\n    moment où on le régénère" in source or "se déclare" in source

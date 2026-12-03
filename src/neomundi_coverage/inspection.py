@@ -175,23 +175,19 @@ class Constat:
         )
         _exiger(
             self.source_visee in SOURCES,
-            f"source visee {self.source_visee!r} hors du domaine ferme "
-            f"({', '.join(SOURCES)})",
+            f"source visee {self.source_visee!r} hors du domaine ferme ({', '.join(SOURCES)})",
         )
         _exiger(
             self.verdict in VERDICTS,
-            f"verdict {self.verdict!r} hors du domaine ferme "
-            f"({', '.join(VERDICTS)})",
+            f"verdict {self.verdict!r} hors du domaine ferme ({', '.join(VERDICTS)})",
         )
         _exiger(
             self.perimetre in PERIMETRES,
-            f"perimetre {self.perimetre!r} hors du domaine ferme "
-            f"({', '.join(PERIMETRES)})",
+            f"perimetre {self.perimetre!r} hors du domaine ferme ({', '.join(PERIMETRES)})",
         )
         _exiger(
             self.etendue in ETENDUES,
-            f"etendue {self.etendue!r} hors du domaine ferme "
-            f"({', '.join(ETENDUES)})",
+            f"etendue {self.etendue!r} hors du domaine ferme ({', '.join(ETENDUES)})",
         )
         try:
             date.fromisoformat(self.date_du_constat[:10])
@@ -261,9 +257,21 @@ MARQUEURS_DE_BANC: tuple[str, ...] = ("devrel-verify", "service")
 
 
 def inspecter_releves(
-    dossier: Path, *, integrations: tuple[str, ...]
+    dossier: Path, *, integrations: tuple[str, ...], date_declaree: str
 ) -> tuple[Constat, ...]:
     """Les constats tirés des relevés d'exécution.
+
+    🔴 `date_declaree` est EXIGÉE, et elle remplace trois `date.today()`.
+    Ce module en portait trois en repli, et `scripts/diagnostiquer.py` disait
+    pourtant, dans son propre commentaire : « `date.today()` : un artefact qui
+    lit l horloge n est pas reproductible ». Son auteur avait épinglé sa date ;
+    le module lisait l horloge quand la source n en portait pas.
+
+    ⚠ Le 2026-12-02 le repli coïncidait avec la date épinglée, et la barrière de
+    reproductibilité était verte. Elle est devenue ROUGE à minuit, sans qu une
+    ligne ne change. **La date d un constat est une propriété du constat, pas du
+    moment où on le régénère** : elle se déclare, et un appelant qui ne peut pas
+    la déclarer doit être arrêté, jamais servi par l horloge.
 
     🔴 Tous au périmètre `banc_neomundi`, et le module le **lit** sur
     l'artefact : chaque relevé porte `metadata_applied.role: devrel-verify*`
@@ -344,13 +352,11 @@ def inspecter_releves(
                     verdict="absence_constatee",
                     perimetre="banc_neomundi",
                     sujet=SUJET_DU_BANC,
-                    date_du_constat=date.today().isoformat(),
+                    date_du_constat=date_declaree,
                     provenance={
                         "fichier": dossier.name,
                         "sha256": hashlib.sha256(
-                            b"|".join(
-                                sorted(p.name.encode() for p in dossier.glob("*.json"))
-                            )
+                            b"|".join(sorted(p.name.encode() for p in dossier.glob("*.json")))
                         ).hexdigest(),
                         "quoi": (
                             "l inventaire du repertoire des releves, empreinte "
@@ -385,7 +391,7 @@ def inspecter_releves(
                 verdict=verdict,
                 perimetre="banc_neomundi",
                 sujet=SUJET_DU_BANC,
-                date_du_constat=dernier["date"] or date.today().isoformat(),
+                date_du_constat=dernier["date"] or date_declaree,
                 provenance={
                     "fichier": dernier["chemin"].name,
                     "sha256": _empreinte(dernier["chemin"]),
@@ -409,12 +415,8 @@ def inspecter_releves(
                     "observations_soumises": soumises,
                     "observations_persistees": persistees,
                     "phases_refusees": refusees,
-                    "versions_de_mesure": sorted(
-                        {v for x in releves for v in x["versions"]}
-                    ),
-                    "raisons_de_refus": [
-                        r for x in releves for r in x["raisons_de_refus"]
-                    ][:6],
+                    "versions_de_mesure": sorted({v for x in releves for v in x["versions"]}),
+                    "raisons_de_refus": [r for x in releves for r in x["raisons_de_refus"]][:6],
                     "autres_formes_trouvees": len(autres),
                 },
             )
@@ -427,7 +429,7 @@ def inspecter_releves(
 # ---------------------------------------------------------------------------
 
 
-def inspecter_dossier(chemin: Path, *, identifiant: str) -> Constat:
+def inspecter_dossier(chemin: Path, *, identifiant: str, date_declaree: str) -> Constat:
     """Le constat tiré d'une projection de dossier : des observations existent.
 
     🔴 `EVPACK-004` mord ici. La clef `exhaustivite` du schéma du dossier porte
@@ -486,7 +488,7 @@ def inspecter_dossier(chemin: Path, *, identifiant: str) -> Constat:
         verdict="observations_presentes",
         perimetre="dossier_client",
         sujet=identifiant,
-        date_du_constat=(horodatages[-1][:10] if horodatages else date.today().isoformat()),
+        date_du_constat=(horodatages[-1][:10] if horodatages else date_declaree),
         provenance={
             "fichier": chemin.name,
             "sha256": _empreinte(chemin),
