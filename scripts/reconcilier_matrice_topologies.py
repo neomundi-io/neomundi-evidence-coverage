@@ -393,7 +393,12 @@ def main(argv: list[str] | None = None) -> int:
     # toute jointure qui s y appuyait -- c est le changement le plus grave, et
     # le moins visible dans une comparaison d empreintes.
     locaux = (COPIE / "topologies.json").read_bytes()
-    distants = _octets_a_la_source(
+    # 🔴 Un COUPLE, comme partout ailleurs. Ce site-ci ne s execute QUE sur un
+    # `EN RETARD` -- le chemin qui dit QUELLES topologies ont bouge -- et il
+    # n avait donc jamais tourne. Un chemin de rapport qui ne s exerce que
+    # dans le cas rare est exactement celui qui casse le jour ou on en a
+    # besoin.
+    distants, _cause_du_detail = _octets_a_la_source(
         arguments.source, ref, chemin_de_la_matrice(VERSION_COPIEE)
     )
     if distants is not None:

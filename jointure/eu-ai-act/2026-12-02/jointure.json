@@ -13,14 +13,14 @@
   "corpus": "eu-ai-act/2026-07-27",
   "correspondances": "v1",
   "matrice": "2026-12-03",
-  "matrice_commit": "32b98863cdbf5f7695d20d1121527ffb69522dc3",
+  "matrice_commit": "777053f5f981036d3aab4ed7768e06599a164c08",
   "matrice_empreintes": {
-   "topologies.json": "c73bf968ae5d48e325dc89055593c207dd6a963dfe450079f1603d9a72017b8d",
+   "topologies.json": "0e21e1ee9114ac27a94a348f0a60e60e0c77f42e50376f75780e161135e2b553",
    "neomundi.topologies-1.schema.json": "549701c188db2cbb41d6474841d27439a4aa979de136a073f62d6fabbe97b209",
    "neomundi.topologies-raccord-1.contrat.json": "5d21378375ccd780be065e941056e43546aa8a8fb6da2abb69911c093d5913ce"
   },
   "registre": "2026-12-02",
-  "registre_commit": "32b98863cdbf5f7695d20d1121527ffb69522dc3",
+  "registre_commit": "777053f5f981036d3aab4ed7768e06599a164c08",
   "registre_schema": 2,
   "catalogue_de_taches": "2026-12-01",
   "jeu_d_hypotheses": "prudent",

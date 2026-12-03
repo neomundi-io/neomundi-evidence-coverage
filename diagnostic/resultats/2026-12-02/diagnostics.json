@@ -22,9 +22,9 @@
     "corpus_referentiel_revision": "2026-12-03",
     "correspondances": "v1",
     "matrice": "2026-12-03",
-    "matrice_commit": "32b98863cdbf5f7695d20d1121527ffb69522dc3",
+    "matrice_commit": "777053f5f981036d3aab4ed7768e06599a164c08",
     "registre": "2026-12-02",
-    "registre_commit": "32b98863cdbf5f7695d20d1121527ffb69522dc3",
+    "registre_commit": "777053f5f981036d3aab4ed7768e06599a164c08",
     "catalogue_de_taches": "2026-12-01",
     "jeux_d_hypotheses": [
       "median",
