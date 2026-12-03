@@ -37,13 +37,20 @@ def cascade():
 def test_la_cascade_est_119_113_19_0(cascade) -> None:
     """🔴 Les quatre marches, et aucune ne se deduit d une autre.
 
-    ⚠ La marche `interpretation` est passee de 17 a 19 le 2026-12-02 : non pas
-    par un travail nouveau, mais parce que `analyse.json` etait epingle a une
-    revision perimee du referentiel -- `EVIDENCE-PRODUIT-01`.
+    | date | cascade | cause |
+    |---|---|---|
+    | 2026-12-02 | 119 / 113 / 17 / 0 | `analyse.json` etait epingle a une revision perimee -- `EVIDENCE-PRODUIT-01` |
+    | 2026-12-02 | 119 / 113 / **19** / 0 | reconciliation de la provenance, sans travail nouveau |
+    | 2026-12-03 | 119 / **119** / 19 / 0 | les six articles INSERES par 2026/1744 sont analyses sur l acte modificatif |
+
+    🔴 La marche `analyse` atteint le denominateur. ⚠ Cela ne veut PAS dire que
+    le corpus est interprete : la marche `interpretation` reste a **19**, et
+    `validation_juridique` a **0**. Une analyse mecanique complete n est pas une
+    interpretation, et une interpretation n est pas une validation.
     """
     assert cascade.denominateur == 119
     assert cascade.numerateur("inventaire") == 119
-    assert cascade.numerateur("analyse") == 113
+    assert cascade.numerateur("analyse") == 119
     assert cascade.numerateur("interpretation") == 19
     assert cascade.numerateur("validation_juridique") == 0
 
@@ -67,10 +74,46 @@ def test_le_niveau_4_est_a_ZERO_et_not_reviewed_n_est_pas_neutre(cascade) -> Non
     assert all(not a.valide_juridiquement for a in cascade.articles)
 
 
-def test_les_six_articles_NON_analyses_sont_les_inseres(cascade) -> None:
-    """Leur texte vit dans une citation de l acte modificatif."""
+def test_les_six_articles_INSERES_sont_desormais_analyses(cascade) -> None:
+    """🔴 L epreuve s est INVERSEE : elle gardait la lacune, elle garde la correction.
+
+    Sa premiere version assertait que les six inseres etaient NON analyses --
+    elle enregistrait le manque que `analyser_dispositions.py` declarait
+    lui-meme : « Lacune NOMMEE, a combler par une extraction dediee sur l acte
+    modificatif. » Elle est comblee.
+
+    ⚠ Et un COMPTE ne suffirait pas. Six articles analyses depuis n importe
+    quelle source satisferaient un compte ; l epreuve exige que leur source
+    soit DECLAREE comme l acte modificatif, parce qu un lecteur qui chercherait
+    leur texte dans l acte de base ne le trouverait pas.
+    """
+    import json
+
     non_analyses = {a.numero for a in cascade.articles if not a.analyse}
-    assert non_analyses == {"4a", "60a", "75a", "75b", "75c", "75d"}
+    assert not non_analyses, f"article(s) encore non analyse(s) : {sorted(non_analyses)}"
+
+    dispositions = json.loads(
+        (RACINE / "corpus/eu-ai-act/2026-07-27/dispositions.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    inseres = {"4a", "60a", "75a", "75b", "75c", "75d"}
+    sur_le_modificatif = {
+        str(a["numero"])
+        for a in dispositions["articles"]
+        if a.get("source") == "acte_modificatif"
+    }
+    assert sur_le_modificatif == inseres, (
+        "les articles declares lus sur l acte modificatif doivent etre "
+        f"exactement les six inseres -- obtenu {sorted(sur_le_modificatif)}"
+    )
+    # 🔴 Et chacun porte du texte : un article analyse sans phrase ni
+    # caractere serait un zero qui vient du lecteur, pas du texte.
+    for a in dispositions["articles"]:
+        if str(a["numero"]) not in inseres:
+            continue
+        assert a["caracteres_du_corps"] > 0, a["numero"]
+        assert a["marqueurs_bruts"] > 0, a["numero"]
 
 
 # --------------------------------------------------------------------------
@@ -107,15 +150,22 @@ def test_la_file_etroite_est_un_PLANCHER_et_l_elargie_la_borne(cascade) -> None:
     """Les deux bornes sortent ensemble, et dans cet ordre."""
     plancher = len(cascade.file_de_travail)
     elargie = len(cascade.file_de_travail_elargie)
-    # ⚠ Les DEUX bornes ont baisse de deux le 2026-12-02 -- 33 -> 31 et
-    # 77 -> 75 : deux articles de plus sont interpretes, donc deux de moins
-    # restent a instruire. La file baisse quand le travail avance, c est le
-    # sens attendu, et les comptes restent EXACTS pour que l autre sens se
-    # voie. 🔴 Les deux bougent ENSEMBLE, et il faut que ce soit le cas : une
-    # borne qui bouge seule signalerait que l une des deux files a ete
-    # recalculee sur une autre source que l autre.
-    assert plancher == 31
-    assert elargie == 75
+    # | date | plancher | elargie | cause |
+    # |---|---|---|---|
+    # | avant 12-02 | 33 | 77 | |
+    # | 2026-12-02 | 31 | 75 | deux articles de plus interpretes : la file BAISSE quand le travail avance |
+    # | 2026-12-03 | 33 | 80 | les six articles INSERES entrent dans l analyse, donc dans la file |
+    #
+    # 🔴 LA FILE REMONTE, et c est le sens ATTENDU. Les six inseres portaient
+    # `phrases_normatives: 0` : ils ne pouvaient pas entrer dans une file batie
+    # sur le normatif. Les analyser rend visible du travail qui existait deja.
+    # ⚠ Une file qui ne remonte jamais n est pas une file : c est un compteur
+    # de progres, et il flatterait.
+    #
+    # 🔴 Les deux bornes bougent ENSEMBLE : une borne qui bouge seule
+    # signalerait que l une des files a ete recalculee sur une autre source.
+    assert plancher == 33
+    assert elargie == 80
     assert plancher < elargie, (
         "la file elargie doit contenir l etroite : un article a operateur nomme "
         "porte par construction du normatif"
@@ -139,9 +189,12 @@ def test_les_decomptes_publient_les_DEUX_files(cascade) -> None:
     decomptes = cascade.decomptes()
     assert "file_de_travail_plancher" in decomptes
     assert "file_de_travail_elargie" in decomptes
-    assert decomptes["phrases_normatives"] == 781
-    assert decomptes["obligations_operateur"] == 132
-    assert decomptes["phrases_a_destinataire_indetermine"] == 336
+    # 🔴 Les trois ont monte le 2026-12-03, par l analyse des six articles
+    # INSERES : 781 -> 838 phrases, 132 -> 135 obligations d operateur,
+    # 336 -> 363 destinataires indetermines.
+    assert decomptes["phrases_normatives"] == 838
+    assert decomptes["obligations_operateur"] == 135
+    assert decomptes["phrases_a_destinataire_indetermine"] == 363
 
 
 # --------------------------------------------------------------------------
@@ -165,12 +218,26 @@ def _corpus_modifie(tmp_path: Path, fichier: str, mutation) -> Path:
 def test_une_analyse_qui_ne_couvre_PAS_l_inventaire_est_refusee(
     tmp_path: Path,
 ) -> None:
-    """🔴 Reduite aux articles analyses, elle rendrait 113 / 113."""
+    """🔴 Une analyse qui n atteint pas l inventaire doit etre REFUSEE.
+
+    ⚠ CETTE EPREUVE ETAIT DEVENUE MUETTE. Sa mutation retirait les articles
+    `analyse_mecanique != "faite"` -- or depuis le 2026-12-03 les 119 le sont
+    tous, donc elle ne retirait RIEN et le refus n etait plus exerce. Un refus
+    qu aucune mutation ne declenche est un refus qu on croit avoir.
+
+    🔴 La mutation retire desormais les six articles INSERES, nommement : ce
+    sont precisement ceux qui manquaient, et les retirer ramene l analyse a
+    113 / 119.
+    """
+    inseres = {"4a", "60a", "75a", "75b", "75c", "75d"}
 
     def mutation(brut: dict) -> None:
+        avant = len(brut["articles"])
         brut["articles"] = [
-            x for x in brut["articles"] if x["analyse_mecanique"] == "faite"
+            x for x in brut["articles"] if str(x["numero"]) not in inseres
         ]
+        # ⚠ La mutation doit MORDRE, sans quoi l epreuve ne prouve rien.
+        assert len(brut["articles"]) == avant - len(inseres)
 
     with pytest.raises(NiveauxRefuses, match="ne couvre pas l inventaire"):
         charger(_corpus_modifie(tmp_path, "dispositions.json", mutation))
@@ -230,10 +297,19 @@ def test_la_methode_declare_la_variante_ECARTEE_et_son_effet() -> None:
 
 
 def test_la_methode_declare_l_unite_ET_le_chiffre_brut() -> None:
-    """868 marqueurs pour 781 phrases : les deux sont publies."""
+    """929 marqueurs pour 838 phrases : les deux sont publies.
+
+    ⚠ 868 / 781 avant le 2026-12-03 ; l ecart vient de l analyse des six
+    articles INSERES. Les deux chiffres sont publies parce qu un marqueur n est
+    pas une phrase : plusieurs `shall` peuvent vivre dans la meme phrase, et
+    publier le seul total brut surcompterait les obligations.
+    """
     brut = json.loads((CORPUS / "dispositions.json").read_text(encoding="utf-8"))
-    assert brut["decomptes"]["marqueurs_bruts"] == 868
-    assert brut["decomptes"]["phrases_normatives"] == 781
+    assert brut["decomptes"]["marqueurs_bruts"] == 929
+    assert brut["decomptes"]["phrases_normatives"] == 838
+    # 🔴 Et l invariant qui vaut mieux que deux nombres : il y a TOUJOURS au
+    # moins autant de marqueurs que de phrases.
+    assert brut["decomptes"]["marqueurs_bruts"] >= brut["decomptes"]["phrases_normatives"]
     assert "PHRASE" in brut["methode"]["unite"]
 
 

@@ -38,13 +38,25 @@ def test_les_DEUX_perimetres_sont_coherents_avec_la_mesure_de_reference() -> Non
 
     # Le total strict EGALE la mesure de reference de la cascade.
     assert strict["total"] == reference["articles_a_obligation_d_operateur_STRICT"]
-    assert strict["total"] == 44
+    # 🔴 44 -> 46 le 2026-12-03 : l analyse des six articles INSERES par
+    # 2026/1744 fait entrer deux articles de plus dans le perimetre strict.
+    # ⚠ Le total MONTE quand l analyse s elargit, et c est le sens attendu :
+    # une file qui ne monte jamais flatterait l avancement.
+    assert strict["total"] == 46
     # Et chaque perimetre se boucle : total = instruits + a instruire.
     assert strict["total"] == strict["deja_instruits"] + strict["a_instruire"]
     assert large["total"] == large["deja_instruits"] + large["a_instruire"]
-    assert strict["a_instruire"] == 31
-    assert large["total"] == 55
-    assert large["a_instruire"] == 42
+    # | date | strict total / a instruire | large total / a instruire |
+    # |---|---|---|
+    # | 2026-12-02 | 44 / 31 | 55 / 42 |
+    # | 2026-12-03 | **46 / 33** | **59 / 46** |
+    assert strict["a_instruire"] == 33
+    assert large["total"] == 59
+    assert large["a_instruire"] == 46
+    # 🔴 L INVARIANT qui vaut mieux que quatre nombres : le large CONTIENT le
+    # strict, donc son total ne peut pas etre inferieur.
+    assert large["total"] >= strict["total"]
+    assert large["a_instruire"] >= strict["a_instruire"]
 
 
 def test_le_perimetre_LARGE_contient_le_perimetre_STRICT() -> None:
@@ -53,7 +65,8 @@ def test_le_perimetre_LARGE_contient_le_perimetre_STRICT() -> None:
     strict = {x["article"] for x in brut["articles_a_instruire_perimetre_STRICT"]}
     large = {x["article"] for x in brut["articles_a_instruire_perimetre_LARGE"]}
     assert strict <= large
-    assert len(large - strict) == 11
+    # 11 -> 13 le 2026-12-03, par l analyse des six articles INSERES.
+    assert len(large - strict) == 13
 
 
 def test_SIX_articles_instruits_echappent_a_l_analyse_mecanique() -> None:

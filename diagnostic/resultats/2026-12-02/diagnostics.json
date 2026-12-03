@@ -17,9 +17,9 @@
   },
   "provenance": {
     "corpus": "eu-ai-act/2026-07-27",
-    "corpus_referentiel_commit": "ee24a12f2f061d5419be804d906bf3638be48c7b",
-    "corpus_referentiel_sha256": "9c3011b95b4f4d983a25c91748bbf604e9183ad187ddaef0255e1885228dc883",
-    "corpus_referentiel_revision": "2026-12-01",
+    "corpus_referentiel_commit": "ae649755fdf92e4a3c2953e777dfa8478f111287",
+    "corpus_referentiel_sha256": "0548035125dbc34108408f1cf0474924053d9033946e112fcf273fb279466f7e",
+    "corpus_referentiel_revision": "2026-12-03",
     "correspondances": "v1",
     "matrice": "2026-12-01",
     "matrice_commit": "8c2d10e4ba0f720f859b0855d9cc32f1a27bed6f",

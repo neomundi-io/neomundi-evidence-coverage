@@ -12,12 +12,12 @@
     "depot": "neomundi-io/neomundi-evidence-dossiers",
     "visibilite": "prive",
     "ref": "origin/main",
-    "commit": "ee24a12f2f061d5419be804d906bf3638be48c7b",
+    "commit": "ae649755fdf92e4a3c2953e777dfa8478f111287",
     "chemin": "referentials/eu-ai-act/2026-07-27/referential.yaml",
-    "octets": 31238,
-    "sha256": "9c3011b95b4f4d983a25c91748bbf604e9183ad187ddaef0255e1885228dc883",
+    "octets": 32309,
+    "sha256": "0548035125dbc34108408f1cf0474924053d9033946e112fcf273fb279466f7e",
     "referential_version": "2026-07-27",
-    "referential_content_revision": "2026-12-01",
+    "referential_content_revision": "2026-12-03",
     "status_du_referentiel": "proposed"
   },
   "decomptes": {
