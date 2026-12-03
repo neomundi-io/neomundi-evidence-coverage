@@ -28,38 +28,38 @@
     ],
     "annexes_annoncees_par_l_inventaire": 14,
     "annexes_de_l_acte_de_base": 13,
-    "annexes_AJOUTEES_non_instruites": [
+    "annexes_AJOUTEES_desormais_instruites": [
       "XIV"
     ],
-    "pourquoi_les_ajoutees_sont_hors_portee": "🔴 Leur texte vit a l interieur d une citation de l acte modificatif, et non dans l acte de base. Lacune NOMMEE, a combler par une extraction dediee -- comme l a ete celle des six articles inseres."
+    "comment_les_ajoutees_sont_lues": "🟢 Leur texte vit a l interieur d une citation de l acte modificatif, et il est desormais lu la -- borne au guillemet fermant de l item, exactement comme celui des six articles inseres. La lacune NOMMEE au jalon precedent est COMBLEE, et le rapprochement porte maintenant sur les QUATORZE annexes annoncees."
   },
   "decomptes": {
-    "annexes_instruites": 13,
+    "annexes_instruites": 14,
     "annexes_annoncees": 14,
-    "elements_candidats": 189,
-    "points": 107,
-    "sous_points": 82,
+    "elements_candidats": 199,
+    "points": 111,
+    "sous_points": 88,
     "par_nature_de_chapeau": {
-      "autre": 3,
+      "autre": 4,
       "definition": 1,
       "enumeration": 2,
       "obligation": 7
     },
     "par_forme_de_numerotation": {
       "point_lettre": 1,
-      "point_numerote": 11,
+      "point_numerote": 12,
       "tiret": 1
     },
     "par_nature_de_preuve": {
       "appreciation_juridique": 13,
-      "indeterminee": 126,
+      "indeterminee": 136,
       "mesurable": 22,
       "organisationnelle": 28
     },
     "portant_au_moins_une_condition": 9,
     "portant_au_moins_une_exception": 0,
-    "portant_au_moins_une_dependance": 48,
-    "portant_au_moins_une_ambiguite": 158
+    "portant_au_moins_une_dependance": 53,
+    "portant_au_moins_une_ambiguite": 168
   },
   "annexes": {
     "I": {
@@ -69,6 +69,7 @@
       "forme_de_numerotation": "point_numerote",
       "points": 20,
       "sous_points": 2,
+      "origine": "acte_de_base",
       "caracteres": 5920,
       "empreinte_du_texte": "b067fd7dfe2a46e2896c8351caf343e1f4bee90acddebb85f930b184060a97ec"
     },
@@ -79,6 +80,7 @@
       "forme_de_numerotation": "point_numerote",
       "points": 8,
       "sous_points": 0,
+      "origine": "acte_de_base",
       "caracteres": 1422,
       "empreinte_du_texte": "a7ad26bf2879a04f0e5e6c8fcd54547c99e455aa21265e5200de1061edebb2ad"
     },
@@ -89,6 +91,7 @@
       "forme_de_numerotation": "point_numerote",
       "points": 7,
       "sous_points": 9,
+      "origine": "acte_de_base",
       "caracteres": 5313,
       "empreinte_du_texte": "9cc513d40922619971ae677db782b603641d2ebca3e9f92462d8b12b98987026"
     },
@@ -99,6 +102,7 @@
       "forme_de_numerotation": "tiret",
       "points": 16,
       "sous_points": 0,
+      "origine": "acte_de_base",
       "caracteres": 878,
       "empreinte_du_texte": "12499beb1dae2205a923ad1227adb71fa64b176958e553afdb444de5fafc903e"
     },
@@ -109,6 +113,7 @@
       "forme_de_numerotation": "point_numerote",
       "points": 9,
       "sous_points": 16,
+      "origine": "acte_de_base",
       "caracteres": 5773,
       "empreinte_du_texte": "b3f3a330d95d68d5afe691d1615c1968092bab42e428520dccccdd1ea8d30beb"
     },
@@ -119,6 +124,7 @@
       "forme_de_numerotation": "point_numerote",
       "points": 5,
       "sous_points": 0,
+      "origine": "acte_de_base",
       "caracteres": 900,
       "empreinte_du_texte": "26e962deba606a57b021506368fd16f06a37ccf824264ddbd2d9e2dd450f8fb5"
     },
@@ -129,6 +135,7 @@
       "forme_de_numerotation": "point_numerote",
       "points": 4,
       "sous_points": 0,
+      "origine": "acte_de_base",
       "caracteres": 728,
       "empreinte_du_texte": "ac696cc4b8f9d31c8cea87f45983475cf6d6140e492933cbc6b4563dac8cc205"
     },
@@ -139,6 +146,7 @@
       "forme_de_numerotation": "point_numerote",
       "points": 3,
       "sous_points": 11,
+      "origine": "acte_de_base",
       "caracteres": 3083,
       "empreinte_du_texte": "d568cb895bccd01786a8528778367f7ffec796b55cf4f5f0fe5c67fc7b612c89"
     },
@@ -149,6 +157,7 @@
       "forme_de_numerotation": "point_numerote",
       "points": 8,
       "sous_points": 24,
+      "origine": "acte_de_base",
       "caracteres": 7350,
       "empreinte_du_texte": "533e5a42fcfe7f472c346374f5139b4152aa59a15bbc02068a33cdb751609fdf"
     },
@@ -159,6 +168,7 @@
       "forme_de_numerotation": "point_numerote",
       "points": 5,
       "sous_points": 9,
+      "origine": "acte_de_base",
       "caracteres": 7936,
       "empreinte_du_texte": "80e770bb2bfcb5ca4f011a188d9f7af96502e263712a295f7725254962d73e3f"
     },
@@ -169,8 +179,20 @@
       "forme_de_numerotation": "point_numerote",
       "points": 2,
       "sous_points": 11,
+      "origine": "acte_de_base",
       "caracteres": 1535,
       "empreinte_du_texte": "7256ccefa872f3310db361fa2484eb8514d294002af676d59cf7711e5f3ab3e2"
+    },
+    "XIV": {
+      "chapeau": "Annex XIV The list of codes, categories and corresponding types of AI systems for the purpose of the notification procedure referred to in Article 30 specifying the scope of the designation as notified bodies",
+      "nature_du_chapeau": "autre",
+      "forme_qui_a_tranche": null,
+      "forme_de_numerotation": "point_numerote",
+      "points": 4,
+      "sous_points": 6,
+      "origine": "ajoute_par_2026_1744",
+      "caracteres": 2866,
+      "empreinte_du_texte": "448bbbeaffcf7ba02a64c04bd38206b72daab5133db24a0065195b8ae0ac5ca6"
     },
     "VIII": {
       "chapeau": "ANNEX VIII Information to be submitted upon the registration of high-risk AI systems in accordance with Article 49 Section A — Information to be submitted by providers of high-risk AI systems in accordance with Article 49(1) The following information shall be provided and thereafter kept up to date with regard to high-risk AI systems to be registered in accordance with Article 49(1):",
@@ -179,6 +201,7 @@
       "forme_de_numerotation": "point_numerote",
       "points": 13,
       "sous_points": 0,
+      "origine": "acte_de_base",
       "caracteres": 4001,
       "empreinte_du_texte": "903adbe07e1abfff83a358f251a64901ada4d406bb08cba5bb70e14419a52643"
     },
@@ -189,6 +212,7 @@
       "forme_de_numerotation": "point_lettre",
       "points": 7,
       "sous_points": 0,
+      "origine": "acte_de_base",
       "caracteres": 1588,
       "empreinte_du_texte": "4a053fea76253a31975f664b2896c817d9e5b4192d5949083a22c93aecafbd7e"
     }
@@ -5342,6 +5366,315 @@
         "training"
       ],
       "ambiguites_conservees": [],
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "exigence_candidate_id": "AIA-ANXXIV-P1",
+      "annexe": "XIV",
+      "point": "1",
+      "sous_point": null,
+      "intitule_officiel_de_l_annexe": "The list of codes, categories and corresponding types of AI systems for the purpose of the notification procedure referred to in Article 30 specifying the scope",
+      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XIV",
+      "source_fichier": "base-32024R1689.xhtml",
+      "texte": "1. Introduction Conformity assessment of high-risk AI systems pursuant to this Regulation may require the involvement of conformity assessment bodies. Only conformity assessment bodies that have been designated in accordance with this Regulation may carry out conformity assessments and only for the activities related to the types of AI systems concerned. The list of codes, categories, and corresponding types of AI systems sets the scope of the designation of conformity assessment bodies notified under Article 30.",
+      "empreinte_du_texte": "d13e06aed590296cca816062cdd8b0dc67fc6231adebad7073d202d059531e46",
+      "force_normative_heritee": {
+        "du_chapeau_de_l_annexe": "Annex XIV The list of codes, categories and corresponding types of AI systems for the purpose of the notification procedure referred to in Article 30 specifying the scope of the designation as notified bodies",
+        "nature": "autre",
+        "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+      },
+      "conditions_d_applicabilite": [],
+      "exceptions": [],
+      "reserves_sans_prejudice": [],
+      "dependances_reglementaires": [
+        {
+          "genre": "article_du_meme_acte",
+          "cible": "30"
+        }
+      ],
+      "nature_de_preuve_proposee": "indeterminee",
+      "indices_de_nature": [],
+      "ambiguites_conservees": [
+        "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer.",
+        "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+      ],
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "exigence_candidate_id": "AIA-ANXXIV-P2",
+      "annexe": "XIV",
+      "point": "2",
+      "sous_point": null,
+      "intitule_officiel_de_l_annexe": "The list of codes, categories and corresponding types of AI systems for the purpose of the notification procedure referred to in Article 30 specifying the scope",
+      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XIV",
+      "source_fichier": "base-32024R1689.xhtml",
+      "texte": "2. List of Codes, categories, and corresponding AI systems a. AI systems subject to Annex I AIA Code AIP 0102 AI systems subject to point 2 of Section A of Annex I AIP 0103 AI systems subject to point 3 of Section A of Annex I AIP 0104 AI systems subject to point 4 of Section A of Annex I AIP 0105 AI systems subject to point 5 of Section A of Annex I AIP 0106 AI systems subject to point 6 of Section A of Annex I AIP 0107 AI systems subject to point 7 of Section A of Annex I AIP 0108 AI systems subject to point 8 of Section A of Annex I AIP 0109 AI systems subject to point 9 of Section A of Annex I AIP 0110 AI systems subject to point 10 of Section A of Annex I AIP 0111 AI systems subject to point 11 of Section A of Annex I AIP 0112 AI systems subject to point 12 of Section A of Annex I b. AI systems subject to point 1 of Annex III AIA Code AIB 0201 Remote biometric identification systems AIB 0202 Biometric categorisation AI systems AIB 0203 Emotion recognition AI systems",
+      "empreinte_du_texte": "87142aeb9696f695d4902be234b958f9585e2a1dacccc9e900a6f6cb43376acd",
+      "force_normative_heritee": {
+        "du_chapeau_de_l_annexe": "Annex XIV The list of codes, categories and corresponding types of AI systems for the purpose of the notification procedure referred to in Article 30 specifying the scope of the designation as notified bodies",
+        "nature": "autre",
+        "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+      },
+      "conditions_d_applicabilite": [],
+      "exceptions": [],
+      "reserves_sans_prejudice": [],
+      "dependances_reglementaires": [
+        {
+          "genre": "annexe_du_meme_acte",
+          "cible": "I"
+        },
+        {
+          "genre": "annexe_du_meme_acte",
+          "cible": "III"
+        }
+      ],
+      "nature_de_preuve_proposee": "indeterminee",
+      "indices_de_nature": [],
+      "ambiguites_conservees": [
+        "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer.",
+        "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+      ],
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "exigence_candidate_id": "AIA-ANXXIV-P2A",
+      "annexe": "XIV",
+      "point": "2",
+      "sous_point": "a",
+      "intitule_officiel_de_l_annexe": "The list of codes, categories and corresponding types of AI systems for the purpose of the notification procedure referred to in Article 30 specifying the scope",
+      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XIV",
+      "source_fichier": "base-32024R1689.xhtml",
+      "texte": "a. AI systems subject to Annex I AIA Code AIP 0102 AI systems subject to point 2 of Section A of Annex I AIP 0103 AI systems subject to point 3 of Section A of Annex I AIP 0104 AI systems subject to point 4 of Section A of Annex I AIP 0105 AI systems subject to point 5 of Section A of Annex I AIP 0106 AI systems subject to point 6 of Section A of Annex I AIP 0107 AI systems subject to point 7 of Section A of Annex I AIP 0108 AI systems subject to point 8 of Section A of Annex I AIP 0109 AI systems subject to point 9 of Section A of Annex I AIP 0110 AI systems subject to point 10 of Section A of Annex I AIP 0111 AI systems subject to point 11 of Section A of Annex I AIP 0112 AI systems subject to point 12 of Section A of Annex I",
+      "empreinte_du_texte": "d119a779b7189ba2c7418b373bb425acfa422b50d466239d9904343bd0430965",
+      "force_normative_heritee": {
+        "du_chapeau_de_l_annexe": "Annex XIV The list of codes, categories and corresponding types of AI systems for the purpose of the notification procedure referred to in Article 30 specifying the scope of the designation as notified bodies",
+        "nature": "autre",
+        "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+      },
+      "conditions_d_applicabilite": [],
+      "exceptions": [],
+      "reserves_sans_prejudice": [],
+      "dependances_reglementaires": [
+        {
+          "genre": "annexe_du_meme_acte",
+          "cible": "I"
+        }
+      ],
+      "nature_de_preuve_proposee": "indeterminee",
+      "indices_de_nature": [],
+      "ambiguites_conservees": [
+        "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer.",
+        "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+      ],
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "exigence_candidate_id": "AIA-ANXXIV-P2B",
+      "annexe": "XIV",
+      "point": "2",
+      "sous_point": "b",
+      "intitule_officiel_de_l_annexe": "The list of codes, categories and corresponding types of AI systems for the purpose of the notification procedure referred to in Article 30 specifying the scope",
+      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XIV",
+      "source_fichier": "base-32024R1689.xhtml",
+      "texte": "b. AI systems subject to point 1 of Annex III AIA Code AIB 0201 Remote biometric identification systems AIB 0202 Biometric categorisation AI systems AIB 0203 Emotion recognition AI systems",
+      "empreinte_du_texte": "6d19c06e86a7f2ce2df6ff02e2c6acba37ded902683fdc33666e361136920d00",
+      "force_normative_heritee": {
+        "du_chapeau_de_l_annexe": "Annex XIV The list of codes, categories and corresponding types of AI systems for the purpose of the notification procedure referred to in Article 30 specifying the scope of the designation as notified bodies",
+        "nature": "autre",
+        "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+      },
+      "conditions_d_applicabilite": [],
+      "exceptions": [],
+      "reserves_sans_prejudice": [],
+      "dependances_reglementaires": [
+        {
+          "genre": "annexe_du_meme_acte",
+          "cible": "III"
+        }
+      ],
+      "nature_de_preuve_proposee": "indeterminee",
+      "indices_de_nature": [],
+      "ambiguites_conservees": [
+        "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer.",
+        "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+      ],
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "exigence_candidate_id": "AIA-ANXXIV-P3",
+      "annexe": "XIV",
+      "point": "3",
+      "sous_point": null,
+      "intitule_officiel_de_l_annexe": "The list of codes, categories and corresponding types of AI systems for the purpose of the notification procedure referred to in Article 30 specifying the scope",
+      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XIV",
+      "source_fichier": "base-32024R1689.xhtml",
+      "texte": "3. AI technology-specific codes a. Symbolic AI and expert systems AIA Code AIH 0101 AI systems based on symbolic AI, expert and knowledge-based systems, and AI systems based on search and optimisation b. Machine learning, excluding generative AI and general-purpose AI systems AIA Code AIH 0201 AI systems that process structured data AIH 0202 AI systems that process signal and audio data AIH 0203 AI systems that process text data AIH 0204 AI systems that process image and video AIH 0205 AI systems that learn from their environment, excluding AI systems covered under AIH 0401 c. AI systems based on general-purpose AI models or generative AI AIA Code AIH 0301 generative AI systems, including AI systems based on general-purpose AI models d. Emerging AI technologies AIA Code AIH 0401 AI systems based on other emerging AI technologies not covered by other codes, including Agentic AI",
+      "empreinte_du_texte": "d9da19a882a33e03a7367d87854ea85bb1c0733c681e6be12cf7b3f9d737e8fa",
+      "force_normative_heritee": {
+        "du_chapeau_de_l_annexe": "Annex XIV The list of codes, categories and corresponding types of AI systems for the purpose of the notification procedure referred to in Article 30 specifying the scope of the designation as notified bodies",
+        "nature": "autre",
+        "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+      },
+      "conditions_d_applicabilite": [],
+      "exceptions": [],
+      "reserves_sans_prejudice": [],
+      "dependances_reglementaires": [],
+      "nature_de_preuve_proposee": "indeterminee",
+      "indices_de_nature": [],
+      "ambiguites_conservees": [
+        "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer.",
+        "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+      ],
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "exigence_candidate_id": "AIA-ANXXIV-P3A",
+      "annexe": "XIV",
+      "point": "3",
+      "sous_point": "a",
+      "intitule_officiel_de_l_annexe": "The list of codes, categories and corresponding types of AI systems for the purpose of the notification procedure referred to in Article 30 specifying the scope",
+      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XIV",
+      "source_fichier": "base-32024R1689.xhtml",
+      "texte": "a. Symbolic AI and expert systems AIA Code AIH 0101 AI systems based on symbolic AI, expert and knowledge-based systems, and AI systems based on search and optimisation",
+      "empreinte_du_texte": "b373bb5bba7676eb6002fe07963c3c39ddee42ffcfc998f6f455f893deebddda",
+      "force_normative_heritee": {
+        "du_chapeau_de_l_annexe": "Annex XIV The list of codes, categories and corresponding types of AI systems for the purpose of the notification procedure referred to in Article 30 specifying the scope of the designation as notified bodies",
+        "nature": "autre",
+        "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+      },
+      "conditions_d_applicabilite": [],
+      "exceptions": [],
+      "reserves_sans_prejudice": [],
+      "dependances_reglementaires": [],
+      "nature_de_preuve_proposee": "indeterminee",
+      "indices_de_nature": [],
+      "ambiguites_conservees": [
+        "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer.",
+        "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+      ],
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "exigence_candidate_id": "AIA-ANXXIV-P3B",
+      "annexe": "XIV",
+      "point": "3",
+      "sous_point": "b",
+      "intitule_officiel_de_l_annexe": "The list of codes, categories and corresponding types of AI systems for the purpose of the notification procedure referred to in Article 30 specifying the scope",
+      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XIV",
+      "source_fichier": "base-32024R1689.xhtml",
+      "texte": "b. Machine learning, excluding generative AI and general-purpose AI systems AIA Code AIH 0201 AI systems that process structured data AIH 0202 AI systems that process signal and audio data AIH 0203 AI systems that process text data AIH 0204 AI systems that process image and video AIH 0205 AI systems that learn from their environment, excluding AI systems covered under AIH 0401",
+      "empreinte_du_texte": "2c56a3e499957b5752c66aaf2124f6958e8f79f957fddc5ec71617e4c72df4e6",
+      "force_normative_heritee": {
+        "du_chapeau_de_l_annexe": "Annex XIV The list of codes, categories and corresponding types of AI systems for the purpose of the notification procedure referred to in Article 30 specifying the scope of the designation as notified bodies",
+        "nature": "autre",
+        "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+      },
+      "conditions_d_applicabilite": [],
+      "exceptions": [],
+      "reserves_sans_prejudice": [],
+      "dependances_reglementaires": [],
+      "nature_de_preuve_proposee": "indeterminee",
+      "indices_de_nature": [],
+      "ambiguites_conservees": [
+        "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer.",
+        "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+      ],
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "exigence_candidate_id": "AIA-ANXXIV-P3C",
+      "annexe": "XIV",
+      "point": "3",
+      "sous_point": "c",
+      "intitule_officiel_de_l_annexe": "The list of codes, categories and corresponding types of AI systems for the purpose of the notification procedure referred to in Article 30 specifying the scope",
+      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XIV",
+      "source_fichier": "base-32024R1689.xhtml",
+      "texte": "c. AI systems based on general-purpose AI models or generative AI AIA Code AIH 0301 generative AI systems, including AI systems based on general-purpose AI models",
+      "empreinte_du_texte": "53ad33ee664a828c48033d9a092466e93bace47ff3862593ba2777ca4b239572",
+      "force_normative_heritee": {
+        "du_chapeau_de_l_annexe": "Annex XIV The list of codes, categories and corresponding types of AI systems for the purpose of the notification procedure referred to in Article 30 specifying the scope of the designation as notified bodies",
+        "nature": "autre",
+        "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+      },
+      "conditions_d_applicabilite": [],
+      "exceptions": [],
+      "reserves_sans_prejudice": [],
+      "dependances_reglementaires": [],
+      "nature_de_preuve_proposee": "indeterminee",
+      "indices_de_nature": [],
+      "ambiguites_conservees": [
+        "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer.",
+        "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+      ],
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "exigence_candidate_id": "AIA-ANXXIV-P3D",
+      "annexe": "XIV",
+      "point": "3",
+      "sous_point": "d",
+      "intitule_officiel_de_l_annexe": "The list of codes, categories and corresponding types of AI systems for the purpose of the notification procedure referred to in Article 30 specifying the scope",
+      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XIV",
+      "source_fichier": "base-32024R1689.xhtml",
+      "texte": "d. Emerging AI technologies AIA Code AIH 0401 AI systems based on other emerging AI technologies not covered by other codes, including Agentic AI",
+      "empreinte_du_texte": "3d35812e8050b45df6fdb2b9b3409bcde7b5b1250867914ab99d90f872bd094b",
+      "force_normative_heritee": {
+        "du_chapeau_de_l_annexe": "Annex XIV The list of codes, categories and corresponding types of AI systems for the purpose of the notification procedure referred to in Article 30 specifying the scope of the designation as notified bodies",
+        "nature": "autre",
+        "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+      },
+      "conditions_d_applicabilite": [],
+      "exceptions": [],
+      "reserves_sans_prejudice": [],
+      "dependances_reglementaires": [],
+      "nature_de_preuve_proposee": "indeterminee",
+      "indices_de_nature": [],
+      "ambiguites_conservees": [
+        "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer.",
+        "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+      ],
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "exigence_candidate_id": "AIA-ANXXIV-P4",
+      "annexe": "XIV",
+      "point": "4",
+      "sous_point": null,
+      "intitule_officiel_de_l_annexe": "The list of codes, categories and corresponding types of AI systems for the purpose of the notification procedure referred to in Article 30 specifying the scope",
+      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_XIV",
+      "source_fichier": "base-32024R1689.xhtml",
+      "texte": "4. Application for designation Conformity assessment bodies shall use the lists of codes, categories and corresponding types of AI systems set out in this Annex when specifying the types of AI systems in the application for designation referred to in Article 29.",
+      "empreinte_du_texte": "83a60ba333318b5128f181b64808099717202cb88515daffffcb160636fcb1fc",
+      "force_normative_heritee": {
+        "du_chapeau_de_l_annexe": "Annex XIV The list of codes, categories and corresponding types of AI systems for the purpose of the notification procedure referred to in Article 30 specifying the scope of the designation as notified bodies",
+        "nature": "autre",
+        "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+      },
+      "conditions_d_applicabilite": [],
+      "exceptions": [],
+      "reserves_sans_prejudice": [],
+      "dependances_reglementaires": [
+        {
+          "genre": "article_du_meme_acte",
+          "cible": "29"
+        }
+      ],
+      "nature_de_preuve_proposee": "indeterminee",
+      "indices_de_nature": [],
+      "ambiguites_conservees": [
+        "chapeau_de_nature_INDETERMINEE : la forme du chapeau n est pas reconnue, donc la force normative de cet element n est pas attribuee. Lui en preter une serait l inventer.",
+        "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+      ],
       "review_status": "extracted",
       "checked_on": null
     },

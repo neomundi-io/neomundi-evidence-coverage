@@ -495,6 +495,37 @@ jobs:
         run: python scripts/instruire_annexes.py --corpus corpus/eu-ai-act/2026-07-27 --verifier
 
       # ⚠ Le refus sur octets alteres est EPROUVE, pas seulement declare.
+      # 🔴 C01 revue juridique. Les dossiers des lots 1 et 2 se regenerent a
+      # l identique, et leur TROISIEME colonne est VIDE par construction.
+      - name: le dossier de revue du lot 1 se regenere a l identique
+        run: python scripts/dossier_de_revue.py --corpus corpus/eu-ai-act/2026-07-27 --lot 1 --verifier
+
+      - name: le dossier de revue du lot 2 se regenere a l identique
+        run: python scripts/dossier_de_revue.py --corpus corpus/eu-ai-act/2026-07-27 --lot 2 --verifier
+
+      # 🔴 AUCUNE decision dans un dossier produit par ce depot, et AUCUN
+      # `checked_on`. C est la propriete dont tout le reste depend.
+      - name: aucun dossier de revue ne porte de decision ni de checked_on
+        run: |
+          python - <<'FIN'
+          import json
+          from pathlib import Path
+          for lot in ("1", "2"):
+              d = json.loads(Path(f"corpus/eu-ai-act/2026-07-27/revue-lot-{lot}.json").read_text(encoding="utf-8"))
+              assert d["decomptes"]["decisions_renseignees"] == 0, lot
+              for f in d["fiches"]:
+                  assert f["decision_juridique"]["decision"] is None, f["identifiant_stable"]
+                  assert f["checked_on"] is None, f["identifiant_stable"]
+                  assert f["review_status"] == "extracted", f["identifiant_stable"]
+              print(f"lot {lot} : {len(d['fiches'])} fiches, 0 decision, 0 checked_on")
+          FIN
+
+      - name: un lot de revue inconnu est REFUSE
+        run: |
+          code=0
+          python scripts/dossier_de_revue.py --corpus corpus/eu-ai-act/2026-07-27 --lot 99 || code=$?
+          test "$code" != "0" && echo "🟢 refus attendu sur un lot inconnu"             || { echo "🔴 un lot inconnu a ete ACCEPTE"; exit 1; }
+
       - name: l instruction des annexes REFUSE un corpus absent
         run: |
           code=0

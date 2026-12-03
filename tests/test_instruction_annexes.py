@@ -107,7 +107,7 @@ def test_la_methode_par_PHRASE_est_structurellement_aveugle_aux_annexes() -> Non
 
 def test_l_instruction_par_POINT_voit_beaucoup_plus(document) -> None:
     """🟢 189 éléments contre 44 phrases : le facteur est de quatre."""
-    assert document["decomptes"]["elements_candidats"] > 150
+    assert document["decomptes"]["elements_candidats"] > 150  # 199 au 2026-12-03
     assert (
         document["decomptes"]["points"] + document["decomptes"]["sous_points"]
         == document["decomptes"]["elements_candidats"]
@@ -251,12 +251,25 @@ def test_un_chapeau_de_nature_AUTRE_laisse_ses_points_sans_force(document) -> No
     ⚠ Leur prêter une force serait l'inventer. Une correction dont le périmètre
     dépasse le défaut est une seconde erreur.
     """
+    # | date | chapeaux `autre` | cause |
+    # |---|---|---|
+    # | 2026-12-03 (matin) | VI · VII · X | trois titres NUS |
+    # | 2026-12-03 (soir) | + **XIV** | l annexe AJOUTEE est instruite, et son chapeau est aussi un titre nu |
+    #
+    # 🔴 Le chapeau de l annexe XIV est « Annex XIV The list of codes,
+    # categories and corresponding types of AI systems for the purpose of the
+    # notification procedure referred to in Article 30 » : un titre, sans
+    # verbe normatif. Sa phrase normative vit dans son point 4 --
+    # « Conformity assessment bodies shall use the lists of codes... ».
+    #
+    # ⚠ `autre` reste le classement JUSTE : lui preter une force depuis son
+    # titre serait l inventer.
     sans_force = {
         numero
         for numero, valeur in document["annexes"].items()
         if valeur["nature_du_chapeau"] == "autre"
     }
-    assert sans_force == {"VI", "VII", "X"}, sans_force
+    assert sans_force == {"VI", "VII", "X", "XIV"}, sans_force
     for numero in sans_force:
         assert document["annexes"][numero]["forme_qui_a_tranche"] is None
     for ligne in document["elements_candidats"]:
@@ -349,11 +362,28 @@ def test_les_annexes_AJOUTEES_sont_NOMMEES_et_hors_portee(document) -> None:
     extraction — et elle est **nommée**, comme l'ont été les six articles
     insérés avant d'être instruits.
     """
+    # 🔴 L EPREUVE S EST INVERSEE, et c est la reconciliation d un invariant
+    # que j avais MOI-MEME rompu. Le jalon du matin annoncait « exhaustivite
+    # mecanique 128 / 128 — 100 % » en EXCLUANT l annexe XIV du denominateur.
+    #
+    # ⚠ Un denominateur qui exclut ce qui manque rend TOUJOURS 100 %. Et c est
+    # exactement le defaut que `analyser_dispositions` nommait pour les six
+    # articles inseres : « les omettre les ferait disparaitre du denominateur,
+    # et un denominateur ampute surevalue tout taux au-dessus ». Je l ai commis
+    # en l ayant ecrit.
+    #
+    # 🟢 L annexe XIV est desormais LUE dans l acte modificatif, bornee au
+    # guillemet fermant de son item -- meme borne que les six articles
+    # inseres -- et le rapprochement porte sur les QUATORZE annexes annoncees.
     provenance = document["provenance"]
     assert provenance["annexes_de_l_acte_de_base"] == 13
     assert provenance["annexes_annoncees_par_l_inventaire"] == 14
-    assert provenance["annexes_AJOUTEES_non_instruites"] == ["XIV"]
-    assert "NOMMEE" in provenance["pourquoi_les_ajoutees_sont_hors_portee"]
+    assert provenance["annexes_AJOUTEES_desormais_instruites"] == ["XIV"]
+    assert "COMBLEE" in provenance["comment_les_ajoutees_sont_lues"]
+    # 🔴 ET L INVARIANT LUI-MEME : toutes les annexes annoncees sont instruites.
+    assert document["decomptes"]["annexes_instruites"] == document["decomptes"][
+        "annexes_annoncees"
+    ] == 14
 
 
 def test_la_provenance_declare_les_empreintes_des_DEUX_actes(document) -> None:

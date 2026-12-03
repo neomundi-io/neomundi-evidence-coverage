@@ -155,6 +155,34 @@ def _exiger(condition: bool, message: str) -> None:
         raise AnnexesRefusees(message)
 
 
+def _annexes_ajoutees(texte_modificatif: str) -> dict[str, str]:
+    """Le corps de chaque annexe AJOUTEE, borne dans la citation qui l ajoute.
+
+    🔴 MEME BORNE QUE LES ARTICLES INSERES, et pour la meme raison : le JO
+    entoure de guillemets le texte ajoute, et ce qui suit le guillemet fermant
+    appartient a l acte modificatif. Mesure : sans la borne, le corps de
+    l annexe XIV se terminait par « ... referred to in Article 29.'. Article 2 »
+    -- l article 2 de 2026/1744, qui n est pas dans l annexe.
+
+    ⚠ L extracteur d items est REUTILISE (`construire_corpus`), jamais reecrit.
+    """
+    from construire_corpus import _items_d_amendement
+
+    ajoutees: dict[str, str] = {}
+    for item in _items_d_amendement(texte_modificatif):
+        brut = str(item["texte"])
+        chapeau = re.split(r"[‘“«]", brut, maxsplit=1)[0]
+        if not re.search(r"following Annex(?:es)? (?:is|are) added", chapeau, re.I):
+            continue
+        for trouve in re.finditer(r"[‘“«]\s*Annex\s+([IVX]+)", brut):
+            numero = trouve.group(1)
+            reste = brut[trouve.start() :]
+            ferme = re.search(r"[’”»]", reste[1:])
+            corps = reste[1 : 1 + ferme.start()] if ferme else reste[1:]
+            ajoutees[numero] = _plat(corps)
+    return ajoutees
+
+
 def nature_du_chapeau(chapeau: str) -> tuple[str, str | None]:
     """La nature d'un chapeau et la forme qui l'a fait pencher.
 
@@ -181,7 +209,23 @@ def nature_du_chapeau(chapeau: str) -> tuple[str, str | None]:
 #: ⚠ Les deux dernières sont des REPLIS : elles ne s'appliquent que lorsque la
 #: forme principale ne trouve rien. Les appliquer toujours découperait deux
 #: fois les annexes qui portent les deux formes.
-FORMES_DE_NUMEROTATION: tuple[str, ...] = ("point_numerote", "point_lettre", "tiret")
+FORMES_DE_NUMEROTATION: tuple[str, ...] = (
+    "point_numerote",
+    "point_lettre",
+    "tiret",
+)
+
+#: 🔴 Domaine FERMÉ des formes de SOUS-numérotation, et il en faut deux.
+#:
+#:   `paren`  `(a)` `(b)` `(c)`   les treize annexes de l acte de base
+#:   `point`  `a.` `b.` `c.`      l annexe XIV, ajoutee par 2026/1744
+#:
+#: ⚠ L annexe XIV emploie `a.` et non `(a)`. Chercher la seule forme `(a)` y
+#: rendait ZERO sous-point, et ses six categories de codes de designation
+#: etaient perdues. La seconde forme est un REPLI : elle ne s applique que si
+#: la premiere ne trouve rien, sans quoi un `a.` cite dans une phrase de l acte
+#: de base deviendrait un sous-point.
+FORMES_DE_SOUS_NUMEROTATION: tuple[str, ...] = ("paren", "point")
 
 
 def _sequence_croissante(
@@ -257,11 +301,29 @@ def segmenter(plat: str) -> tuple[str, list[dict[str, Any]]]:
             retenues = _sequence_croissante(
                 corps, r"\(([a-z])\)\s", "a", lambda lettre: chr(ord(lettre) + 1)
             )
+            forme_sous = "paren"
+            # 🔴 REPLI : la forme `a.` de l annexe XIV. Chercher la seule forme
+            # `(a)` y rendait ZERO sous-point, et ses six categories de codes
+            # de designation etaient perdues.
+            if not retenues:
+                retenues = _sequence_croissante(
+                    corps,
+                    r"(?:^|\s)([a-z])\.\s+[A-Z]",
+                    "a",
+                    lambda lettre: chr(ord(lettre) + 1),
+                )
+                forme_sous = "point"
             for rang2, (pos2, lettre2) in enumerate(retenues):
                 fin2 = (
                     retenues[rang2 + 1][0] if rang2 + 1 < len(retenues) else len(corps)
                 )
-                sous.append({"lettre": lettre2, "texte": _plat(corps[pos2:fin2])})
+                sous.append(
+                    {
+                        "lettre": lettre2,
+                        "texte": _plat(corps[pos2:fin2]),
+                        "forme": forme_sous,
+                    }
+                )
 
         points.append(
             {
@@ -350,21 +412,38 @@ def instruire(corpus: Path) -> dict[str, Any]:
     annonces = {str(a["numero"]): a for a in inventaire["annexes"]}
 
     corps_par_annexe = _texte_des_annexes(textes["acte_de_base"])
+    # 🔴 LES ANNEXES AJOUTEES, lues dans l acte MODIFICATIF. Leur texte vit a
+    # l interieur d une citation, exactement comme celui des six articles
+    # inseres -- et la borne est la meme : le guillemet fermant de l item.
+    #
+    # ⚠ Sans cette lecture, le jalon precedent annoncait « 128 / 128 — 100 % »
+    # en EXCLUANT l annexe XIV du denominateur. Un denominateur qui exclut ce
+    # qui manque rend TOUJOURS 100 %, et c est le defaut que ce depot nomme
+    # lui-meme depuis les six articles inseres.
+    corps_par_annexe.update(_annexes_ajoutees(textes["acte_modificatif"]))
     # 🔴 Le rapprochement AVANT l instruction. L annexe XIV est AJOUTEE par
     # l amendement : son texte vit dans une citation, pas dans l acte de base.
     # L omettre en silence amputerait le denominateur, et un denominateur
     # ampute surevalue tout taux au-dessus.
     de_base = {n for n, a in annonces.items() if a.get("origine") == "acte_de_base"}
-    _exiger(
-        de_base <= set(corps_par_annexe),
-        "annexe(s) de l acte de base absente(s) du decoupage : "
-        f"{sorted(de_base - set(corps_par_annexe))}",
-    )
     ajoutees = sorted(set(annonces) - de_base)
+    # 🔴 LE RAPPROCHEMENT EST DESORMAIS TOTAL. Il portait sur les seules
+    # annexes de l acte de base, et laissait donc l annexe XIV hors du
+    # denominateur sans que rien ne crie.
+    #
+    # ⚠ Un rapprochement qui ne porte que sur ce qu on sait lire ne mesure pas
+    # l exhaustivite : il mesure la lecture.
+    manquantes = sorted(set(annonces) - set(corps_par_annexe))
+    _exiger(
+        not manquantes,
+        f"annexe(s) annoncee(s) par l inventaire et ABSENTE(s) du decoupage : "
+        f"{manquantes}. 🔴 Le denominateur serait ampute, et tout taux "
+        "au-dessus surevalue.",
+    )
 
     lignes: list[dict[str, Any]] = []
     par_annexe: dict[str, dict[str, Any]] = {}
-    for numero in sorted(de_base, key=lambda n: (len(n), n)):
+    for numero in sorted(annonces, key=lambda n: (len(n), n)):
         plat = _plat(corps_par_annexe[numero])
         chapeau, points = segmenter(plat)
         nature_ch, forme = nature_du_chapeau(chapeau)
@@ -377,6 +456,7 @@ def instruire(corpus: Path) -> dict[str, Any]:
             ),
             "points": len(points),
             "sous_points": sum(len(p["sous_points"]) for p in points),
+            "origine": annonces[numero].get("origine"),
             "caracteres": len(plat),
             "empreinte_du_texte": hashlib.sha256(plat.encode("utf-8")).hexdigest(),
         }
@@ -495,12 +575,14 @@ def instruire(corpus: Path) -> dict[str, Any]:
             ],
             "annexes_annoncees_par_l_inventaire": len(annonces),
             "annexes_de_l_acte_de_base": len(de_base),
-            "annexes_AJOUTEES_non_instruites": ajoutees,
-            "pourquoi_les_ajoutees_sont_hors_portee": (
-                "🔴 Leur texte vit a l interieur d une citation de l acte "
-                "modificatif, et non dans l acte de base. Lacune NOMMEE, a "
-                "combler par une extraction dediee -- comme l a ete celle des "
-                "six articles inseres."
+            "annexes_AJOUTEES_desormais_instruites": ajoutees,
+            "comment_les_ajoutees_sont_lues": (
+                "🟢 Leur texte vit a l interieur d une citation de l acte "
+                "modificatif, et il est desormais lu la -- borne au guillemet "
+                "fermant de l item, exactement comme celui des six articles "
+                "inseres. La lacune NOMMEE au jalon precedent est COMBLEE, et "
+                "le rapprochement porte maintenant sur les QUATORZE annexes "
+                "annoncees."
             ),
         },
         "decomptes": {
