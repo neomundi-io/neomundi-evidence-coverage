@@ -14,15 +14,15 @@
     "pourquoi_deux": "🔴 Un article peut porter une obligation dont le destinataire est l operateur SEUL, ou l un de plusieurs. Les additionner rendait la file incoherente avec la mesure de reference : elle annoncait « 44 a instruire » quand la reference dit « 44 articles AU TOTAL », dont 17 deja instruits.",
     "strict": {
       "critere": "au moins une phrase dont le destinataire est l operateur SEUL",
-      "total": 46,
+      "total": 45,
       "deja_instruits": 13,
-      "a_instruire": 33
+      "a_instruire": 32
     },
     "large": {
       "critere": "l operateur est l UN des destinataires",
-      "total": 59,
+      "total": 58,
       "deja_instruits": 13,
-      "a_instruire": 46
+      "a_instruire": 45
     }
   },
   "le_constat_le_plus_IMPORTANT": {
@@ -39,19 +39,14 @@
   },
   "mesures_de_reference": {
     "articles_du_corpus": 119,
-    "articles_a_obligation_d_operateur_STRICT": 46,
+    "articles_a_obligation_d_operateur_STRICT": 45,
     "articles_deja_instruits": 19,
     "articles_deja_instruits_a_completer": 18,
-    "phrases_normatives": 838,
-    "obligations_operateur": 135,
-    "phrases_a_destinataire_indetermine": 363
+    "phrases_normatives": 794,
+    "obligations_operateur": 126,
+    "phrases_a_destinataire_indetermine": 340
   },
   "articles_a_instruire_perimetre_STRICT": [
-    {
-      "article": "113",
-      "obligations_d_operateur": 9,
-      "phrases_a_destinataire_indetermine": 27
-    },
     {
       "article": "43",
       "obligations_d_operateur": 5,
@@ -214,11 +209,6 @@
     }
   ],
   "articles_a_instruire_perimetre_LARGE": [
-    {
-      "article": "113",
-      "obligations_d_operateur": 10,
-      "phrases_a_destinataire_indetermine": 27
-    },
     {
       "article": "79",
       "obligations_d_operateur": 6,
@@ -539,7 +529,7 @@
   ],
   "limites": [
     "🔴 La classification des destinataires est MECANIQUE : elle sort du sujet grammatical des phrases normatives. Un article peut figurer ici et ne rien valoir -- c est a la relecture de le dire.",
-    "⚠ 363 phrases normatives sur 838 ont un destinataire INDETERMINE. Ce n est pas une absence d obligation : c est une absence de certitude sur qui la porte, et elle est comptee a part.",
+    "⚠ 340 phrases normatives sur 794 ont un destinataire INDETERMINE. Ce n est pas une absence d obligation : c est une absence de certitude sur qui la porte, et elle est comptee a part.",
     "🔴 6 articles instruits echappent a l analyse mecanique. La file n est donc pas un sur-ensemble : elle dit ou regarder, pas tout ce qu il reste.",
     "⚠ Les annexes ne figurent pas dans cette file. L annexe IV porte la liste des elements de documentation technique attendus -- le gisement le plus dense du texte -- et sa decomposition demande une methode differente de celle des articles."
   ]

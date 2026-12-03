@@ -155,7 +155,31 @@ def _classer(prefixe: str) -> tuple[str, list[str]]:
 
 
 def _articles_du_texte(texte: str) -> list[tuple[str, str]]:
-    """Le corps plat de chaque article de l acte de base, borne par le suivant."""
+    """Le corps plat de chaque article, borne par le suivant -- ou par l ANNEXE.
+
+    🔴 LE DERNIER ARTICLE NE S ARRETE PAS A LA FIN DU DOCUMENT. Apres le
+    dernier article du dispositif viennent les ANNEXES, et une borne a
+    `len(texte)` les avale toutes.
+
+    ⚠ Defaut MESURE le 2026-12-03 sur l acte de base :
+
+        art. 113   61 507 caracteres captures   -- 32x la mediane (1 927)
+                   contenait les TREIZE annexes
+
+    Consequence : les phrases classees `operateur` de l article 113 venaient
+    des annexes VII et VIII -- « ANNEX VIII Information to be submitted upon
+    the registration » y figurait litteralement. Avec **9** obligations
+    d operateur ainsi comptees, l article 113 -- « Entry into force and
+    application », qui ne porte AUCUNE obligation substantielle -- arrivait
+    **premier** de la file de travail STRICT. L instruction aurait commence
+    par le mauvais article.
+
+    🔴 Et c est la MEME faute que pour les articles inseres, au niveau
+    general : une borne de fin prise « jusqu au prochain repere du meme type »
+    ignore qu un autre type de repere peut survenir avant. Corriger le cas
+    particulier sans poser la regle au niveau general laisse le defaut
+    ailleurs -- c est `R1`, pour la quatrieme fois.
+    """
     bornes = [
         (trouve.start(), trouve.group(1))
         for trouve in re.finditer(r'<div[^>]*\sid="art_(\d+)"', texte)
@@ -163,9 +187,25 @@ def _articles_du_texte(texte: str) -> list[tuple[str, str]]:
     if not bornes:
         msg = "aucun article localise dans les octets fournis"
         raise AnalyseRefusee(msg)
+
+    # 🔴 La premiere ANNEXE borne le dernier article. Meme idiome d ancre que
+    # les articles -- `<div id="anx_...">` --, pour que deux lecteurs du meme
+    # texte n en aient pas deux decoupages.
+    annexes = [t.start() for t in re.finditer(r'<div[^>]*\sid="anx_', texte)]
+    fin_du_dispositif = min(annexes) if annexes else len(texte)
+
     corps: list[tuple[str, str]] = []
     for rang, (debut, numero) in enumerate(bornes):
-        fin = bornes[rang + 1][0] if rang + 1 < len(bornes) else len(texte)
+        fin = bornes[rang + 1][0] if rang + 1 < len(bornes) else fin_du_dispositif
+        # ⚠ Un article qui commencerait APRES la premiere annexe serait une
+        # anomalie de structure : on ne le tronque pas en silence.
+        if fin <= debut:
+            msg = (
+                f"l article {numero} commence apres la premiere annexe "
+                f"(position {debut} > {fin_du_dispositif}) : la structure du "
+                "document n est pas celle qu on attend"
+            )
+            raise AnalyseRefusee(msg)
         corps.append((numero, _plat(texte[debut:fin])))
     return corps
 
