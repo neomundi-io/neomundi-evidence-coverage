@@ -54,6 +54,16 @@ Codes de sortie :
 | `0` | écrit, ou à jour en `--verifier` |
 | `1` | `--verifier` : l'artefact ne correspond plus au recalcul |
 | `2` | une entrée est absente, altérée, ou le rapprochement échoue |
+| `3` | **NON TESTÉ** en `--verifier` : le dépôt voisin n'est pas joignable. 🔴 Ce n'est PAS un accord |
+
+🔴 **Pourquoi un `3` et non un `0`.** Le dépôt des candidats est **privé**, et
+l'organisation ne porte aucun secret inter-dépôts : la CI de ce dépôt **ne
+peut pas** le joindre. Un `--verifier` qui rendrait `0` dans ce cas
+transformerait l'absence de vérification en vérification réussie.
+
+⚠ Et pas un `2` non plus : en mode ÉCRITURE, une file absente est un refus —
+on ne produit pas une instruction muette. En mode VÉRIFICATION, c'est une
+abstention, et les deux ne se confondent pas.
 """
 
 from __future__ import annotations
@@ -527,6 +537,21 @@ def main(argv: list[str] | None = None) -> int:
     )
     analyseur.add_argument("--verifier", action="store_true")
     arguments = analyseur.parse_args(argv)
+
+    # 🔴 L ABSTENTION DECLAREE, et elle ne vaut QU EN VERIFICATION. La CI de ce
+    # depot ne peut pas joindre le depot des candidats : il est PRIVE et
+    # l organisation ne porte aucun secret inter-depots (mesure du 2026-12-01).
+    #
+    # ⚠ Defaut paye le 2026-12-03 : j ai ajoute un pas de CI qui EXIGEAIT le
+    # voisin, alors que j avais moi-meme documente qu il est injoignable. Le
+    # refus etait correct ; c est le pas qui etait faux.
+    if arguments.verifier and not arguments.candidats.is_file():
+        print(
+            f"[NON TESTE] la file de candidats {arguments.candidats} n est pas "
+            "joignable : la regeneration a l identique n est PAS verifiee ici. "
+            "🔴 Ce n est PAS un accord."
+        )
+        return 3
 
     try:
         rendu = instruire(arguments.corpus, arguments.candidats)
