@@ -62,6 +62,54 @@ CORPUS = RACINE / "corpus" / "eu-ai-act" / "2026-07-27"
 SORTIE = CORPUS / "collation.json"
 CHEMIN_REFERENTIEL = "referentials/eu-ai-act/2026-07-27/referential.yaml"
 
+#: 🔴 Les paragraphes qu un item d amendement touche, lus dans son extrait.
+#:
+#: Quatre formes releveles dans 2026/1744, et aucune n est devinee :
+#:
+#:   « in Article 11(1), the second subparagraph is replaced »   -> 1
+#:   « in Article 17, paragraph 2 is replaced »                  -> 2
+#:   « Article 10 is amended as follows: (a) paragraph 1 »       -> 1
+#:   « in Article 6, the following paragraphs are inserted: '1a. » -> 1a
+#:
+#: ⚠ C est une HEURISTIQUE, et elle le dit : un extrait qui ne donne aucun
+#: numero rend une portee VIDE, et une portee vide n autorise AUCUNE conclusion.
+#: Elle ne remplace pas la lecture de l item par un juriste.
+MOTIFS_DE_PORTEE: tuple[str, ...] = (
+    r"Article\s+\d+[a-z]*\(([0-9]+[a-z]*)\)",
+    r"\bparagraphs?\s+((?:[0-9]+[a-z]*)(?:\s*(?:,|and|to)\s*[0-9]+[a-z]*)*)",
+    r"inserted:\s*[‘'\"]?\s*([0-9]+[a-z]*)\.",
+)
+
+
+def portee_de_l_item(extrait: str) -> list[str]:
+    """Les paragraphes qu un item touche, ou une liste VIDE si l extrait se taît."""
+    trouves: list[str] = []
+    for motif in MOTIFS_DE_PORTEE:
+        for groupe in re.findall(motif, extrait):
+            for morceau in re.split(r"\s*(?:,|and|to)\s*", groupe):
+                morceau = morceau.strip()
+                if morceau and morceau not in trouves:
+                    trouves.append(morceau)
+    return trouves
+
+
+def paragraphes_de_l_exigence(declare: Any) -> list[str]:
+    """Les paragraphes qu une exigence cite, ou une liste VIDE.
+
+    🔴 Huit des onze exigences de l article 11 portent `paragraph: null`. Une
+    exigence sans localisateur de paragraphe NE PEUT PAS etre intersectee avec
+    la portee d un amendement, et c est un defaut du referentiel -- pas une
+    raison de la declarer hors portee.
+    """
+    if declare is None:
+        return []
+    texte = str(declare)
+    if "annexe" in texte.lower() or "annex" in texte.lower():
+        return []
+    # ⚠ `re.findall` rend DEJA une liste : ni copie, ni `list()` superflu.
+    return re.findall(r"[0-9]+[a-z]*", texte)
+
+
 #: 🔴 L ELI du Journal officiel, seule source officielle. Il remplace le miroir.
 ELI_ACTE_DE_BASE = "http://data.europa.eu/eli/reg/2024/1689/oj"
 ELI_ACTE_MODIFICATIF = "http://data.europa.eu/eli/reg/2026/1744/oj"
@@ -151,7 +199,11 @@ def construire(dossiers: Path) -> dict[str, Any]:
         cible = item.get("article_cible")
         if cible:
             items_par_article.setdefault(str(cible), []).append(
-                {"item": item.get("item"), "nature": item.get("nature")}
+                {
+                    "item": item.get("item"),
+                    "nature": item.get("nature"),
+                    "extrait": item.get("extrait", ""),
+                }
             )
 
     lignes: list[dict[str, Any]] = []
@@ -160,16 +212,38 @@ def construire(dossiers: Path) -> dict[str, Any]:
         connu = par_numero.get(numero)
         fragment = articles_de_base.get(numero)
 
+        # 🔴 L INTERSECTION DE PORTEE, et elle change tout. Dire « article
+        # modifie, donc exigence exposee » surestime grossierement : l item 11
+        # de 2026/1744 touche le paragraphe 2 de l article 17, et l exigence de
+        # cet article cite le paragraphe 1. Elle est HORS PORTEE.
+        items = items_par_article.get(numero, [])
+        portee: list[str] = []
+        for item in items:
+            for para in portee_de_l_item(item["extrait"]):
+                if para not in portee:
+                    portee.append(para)
+        paras_exigence = paragraphes_de_l_exigence(exigence.get("paragraph"))
+        recouvrement = sorted(set(portee) & set(paras_exigence))
+
         if connu is None:
             verdict = "article_absent_de_l_inventaire"
         elif connu["origine"] != "acte_de_base":
             verdict = "article_insere_par_l_amendement"
         elif fragment is None:
             verdict = "ancre_introuvable_dans_les_octets"
-        elif connu["modifie_par_2026_1744"]:
-            verdict = "recollation_requise_acte_modifie"
-        else:
+        elif not connu["modifie_par_2026_1744"]:
             verdict = "collationnee_sur_l_acte_de_base"
+        elif not paras_exigence:
+            # 🔴 Une exigence sans localisateur de paragraphe ne peut PAS etre
+            # intersectee. Ce n est pas « hors portee » : c est INDETERMINE, et
+            # c est un defaut du referentiel.
+            verdict = "portee_indeterminee_exigence_sans_paragraphe"
+        elif not portee:
+            verdict = "portee_indeterminee_item_sans_numero"
+        elif recouvrement:
+            verdict = "exposee_la_portee_recouvre_le_paragraphe"
+        else:
+            verdict = "hors_portee_l_amendement_touche_un_autre_paragraphe"
 
         ligne: dict[str, Any] = {
             "id": exigence["id"],
@@ -192,7 +266,12 @@ def construire(dossiers: Path) -> dict[str, Any]:
             if fragment
             else None,
             "texte_de_l_article_caracteres": len(_plat(fragment)) if fragment else None,
-            "items_d_amendement_a_lire": items_par_article.get(numero, []),
+            "items_d_amendement_a_lire": [
+                {"item": i["item"], "nature": i["nature"]} for i in items
+            ],
+            "portee_de_l_amendement": portee,
+            "paragraphes_de_l_exigence": paras_exigence,
+            "recouvrement": recouvrement,
         }
         lignes.append(ligne)
 
@@ -202,7 +281,13 @@ def construire(dossiers: Path) -> dict[str, Any]:
     exposees = [
         ligne["id"]
         for ligne in lignes
-        if ligne["verdict"] == "recollation_requise_acte_modifie"
+        if ligne["verdict"] == "exposee_la_portee_recouvre_le_paragraphe"
+    ]
+    indeterminees = [
+        ligne["id"] for ligne in lignes if ligne["verdict"].startswith("portee_indeterminee")
+    ]
+    sur_article_amende = [
+        ligne["id"] for ligne in lignes if ligne["article_modifie_par_2026_1744"]
     ]
 
     return {
@@ -247,25 +332,40 @@ def construire(dossiers: Path) -> dict[str, Any]:
             "exigences": len(lignes),
             "articles_distincts": len({ligne["article"] for ligne in lignes}),
             "verdicts": dict(sorted(verdicts.items())),
-            "exigences_sur_un_article_amende": len(exposees),
+            "exigences_sur_un_article_amende": len(sur_article_amende),
+            "exigences_EXPOSEES_par_intersection_de_portee": len(exposees),
+            "exigences_INDETERMINEES_faute_de_paragraphe": len(indeterminees),
             "miroirs_remplaces_par_un_localisateur_officiel": sum(
                 1 for ligne in lignes if ligne["localisateur_officiel"]
             ),
         },
         "constats": [
-            f"🔴 Les {len(lignes)} exigences portaient toutes un `source_text_url` vers un MIROIR non "
-            "officiel. Ce fichier leur donne un localisateur ELI officiel.",
-            f"🔴 {len(exposees)} exigence(s) sur {len(lignes)} portent sur un article MODIFIE par 2026/1744. Pour "
-            "celles-la, l acte de base n est PAS le texte applicable, et les items "
-            "d amendement a lire sont nommes ligne par ligne.",
+            f"🔴 Les {len(lignes)} exigences portaient toutes un `source_text_url` vers un MIROIR "
+            "non officiel. Ce fichier leur donne un localisateur ELI officiel.",
+            "🔴 {a} exigence(s) portent sur un article MODIFIE par 2026/1744. Mais "
+            "« article modifie » ne veut PAS dire « exigence exposee » : par "
+            "intersection de la PORTEE de l item avec le PARAGRAPHE de l exigence, "
+            "{e} seulement sont EXPOSEES, {h} sont HORS PORTEE, et {i} sont "
+            "INDETERMINEES faute de paragraphe cite.".format(
+                a=len(sur_article_amende),
+                e=len(exposees),
+                h=sum(1 for x in lignes if x["verdict"].startswith("hors_portee")),
+                i=len(indeterminees),
+            ),
+            f"🔴 {len(indeterminees)} exigence(s) ne citent AUCUN paragraphe. Elles ne peuvent donc pas "
+            "etre intersectees avec la portee d un amendement, et c est un defaut du "
+            "REFERENTIEL -- pas une raison de les declarer hors portee.",
+            "⚠ L extracteur de portee est SUR-INCLUSIF : il releve tout numero de "
+            "paragraphe present dans l extrait. Un verdict HORS PORTEE est donc sur ; "
+            "un verdict EXPOSEE peut etre un faux positif. C est l asymetrie voulue.",
             "⚠ Les octets officiels ont ete archives le {a}, alors que {n} exigence(s) "
             "portent `checked_on` ANTERIEUR. Leur verification initiale ne peut donc pas "
             "avoir porte sur cette source.".format(
                 a=sources.get("archive_le", "2026-12-01"),
                 n=sum(
                     1
-                    for ligne in lignes
-                    if str(ligne["checked_on_declare"])
+                    for x in lignes
+                    if str(x["checked_on_declare"])
                     < str(sources.get("archive_le", "2026-12-01"))
                 ),
             ),
@@ -310,7 +410,9 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  articles distincts   : {d['articles_distincts']}")
     for verdict, n in d["verdicts"].items():
         print(f"    {verdict:<40} {n}")
-    print(f"  sur un article amende : {d['exigences_sur_un_article_amende']}")
+    print(f"  sur un article amende         : {d['exigences_sur_un_article_amende']}")
+    print(f"  EXPOSEES par intersection     : {d['exigences_EXPOSEES_par_intersection_de_portee']}")
+    print(f"  INDETERMINEES sans paragraphe : {d['exigences_INDETERMINEES_faute_de_paragraphe']}")
     return 0
 
 
