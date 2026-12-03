@@ -467,15 +467,15 @@ jobs:
       # sur des octets alteres est EPROUVE -- pas seulement declare.
       # ⚠ Le depot des candidats est PRIVE et l organisation ne porte aucun
       # secret inter-depots : cette CI ne peut pas le joindre. Le script rend
-      # alors `3` -- NON TESTE --, et ce pas l accepte EXPLICITEMENT en le
-      # DISANT. 🔴 Il n accepte ni `1` (derive) ni `2` (refus).
+      # alors 3 -- NON TESTE --, et ce pas l accepte EXPLICITEMENT en le
+      # DISANT. 🔴 Il n accepte ni 1 (derive) ni 2 (refus).
       - name: l instruction de la couche 3 se regenere a l identique
         run: |
-          # 🔴 `|| code=$?` ET NON `code=$?` SEUL. La CI lance ces pas en
-          # `bash -e` : le shell sort a la PREMIERE commande non nulle, donc
-          # `code=$?` n est jamais atteint et le `case` ne tourne pas.
+          # 🔴 « || code=$? » ET NON « code=$? » SEUL. La CI lance ces pas
+          # en bash -e : le shell sort a la PREMIERE commande non nulle, donc
+          # l affectation n est jamais atteinte et le case ne tourne pas.
           #
-          # ⚠ Defaut paye le 2026-12-03 : le script rendait bien `3`, et le pas
+          # ⚠ Defaut paye le 2026-12-03 : le script rendait bien 3, et le pas
           # echouait quand meme. Meme famille que « le code de retour apres un
           # pipe n est pas celui de la commande ».
           code=0
