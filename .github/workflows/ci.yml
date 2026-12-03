@@ -463,6 +463,35 @@ jobs:
       - name: la file de travail de la couche 3 se regenere a l identique
         run: python scripts/demander_au_referentiel.py --verifier
 
+      # 🔴 C01 couche 3. L instruction se REGENERE a l identique, et son refus
+      # sur des octets alteres est EPROUVE -- pas seulement declare.
+      # ⚠ Le depot des candidats est PRIVE et l organisation ne porte aucun
+      # secret inter-depots : cette CI ne peut pas le joindre. Le script rend
+      # alors 3 -- NON TESTE --, et ce pas l accepte EXPLICITEMENT en le
+      # DISANT. 🔴 Il n accepte ni 1 (derive) ni 2 (refus).
+      - name: l instruction de la couche 3 se regenere a l identique
+        run: |
+          # 🔴 « || code=$? » ET NON « code=$? » SEUL. La CI lance ces pas
+          # en bash -e : le shell sort a la PREMIERE commande non nulle, donc
+          # l affectation n est jamais atteinte et le case ne tourne pas.
+          #
+          # ⚠ Defaut paye le 2026-12-03 : le script rendait bien 3, et le pas
+          # echouait quand meme. Meme famille que « le code de retour apres un
+          # pipe n est pas celui de la commande ».
+          code=0
+          python scripts/instruire_articles.py             --corpus corpus/eu-ai-act/2026-07-27 --verifier || code=$?
+          case "$code" in
+            0) echo "🟢 l instruction se regenere a l identique" ;;
+            3) echo "⚠ NON TESTE : le depot des candidats n est pas joignable en CI" ;;
+            *) echo "🔴 code $code -- derive ou refus"; exit 1 ;;
+          esac
+
+      # ⚠ Le depot voisin n est pas joignable en CI : le script doit REFUSER
+      # une file de candidats absente, et non produire une instruction muette.
+      - name: l instruction REFUSE une file de candidats absente
+        run: |
+          python scripts/instruire_articles.py --corpus corpus/eu-ai-act/2026-07-27             --candidats /chemin/inexistant.json             && { echo "🔴 le script a ACCEPTE une file absente"; exit 1; }             || echo "🟢 refus attendu sur une file de candidats absente"
+
       # 🔴 C06 : l artefact de mesure est valide, et sa PORTE anti-fuite a
       # tenu. Le corpus MED est sous une licence qui interdit la publication
       # de son texte -- un artefact de mesure, lui, doit pouvoir circuler.

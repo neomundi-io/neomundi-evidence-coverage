@@ -164,7 +164,15 @@ def test_la_file_etroite_est_un_PLANCHER_et_l_elargie_la_borne(cascade) -> None:
     #
     # 🔴 Les deux bornes bougent ENSEMBLE : une borne qui bouge seule
     # signalerait que l une des files a ete recalculee sur une autre source.
-    assert plancher == 33
+    # | 2026-12-03 (soir) | ... | 🔴 borne du DERNIER article par la premiere ANNEXE |
+    #
+    # 🔴 LE DEFAUT CORRIGE. Le corps de l article 113 courait jusqu a la fin du
+    # document et capturait les TREIZE annexes -- 61 507 caracteres, 32x la
+    # mediane. Ses phrases « operateur » venaient des annexes VII et VIII, et
+    # il arrivait PREMIER de la file STRICT avec 9 obligations. ⚠ L article 113
+    # est « Entry into force and application » : il ne porte AUCUNE obligation
+    # substantielle, et l instruction aurait commence par lui.
+    assert plancher == 32
     assert elargie == 80
     assert plancher < elargie, (
         "la file elargie doit contenir l etroite : un article a operateur nomme "
@@ -192,9 +200,12 @@ def test_les_decomptes_publient_les_DEUX_files(cascade) -> None:
     # 🔴 Les trois ont monte le 2026-12-03, par l analyse des six articles
     # INSERES : 781 -> 838 phrases, 132 -> 135 obligations d operateur,
     # 336 -> 363 destinataires indetermines.
-    assert decomptes["phrases_normatives"] == 838
-    assert decomptes["obligations_operateur"] == 135
-    assert decomptes["phrases_a_destinataire_indetermine"] == 363
+    # 🔴 838 -> 794, 135 -> 126, 363 -> 340 : la borne du dernier article par
+    # la premiere ANNEXE retire les phrases des annexes, qui ont leur propre
+    # decoupage et etaient donc comptees DEUX fois.
+    assert decomptes["phrases_normatives"] == 794
+    assert decomptes["obligations_operateur"] == 126
+    assert decomptes["phrases_a_destinataire_indetermine"] == 340
 
 
 # --------------------------------------------------------------------------
@@ -305,8 +316,8 @@ def test_la_methode_declare_l_unite_ET_le_chiffre_brut() -> None:
     publier le seul total brut surcompterait les obligations.
     """
     brut = json.loads((CORPUS / "dispositions.json").read_text(encoding="utf-8"))
-    assert brut["decomptes"]["marqueurs_bruts"] == 929
-    assert brut["decomptes"]["phrases_normatives"] == 838
+    assert brut["decomptes"]["marqueurs_bruts"] == 877
+    assert brut["decomptes"]["phrases_normatives"] == 794
     # 🔴 Et l invariant qui vaut mieux que deux nombres : il y a TOUJOURS au
     # moins autant de marqueurs que de phrases.
     assert brut["decomptes"]["marqueurs_bruts"] >= brut["decomptes"]["phrases_normatives"]

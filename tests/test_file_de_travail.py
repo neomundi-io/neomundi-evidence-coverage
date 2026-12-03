@@ -42,7 +42,9 @@ def test_les_DEUX_perimetres_sont_coherents_avec_la_mesure_de_reference() -> Non
     # 2026/1744 fait entrer deux articles de plus dans le perimetre strict.
     # ⚠ Le total MONTE quand l analyse s elargit, et c est le sens attendu :
     # une file qui ne monte jamais flatterait l avancement.
-    assert strict["total"] == 46
+    # 🔴 46 -> 45 : la borne du dernier article retire l article 113, dont les
+    # 9 « obligations d operateur » venaient des annexes VII et VIII.
+    assert strict["total"] == 45
     # Et chaque perimetre se boucle : total = instruits + a instruire.
     assert strict["total"] == strict["deja_instruits"] + strict["a_instruire"]
     assert large["total"] == large["deja_instruits"] + large["a_instruire"]
@@ -50,9 +52,9 @@ def test_les_DEUX_perimetres_sont_coherents_avec_la_mesure_de_reference() -> Non
     # |---|---|---|
     # | 2026-12-02 | 44 / 31 | 55 / 42 |
     # | 2026-12-03 | **46 / 33** | **59 / 46** |
-    assert strict["a_instruire"] == 33
-    assert large["total"] == 59
-    assert large["a_instruire"] == 46
+    assert strict["a_instruire"] == 32
+    assert large["total"] == 58
+    assert large["a_instruire"] == 45
     # 🔴 L INVARIANT qui vaut mieux que quatre nombres : le large CONTIENT le
     # strict, donc son total ne peut pas etre inferieur.
     assert large["total"] >= strict["total"]
@@ -66,7 +68,7 @@ def test_le_perimetre_LARGE_contient_le_perimetre_STRICT() -> None:
     large = {x["article"] for x in brut["articles_a_instruire_perimetre_LARGE"]}
     assert strict <= large
     # 11 -> 13 le 2026-12-03, par l analyse des six articles INSERES.
-    assert len(large - strict) == 13
+    assert len(large - strict) == 13  # inchange : l article 113 etait dans les deux
 
 
 def test_SIX_articles_instruits_echappent_a_l_analyse_mecanique() -> None:
