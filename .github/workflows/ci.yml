@@ -1409,6 +1409,9 @@ jobs:
           c = inspecter_dossier(
               Path('inspection/dossier-temoin/observations.json'),
               identifiant='eu-ai-act-v1-2026-11',
+              # 🔴 DECLAREE, jamais lue sur l horloge : un artefact qui lit
+              # l heure devient rouge a minuit sans qu une ligne ne change.
+              date_declaree='2026-12-02',
           )
           assert c.detail['observations'] == 248, c.detail['observations']
           attribuees = c.detail['observations_attribuees_a_une_integration']
