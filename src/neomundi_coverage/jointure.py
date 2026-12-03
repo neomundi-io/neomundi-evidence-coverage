@@ -189,6 +189,17 @@ PALIERS: tuple[str, ...] = (
     # fait que les cinq situations de qualification cablaient toutes une
     # topologie l avait cache.
     "aucune_topologie_cablee",
+    # 🔴 Ajoute le 2026-12-03, et c est la scission d une CONFUSION.
+    # `hors_perimetre_de_la_matrice` servait de repli a DEUX cas vides de
+    # natures opposees : celui ou des capacites existent sans qu aucune
+    # topologie ne les lie -- la matrice est en cause -- et celui ou AUCUNE
+    # capacite n est rapprochee de l exigence, ou la matrice n a aucune part.
+    #
+    # ⚠ Le compte etait juste et la lecture fausse : un diagnostic a conclu
+    # « 17 exigences n ont aucune capacite qui les documente » alors que 3 en
+    # ont, et que les 14 autres relevent de la couche de CORRESPONDANCE.
+    # Un nom qui recouvre deux causes ne garde rien.
+    "aucune_capacite_rapprochee",
     "hors_perimetre_de_la_matrice",
     "hors_jointure",
     "protege",
@@ -898,11 +909,20 @@ def _joindre_une_borne(
             for m in mobilisations
             if m.palier not in PALIERS_EXCLUS_DU_MINIMUM
         ]
-        palier_atteint = (
-            min(comptent, key=PALIERS.index)
-            if comptent
-            else "hors_perimetre_de_la_matrice"
-        )
+        # 🔴 DEUX replis, parce qu il y a deux absences.
+        #
+        # `mobilisations` vide -> aucune capacite n est rapprochee de cette
+        # exigence : la couche de correspondance est muette, et la matrice
+        # n est PAS en cause.
+        # `comptent` vide alors que des mobilisations existent -> toutes ont
+        # ete exclues, c est-a-dire qu aucune topologie ne lie leurs
+        # capacites : la matrice EST en cause.
+        if comptent:
+            palier_atteint = min(comptent, key=PALIERS.index)
+        elif mobilisations:
+            palier_atteint = "hors_perimetre_de_la_matrice"
+        else:
+            palier_atteint = "aucune_capacite_rapprochee"
 
         lignes.append(
             LigneJointe(
