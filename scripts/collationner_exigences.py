@@ -54,6 +54,13 @@ from typing import Any
 
 import yaml
 
+# 🔴 L extracteur d items est REUTILISE, pas reecrit. `construire_corpus` porte
+# deja `_items_d_amendement`, dont la docstring explique pourquoi la selection
+# est une SEQUENCE CROISSANTE et non une expression reguliere seule. En ecrire
+# une seconde copie ici garantirait qu elles divergent un jour, sans bruit.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from construire_corpus import _items_d_amendement
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -62,18 +69,18 @@ CORPUS = RACINE / "corpus" / "eu-ai-act" / "2026-07-27"
 SORTIE = CORPUS / "collation.json"
 CHEMIN_REFERENTIEL = "referentials/eu-ai-act/2026-07-27/referential.yaml"
 
-#: 🔴 Les paragraphes qu un item d amendement touche, lus dans son extrait.
+#: 🔴 Les paragraphes qu un item d amendement touche, lus dans son CHAPEAU.
 #:
-#: Quatre formes releveles dans 2026/1744, et aucune n est devinee :
+#: Quatre formes relevees dans 2026/1744, et aucune n est devinee :
 #:
 #:   « in Article 11(1), the second subparagraph is replaced »   -> 1
 #:   « in Article 17, paragraph 2 is replaced »                  -> 2
 #:   « Article 10 is amended as follows: (a) paragraph 1 »       -> 1
 #:   « in Article 6, the following paragraphs are inserted: '1a. » -> 1a
 #:
-#: ⚠ C est une HEURISTIQUE, et elle le dit : un extrait qui ne donne aucun
-#: numero rend une portee VIDE, et une portee vide n autorise AUCUNE conclusion.
-#: Elle ne remplace pas la lecture de l item par un juriste.
+#: ⚠ C est une HEURISTIQUE, et elle le dit : un chapeau qui ne donne aucun
+#: numero rend une portee VIDE, et une portee vide n autorise AUCUNE
+#: conclusion. Elle ne remplace pas la lecture de l item par un juriste.
 MOTIFS_DE_PORTEE: tuple[str, ...] = (
     r"Article\s+\d+[a-z]*\(([0-9]+[a-z]*)\)",
     r"\bparagraphs?\s+((?:[0-9]+[a-z]*)(?:\s*(?:,|and|to)\s*[0-9]+[a-z]*)*)",
@@ -81,16 +88,136 @@ MOTIFS_DE_PORTEE: tuple[str, ...] = (
 )
 
 
-def portee_de_l_item(extrait: str) -> list[str]:
-    """Les paragraphes qu un item touche, ou une liste VIDE si l extrait se taît."""
+def segments_de_l_item(texte: str) -> list[tuple[str, str]]:
+    """Decouper un item en couples (chapeau, citation).
+
+    Un item du JO alterne deux natures de texte, et elles ne se lisent pas de
+    la meme facon :
+
+    * le **chapeau** -- hors guillemets -- nomme la CIBLE : « paragraph 2 is
+      replaced », « paragraph 5 is deleted » ;
+    * la **citation** -- entre guillemets -- porte le texte NOUVEAU, ou les
+      renvois a d autres paragraphes sont des CITATIONS, pas des cibles.
+
+    🔴 POURQUOI SEGMENTER, et non couper une seule fois. Un item porte
+    plusieurs sous-items `(a) (b) (c)`, chacun avec son chapeau. L item **9**
+    de 2026/1744 en porte trois :
+
+    | sous-item | chapeau | portee |
+    |---|---|---|
+    | (a) | `paragraph 1 is replaced by the following` | 1 |
+    | (b) | `paragraph 5 is deleted` | **5** |
+    | (c) | `paragraph 6 is replaced by the following` | **6** |
+
+    Une coupe unique au premier guillemet n aurait vu que le `1`. Pire : la
+    premiere version lisait un extrait **borne a 180 caracteres**, ou `(b)` et
+    `(c)` n existent pas -- et la suppression du paragraphe 5, l amendement le
+    plus lourd de cet article, etait INVISIBLE. Un champ d affichage lu comme
+    un champ d analyse ne se signale pas : il repond.
+    """
+    morceaux = re.split(r"[‘“«]", texte)
+    couples: list[tuple[str, str]] = []
+    for rang, morceau in enumerate(morceaux):
+        if rang == 0:
+            couples.append((morceau, ""))
+            continue
+        citation, _, suite = morceau.partition("’")
+        if not _:
+            citation, _, suite = morceau.partition("”")
+        if not _:
+            citation, _, suite = morceau.partition("»")
+        couples[-1] = (couples[-1][0], citation)
+        couples.append((suite, ""))
+    return couples
+
+
+#: 🔴 Les paragraphes qu un CHAPEAU designe comme cible. Formes relevees
+#: dans 2026/1744, et aucune n est devinee :
+#:
+#:   « in Article 11(1), the second subparagraph is replaced »   -> 1
+#:   « in Article 17, paragraph 2 is replaced »                  -> 2
+#:   « (a) paragraph 1 is replaced » / « (b) paragraph 5 is deleted » -> 1, 5
+MOTIFS_DE_CHAPEAU: tuple[str, ...] = (
+    r"Article\s+\d+[a-z]*\(([0-9]+[a-z]*)\)",
+    r"\bparagraphs?\s+((?:[0-9]+[a-z]*)(?:\s*(?:,|and|to)\s*[0-9]+[a-z]*)*)",
+)
+
+#: 🔴 Une INSERTION est le seul cas ou le numero vit DANS les guillemets :
+#: le paragraphe cree annonce son propre numero. Le chapeau de l item 8 dit
+#: « the following paragraphs are inserted » sans en nommer aucun, et la
+#: citation porte `1a.`, `1b.`, `1c.`. Lire la citation est alors legitime --
+#: mais seulement les numeros qui OUVRENT un paragraphe, jamais ceux cites en
+#: cours de phrase (« including paragraph 1 of this Article » n est pas insere).
+MOTIF_INSERTION_CHAPEAU = r"following\s+paragraphs?\s+(?:is|are)\s+inserted"
+MOTIF_PARAGRAPHE_OUVRANT = r"(?:^|\.\s+)([0-9]+[a-z]*)\.\s"
+
+
+def _numeros(motif: str, ou: str) -> list[str]:
+    """Les numeros qu un motif releve, dedupliques, dans l ordre de lecture."""
     trouves: list[str] = []
-    for motif in MOTIFS_DE_PORTEE:
-        for groupe in re.findall(motif, extrait):
-            for morceau in re.split(r"\s*(?:,|and|to)\s*", groupe):
-                morceau = morceau.strip()
-                if morceau and morceau not in trouves:
-                    trouves.append(morceau)
+    for groupe in re.findall(motif, ou):
+        for morceau in re.split(r"\s*(?:,|and|to)\s*", groupe):
+            morceau = morceau.strip()
+            if morceau and morceau not in trouves:
+                trouves.append(morceau)
     return trouves
+
+
+def portee_de_l_item(texte_complet: str) -> list[str]:
+    """Les paragraphes qu un item touche, ou une liste VIDE si l item se taît.
+
+    ⚠ C est une HEURISTIQUE, et elle le dit : un item qui ne donne aucun
+    numero rend une portee VIDE, et une portee vide n autorise AUCUNE
+    conclusion. Elle ne remplace pas la lecture de l item par un juriste.
+    """
+    portee: list[str] = []
+    for chapeau, citation in segments_de_l_item(texte_complet):
+        for motif in MOTIFS_DE_CHAPEAU:
+            for numero in _numeros(motif, chapeau):
+                if numero not in portee:
+                    portee.append(numero)
+        if re.search(MOTIF_INSERTION_CHAPEAU, chapeau):
+            for numero in _numeros(MOTIF_PARAGRAPHE_OUVRANT, citation):
+                if numero not in portee:
+                    portee.append(numero)
+    return portee
+
+
+def annexe_de_l_exigence(exigence: dict[str, Any]) -> tuple[str, str] | None:
+    """L annexe et le point qu une exigence localise, ou `None`.
+
+    🔴 CE LOCALISATEUR EXISTAIT, et la collation ne le LISAIT pas. Les dix
+    exigences d annexe IV etaient classees « portee indeterminee -- exigence
+    sans paragraphe » parce que leur champ `paragraph` est vide. Mais huit
+    d entre elles portent `annex: IV` et `point: N`, qui est la reference
+    JURIDIQUEMENT exacte : une exigence d annexe n a pas de paragraphe
+    d article, et lui en reclamer un est une erreur de categorie.
+
+    Leur `article: 11` est une PROCURATION : l article 11(1) renvoie a
+    l annexe IV, il ne la contient pas. Lire la procuration comme le
+    localisateur faisait dependre dix exigences d un amendement -- l item 10 --
+    qui ne touche pas l annexe.
+
+    ⚠ Deux formes coexistent dans le referentiel, et une seule est structuree :
+
+        annex: 'IV'   point: '3'            -> lisible      (huit exigences)
+        paragraph: 'annexe IV §3'           -> en PROSE     (deux exigences)
+
+    La seconde est normalisee par `normaliser_localisateurs_d_annexe`, et une
+    epreuve interdit qu elle reapparaisse.
+    """
+    annexe = exigence.get("annex")
+    point = exigence.get("point")
+    if annexe and point:
+        return (str(annexe), str(point))
+    declare = exigence.get("paragraph")
+    if declare is None:
+        return None
+    trouve = re.search(r"annexe?\s+([IVX]+)\s*(?:§|point)\s*([0-9]+[a-z()\s]*)",
+                       str(declare), re.IGNORECASE)
+    if trouve:
+        return (trouve.group(1).upper(), trouve.group(2).strip())
+    return None
 
 
 def paragraphes_de_l_exigence(declare: Any) -> list[str]:
@@ -127,6 +254,31 @@ def _plat(fragment: str) -> str:
     """Le texte d un fragment XHTML, balises retirées et entités résolues."""
     sans_balises = re.sub(r"<[^>]+>", " ", fragment)
     return re.sub(r"\s+", " ", html.unescape(sans_balises)).strip()
+
+
+def _texte_des_annexes(source: str) -> dict[str, str]:
+    """Par numero romain, le fragment XHTML qui porte l annexe.
+
+    🔴 MEME IDIOME que les articles, et pour la meme raison : les ancres
+    `<div id="anx_IV">` sont celles du JO. Les treize annexes de l acte de base
+    y sont, `anx_I` a `anx_XIII`.
+
+    Pourquoi il en faut un. Dix exigences du referentiel vivent dans l annexe
+    IV, et leur localisateur officiel etait construit comme `#art_11` -- parce
+    que leur champ `article` dit « 11 ». L article 11(1) RENVOIE a l annexe IV ;
+    il ne la contient pas. Un localisateur qui designe le renvoi au lieu du
+    texte envoie le lecteur au mauvais endroit, et il le fait avec l autorite
+    d une URI officielle.
+    """
+    ancres = [
+        (trouve.start(), trouve.group(1))
+        for trouve in re.finditer(r'<div[^>]*\sid="anx_([IVX]+)"', source)
+    ]
+    fragments: dict[str, str] = {}
+    for rang, (debut, numero) in enumerate(ancres):
+        fin = ancres[rang + 1][0] if rang + 1 < len(ancres) else len(source)
+        fragments[numero] = source[debut:fin]
+    return fragments
 
 
 def _texte_des_articles(source: str) -> dict[str, str]:
@@ -192,17 +344,54 @@ def construire(dossiers: Path) -> dict[str, Any]:
         }
 
     articles_de_base = _texte_des_articles(fichiers["acte_de_base"]["texte"])
+    annexes_de_base = _texte_des_annexes(fichiers["acte_de_base"]["texte"])
+
+    # 🔴 Les annexes que 2026/1744 touche VRAIMENT, lues dans l inventaire.
+    # Elles sont DEUX -- `I` et `VIII`, toutes deux en suppression partielle --
+    # et l annexe IV n en fait pas partie. Elle n est que CITEE, dans les
+    # textes remplacants des items 10 et 30. Une annexe citee n est pas une
+    # annexe amendee, et c est exactement la confusion que la portee par
+    # chapeau sert a eviter.
+    annexes_touchees = {
+        str(item["annexe_cible"])
+        for item in inventaire.get("amendements", [])
+        if item.get("annexe_cible")
+    }
 
     # Par article visé, les items d amendement qui le touchent.
+    # 🔴 LE TEXTE COMPLET, pris dans les OCTETS -- pas le champ `extrait`.
+    # `articles.json` borne son extrait a 180 caracteres, et sa raison est
+    # bonne : « recopier les 71 ko du corps d amendement ferait de cet
+    # inventaire une seconde copie du JO ». C est un champ d AFFICHAGE. L avoir
+    # lu comme un champ d ANALYSE a fausse la portee de **16 items sur 43** :
+    #
+    #   item  9 (art. 10) : `1`  ->  `1, 5, 6`   -- le paragraphe 5 est SUPPRIME
+    #   item 22 (art. 57) : `1`  ->  `1, 3, 3a, 5, 9, 10, 14`
+    #   item 34 (art. 77) : `-`  ->  `1, 1a, 1b`
+    #
+    # Un champ borne ne previent pas qu il est borne : il repond.
+    textes_complets = {
+        int(item["item"]): str(item["texte"])
+        for item in _items_d_amendement(fichiers["acte_modificatif"]["texte"])
+    }
     items_par_article: dict[str, list[dict[str, Any]]] = {}
     for item in inventaire.get("amendements", []):
         cible = item.get("article_cible")
         if cible:
+            numero_item = int(item["item"])
+            if numero_item not in textes_complets:
+                message = (
+                    f"🔴 REFUS : l item {numero_item} de l inventaire n a pas de "
+                    "texte dans les octets archives. Une portee calculee sur un "
+                    "item absent serait une portee inventee."
+                )
+                raise CollationRefusee(message)
             items_par_article.setdefault(str(cible), []).append(
                 {
-                    "item": item.get("item"),
+                    "item": numero_item,
                     "nature": item.get("nature"),
                     "extrait": item.get("extrait", ""),
+                    "texte_complet": textes_complets[numero_item],
                 }
             )
 
@@ -219,11 +408,12 @@ def construire(dossiers: Path) -> dict[str, Any]:
         items = items_par_article.get(numero, [])
         portee: list[str] = []
         for item in items:
-            for para in portee_de_l_item(item["extrait"]):
+            for para in portee_de_l_item(item["texte_complet"]):
                 if para not in portee:
                     portee.append(para)
         paras_exigence = paragraphes_de_l_exigence(exigence.get("paragraph"))
         recouvrement = sorted(set(portee) & set(paras_exigence))
+        annexe = annexe_de_l_exigence(exigence)
 
         if connu is None:
             verdict = "article_absent_de_l_inventaire"
@@ -233,6 +423,15 @@ def construire(dossiers: Path) -> dict[str, Any]:
             verdict = "ancre_introuvable_dans_les_octets"
         elif not connu["modifie_par_2026_1744"]:
             verdict = "collationnee_sur_l_acte_de_base"
+        elif annexe is not None and annexe[0] not in annexes_touchees:
+            # 🔴 L exigence vit dans une ANNEXE que l acte modificatif ne
+            # touche pas. C est un verdict DETERMINE, pas une indetermination :
+            # l annexe IV est inchangee par 2026/1744, donc ces exigences se
+            # collationnent sur l acte de base. Que l article qui la CITE soit
+            # amende ne change pas le texte de l annexe.
+            verdict = "annexe_non_amendee_collationnee_sur_l_acte_de_base"
+        elif annexe is not None:
+            verdict = "annexe_amendee_a_instruire"
         elif not paras_exigence:
             # 🔴 Une exigence sans localisateur de paragraphe ne peut PAS etre
             # intersectee. Ce n est pas « hors portee » : c est INDETERMINE, et
@@ -253,10 +452,26 @@ def construire(dossiers: Path) -> dict[str, Any]:
             "checked_on_declare": exigence.get("checked_on"),
             "source_text_url_declaree": exigence.get("source_text_url"),
             # 🔴 Le localisateur OFFICIEL, qui remplace le miroir.
+            # 🔴 Le localisateur OFFICIEL designe le texte qui PORTE l exigence,
+            # pas l article qui le cite. Une exigence d annexe pointe l annexe.
             "localisateur_officiel": (
-                f"{ELI_ACTE_DE_BASE}#art_{numero}"
+                f"{ELI_ACTE_DE_BASE}#anx_{annexe[0]}"
+                if annexe is not None
+                else f"{ELI_ACTE_DE_BASE}#art_{numero}"
                 if connu and connu["origine"] == "acte_de_base"
                 else f"{ELI_ACTE_MODIFICATIF}#art_{numero}"
+            ),
+            "localise_dans": (
+                {"annexe": annexe[0], "point": annexe[1]}
+                if annexe is not None
+                else {"article": numero, "paragraphes": paras_exigence}
+            ),
+            "texte_de_l_annexe_sha256": (
+                hashlib.sha256(
+                    annexes_de_base[annexe[0]].encode("utf-8")
+                ).hexdigest()
+                if annexe is not None and annexe[0] in annexes_de_base
+                else None
             ),
             "eli_id": connu["eli_id"] if connu else None,
             "intitule_officiel": connu["intitule_officiel"] if connu else None,

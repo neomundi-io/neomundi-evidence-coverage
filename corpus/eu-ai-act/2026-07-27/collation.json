@@ -14,7 +14,7 @@
     "referentiel": {
       "depot": "neomundi-io/neomundi-evidence-dossiers",
       "chemin": "referentials/eu-ai-act/2026-07-27/referential.yaml",
-      "sha256": "d0e82aa518ea1d77091d2ef4689647933b0d3ccb7c39cf8656792997085fe6e8",
+      "sha256": "9c3011b95b4f4d983a25c91748bbf604e9183ad187ddaef0255e1885228dc883",
       "revision": "5fd78a6f63be2b1477b94251d29c18c729b565c9",
       "exigences": 41
     },
@@ -39,20 +39,20 @@
     "exigences": 41,
     "articles_distincts": 19,
     "verdicts": {
+      "annexe_non_amendee_collationnee_sur_l_acte_de_base": 10,
       "collationnee_sur_l_acte_de_base": 22,
-      "exposee_la_portee_recouvre_le_paragraphe": 5,
-      "hors_portee_l_amendement_touche_un_autre_paragraphe": 4,
-      "portee_indeterminee_exigence_sans_paragraphe": 10
+      "exposee_la_portee_recouvre_le_paragraphe": 4,
+      "hors_portee_l_amendement_touche_un_autre_paragraphe": 5
     },
     "exigences_sur_un_article_amende": 19,
-    "exigences_EXPOSEES_par_intersection_de_portee": 5,
-    "exigences_INDETERMINEES_faute_de_paragraphe": 10,
+    "exigences_EXPOSEES_par_intersection_de_portee": 4,
+    "exigences_INDETERMINEES_faute_de_paragraphe": 0,
     "miroirs_remplaces_par_un_localisateur_officiel": 41
   },
   "constats": [
     "🔴 Les 41 exigences portaient toutes un `source_text_url` vers un MIROIR non officiel. Ce fichier leur donne un localisateur ELI officiel.",
-    "🔴 19 exigence(s) portent sur un article MODIFIE par 2026/1744. Mais « article modifie » ne veut PAS dire « exigence exposee » : par intersection de la PORTEE de l item avec le PARAGRAPHE de l exigence, 5 seulement sont EXPOSEES, 4 sont HORS PORTEE, et 10 sont INDETERMINEES faute de paragraphe cite.",
-    "🔴 10 exigence(s) ne citent AUCUN paragraphe. Elles ne peuvent donc pas etre intersectees avec la portee d un amendement, et c est un defaut du REFERENTIEL -- pas une raison de les declarer hors portee.",
+    "🔴 19 exigence(s) portent sur un article MODIFIE par 2026/1744. Mais « article modifie » ne veut PAS dire « exigence exposee » : par intersection de la PORTEE de l item avec le PARAGRAPHE de l exigence, 4 seulement sont EXPOSEES, 5 sont HORS PORTEE, et 0 sont INDETERMINEES faute de paragraphe cite.",
+    "🔴 0 exigence(s) ne citent AUCUN paragraphe. Elles ne peuvent donc pas etre intersectees avec la portee d un amendement, et c est un defaut du REFERENTIEL -- pas une raison de les declarer hors portee.",
     "⚠ L extracteur de portee est SUR-INCLUSIF : il releve tout numero de paragraphe present dans l extrait. Un verdict HORS PORTEE est donc sur ; un verdict EXPOSEE peut etre un faux positif. C est l asymetrie voulue.",
     "⚠ Les octets officiels ont ete archives le 2026-12-01, alors que 30 exigence(s) portent `checked_on` ANTERIEUR. Leur verification initiale ne peut donc pas avoir porte sur cette source."
   ],
@@ -63,8 +63,15 @@
       "paragraph": "1",
       "verdict": "hors_portee_l_amendement_touche_un_autre_paragraphe",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/72/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_72",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_72",
+      "localise_dans": {
+        "article": "72",
+        "paragraphes": [
+          "1"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_72",
       "intitule_officiel": "Post-market monitoring by providers and post-market monitoring plan for high-risk AI systems",
       "chapitre": "cpt_IX",
@@ -91,8 +98,15 @@
       "paragraph": "2",
       "verdict": "hors_portee_l_amendement_touche_un_autre_paragraphe",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/72/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_72",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_72",
+      "localise_dans": {
+        "article": "72",
+        "paragraphes": [
+          "2"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_72",
       "intitule_officiel": "Post-market monitoring by providers and post-market monitoring plan for high-risk AI systems",
       "chapitre": "cpt_IX",
@@ -119,8 +133,15 @@
       "paragraph": "3",
       "verdict": "exposee_la_portee_recouvre_le_paragraphe",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/72/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_72",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_72",
+      "localise_dans": {
+        "article": "72",
+        "paragraphes": [
+          "3"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_72",
       "intitule_officiel": "Post-market monitoring by providers and post-market monitoring plan for high-risk AI systems",
       "chapitre": "cpt_IX",
@@ -147,10 +168,15 @@
       "id": "AIA-ANNEXIV-9",
       "article": "11",
       "paragraph": null,
-      "verdict": "portee_indeterminee_exigence_sans_paragraphe",
+      "verdict": "annexe_non_amendee_collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/annex/4/",
-      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+      "localise_dans": {
+        "annexe": "IV",
+        "point": "9"
+      },
+      "texte_de_l_annexe_sha256": "d0ffd90f252077deb6dbb7c8fca673d592988b067661ec41a3584e1fb468b58a",
       "eli_id": "art_11",
       "intitule_officiel": "Technical documentation",
       "chapitre": "cpt_III",
@@ -173,10 +199,15 @@
       "id": "AIA-ANNEXIV-2G",
       "article": "11",
       "paragraph": null,
-      "verdict": "portee_indeterminee_exigence_sans_paragraphe",
+      "verdict": "annexe_non_amendee_collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/annex/4/",
-      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+      "localise_dans": {
+        "annexe": "IV",
+        "point": "2(g)"
+      },
+      "texte_de_l_annexe_sha256": "d0ffd90f252077deb6dbb7c8fca673d592988b067661ec41a3584e1fb468b58a",
       "eli_id": "art_11",
       "intitule_officiel": "Technical documentation",
       "chapitre": "cpt_III",
@@ -201,8 +232,15 @@
       "paragraph": "5",
       "verdict": "collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/26/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_26",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_26",
+      "localise_dans": {
+        "article": "26",
+        "paragraphes": [
+          "5"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_26",
       "intitule_officiel": "Obligations of deployers of high-risk AI systems",
       "chapitre": "cpt_III",
@@ -222,8 +260,15 @@
       "paragraph": "6",
       "verdict": "collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/26/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_26",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_26",
+      "localise_dans": {
+        "article": "26",
+        "paragraphes": [
+          "6"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_26",
       "intitule_officiel": "Obligations of deployers of high-risk AI systems",
       "chapitre": "cpt_III",
@@ -243,8 +288,15 @@
       "paragraph": "3",
       "verdict": "collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/15/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_15",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_15",
+      "localise_dans": {
+        "article": "15",
+        "paragraphes": [
+          "3"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_15",
       "intitule_officiel": "Accuracy, robustness and cybersecurity",
       "chapitre": "cpt_III",
@@ -264,8 +316,15 @@
       "paragraph": "4",
       "verdict": "collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/15/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_15",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_15",
+      "localise_dans": {
+        "article": "15",
+        "paragraphes": [
+          "4"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_15",
       "intitule_officiel": "Accuracy, robustness and cybersecurity",
       "chapitre": "cpt_III",
@@ -282,11 +341,18 @@
     {
       "id": "AIA-ART14",
       "article": "14",
-      "paragraph": null,
+      "paragraph": "1",
       "verdict": "collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/14/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_14",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_14",
+      "localise_dans": {
+        "article": "14",
+        "paragraphes": [
+          "1"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_14",
       "intitule_officiel": "Human oversight",
       "chapitre": "cpt_III",
@@ -295,7 +361,9 @@
       "texte_de_l_article_caracteres": 3148,
       "items_d_amendement_a_lire": [],
       "portee_de_l_amendement": [],
-      "paragraphes_de_l_exigence": [],
+      "paragraphes_de_l_exigence": [
+        "1"
+      ],
       "recouvrement": []
     },
     {
@@ -304,8 +372,16 @@
       "paragraph": "1-2",
       "verdict": "collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/12/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_12",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_12",
+      "localise_dans": {
+        "article": "12",
+        "paragraphes": [
+          "1",
+          "2"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_12",
       "intitule_officiel": "Record-keeping",
       "chapitre": "cpt_III",
@@ -323,11 +399,18 @@
     {
       "id": "AIA-ART19",
       "article": "19",
-      "paragraph": null,
+      "paragraph": "1",
       "verdict": "collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/19/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_19",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_19",
+      "localise_dans": {
+        "article": "19",
+        "paragraphes": [
+          "1"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_19",
       "intitule_officiel": "Automatically generated logs",
       "chapitre": "cpt_III",
@@ -336,17 +419,29 @@
       "texte_de_l_article_caracteres": 861,
       "items_d_amendement_a_lire": [],
       "portee_de_l_amendement": [],
-      "paragraphes_de_l_exigence": [],
+      "paragraphes_de_l_exigence": [
+        "1"
+      ],
       "recouvrement": []
     },
     {
       "id": "AIA-ART73",
       "article": "73",
-      "paragraph": null,
+      "paragraph": "1, 2, 3, 4",
       "verdict": "collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/73/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_73",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_73",
+      "localise_dans": {
+        "article": "73",
+        "paragraphes": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_73",
       "intitule_officiel": "Reporting of serious incidents",
       "chapitre": "cpt_IX",
@@ -355,17 +450,30 @@
       "texte_de_l_article_caracteres": 4078,
       "items_d_amendement_a_lire": [],
       "portee_de_l_amendement": [],
-      "paragraphes_de_l_exigence": [],
+      "paragraphes_de_l_exigence": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
       "recouvrement": []
     },
     {
       "id": "AIA-ART9",
       "article": "9",
-      "paragraph": null,
+      "paragraph": "1, 2",
       "verdict": "collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/9/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_9",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_9",
+      "localise_dans": {
+        "article": "9",
+        "paragraphes": [
+          "1",
+          "2"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_9",
       "intitule_officiel": "Risk management system",
       "chapitre": "cpt_III",
@@ -374,7 +482,10 @@
       "texte_de_l_article_caracteres": 4159,
       "items_d_amendement_a_lire": [],
       "portee_de_l_amendement": [],
-      "paragraphes_de_l_exigence": [],
+      "paragraphes_de_l_exigence": [
+        "1",
+        "2"
+      ],
       "recouvrement": []
     },
     {
@@ -383,8 +494,15 @@
       "paragraph": "1(a)",
       "verdict": "collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/55/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_55",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_55",
+      "localise_dans": {
+        "article": "55",
+        "paragraphes": [
+          "1"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_55",
       "intitule_officiel": "Obligations of providers of general-purpose AI models with systemic risk",
       "chapitre": "cpt_V",
@@ -404,8 +522,15 @@
       "paragraph": "1(c)",
       "verdict": "collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/55/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_55",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_55",
+      "localise_dans": {
+        "article": "55",
+        "paragraphes": [
+          "1"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_55",
       "intitule_officiel": "Obligations of providers of general-purpose AI models with systemic risk",
       "chapitre": "cpt_V",
@@ -425,8 +550,15 @@
       "paragraph": "1(a)",
       "verdict": "collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/53/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_53",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_53",
+      "localise_dans": {
+        "article": "53",
+        "paragraphes": [
+          "1"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_53",
       "intitule_officiel": "Obligations for providers of general-purpose AI models",
       "chapitre": "cpt_V",
@@ -443,11 +575,16 @@
     {
       "id": "AIA-ANNEXIV-3",
       "article": "11",
-      "paragraph": "annexe IV §3",
-      "verdict": "portee_indeterminee_exigence_sans_paragraphe",
+      "paragraph": null,
+      "verdict": "annexe_non_amendee_collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/annex/4/",
-      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+      "localise_dans": {
+        "annexe": "IV",
+        "point": "3"
+      },
+      "texte_de_l_annexe_sha256": "d0ffd90f252077deb6dbb7c8fca673d592988b067661ec41a3584e1fb468b58a",
       "eli_id": "art_11",
       "intitule_officiel": "Technical documentation",
       "chapitre": "cpt_III",
@@ -469,11 +606,16 @@
     {
       "id": "AIA-ANNEXIV-4",
       "article": "11",
-      "paragraph": "annexe IV §4",
-      "verdict": "portee_indeterminee_exigence_sans_paragraphe",
+      "paragraph": null,
+      "verdict": "annexe_non_amendee_collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/annex/4/",
-      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+      "localise_dans": {
+        "annexe": "IV",
+        "point": "4"
+      },
+      "texte_de_l_annexe_sha256": "d0ffd90f252077deb6dbb7c8fca673d592988b067661ec41a3584e1fb468b58a",
       "eli_id": "art_11",
       "intitule_officiel": "Technical documentation",
       "chapitre": "cpt_III",
@@ -498,8 +640,15 @@
       "paragraph": "1",
       "verdict": "exposee_la_portee_recouvre_le_paragraphe",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/11/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
+      "localise_dans": {
+        "article": "11",
+        "paragraphes": [
+          "1"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_11",
       "intitule_officiel": "Technical documentation",
       "chapitre": "cpt_III",
@@ -528,8 +677,15 @@
       "paragraph": "1",
       "verdict": "collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/15/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_15",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_15",
+      "localise_dans": {
+        "article": "15",
+        "paragraphes": [
+          "1"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_15",
       "intitule_officiel": "Accuracy, robustness and cybersecurity",
       "chapitre": "cpt_III",
@@ -549,8 +705,15 @@
       "paragraph": "3",
       "verdict": "collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/12/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_12",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_12",
+      "localise_dans": {
+        "article": "12",
+        "paragraphes": [
+          "3"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_12",
       "intitule_officiel": "Record-keeping",
       "chapitre": "cpt_III",
@@ -570,8 +733,15 @@
       "paragraph": "1(b)",
       "verdict": "collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/55/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_55",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_55",
+      "localise_dans": {
+        "article": "55",
+        "paragraphes": [
+          "1"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_55",
       "intitule_officiel": "Obligations of providers of general-purpose AI models with systemic risk",
       "chapitre": "cpt_V",
@@ -589,10 +759,17 @@
       "id": "AIA-ART17",
       "article": "17",
       "paragraph": "1",
-      "verdict": "exposee_la_portee_recouvre_le_paragraphe",
+      "verdict": "hors_portee_l_amendement_touche_un_autre_paragraphe",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/17/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_17",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_17",
+      "localise_dans": {
+        "article": "17",
+        "paragraphes": [
+          "1"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_17",
       "intitule_officiel": "Quality management system",
       "chapitre": "cpt_III",
@@ -606,15 +783,12 @@
         }
       ],
       "portee_de_l_amendement": [
-        "2",
-        "1"
+        "2"
       ],
       "paragraphes_de_l_exigence": [
         "1"
       ],
-      "recouvrement": [
-        "1"
-      ]
+      "recouvrement": []
     },
     {
       "id": "AIA-ART55-1D",
@@ -622,8 +796,15 @@
       "paragraph": "1(d)",
       "verdict": "collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/55/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_55",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_55",
+      "localise_dans": {
+        "article": "55",
+        "paragraphes": [
+          "1"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_55",
       "intitule_officiel": "Obligations of providers of general-purpose AI models with systemic risk",
       "chapitre": "cpt_V",
@@ -643,8 +824,15 @@
       "paragraph": "1",
       "verdict": "exposee_la_portee_recouvre_le_paragraphe",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/10/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_10",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_10",
+      "localise_dans": {
+        "article": "10",
+        "paragraphes": [
+          "1"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_10",
       "intitule_officiel": "Data and data governance",
       "chapitre": "cpt_III",
@@ -658,7 +846,9 @@
         }
       ],
       "portee_de_l_amendement": [
-        "1"
+        "1",
+        "5",
+        "6"
       ],
       "paragraphes_de_l_exigence": [
         "1"
@@ -673,8 +863,15 @@
       "paragraph": "1",
       "verdict": "collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/13/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_13",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_13",
+      "localise_dans": {
+        "article": "13",
+        "paragraphes": [
+          "1"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_13",
       "intitule_officiel": "Transparency and provision of information to deployers",
       "chapitre": "cpt_III",
@@ -694,8 +891,15 @@
       "paragraph": "1",
       "verdict": "hors_portee_l_amendement_touche_un_autre_paragraphe",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/27/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_27",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_27",
+      "localise_dans": {
+        "article": "27",
+        "paragraphes": [
+          "1"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_27",
       "intitule_officiel": "Fundamental rights impact assessment for high-risk AI systems",
       "chapitre": "cpt_III",
@@ -709,7 +913,8 @@
         }
       ],
       "portee_de_l_amendement": [
-        "4"
+        "4",
+        "5"
       ],
       "paragraphes_de_l_exigence": [
         "1"
@@ -722,8 +927,17 @@
       "paragraph": "1(2)(4)",
       "verdict": "hors_portee_l_amendement_touche_un_autre_paragraphe",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/50/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_50",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_50",
+      "localise_dans": {
+        "article": "50",
+        "paragraphes": [
+          "1",
+          "2",
+          "4"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_50",
       "intitule_officiel": "Transparency obligations for providers and deployers of certain AI systems",
       "chapitre": "cpt_IV",
@@ -752,8 +966,16 @@
       "paragraph": "1a–1c",
       "verdict": "exposee_la_portee_recouvre_le_paragraphe",
       "checked_on_declare": "2026-11-27",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/6/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_6",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_6",
+      "localise_dans": {
+        "article": "6",
+        "paragraphes": [
+          "1a",
+          "1c"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_6",
       "intitule_officiel": "Classification rules for high-risk AI systems",
       "chapitre": "cpt_III",
@@ -767,15 +989,17 @@
         }
       ],
       "portee_de_l_amendement": [
-        "1",
-        "1a"
+        "1a",
+        "1b",
+        "1c"
       ],
       "paragraphes_de_l_exigence": [
         "1a",
         "1c"
       ],
       "recouvrement": [
-        "1a"
+        "1a",
+        "1c"
       ]
     },
     {
@@ -784,8 +1008,15 @@
       "paragraph": "3",
       "verdict": "collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-12-01",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/23/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_23",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_23",
+      "localise_dans": {
+        "article": "23",
+        "paragraphes": [
+          "3"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_23",
       "intitule_officiel": "Obligations of importers",
       "chapitre": "cpt_III",
@@ -805,8 +1036,15 @@
       "paragraph": "5",
       "verdict": "collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-12-01",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/23/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_23",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_23",
+      "localise_dans": {
+        "article": "23",
+        "paragraphes": [
+          "5"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_23",
       "intitule_officiel": "Obligations of importers",
       "chapitre": "cpt_III",
@@ -826,8 +1064,15 @@
       "paragraph": "6",
       "verdict": "collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-12-01",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/23/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_23",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_23",
+      "localise_dans": {
+        "article": "23",
+        "paragraphes": [
+          "6"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_23",
       "intitule_officiel": "Obligations of importers",
       "chapitre": "cpt_III",
@@ -847,8 +1092,15 @@
       "paragraph": "1",
       "verdict": "collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-12-01",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/24/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_24",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_24",
+      "localise_dans": {
+        "article": "24",
+        "paragraphes": [
+          "1"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_24",
       "intitule_officiel": "Obligations of distributors",
       "chapitre": "cpt_III",
@@ -868,8 +1120,15 @@
       "paragraph": "6",
       "verdict": "collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-12-01",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/article/24/",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#art_24",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_24",
+      "localise_dans": {
+        "article": "24",
+        "paragraphes": [
+          "6"
+        ]
+      },
+      "texte_de_l_annexe_sha256": null,
       "eli_id": "art_24",
       "intitule_officiel": "Obligations of distributors",
       "chapitre": "cpt_III",
@@ -887,10 +1146,15 @@
       "id": "AIA-ANNEXIV-1",
       "article": "11",
       "paragraph": null,
-      "verdict": "portee_indeterminee_exigence_sans_paragraphe",
+      "verdict": "annexe_non_amendee_collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-12-01",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/annex/4/",
-      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+      "localise_dans": {
+        "annexe": "IV",
+        "point": "1"
+      },
+      "texte_de_l_annexe_sha256": "d0ffd90f252077deb6dbb7c8fca673d592988b067661ec41a3584e1fb468b58a",
       "eli_id": "art_11",
       "intitule_officiel": "Technical documentation",
       "chapitre": "cpt_III",
@@ -913,10 +1177,15 @@
       "id": "AIA-ANNEXIV-2A-2F",
       "article": "11",
       "paragraph": null,
-      "verdict": "portee_indeterminee_exigence_sans_paragraphe",
+      "verdict": "annexe_non_amendee_collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-12-01",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/annex/4/",
-      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+      "localise_dans": {
+        "annexe": "IV",
+        "point": "2 (a) à (f)"
+      },
+      "texte_de_l_annexe_sha256": "d0ffd90f252077deb6dbb7c8fca673d592988b067661ec41a3584e1fb468b58a",
       "eli_id": "art_11",
       "intitule_officiel": "Technical documentation",
       "chapitre": "cpt_III",
@@ -939,10 +1208,15 @@
       "id": "AIA-ANNEXIV-5",
       "article": "11",
       "paragraph": null,
-      "verdict": "portee_indeterminee_exigence_sans_paragraphe",
+      "verdict": "annexe_non_amendee_collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-12-01",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/annex/4/",
-      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+      "localise_dans": {
+        "annexe": "IV",
+        "point": "5"
+      },
+      "texte_de_l_annexe_sha256": "d0ffd90f252077deb6dbb7c8fca673d592988b067661ec41a3584e1fb468b58a",
       "eli_id": "art_11",
       "intitule_officiel": "Technical documentation",
       "chapitre": "cpt_III",
@@ -965,10 +1239,15 @@
       "id": "AIA-ANNEXIV-6",
       "article": "11",
       "paragraph": null,
-      "verdict": "portee_indeterminee_exigence_sans_paragraphe",
+      "verdict": "annexe_non_amendee_collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-12-01",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/annex/4/",
-      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+      "localise_dans": {
+        "annexe": "IV",
+        "point": "6"
+      },
+      "texte_de_l_annexe_sha256": "d0ffd90f252077deb6dbb7c8fca673d592988b067661ec41a3584e1fb468b58a",
       "eli_id": "art_11",
       "intitule_officiel": "Technical documentation",
       "chapitre": "cpt_III",
@@ -991,10 +1270,15 @@
       "id": "AIA-ANNEXIV-7",
       "article": "11",
       "paragraph": null,
-      "verdict": "portee_indeterminee_exigence_sans_paragraphe",
+      "verdict": "annexe_non_amendee_collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-12-01",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/annex/4/",
-      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+      "localise_dans": {
+        "annexe": "IV",
+        "point": "7"
+      },
+      "texte_de_l_annexe_sha256": "d0ffd90f252077deb6dbb7c8fca673d592988b067661ec41a3584e1fb468b58a",
       "eli_id": "art_11",
       "intitule_officiel": "Technical documentation",
       "chapitre": "cpt_III",
@@ -1017,10 +1301,15 @@
       "id": "AIA-ANNEXIV-8",
       "article": "11",
       "paragraph": null,
-      "verdict": "portee_indeterminee_exigence_sans_paragraphe",
+      "verdict": "annexe_non_amendee_collationnee_sur_l_acte_de_base",
       "checked_on_declare": "2026-12-01",
-      "source_text_url_declaree": "https://artificialintelligenceact.eu/annex/4/",
-      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
+      "source_text_url_declaree": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+      "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+      "localise_dans": {
+        "annexe": "IV",
+        "point": "8"
+      },
+      "texte_de_l_annexe_sha256": "d0ffd90f252077deb6dbb7c8fca673d592988b067661ec41a3584e1fb468b58a",
       "eli_id": "art_11",
       "intitule_officiel": "Technical documentation",
       "chapitre": "cpt_III",
