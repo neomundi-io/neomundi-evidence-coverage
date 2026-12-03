@@ -1546,6 +1546,16 @@ jobs:
       - name: le rapport de qualification se regenere a l identique
         run: python scripts/assembler_qualification.py --verifier
 
+      - name: C01 — la collation des exigences
+        run: python -m pytest tests/test_collation_c01.py -q
+
+      - name: C01 — la collation se regenere a l identique
+        run: |
+          # 🔴 Le referentiel vit dans un depot PRIVE voisin : la CI ne peut pas
+          # l installer (aucun secret inter-depots, verifie le 2026-12-01). On
+          # eprouve donc le REFUS plutot que de sauter l etape en silence.
+          python scripts/collationner_exigences.py --dossiers /chemin/inexistant             && { echo "🔴 le script a ACCEPTE un depot inexistant"; exit 1; }             || echo "🟢 refus attendu sur un depot absent"
+
       # 🔴 Le controle le plus important : le rapport publie ne presente AUCUNE
       # absence comme une preuve. Aucune mesure, et la CAUSE nommee ; les
       # `NOT TESTED` comptes a part ; le taux d echantillonnage avec son
