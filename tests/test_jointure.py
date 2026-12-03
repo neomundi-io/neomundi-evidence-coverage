@@ -32,7 +32,7 @@ from neomundi_coverage.jointure import (
     COUVERTURE_INTOUCHABLE,
     DISPONIBILITES,
     FACETTES_DE_LA_PREUVE_PRODUITE,
-    PALIER_GELE,
+    PALIER_DE_VERIFICATION_PAR_UN_TIERS,
     PREREQUIS,
     PREREQUIS_PAR_VOIE,
     SOURCES,
@@ -535,16 +535,45 @@ def test_le_palier_reste_un_diagnostic_et_ne_decide_plus_de_la_couverture(
 
 
 def test_le_palier_GELE_reste_vide(matrice, registre, perim, rapprochement) -> None:
-    """🔴 `EVPACK-040`. Le jour ou l emission reprend, CE test doit etre MIS A
-    JOUR avec la preuve -- pas supprime."""
+    """🔴 MIS A JOUR le 2026-12-03, AVEC la preuve -- et non supprime.
+
+    La version precedente exigeait que le palier ne soit JAMAIS atteint, meme
+    en cablant les trente-quatre topologies. Sa docstring prescrivait
+    elle-meme : « le jour ou l emission reprend, CE test doit etre MIS A JOUR
+    avec la preuve -- pas supprime. » C est ce jour.
+
+    ⚠ L invariant devient une RELATION : toute mobilisation qui atteint le
+    palier doit citer une topologie que la MATRICE declare qualifiee. Une
+    topologie non qualifiee ne peut donc toujours pas l atteindre -- ce que le
+    « jamais » garantissait -- et le controle ne perime plus.
+    """
     toutes = tuple(t.identifiant for t in matrice.topologies)
+    qualifiees = {
+        t.identifiant
+        for t in matrice.topologies
+        if t.preuves.get("verification_autonome") == "demontre"
+    }
     situation = _situation(matrice, toutes, "disponible", "disponible")
     fourchette = joindre(situation, perim, rapprochement, matrice, registre)
+    atteintes = 0
     for borne in BORNES:
         for ligne in fourchette.borne(borne).lignes:
-            assert ligne.palier_atteint != PALIER_GELE
             for mobilisation in ligne.mobilisations:
-                assert mobilisation.palier != PALIER_GELE
+                if mobilisation.palier != PALIER_DE_VERIFICATION_PAR_UN_TIERS:
+                    continue
+                assert any(
+                    identifiant in mobilisation.pourquoi_le_palier
+                    for identifiant in qualifiees
+                ), mobilisation.pourquoi_le_palier
+                atteintes += 1
+    # 🔴 Et le palier doit etre ATTEINT quand une topologie qualifiee est
+    # cablee, sinon le chemin de code qui y mene n est jamais exerce -- la
+    # panne silencieuse que ce depot a deja payee.
+    if qualifiees:
+        assert atteintes > 0, (
+            f"{len(qualifiees)} topologie(s) qualifiee(s) cablee(s) et le "
+            "palier n est jamais atteint : le chemin n est pas exerce"
+        )
 
 
 def test_le_palier_retient_la_PLUS_DEMONTREE_des_topologies_cablees(matrice) -> None:

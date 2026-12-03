@@ -228,8 +228,16 @@ PALIERS_QUI_APPORTENT: tuple[str, ...] = (
     "verifiable_par_un_tiers",
 )
 
-#: 🔴 Gele par `EVPACK-040`, et un controle verifie qu il reste vide.
-PALIER_GELE: str = "verifiable_par_un_tiers"
+#: 🔴 ATTEIGNABLE depuis le 2026-12-03, et sous UNE condition stricte : la
+#: matrice doit declarer `verification_autonome: demontre` pour la topologie.
+#:
+#: ⚠ Cette constante portait un autre nom, et ce nom portait une verite du
+#: 2026-11 : `EVPACK-040` gelait l EMISSION du contrat RGC et aucune
+#: topologie ne l etablissait. Le gel ne portait PAS sur les contrats DEJA
+#: emis -- les observations du 2026-11-26 rendent toujours HTTP 200 sur la
+#: route publique, celles du 2026-12-01 rendent 404. Un nom faux dans une
+#: constante se propage partout ou elle est lue.
+PALIER_DE_VERIFICATION_PAR_UN_TIERS: str = "verifiable_par_un_tiers"
 
 #: Les trois facettes qu une preuve doit toutes porter.
 #:
@@ -816,7 +824,7 @@ def _palier(
             elif topologie.preuves.get("verification_autonome") == "demontre":
                 candidats.append(
                     (
-                        PALIER_GELE,
+                        PALIER_DE_VERIFICATION_PAR_UN_TIERS,
                         f"{topologie.identifiant} : verifiable par un tiers. 🔴 Ce "
                         "palier est gele par `EVPACK-040`.",
                     )
@@ -969,7 +977,12 @@ def _joindre_une_borne(
         "documentent ENSEMBLE, et le maillon faible decide.",
         "🔴 Un prerequis ne compose AUCUNE heure. La situation entre dans les "
         "heures par la VENTILATION de couverture, et par nulle autre voie.",
-        f"🔴 Le palier {PALIER_GELE!r} est gele par `EVPACK-040` et reste vide.",
+        f"🔴 Le palier {PALIER_DE_VERIFICATION_PAR_UN_TIERS!r} n est atteint "
+        "que par une topologie dont la MATRICE declare "
+        "`verification_autonome: demontre`. Il ne dit NI l exactitude des "
+        "mesures, NI leur validite juridique, NI l ancrage de la COMPOSITION "
+        "du dossier -- une observation retiree laisserait les autres "
+        "signatures valides.",
         "⚠ Les champs prefixes `DIAGNOSTIC_` ne s additionnent PAS avec les "
         "effectifs d exigences : une exigence y tombe dans plusieurs cases.",
         f"⚠ Cette borne ({borne}) ne se lit JAMAIS seule : voir la fourchette.",

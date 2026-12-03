@@ -35,7 +35,7 @@ from neomundi_coverage.jointure import (
     BORNES,
     COUVERTURE_INTOUCHABLE,
     DISPONIBILITES,
-    PALIER_GELE,
+    PALIER_DE_VERIFICATION_PAR_UN_TIERS,
     PALIERS_EXCLUS_DU_MINIMUM,
     PREREQUIS_PAR_VOIE,
     SOURCES,
@@ -230,10 +230,31 @@ def test_REFUS_E2_COMME_VERIFIABILITE_AUTONOME(
         jointure = fourchette.borne(borne)
         for ligne in jointure.lignes:
             for mobilisation in ligne.mobilisations:
-                assert mobilisation.palier != PALIER_GELE
+                # 🔴 UNE RELATION, et non un « jamais ». La version precedente
+                # exigeait que le palier ne soit JAMAIS atteint ; elle portait
+                # une verite du 2026-11. La relation est plus FORTE : elle
+                # interdit exactement ce que le « jamais » interdisait -- qu une
+                # topologie NON qualifiee l atteigne -- et elle ne perime pas
+                # quand une topologie l est.
+                if mobilisation.palier == PALIER_DE_VERIFICATION_PAR_UN_TIERS:
+                    qualifiees = {
+                        topologie.identifiant
+                        for topologie in matrice.topologies
+                        if topologie.preuves.get("verification_autonome")
+                        == "demontre"
+                    }
+                    assert any(
+                        identifiant in mobilisation.pourquoi_le_palier
+                        for identifiant in qualifiees
+                    ), mobilisation.pourquoi_le_palier
                 if mobilisation.palier == "demontre_par_preuve":
                     assert "EVPACK-040" in mobilisation.pourquoi_le_palier
-        assert f"{PALIER_GELE!r} est gele" in " ".join(jointure.limites)
+        # ⚠ Et la limite doit NOMMER sa condition : une limite qui dirait
+        # « reste vide » serait fausse, et une limite fausse est pire
+        # qu absente.
+        limites = " ".join(jointure.limites)
+        assert PALIER_DE_VERIFICATION_PAR_UN_TIERS in limites
+        assert "verification_autonome: demontre" in limites
 
 
 def test_REFUS_REFUS_COMPTE_COMME_COUVERTURE(contrat, chaine, matrice, registre) -> None:

@@ -6,8 +6,8 @@
   "source": {
     "depot": "neomundi-io/neomundi-capability-registry",
     "visibilite": "prive",
-    "ref": "8c2d10e4ba0f720f859b0855d9cc32f1a27bed6f",
-    "commit": "8c2d10e4ba0f720f859b0855d9cc32f1a27bed6f"
+    "ref": "main",
+    "commit": "32b98863cdbf5f7695d20d1121527ffb69522dc3"
   },
   "artefact": {
     "fichier": "capacites.json",

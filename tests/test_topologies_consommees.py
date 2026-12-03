@@ -16,6 +16,7 @@ import pytest
 
 from neomundi_coverage.registre_capacites import charger as charger_registre
 from neomundi_coverage.topologies import (
+    FACETTE_DE_VERIFICATION_AUTONOME,
     FACETTE_GELEE,
     MatriceRefusee,
     charger,
@@ -179,12 +180,32 @@ def test_toutes_les_capacites_citees_existent_au_registre(matrice) -> None:
     assert not (matrice.capacites_citees & registre.sans_temoin)
 
 
-def test_aucune_topologie_ne_declare_une_verification_autonome(matrice) -> None:
-    """🔴 `EVPACK-040`. Le jour ou l emission reprend, CE test doit etre MIS A
-    JOUR avec la preuve -- pas supprime."""
-    pretendues = [
-        t.identifiant
-        for t in matrice.topologies
-        if t.preuves[FACETTE_GELEE] == "demontre"
-    ]
-    assert not pretendues, pretendues
+def test_une_verification_autonome_DEMONTREE_vient_de_la_MATRICE(matrice) -> None:
+    """🔴 MIS A JOUR le 2026-12-03, AVEC la preuve -- et non supprime.
+
+    ⚠ CE TEST ETAIT LE QUATRIEME ENDROIT a affirmer qu aucune topologie ne
+    declare une verification autonome -- apres le chargeur de la matrice, le
+    test du registre et un pas de sa CI. Une affirmation d ETAT DU MONDE se
+    propage a chaque consommateur, et chacun doit etre retrouve le jour ou le
+    monde change. Une RELATION ne se propage pas ainsi : elle reste vraie.
+
+    🔴 Ce que ce depot a le droit de verifier, et ce qu il n a pas le droit de
+    faire. Il CONSOMME la matrice : il ne redefinit pas son etat. Ce test
+    n exige donc pas qu une topologie soit qualifiee -- ce serait redefinir
+    l autorite -- mais que toute qualification vienne de la MATRICE et y soit
+    adossee a son relevé.
+    """
+    for topologie in matrice.topologies:
+        if topologie.preuves[FACETTE_DE_VERIFICATION_AUTONOME] != "demontre":
+            continue
+        # 🔴 La matrice copiee porte le relevé : sans lui, la facette serait de
+        # la prose, et ce chargeur accepterait une promesse.
+        references = topologie.brut["references"]
+        assert references.get("verification_rgc"), topologie.identifiant
+        assert references["verification_rgc"].get("criteres"), topologie.identifiant
+        # ⚠ Et les deux facettes que la MEME epreuve etablit doivent suivre.
+        for facette in ("integrite", "authenticite"):
+            assert topologie.preuves[facette] == "demontre", (
+                topologie.identifiant,
+                facette,
+            )

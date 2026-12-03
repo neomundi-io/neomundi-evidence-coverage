@@ -57,10 +57,23 @@ RACINE: Path = Path(__file__).resolve().parents[2] / "matrice-topologies"
 #: 🔴 Le seul etat qui ne doit JAMAIS etre atteignable, et il n est pas ecrit
 #: ici comme une valeur attendue mais comme un **interdit**.
 #:
-#: `EVPACK-040` gele l emission du contrat RGC : aucune observation n est
-#: verifiable par un tiers sans cle. Une topologie qui declarerait une
-#: verification autonome DEMONTREE promettrait ce qui n existe pas.
-FACETTE_GELEE: str = "verification_autonome"
+#: 🔴 CE N EST PLUS UN INTERDIT depuis le 2026-12-03. `EVPACK-040` gelait
+#: l EMISSION du contrat RGC, pas les contrats DEJA emis : les observations du
+#: 2026-11-26 rendent toujours HTTP 200 sur la route publique de verification,
+#: celles du 2026-12-01 rendent 404. Une topologie a ete qualifiee, et la
+#: matrice -- qui en est l autorite -- le declare.
+#:
+#: ⚠ Le nom est conserve a dessein : il reste la facette que ce chargeur EXIGE
+#: dans le schema copie, et c est elle qui distingue une relecture
+#: authentifiee d une verification par un TIERS. Ce que ce depot n a pas le
+#: droit de faire, c est de la redefinir : la matrice decide.
+FACETTE_DE_VERIFICATION_AUTONOME: str = "verification_autonome"
+
+#: ⚠ Conserve pour les appelants : le nom precedent disait un interdit, et
+#: l interdit est leve. Un alias plutot qu un renommage de tous les appels,
+#: parce qu un perimetre de correction plus large que le defaut est une
+#: seconde erreur.
+FACETTE_GELEE: str = FACETTE_DE_VERIFICATION_AUTONOME
 
 
 class MatriceRefusee(Exception):
