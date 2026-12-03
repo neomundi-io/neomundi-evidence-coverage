@@ -145,7 +145,6 @@ PROCHAINES_ETAPES: tuple[dict[str, str], ...] = (
 )
 
 
-
 #: 🔴 `REFUS-SECOND-CATALOGUE` du contrat de raccord : aucun JSON hors de la
 #: matrice et de la jointure ne doit porter un identifiant `TOPO-`. Un second
 #: endroit qui NOMME les topologies pourrit en silence des qu une est renommee.
@@ -197,9 +196,7 @@ def diagnostiquer(
     constats: tuple[Any, ...],
 ) -> dict[str, Any]:
     """La restitution d'une déclaration, point par point."""
-    declaree = charger_declaration(
-        chemin, exigences=exigences, matrice=matrice
-    )
+    declaree = charger_declaration(chemin, exigences=exigences, matrice=matrice)
     # 🔴 `E5`. La fusion peut faire monter une source a `inspecte` -- et elle
     # ne le fait QUE si le perimetre du constat couvre le client. Un constat du
     # banc NeoMundi est ECARTE, nomme, et n agit pas.
@@ -236,21 +233,16 @@ def diagnostiquer(
             "sens": (
                 "ce qui est ACQUIS — toute source inconnue comptée absente"
                 if borne == "plancher"
-                else "ce qui est AU MIEUX — toute source inconnue comptée "
-                "disponible"
+                else "ce qui est AU MIEUX — toute source inconnue comptée disponible"
             ),
-            "exigences_mobilisables": decomptes[borne][
-                "exigences_mobilisables"
-            ],
+            "exigences_mobilisables": decomptes[borne]["exigences_mobilisables"],
             "exigences_degradees": decomptes[borne]["exigences_degradees"],
             "capacites_distinctes_mobilisables": ventilation[
                 "capacites_distinctes_mobilisables"
             ],
             "couverture": {
                 "entierement_couvertes": ventilation["entierement_couvertes"],
-                "partiellement_couvertes": ventilation[
-                    "partiellement_couvertes"
-                ],
+                "partiellement_couvertes": ventilation["partiellement_couvertes"],
                 "non_couvertes": ventilation["non_couvertes"],
                 "hors_portee_technique": ventilation["hors_portee_technique"],
             },
@@ -289,9 +281,7 @@ def diagnostiquer(
             "exigences_applicables": potentiel.decomptes()[
                 "denominateur_exigences_applicables"
             ],
-            "applicabilite_indeterminee": potentiel.decomptes()[
-                "applicabilite_indeterminee"
-            ],
+            "applicabilite_indeterminee": potentiel.decomptes()["applicabilite_indeterminee"],
         },
         "potentiel_theorique": {
             "pourquoi": (
@@ -304,16 +294,10 @@ def diagnostiquer(
                 "capacites_distinctes_mobilisables"
             ],
             "couverture": {
-                "entierement_couvertes": potentiel.decomptes()[
-                    "entierement_couvertes"
-                ],
-                "partiellement_couvertes": potentiel.decomptes()[
-                    "partiellement_couvertes"
-                ],
+                "entierement_couvertes": potentiel.decomptes()["entierement_couvertes"],
+                "partiellement_couvertes": potentiel.decomptes()["partiellement_couvertes"],
                 "non_couvertes": potentiel.decomptes()["non_couvertes"],
-                "hors_portee_technique": potentiel.decomptes()[
-                    "hors_portee_technique"
-                ],
+                "hors_portee_technique": potentiel.decomptes()["hors_portee_technique"],
             },
         },
         "situation_declaree": {
@@ -340,9 +324,7 @@ def diagnostiquer(
                 ),
             },
             "fourchette_serree": fourchette.serree,
-            "ecart_exigences_mobilisables": decomptes[
-                "ecart_exigences_mobilisables"
-            ],
+            "ecart_exigences_mobilisables": decomptes["ecart_exigences_mobilisables"],
         },
         "integrations": topologies_compatibles(declaration, matrice),
         # 🔴 `E5` : ce que les constats changent, et ce qu ils ne POUVAIENT pas
@@ -372,12 +354,8 @@ def diagnostiquer(
                 "unite": tache.unite,
                 "frequence_par_an": tache.frequence_par_an,
                 "heures_de_reference": tache.reference_h,
-                "heures_residuelles_couverture_totale": (
-                    tache.residuel_total_h
-                ),
-                "heures_residuelles_couverture_partielle": (
-                    tache.residuel_partiel_h
-                ),
+                "heures_residuelles_couverture_totale": (tache.residuel_total_h),
+                "heures_residuelles_couverture_partielle": (tache.residuel_partiel_h),
                 "etat_par_duree": dict(tache.etats),
             }
             for tache in catalogue.taches
@@ -399,8 +377,16 @@ def construire() -> dict[str, Any]:
     # `role: devrel-verify*`, `excluded_from` -- et c est lui qui interdit a
     # ces constats de surclasser la declaration d un client.
     constats = (
-        *inspecter_releves(RELEVES, integrations=tuple(sorted(matrice.integrations))),
-        inspecter_dossier(DOSSIER_TEMOIN, identifiant="eu-ai-act-v1-2026-11"),
+        *inspecter_releves(
+            RELEVES,
+            integrations=tuple(sorted(matrice.integrations)),
+            date_declaree=AUJOURD_HUI.isoformat(),
+        ),
+        inspecter_dossier(
+            DOSSIER_TEMOIN,
+            identifiant="eu-ai-act-v1-2026-11",
+            date_declaree=AUJOURD_HUI.isoformat(),
+        ),
     )
 
     rendus = [
@@ -449,8 +435,7 @@ def construire() -> dict[str, Any]:
         "les_quatre_niveaux_de_connaissance": {
             "declare": "dit par le client, et contestable auprès de lui",
             "derive": (
-                "établi depuis un artefact à empreinte vérifiée — la matrice "
-                "des topologies"
+                "établi depuis un artefact à empreinte vérifiée — la matrice des topologies"
             ),
             "inspecte": (
                 "🟢 ATTEINT depuis le lot `E5` : constate sur un artefact "
