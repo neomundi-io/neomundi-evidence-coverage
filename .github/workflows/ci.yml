@@ -471,8 +471,15 @@ jobs:
       # DISANT. 🔴 Il n accepte ni `1` (derive) ni `2` (refus).
       - name: l instruction de la couche 3 se regenere a l identique
         run: |
-          python scripts/instruire_articles.py             --corpus corpus/eu-ai-act/2026-07-27 --verifier
-          code=$?
+          # 🔴 `|| code=$?` ET NON `code=$?` SEUL. La CI lance ces pas en
+          # `bash -e` : le shell sort a la PREMIERE commande non nulle, donc
+          # `code=$?` n est jamais atteint et le `case` ne tourne pas.
+          #
+          # ⚠ Defaut paye le 2026-12-03 : le script rendait bien `3`, et le pas
+          # echouait quand meme. Meme famille que « le code de retour apres un
+          # pipe n est pas celui de la commande ».
+          code=0
+          python scripts/instruire_articles.py             --corpus corpus/eu-ai-act/2026-07-27 --verifier || code=$?
           case "$code" in
             0) echo "🟢 l instruction se regenere a l identique" ;;
             3) echo "⚠ NON TESTE : le depot des candidats n est pas joignable en CI" ;;
