@@ -206,14 +206,17 @@
       "provider usage 4"
      ]
     },
-    "lacune_d_index": {
-     "composant": "integrations",
-     "fichier_attendu": "integrations/n8n/test/decide.test.ts",
-     "raison": "🔴 Les 41 tests hors ligne de n8n sont en TypeScript et l index des tests de ce depot est ANTERIEUR a la fusion de la PR #72 : le motif `.test.ts` existe pourtant dans le collecteur. C est une PEREMPTION de l index, pas une convention manquante. Le jour ou l index est recollecte, ce champ devient faux et le chargeur refuse -- la derogation se dissout toute seule."
-    },
     "documents": [
      "neomundi-integrations:integrations/n8n/LIMITATIONS.md",
      "neomundi-technical-architecture:architecture/BIBLIOTHEQUE_INTEGRATIONS_RUNTIME_NON_PYTHON_2026-12-01.md"
+    ],
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/n8n/test/decide.test.ts",
+      "nom": "a provider-published count and a latency make a measurable interaction",
+      "pourquoi_ce_cas": "la topologie MESURE quand le fournisseur publie son bloc usage ; ce cas etablit exactement cela, et rien de plus"
+     }
     ]
    }
   },
@@ -296,13 +299,16 @@
       "AI Agent output (n8n#26302)"
      ]
     },
-    "lacune_d_index": {
-     "composant": "integrations",
-     "fichier_attendu": "integrations/n8n/test/decide.test.ts",
-     "raison": "Index anterieur a la fusion de la PR #72 ; voir TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR."
-    },
     "documents": [
      "neomundi-integrations:integrations/n8n/LIMITATIONS.md"
+    ],
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/n8n/test/decide.test.ts",
+      "nom": "🔴 nothing found tells the developer about n8n#26302 instead of blaming their wiring",
+      "pourquoi_ce_cas": "son refus nomme est `not_submitted_no_token_count`, et ce cas etablit que l absence est renvoyee au defaut AMONT n8n#26302 -- la cause reelle de cette topologie"
+     }
     ]
    }
   },
@@ -378,13 +384,16 @@
       "n8n tokenUsageEstimate zero-filled"
      ]
     },
-    "lacune_d_index": {
-     "composant": "integrations",
-     "fichier_attendu": "integrations/n8n/test/tokens.test.ts",
-     "raison": "Index anterieur a la fusion de la PR #72 ; voir TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR."
-    },
     "documents": [
      "neomundi-integrations:integrations/n8n/evidence/probe_n8n_2.50.5.json"
+    ],
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/n8n/test/tokens.test.ts",
+      "nom": "a refused estimate does not leak its number into the result",
+      "pourquoi_ce_cas": "son refus nomme est `not_submitted_unverified_token_count` : l hote a ecrit une estimation, elle est refusee, et ce cas etablit que son nombre ne fuit PAS dans le resultat"
+     }
     ]
    }
   },
@@ -457,13 +466,16 @@
       "no latency wired"
      ]
     },
-    "lacune_d_index": {
-     "composant": "integrations",
-     "fichier_attendu": "integrations/n8n/test/submit.test.ts",
-     "raison": "Index anterieur a la fusion de la PR #72 ; voir TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR."
-    },
     "documents": [
      "neomundi-integrations:integrations/n8n/LIMITATIONS.md"
+    ],
+    "tests": [
+     {
+      "composant": "integrations",
+      "fichier": "integrations/n8n/test/decide.test.ts",
+      "nom": "🔴 a missing latency is refused BEFORE the tokens are judged",
+      "pourquoi_ce_cas": "son refus nomme est `not_submitted_no_latency`. ⚠ Sa derogation attendait `submit.test.ts`, qui n eprouve qu une latence NEGATIVE -- autre chose qu une latence ABSENTE. Le temoin cite le fichier qui etablit le refus nomme"
+     }
     ]
    }
   },

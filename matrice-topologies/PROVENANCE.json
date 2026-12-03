@@ -7,7 +7,7 @@
   "depot": "neomundi-io/neomundi-capability-registry",
   "visibilite": "prive",
   "ref": "main",
-  "commit": "32b98863cdbf5f7695d20d1121527ffb69522dc3"
+  "commit": "777053f5f981036d3aab4ed7768e06599a164c08"
  },
  "ou_la_porte_est_tenue": "A LA SOURCE, une seule fois. La CI du depot de la matrice resout CHAQUE phase citee contre les octets du releve de qualification copie a l octet, et refuse une qualification E2 qui ne s adosse a aucune phase soumise.",
  "ce_que_cette_copie_garantit": [
@@ -25,8 +25,8 @@
    "fichier": "topologies.json",
    "chemin_source": "topologies/neomundi/2026-12-03/topologies.json",
    "ce_qu_il_tient": "la matrice elle-meme : 34 topologies, leur etat et leurs preuves",
-   "sha256": "c73bf968ae5d48e325dc89055593c207dd6a963dfe450079f1603d9a72017b8d",
-   "octets": 136940
+   "sha256": "0e21e1ee9114ac27a94a348f0a60e60e0c77f42e50376f75780e161135e2b553",
+   "octets": 137356
   },
   {
    "fichier": "neomundi.topologies-1.schema.json",
