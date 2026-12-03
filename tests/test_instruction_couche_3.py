@@ -103,6 +103,129 @@ def test_chaque_exigence_est_attribuee_a_un_article_de_la_FILE(document) -> None
         assert ligne["article"] in demandes, ligne["exigence_candidate_id"]
 
 
+# ======================================================================
+# Le PÉRIMÈTRE, et l'exhaustivité dans ce périmètre
+# ======================================================================
+
+
+def test_le_perimetre_par_defaut_est_NORMATIF_et_non_par_destinataire(document) -> None:
+    """🔴 LE DÉFAUT CORRIGÉ, et c'était une affirmation fausse de ma part.
+
+    J'ai écrit au jalon précédent que la file LARGE « porte les articles 10 à
+    15 ». Mesure : elle ne les porte PAS. Les deux files exigent l'opérateur
+    comme destinataire — `SEUL` pour STRICT, `L UN DES` pour LARGE — et les
+    articles 10 à 15 écrivent « High-risk AI systems shall… » : **32 de leurs
+    35 phrases sont `indetermine`**. Ils étaient dans AUCUNE des deux files.
+
+    ⚠ C'est le sixième défaut capitalisé de ce chantier : **confusion entre
+    absence d'obligation et absence d'extraction**. Un article dont le
+    destinataire n'est pas nommé n'est pas un article sans obligation : c'est
+    un article dont le porteur se LIT, et l'article 16 le désigne.
+
+    🔴 Un périmètre bâti sur le destinataire grammatical ne peut pas atteindre
+    un texte dont le sujet est le SYSTÈME.
+    """
+    assert document["perimetre"] == "normatif"
+    for numero in ("10", "11", "12", "13", "14", "15"):
+        assert numero in document["articles_instruits"], (
+            f"l article {numero} porte le coeur des exigences haut-risque et "
+            "doit etre instruit : un perimetre par destinataire le manque par "
+            "construction"
+        )
+
+
+def test_CHAQUE_phrase_normative_est_instruite_UNE_fois(document) -> None:
+    """🔴 L'EXHAUSTIVITÉ dans le périmètre déclaré, et elle est vérifiable.
+
+    L'instruction doit couvrir exactement les phrases que le niveau 2 a
+    relevées : ni une de moins — ce serait une lacune silencieuse — ni une de
+    plus — ce serait une fabrication.
+
+    ⚠ L'épreuve compare TROIS fois : le total, la distribution par classe
+    d'acteur, et le compte article par article. Un total juste avec une
+    distribution fausse signalerait une attribution déplacée, et le total seul
+    ne le verrait pas.
+    """
+    import json
+    from collections import Counter
+
+    dispositions = json.loads(
+        (CORPUS / "dispositions.json").read_text(encoding="utf-8")
+    )
+    assert (
+        document["decomptes"]["exigences_candidates"]
+        == dispositions["decomptes"]["phrases_normatives"]
+    )
+    assert (
+        document["decomptes"]["par_acteur"]
+        == dispositions["decomptes"]["phrases_par_classe"]
+    )
+    par_article = Counter(x["article"] for x in document["exigences_candidates"])
+    ecarts = [
+        (str(a["numero"]), a["phrases_normatives"], par_article.get(str(a["numero"]), 0))
+        for a in dispositions["articles"]
+        if a["phrases_normatives"] != par_article.get(str(a["numero"]), 0)
+    ]
+    assert not ecarts, f"article(s) dont le compte diverge : {ecarts}"
+
+
+def test_un_perimetre_hors_du_domaine_FERME_est_refuse() -> None:
+    module = _module("instruire_articles")
+    with pytest.raises(module.InstructionRefusee, match="hors du domaine ferme"):
+        module.instruire(CORPUS, Path("/absent.json"), perimetre="tout")
+
+
+# ======================================================================
+# L'atomicité — exposée, jamais résolue
+# ======================================================================
+
+
+def test_une_phrase_a_PLUSIEURS_obligations_EXPOSE_ses_clauses(document) -> None:
+    """🔴 LA LIMITE D'ATOMICITÉ, examinée et DÉCLARÉE plutôt que contournée.
+
+    Mesure sur les 794 phrases normatives : **78** portent plusieurs
+    marqueurs, et **17** seulement portent une énumération `(a) (b) (c)…` que
+    le JO marque lui-même. Or l'énumération **ne s'aligne pas** sur les
+    marqueurs :
+
+        art. 17 — « That system shall be documented [...] and shall include at
+                   least the following aspects: (a) ... (m) »
+
+    Les treize items appartiennent au **second** `shall`. Découper à
+    l'énumération rattacherait les items à la mauvaise obligation.
+
+    🔴 Savoir QUEL marqueur gouverne une énumération est une **lecture**, pas
+    une forme. La limite ne se lève donc pas mécaniquement sans dégrader la
+    traçabilité. Le moteur **expose** la multiplicité — une clause par
+    marqueur, avec sa position et son acteur de préfixe — et ne fabrique
+    aucune exigence par clause.
+    """
+    multiples = [
+        x for x in document["exigences_candidates"] if x["obligations_dans_la_phrase"] > 1
+    ]
+    assert multiples, "aucune phrase multi-obligations : la mesure a change"
+    for ligne in multiples:
+        assert len(ligne["clauses_normatives"]) >= 2, ligne["exigence_candidate_id"]
+        joint = " ".join(ligne["ambiguites_conservees"])
+        assert "plusieurs_obligations_dans_une_phrase" in joint
+    # 🔴 Et le nombre d exigences reste celui des PHRASES, pas des clauses :
+    # exposer la multiplicite ne doit pas gonfler le denominateur.
+    assert document["decomptes"]["clauses_normatives"] > document["decomptes"][
+        "exigences_candidates"
+    ]
+
+
+def test_chaque_clause_est_SITUEE_dans_sa_phrase(document) -> None:
+    """🔴 Une clause qui ne se retrouve pas dans sa phrase ne situe rien."""
+    for ligne in document["exigences_candidates"]:
+        rangs = [c["rang"] for c in ligne["clauses_normatives"]]
+        assert rangs == list(range(1, len(rangs) + 1)), ligne["exigence_candidate_id"]
+        for clause in ligne["clauses_normatives"]:
+            assert clause["extrait_borne"] in ligne["phrase"]
+            assert 0 <= clause["debut_dans_la_phrase"] < len(ligne["phrase"])
+            assert clause["nature"] in ("obligation", "interdiction")
+
+
 def test_l_article_113_n_est_PAS_dans_la_file(document) -> None:
     """🔴 Épreuve de non-régression — le défaut du 2026-12-03.
 
@@ -114,9 +237,16 @@ def test_l_article_113_n_est_PAS_dans_la_file(document) -> None:
     ⚠ L'instruction aurait commencé par le mauvais article, et rien ne
     l'aurait dit.
     """
-    assert "113" not in document["articles_instruits"], (
-        "l article 113 ne porte AUCUNE obligation substantielle d operateur : "
-        "sa presence dans la file signale que son corps deborde sur les annexes"
+    # ⚠ Le perimetre `normatif` INSTRUIT l article 113 -- il porte bien quatre
+    # phrases normatives, qui sont ses dates d application. Ce qu il ne doit
+    # PLUS porter, c est une obligation d OPERATEUR venue des annexes.
+    lignes = [x for x in document["exigences_candidates"] if x["article"] == "113"]
+    assert lignes, "l article 113 porte des phrases normatives et doit etre instruit"
+    acteurs = {a for x in lignes for a in x["acteurs"]}
+    assert "operateur" not in acteurs, (
+        "l article 113 -- « Entry into force and application » -- ne porte "
+        "AUCUNE obligation d operateur. En trouver une signale que son corps "
+        "deborde sur les annexes VII et VIII"
     )
 
 

@@ -94,6 +94,7 @@ if hasattr(sys.stdout, "reconfigure"):
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from analyser_dispositions import (  # noqa: E402
     _articles_du_texte,
+    _classer,
     _corps_des_articles_inseres,
     _phrases,
 )
@@ -166,6 +167,69 @@ MOTIFS_DE_NATURE: tuple[tuple[str, str], ...] = (
         r"|where relevant|as applicable|due regard|best efforts)\b",
     ),
 )
+
+
+#: 🔴 Domaine FERMÉ des périmètres d'instruction, du plus étroit au plus large.
+#:
+#: ⚠ `strict` et `large` exigent tous deux que l'OPÉRATEUR soit destinataire.
+#: Ils manquent donc, **par construction**, les articles 10 à 15 — le cœur des
+#: exigences haut-risque — qui écrivent « High-risk AI systems shall… » sans
+#: nommer de porteur : 32 de leurs 35 phrases sont `indetermine`.
+#:
+#: 🔴 J'AI AFFIRMÉ LE CONTRAIRE au jalon précédent — que la file LARGE portait
+#: les articles 10 à 15. C'était faux, et la mesure le dit. Un périmètre bâti
+#: sur le destinataire grammatical ne peut pas atteindre un texte dont le sujet
+#: est le SYSTÈME.
+#:
+#: `normatif` est donc le périmètre par défaut : tout article portant au moins
+#: une phrase normative. ⚠ Confondre « aucun opérateur nommé » et « aucune
+#: obligation » est le sixième défaut capitalisé de ce chantier.
+PERIMETRES: tuple[str, ...] = ("strict", "large", "normatif")
+
+
+def _clauses_normatives(phrase: str) -> list[dict[str, object]]:
+    """Les clauses normatives d'une phrase, SANS la découper.
+
+    🔴 CE QUE CETTE FONCTION FAIT, ET CE QU'ELLE REFUSE DE FAIRE. Elle
+    **expose** combien d'obligations une phrase porte et où chacune commence.
+    Elle ne produit **pas** une exigence par clause.
+
+    ⚠ POURQUOI PAS DE DÉCOUPAGE. Mesure du 2026-12-03 sur les 794 phrases
+    normatives : **78** portent plusieurs marqueurs, et **17** seulement
+    portent une énumération `(a) (b) (c)…` que le JO marque lui-même. Or
+    l'énumération **ne s'aligne pas** sur les marqueurs :
+
+        art. 17 — « That system shall be documented [...] and shall include at
+                   least the following aspects: (a) ... (m) »
+
+    Les treize items appartiennent au **second** `shall`. Découper à
+    l'énumération rattacherait les items à la mauvaise obligation.
+
+    🔴 Savoir QUEL marqueur gouverne une énumération est une **lecture**, pas
+    une forme. La limite à la phrase ne se lève donc pas mécaniquement sans
+    dégrader la traçabilité — et ce champ donne l'information d'atomicité sans
+    fabriquer d'exigence.
+    """
+    clauses: list[dict[str, object]] = []
+    marqueurs = list(re.finditer(r"@bshall(@s+not)?@b".replace("@", chr(92)), phrase))
+    for rang, marqueur in enumerate(marqueurs):
+        debut = 0 if rang == 0 else marqueurs[rang - 1].end()
+        fin = marqueurs[rang + 1].start() if rang + 1 < len(marqueurs) else len(phrase)
+        prefixe = phrase[debut : marqueur.start()]
+        classe, classes = _classer(prefixe)
+        clauses.append(
+            {
+                "rang": rang + 1,
+                "nature": "interdiction" if marqueur.group(1) else "obligation",
+                "acteur_du_prefixe": classe,
+                "acteurs_trouves": classes,
+                # ⚠ Borné : la clause situe l'obligation, elle ne recopie pas
+                # la phrase. La phrase entière est portée par l'exigence.
+                "debut_dans_la_phrase": marqueur.start(),
+                "extrait_borne": phrase[marqueur.start() : fin][:180],
+            }
+        )
+    return clauses
 
 
 class InstructionRefusee(Exception):
@@ -242,7 +306,11 @@ def _nature_de_preuve(phrase: str) -> tuple[str, list[str]]:
 
 
 def _ambiguites(
-    phrase: str, classe: str, conditions: list[dict[str, str]], nature: str
+    phrase: str,
+    classe: str,
+    conditions: list[dict[str, str]],
+    nature: str,
+    obligations: int,
 ) -> list[str]:
     """Les ambiguïtés CONSERVÉES. 🔴 Nommées, jamais tranchées."""
     gardees: list[str] = []
@@ -258,7 +326,14 @@ def _ambiguites(
             "d acteurs apparaissent avant le marqueur. Attribuer l obligation "
             "a l une d elles serait un choix, pas une extraction."
         )
-    if phrase.count(" shall ") + phrase.count(" shall not ") > 1:
+    # 🔴 LE COMPTE EST PASSE, jamais recalcule. Ma premiere version comptait
+    # `" shall "` AVEC ESPACES, pendant que le champ `obligations_dans_la_phrase`
+    # comptait `\bshall\b` : deux comptes pour le meme fait, et ils divergeaient.
+    #
+    # ⚠ Mesure : `AIA-ART26-D05` portait 2 marqueurs et ne les signalait pas,
+    # parce que l un est suivi d un deux-points et non d un espace. Un compte
+    # par sous-chaine ne voit pas la ponctuation.
+    if obligations > 1:
         gardees.append(
             "plusieurs_obligations_dans_une_phrase : plus d un marqueur "
             "normatif. La phrase n est pas decoupee : un decoupage arbitraire "
@@ -279,9 +354,23 @@ def _ambiguites(
 
 
 def instruire(
-    corpus: Path, chemin_candidats: Path, articles_demandes: list[str] | None = None
+    corpus: Path,
+    chemin_candidats: Path,
+    perimetre: str = "normatif",
+    articles_demandes: list[str] | None = None,
 ) -> dict[str, Any]:
-    """Instruire les articles de la file de travail STRICT."""
+    """Instruire les articles du périmètre demandé.
+
+    ⚠ Le défaut par défaut est `normatif` — tout article portant au moins une
+    phrase normative — et non `strict`. Les périmètres bâtis sur le
+    destinataire grammatical manquent les articles 10 à 15 par construction.
+    """
+    if perimetre not in PERIMETRES:
+        msg = (
+            f"perimetre {perimetre!r} hors du domaine ferme "
+            f"({', '.join(PERIMETRES)})"
+        )
+        raise InstructionRefusee(msg)
     sources = json.loads((corpus / "SOURCES.json").read_text(encoding="utf-8"))
     par_role = {str(s["role"]): s for s in sources["sources"]}
     for declaree in par_role.values():
@@ -364,10 +453,25 @@ def instruire(
         for a in inventaire["articles"]
     }
 
-    demandes = articles_demandes or [
-        str(x["article"])
-        for x in file_de_travail["articles_a_instruire_perimetre_STRICT"]
-    ]
+    if articles_demandes is not None:
+        demandes = list(articles_demandes)
+    elif perimetre == "normatif":
+        # 🔴 TOUT article portant du normatif, quel que soit son destinataire.
+        # ⚠ L ordre est celui de l inventaire, pas celui d une densite : un
+        # ordre par densite d obligations d operateur reintroduirait le biais
+        # que ce perimetre existe pour corriger.
+        demandes = [
+            str(a["numero"])
+            for a in dispositions["articles"]
+            if a["phrases_normatives"] > 0
+        ]
+    else:
+        clef = (
+            "articles_a_instruire_perimetre_STRICT"
+            if perimetre == "strict"
+            else "articles_a_instruire_perimetre_LARGE"
+        )
+        demandes = [str(x["article"]) for x in file_de_travail[clef]]
 
     lignes: list[dict[str, Any]] = []
     sans_candidat = 0
@@ -412,6 +516,10 @@ def instruire(
             ]
             nature, indices = _nature_de_preuve(phrase)
             classe = str(disposition["classe"])
+            clauses = _clauses_normatives(phrase)
+            # 🔴 UNE seule source pour le nombre d obligations : la longueur
+            # des clauses. Tout autre compte pourrait en differer.
+            obligations = len(clauses)
             lignes.append(
                 {
                     "exigence_candidate_id": f"AIA-ART{numero}-D{rang:02d}",
@@ -434,6 +542,11 @@ def instruire(
                     ),
                     "prises_du_filet": list(candidat["catches"]) if candidat else [],
                     "acteurs": [classe],
+                    # 🔴 LA MULTIPLICITE EXPOSEE, et non resolue.
+                    "clauses_normatives": _clauses_normatives(phrase),
+                    "obligations_dans_la_phrase": len(
+                        re.findall(r"@bshall@b".replace("@", chr(92)), phrase)
+                    ),
                     "marqueur_normatif": (
                         "shall not" if " shall not " in f" {phrase} " else "shall"
                     ),
@@ -444,7 +557,7 @@ def instruire(
                     "nature_de_preuve_proposee": nature,
                     "indices_de_nature": indices,
                     "ambiguites_conservees": _ambiguites(
-                        phrase, classe, conditions, nature
+                        phrase, classe, conditions, nature, obligations
                     ),
                     # 🔴 LES DEUX CHAMPS DE LA BARRIERE, en dur et jamais
                     # parametrables : une instruction n est pas une relecture.
@@ -492,7 +605,12 @@ def instruire(
             },
         },
         "decomptes": {
+            "perimetre": perimetre,
             "articles_instruits": len(demandes),
+            "phrases_a_PLUSIEURS_obligations": sum(
+                1 for x in lignes if x["obligations_dans_la_phrase"] > 1
+            ),
+            "clauses_normatives": sum(len(x["clauses_normatives"]) for x in lignes),
             "exigences_candidates": len(lignes),
             "phrases_sans_lien_strict_d_empreinte": sans_candidat,
             "phrases_rapprochees_par_PREFIXE_seulement": rapproches_par_prefixe,
@@ -510,6 +628,7 @@ def instruire(
                 1 for x in lignes if x["ambiguites_conservees"]
             ),
         },
+        "perimetre": perimetre,
         "articles_instruits": demandes,
         "exigences_candidates": lignes,
         "limites": [
@@ -535,6 +654,17 @@ def main(argv: list[str] | None = None) -> int:
         / "neomundi-evidence-dossiers"
         / "referentials/eu-ai-act/2026-07-27/candidates.json",
     )
+    analyseur.add_argument(
+        "--perimetre",
+        default="normatif",
+        choices=list(PERIMETRES),
+        help=(
+            "perimetre d instruction. `normatif` (defaut) prend TOUT article "
+            "portant une phrase normative ; `strict` et `large` exigent que "
+            "l operateur soit destinataire et manquent donc les articles 10 a "
+            "15 par construction."
+        ),
+    )
     analyseur.add_argument("--verifier", action="store_true")
     arguments = analyseur.parse_args(argv)
 
@@ -554,7 +684,9 @@ def main(argv: list[str] | None = None) -> int:
         return 3
 
     try:
-        rendu = instruire(arguments.corpus, arguments.candidats)
+        rendu = instruire(
+            arguments.corpus, arguments.candidats, arguments.perimetre
+        )
     except InstructionRefusee as refus:
         print(f"[REFUS] {refus}")
         return 2
