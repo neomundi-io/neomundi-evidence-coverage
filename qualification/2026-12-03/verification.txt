@@ -1,0 +1,22 @@
+Dossier de preuve : C:\Users\Danielle\AppData\Local\Temp\e5\q5\dossier-q4.zip
+empreinte de l archive : 3571d7033abcb7a8990c1b4bbcc3a0f977089513203fa742fe5230b7c5143483
+
+[PASS      ] aucun membre ne sort du repertoire cible
+[PASS      ] integrite interne du ZIP
+[PASS      ] membres attendus par le schema neomundi.evidence.dossier/1
+[PASS      ] empreintes des 6 membres declares
+[PASS      ] chaque membre est couvert par une empreinte
+[PASS      ] concordance manifeste / dossier
+[PASS      ] coherence des decomptes declares - 24 items, et 5 decompte(s) declare(s) concordent
+[PASS      ] referentiels livres conformes aux declares - 2 empreinte(s) recalculee(s)
+[NOT TESTED] empreinte canonique recalculee depuis l archive - aucun item ne porte d empreinte declaree. 🔴 Ce n est PAS une divergence : l empreinte canonique est emise par l API de mesure, et ce dossier n en porte aucune. La liaison contenu -> empreinte n est donc ni tenue ni rompue -- elle est SANS OBJET.
+[NOT TESTED] empreinte presente dans la charge signee - aucun item ne porte de signature
+[PASS      ] identifiant de requete concordant - 24 items
+[PASS      ] aucun item en double - 24 identifiants distincts
+[NOT TESTED] signatures Ed25519 des items - aucun trousseau de confiance fourni. Le procurer INDEPENDAMMENT, puis le passer avec --jwks <fichier>. Sans lui, les liaisons ci-dessus tiennent, mais aucune ORIGINE n est etablie.
+[NOT TESTED] relecture juridique des correspondances - 0 relue(s) sur 41. Hors de portee de toute verification technique : une empreinte qui concorde n etablit AUCUNE validite juridique.
+[NOT TESTED] ancrage au niveau du dossier - aucune attestation fournie -- AUCUNE signature ne couvre donc l ENSEMBLE des items. Chaque item est ancre individuellement ; la COMPLETUDE de l ensemble ne l est pas. Une observation retiree laisse les autres signatures valides, et des decomptes declares REPARES ne la trahissent plus. Fournir --attestation <fichier.jws> et --trust-store <magasin> pour eprouver la composition.
+[PASS      ] aucun secret ni chemin de machine dans l archive
+[NOT TESTED] origine et horodatage de l archive - hors de portee de toute verification locale : aucune signature tierce, aucun ancrage exterieur. `recorded_at` est declare par l appelant.
+
+BILAN : 11 PASS, 0 FAIL, 6 NOT TESTED

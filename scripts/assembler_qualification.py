@@ -42,9 +42,30 @@ from neomundi_coverage.qualification import (  # noqa: E402
 )
 
 RACINE = Path(__file__).resolve().parents[1]
-ENTREES = RACINE / "qualification" / "2026-12-02"
+QUALIFICATIONS = RACINE / "qualification"
 CONTRAT = RACINE / "contrat-qualification" / "neomundi.qualification-1.contrat.json"
-SORTIE = RACINE / "qualification" / "2026-12-02" / "rapport.json"
+
+
+def date_la_plus_recente() -> str:
+    """Le repertoire de qualification le plus recent, par ordre ISO.
+
+    🔴 Pourquoi un defaut DERIVE, et non une date figee. La date etait ecrite en
+    dur deux fois dans ce fichier. Une campagne nouvelle ne pouvait donc pas
+    produire son rapport sans editer le script, et la CI continuait de controler
+    un rapport perime sans le dire. Les noms sont ISO : le plus grand est le plus
+    recent, et aucune horloge n est lue — ce qui garde l assemblage reproductible.
+
+    ⚠ Aucun defaut inventé : si le repertoire est vide, le refus le nomme.
+    """
+    dates = sorted(d.name for d in QUALIFICATIONS.iterdir() if d.is_dir())
+    if not dates:
+        message = (
+            f"🔴 REFUS : aucun repertoire de qualification sous "
+            f"{QUALIFICATIONS.relative_to(RACINE)}. Y verser les artefacts d une "
+            "campagne, dans un repertoire nomme par sa date."
+        )
+        raise QualificationRefusee(message)
+    return dates[-1]
 
 #: ⚠ Le dataset dont l'échantillon est tiré. 🔴 Déclaré ici, et non deviné : un
 #: taux d'échantillonnage sans dénominateur est le plus trompeur des chiffres
@@ -72,12 +93,12 @@ def _falsifications(texte: str) -> list[dict[str, Any]]:
     return detail
 
 
-def construire() -> dict[str, Any]:
-    campagne_zip = ENTREES / "campagne.zip"
-    dossier_zip = ENTREES / "dossier.zip"
-    verif = ENTREES / "verification.txt"
-    fals = ENTREES / "falsifications.txt"
-    prov = ENTREES / "dataset-provenance.json"
+def construire(entrees: Path) -> dict[str, Any]:
+    campagne_zip = entrees / "campagne.zip"
+    dossier_zip = entrees / "dossier.zip"
+    verif = entrees / "verification.txt"
+    fals = entrees / "falsifications.txt"
+    prov = entrees / "dataset-provenance.json"
 
     zc = zipfile.ZipFile(campagne_zip)
     zd = zipfile.ZipFile(dossier_zip)
@@ -184,7 +205,27 @@ def construire() -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     analyseur = argparse.ArgumentParser(description=__doc__)
     analyseur.add_argument("--verifier", action="store_true")
+    analyseur.add_argument(
+        "--date",
+        default=None,
+        metavar="AAAA-MM-JJ",
+        help=(
+            "Repertoire de qualification a assembler. Par defaut, le PLUS "
+            "RECENT par ordre ISO — jamais une date figee dans le code."
+        ),
+    )
     arguments = analyseur.parse_args(argv)
+
+    try:
+        date = arguments.date or date_la_plus_recente()
+    except QualificationRefusee as refus:
+        print(f"🔴 ENTREE REFUSEE : {refus}")
+        return 2
+    entrees = QUALIFICATIONS / date
+    sortie = entrees / "rapport.json"
+    if not entrees.is_dir():
+        print(f"🔴 ABSENT : {entrees.relative_to(RACINE)} n'existe pas")
+        return 2
 
     manquants = [
         n
@@ -195,17 +236,17 @@ def main(argv: list[str] | None = None) -> int:
             "falsifications.txt",
             "dataset-provenance.json",
         )
-        if not (ENTREES / n).is_file()
+        if not (entrees / n).is_file()
     ]
     if manquants:
         print(
-            f"🔴 NON TESTE : {manquants} absent(s) de {ENTREES.relative_to(RACINE)}. "
+            f"🔴 NON TESTE : {manquants} absent(s) de {entrees.relative_to(RACINE)}. "
             f"⚠ Ce n'est pas un refus : rien n'a pu être lu."
         )
         return 3
 
     try:
-        document = construire()
+        document = construire(entrees)
     except QualificationRefusee as refus:
         print(f"🔴 ENTREE REFUSEE : {refus}")
         return 2
@@ -213,17 +254,17 @@ def main(argv: list[str] | None = None) -> int:
     rendu = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
 
     if arguments.verifier:
-        if not SORTIE.is_file():
-            print(f"🔴 ABSENT : {SORTIE.relative_to(RACINE)}")
+        if not sortie.is_file():
+            print(f"🔴 ABSENT : {sortie.relative_to(RACINE)}")
             return 2
-        if SORTIE.read_text(encoding="utf-8") == rendu:
-            print(f"🟢 A JOUR : {SORTIE.relative_to(RACINE)}")
+        if sortie.read_text(encoding="utf-8") == rendu:
+            print(f"🟢 A JOUR : {sortie.relative_to(RACINE)}")
             return 0
-        print(f"🔴 DERIVE : {SORTIE.relative_to(RACINE)} ne correspond plus")
+        print(f"🔴 DERIVE : {sortie.relative_to(RACINE)} ne correspond plus")
         return 1
 
-    SORTIE.write_text(rendu, encoding="utf-8", newline="\n")
-    print(f"ecrit : {SORTIE.relative_to(RACINE)} ({len(rendu)} caracteres)")
+    sortie.write_text(rendu, encoding="utf-8", newline="\n")
+    print(f"ecrit : {sortie.relative_to(RACINE)} ({len(rendu)} caracteres)")
     q = document["niveau_de_qualification"]
     v = document["verification_independante"]
     c = document["couverture_reglementaire"]
