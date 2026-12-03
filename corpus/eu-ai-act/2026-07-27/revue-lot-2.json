@@ -1,0 +1,2783 @@
+{
+  "document": "dossier-de-revue-juridique",
+  "schema_version": 1,
+  "corpus_id": "eu-ai-act",
+  "corpus_version": "2026-07-27",
+  "engendre_par": "scripts/dossier_de_revue.py",
+  "lot": "2",
+  "titre_du_lot": "annexe III — classification des systèmes à haut risque",
+  "pourquoi_ce_lot": "Son chapeau est de nature `definition` : il decide l APPLICABILITE du regime haut risque, et non une obligation.",
+  "les_trois_colonnes": {
+    "texte_source": "les octets du Journal officiel -- personne ne les modifie",
+    "analyse_produite": "ce depot, par lecture de FORME -- revisable",
+    "decision_juridique": "le relecteur -- lui seul, et VIDE ici",
+    "🔴": "Une analyse rendue dans la meme colonne qu une decision se lit comme une decision."
+  },
+  "ce_que_ce_dossier_N_EST_PAS": [
+    "🔴 Ce n est AUCUNE validation juridique. Les trois colonnes sont separees, et la troisieme est vide.",
+    "🔴 Aucune valeur du vocabulaire de decision ne signifie « juridiquement valide » -- pas meme `accepter`.",
+    "⚠ `difficulte_de_revue` est une CLASSE, jamais une duree. Aucun cout ni delai de validation juridique n est avance.",
+    "⚠ Les propositions d interpretation sont produites par lecture de FORME. Un juriste peut les renverser toutes."
+  ],
+  "provenance": {
+    "instruction_source": "instruction-annexes-couche-3.json",
+    "empreinte_de_l_instruction": "78983ef5796f18d1b993a231d06a81de79f0f6ec9865adc2e4b837f574f681f9",
+    "octets_officiels": [
+      {
+        "fichier": "base-32024R1689.xhtml",
+        "sha256": "8f0b656302f9864cc87e040c371f209a9d65ae1a6cecc25ca5eb737e872d721a"
+      },
+      {
+        "fichier": "amend-32026R1744.xhtml",
+        "sha256": "9d754652b867722807e4219c85912ce354233e58a1b4eb8c7752b4d1922993db"
+      }
+    ]
+  },
+  "decomptes": {
+    "elements_du_lot": 32,
+    "par_difficulte": {
+      "simple": 8,
+      "complexe": 24,
+      "ambigu": 0
+    },
+    "acteur_propose": 2,
+    "acteur_indetermine": 30,
+    "questions_posees": 92,
+    "decisions_renseignees": 0
+  },
+  "fiches": [
+    {
+      "identifiant_stable": "AIA-ANXIII-P1",
+      "texte_source": {
+        "texte_reglementaire_exact": "1. Biometrics, in so far as their use is permitted under relevant Union or national law: (a) remote biometric identification systems. This shall not include AI systems intended to be used for biometric verification the sole purpose of which is to confirm that a specific natural person is the person he or she claims to be; (b) AI systems intended to be used for biometric categorisation, according to sensitive or protected attributes or characteristics based on the inference of those attributes or characteristics; (c) AI systems intended to be used for emotion recognition.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "6d16febaee401fa1175dc933360d411a28a98b2f2dd0b4929d50042f73518f56",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "1",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P1 dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
+        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P1A",
+      "texte_source": {
+        "texte_reglementaire_exact": "(a) remote biometric identification systems. This shall not include AI systems intended to be used for biometric verification the sole purpose of which is to confirm that a specific natural person is the person he or she claims to be;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "932c2b67daa4164706e24f3fdf203777fd505238a4803f2bab7f805522512721",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "1",
+          "sous_point": "a"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P1A dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
+        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P1B",
+      "texte_source": {
+        "texte_reglementaire_exact": "(b) AI systems intended to be used for biometric categorisation, according to sensitive or protected attributes or characteristics based on the inference of those attributes or characteristics;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "110fd18e0a0531cfe81b144e07fd789e898594241e040fde3baba0fa22a4bc11",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "1",
+          "sous_point": "b"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P1B dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
+        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P1C",
+      "texte_source": {
+        "texte_reglementaire_exact": "(c) AI systems intended to be used for emotion recognition.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "3eba0904f215b0684ffdc77b7ab1ab0609db43823963ecb63e7ae06cf67d3774",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "1",
+          "sous_point": "c"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P1C dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
+        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P2",
+      "texte_source": {
+        "texte_reglementaire_exact": "2. Critical infrastructure: AI systems intended to be used as safety components in the management and operation of critical digital infrastructure, road traffic, or in the supply of water, gas, heating or electricity.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "e56950faf8923612a7b256a7851d49c2231e1f44798b9fa42aa49079235fd213",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "2",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P2 dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
+        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P3",
+      "texte_source": {
+        "texte_reglementaire_exact": "3. Education and vocational training: (a) AI systems intended to be used to determine access or admission or to assign natural persons to educational and vocational training institutions at all levels; (b) AI systems intended to be used to evaluate learning outcomes, including when those outcomes are used to steer the learning process of natural persons in educational and vocational training institutions at all levels; (c) AI systems intended to be used for the purpose of assessing the appropriate level of education that an individual will receive or will be able to access, in the context of or within educational and vocational training institutions at all levels; (d) AI systems intended to be used for monitoring and detecting prohibited behaviour of students during tests in the context of or within educational and vocational training institutions at all levels.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "8866d581920d56710a6cb0bad1f1962fa43ed66d3d28ca70b6a424f56b909bc8",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "3",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "appreciation_juridique",
+          "indices_de_forme": [
+            "training",
+            "appropriate"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P3 dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "La forme du texte fait pencher vers une preuve `appreciation_juridique` -- indices : training, appropriate."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie."
+        ],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?"
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P3A",
+      "texte_source": {
+        "texte_reglementaire_exact": "(a) AI systems intended to be used to determine access or admission or to assign natural persons to educational and vocational training institutions at all levels;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "3d2fb4a62a8e8280f426eb2ed5f0f6e615013cd15504e47bba803920f9cd9b34",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "3",
+          "sous_point": "a"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "training"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P3A dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : training."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie."
+        ],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?"
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P3B",
+      "texte_source": {
+        "texte_reglementaire_exact": "(b) AI systems intended to be used to evaluate learning outcomes, including when those outcomes are used to steer the learning process of natural persons in educational and vocational training institutions at all levels;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "fa3dc996c959cd1a15223b023e6bb41be40d732a15510e8d3cbe88abd9d12f3a",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "3",
+          "sous_point": "b"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "training"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P3B dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : training."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie."
+        ],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?"
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P3C",
+      "texte_source": {
+        "texte_reglementaire_exact": "(c) AI systems intended to be used for the purpose of assessing the appropriate level of education that an individual will receive or will be able to access, in the context of or within educational and vocational training institutions at all levels;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "f5b1d414920282b668961a979ed68ddf58c86bc9e20c9c122dea305582df4179",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "3",
+          "sous_point": "c"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "appreciation_juridique",
+          "indices_de_forme": [
+            "training",
+            "appropriate"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P3C dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "La forme du texte fait pencher vers une preuve `appreciation_juridique` -- indices : training, appropriate."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie."
+        ],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?"
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P3D",
+      "texte_source": {
+        "texte_reglementaire_exact": "(d) AI systems intended to be used for monitoring and detecting prohibited behaviour of students during tests in the context of or within educational and vocational training institutions at all levels.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "f7f81b498e95e90dbce05beb413031e03d10689f8ca5b0adcccaa9b9a6762429",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "3",
+          "sous_point": "d"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "training"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P3D dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : training."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie."
+        ],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?"
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P4",
+      "texte_source": {
+        "texte_reglementaire_exact": "4. Employment, workers’ management and access to self-employment: (a) AI systems intended to be used for the recruitment or selection of natural persons, in particular to place targeted job advertisements, to analyse and filter job applications, and to evaluate candidates; (b) AI systems intended to be used to make decisions affecting terms of work-related relationships, the promotion or termination of work-related contractual relationships, to allocate tasks based on individual behaviour or personal traits or characteristics or to monitor and evaluate the performance and behaviour of persons in such relationships.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "f3c2978c732f32f1353431ad77b23d854650977c363b136c59c8de518bb4b39d",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "4",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P4 dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
+        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P4A",
+      "texte_source": {
+        "texte_reglementaire_exact": "(a) AI systems intended to be used for the recruitment or selection of natural persons, in particular to place targeted job advertisements, to analyse and filter job applications, and to evaluate candidates;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "7664eb3d0495d0fa469da9ed8d9ec359287ca7aae444c1dbb803d8a386234b17",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "4",
+          "sous_point": "a"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P4A dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
+        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P4B",
+      "texte_source": {
+        "texte_reglementaire_exact": "(b) AI systems intended to be used to make decisions affecting terms of work-related relationships, the promotion or termination of work-related contractual relationships, to allocate tasks based on individual behaviour or personal traits or characteristics or to monitor and evaluate the performance and behaviour of persons in such relationships.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "2a026325e871b15deedfbd94ebfbbe37dc9b485c7c2e2e43eff4b5feef9ed166",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "4",
+          "sous_point": "b"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P4B dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
+        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P5",
+      "texte_source": {
+        "texte_reglementaire_exact": "5. Access to and enjoyment of essential private services and essential public services and benefits: (a) AI systems intended to be used by public authorities or on behalf of public authorities to evaluate the eligibility of natural persons for essential public assistance benefits and services, including healthcare services, as well as to grant, reduce, revoke, or reclaim such benefits and services; (b) AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score, with the exception of AI systems used for the purpose of detecting financial fraud; (c) AI systems intended to be used for risk assessment and pricing in relation to natural persons in the case of life and health insurance; (d) AI systems intended to evaluate and classify emergency calls by natural persons or to be used to dispatch, or to establish priority in the dispatching of, emergency first response services, including by police, firefighters and medical aid, as well as of emergency healthcare patient triage systems.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "01d47b54e03796dd3f19dea39b9f8aa2b547193580bb38cb9c569c9e080b14ea",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "5",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "establish"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P5 dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : establish."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie."
+        ],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?"
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P5A",
+      "texte_source": {
+        "texte_reglementaire_exact": "(a) AI systems intended to be used by public authorities or on behalf of public authorities to evaluate the eligibility of natural persons for essential public assistance benefits and services, including healthcare services, as well as to grant, reduce, revoke, or reclaim such benefits and services;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "a7adb5ad7d2d9510d488ca1c14bfebce66ba1b5c55a9b466f73a400ff1191e65",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "5",
+          "sous_point": "a"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P5A dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
+        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P5B",
+      "texte_source": {
+        "texte_reglementaire_exact": "(b) AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score, with the exception of AI systems used for the purpose of detecting financial fraud;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "6abf6a9240d4b1205a119982e4051c30355da6236f3c13bf600357b951a4f7e7",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "5",
+          "sous_point": "b"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "establish"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P5B dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : establish."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie."
+        ],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?"
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P5C",
+      "texte_source": {
+        "texte_reglementaire_exact": "(c) AI systems intended to be used for risk assessment and pricing in relation to natural persons in the case of life and health insurance;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "7c1369af6de269b0841ec457dc3bfbab1d7eb9c955de3aa7ee8946b2d6ca95e8",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "5",
+          "sous_point": "c"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P5C dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
+        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P5D",
+      "texte_source": {
+        "texte_reglementaire_exact": "(d) AI systems intended to evaluate and classify emergency calls by natural persons or to be used to dispatch, or to establish priority in the dispatching of, emergency first response services, including by police, firefighters and medical aid, as well as of emergency healthcare patient triage systems.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "889402cc1511d8d800cac081a3f534ba0371fb83aae6c0d04321dece1d6d3dcc",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "5",
+          "sous_point": "d"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "organisationnelle",
+          "indices_de_forme": [
+            "establish"
+          ],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P5D dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "La forme du texte fait pencher vers une preuve `organisationnelle` -- indices : establish."
+          ],
+          "difficulte_de_revue": "simple",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie."
+        ],
+        "difficulte_de_revue": {
+          "classe": "simple",
+          "criteres_releves": [
+            "aucun_critere_de_difficulte_releve"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?"
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P6",
+      "texte_source": {
+        "texte_reglementaire_exact": "6. Law enforcement, in so far as their use is permitted under relevant Union or national law: (a) AI systems intended to be used by or on behalf of law enforcement authorities, or by Union institutions, bodies, offices or agencies in support of law enforcement authorities or on their behalf to assess the risk of a natural person becoming the victim of criminal offences; (b) AI systems intended to be used by or on behalf of law enforcement authorities or by Union institutions, bodies, offices or agencies in support of law enforcement authorities as polygraphs or similar tools; (c) AI systems intended to be used by or on behalf of law enforcement authorities, or by Union institutions, bodies, offices or agencies, in support of law enforcement authorities to evaluate the reliability of evidence in the course of the investigation or prosecution of criminal offences; (d) AI systems intended to be used by law enforcement authorities or on their behalf or by Union institutions, bodies, offices or agencies in support of law enforcement authorities for assessing the risk of a natural person offending or re-offending not solely on the basis of the profiling of natural persons as referred to in Article 3(4) of Directive (EU) 2016/680, or to assess personality traits and characteristics or past criminal behaviour of natural persons or groups; (e) AI systems intended to be used by or on behalf of law enforcement authorities or by Union institutions, bodies, offices or agencies in support of law enforcement authorities for the profiling of natural persons as referred to in Article 3(4) of Directive (EU) 2016/680 in the course of the detection, investigation or prosecution of criminal offences.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "e869e195ab27d1812d5f496675e5d61bf25e81bee50fa44bdc386431cc627604",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "6",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [
+          {
+            "genre": "article_du_meme_acte",
+            "cible": "3(4)"
+          },
+          {
+            "genre": "autre_acte",
+            "cible": "Directive (EU) 2016/680"
+          }
+        ],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P6 dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee",
+            "2_dependances_a_lire"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
+        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack.",
+        "Le renvoi a 3(4) (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?",
+        "Le renvoi a Directive (EU) 2016/680 (autre_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P6A",
+      "texte_source": {
+        "texte_reglementaire_exact": "(a) AI systems intended to be used by or on behalf of law enforcement authorities, or by Union institutions, bodies, offices or agencies in support of law enforcement authorities or on their behalf to assess the risk of a natural person becoming the victim of criminal offences;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "b0223b80d84afcda407dd4086ee22cb4ffb48626732f75e938f397ab50e0addd",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "6",
+          "sous_point": "a"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P6A dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
+        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P6B",
+      "texte_source": {
+        "texte_reglementaire_exact": "(b) AI systems intended to be used by or on behalf of law enforcement authorities or by Union institutions, bodies, offices or agencies in support of law enforcement authorities as polygraphs or similar tools;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "e556674838e7f1e4d003ec85694351b5cc3457dc291cd104eaa98d5f0d13860e",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "6",
+          "sous_point": "b"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P6B dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
+        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P6C",
+      "texte_source": {
+        "texte_reglementaire_exact": "(c) AI systems intended to be used by or on behalf of law enforcement authorities, or by Union institutions, bodies, offices or agencies, in support of law enforcement authorities to evaluate the reliability of evidence in the course of the investigation or prosecution of criminal offences;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "ed494be1a03a1ddeb358f044e04cac05b26873dea3d6b00464b6d597354d2e03",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "6",
+          "sous_point": "c"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P6C dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
+        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P6D",
+      "texte_source": {
+        "texte_reglementaire_exact": "(d) AI systems intended to be used by law enforcement authorities or on their behalf or by Union institutions, bodies, offices or agencies in support of law enforcement authorities for assessing the risk of a natural person offending or re-offending not solely on the basis of the profiling of natural persons as referred to in Article 3(4) of Directive (EU) 2016/680, or to assess personality traits and characteristics or past criminal behaviour of natural persons or groups;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "e9e55a81494100e15f28988abdc63869e2f03b040dd464e682b7d7224a2c8efa",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "6",
+          "sous_point": "d"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [
+          {
+            "genre": "article_du_meme_acte",
+            "cible": "3(4)"
+          },
+          {
+            "genre": "autre_acte",
+            "cible": "Directive (EU) 2016/680"
+          }
+        ],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P6D dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee",
+            "2_dependances_a_lire"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
+        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack.",
+        "Le renvoi a 3(4) (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?",
+        "Le renvoi a Directive (EU) 2016/680 (autre_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P6E",
+      "texte_source": {
+        "texte_reglementaire_exact": "(e) AI systems intended to be used by or on behalf of law enforcement authorities or by Union institutions, bodies, offices or agencies in support of law enforcement authorities for the profiling of natural persons as referred to in Article 3(4) of Directive (EU) 2016/680 in the course of the detection, investigation or prosecution of criminal offences.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "47ba7873b7f39c22588983837edf649bd79d57f020d98a1f5d271ba9b7ad75db",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "6",
+          "sous_point": "e"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [
+          {
+            "genre": "article_du_meme_acte",
+            "cible": "3(4)"
+          },
+          {
+            "genre": "autre_acte",
+            "cible": "Directive (EU) 2016/680"
+          }
+        ],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P6E dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee",
+            "2_dependances_a_lire"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
+        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack.",
+        "Le renvoi a 3(4) (article_du_meme_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?",
+        "Le renvoi a Directive (EU) 2016/680 (autre_acte) conditionne-t-il le contenu de cet element, ou l eclaire-t-il seulement ?"
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P7",
+      "texte_source": {
+        "texte_reglementaire_exact": "7. Migration, asylum and border control management, in so far as their use is permitted under relevant Union or national law: (a) AI systems intended to be used by or on behalf of competent public authorities or by Union institutions, bodies, offices or agencies as polygraphs or similar tools; (b) AI systems intended to be used by or on behalf of competent public authorities or by Union institutions, bodies, offices or agencies to assess a risk, including a security risk, a risk of irregular migration, or a health risk, posed by a natural person who intends to enter or who has entered into the territory of a Member State; (c) AI systems intended to be used by or on behalf of competent public authorities or by Union institutions, bodies, offices or agencies to assist competent public authorities for the examination of applications for asylum, visa or residence permits and for associated complaints with regard to the eligibility of the natural persons applying for a status, including related assessments of the reliability of evidence; (d) AI systems intended to be used by or on behalf of competent public authorities, or by Union institutions, bodies, offices or agencies, in the context of migration, asylum or border control management, for the purpose of detecting, recognising or identifying natural persons, with the exception of the verification of travel documents.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "b72207d9438caef8296d722af969879c78ba5bbbc802e2fa91c4ab04aad09ffc",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "7",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [
+            "member state"
+          ],
+          "statut": "propose",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P7 dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P7A",
+      "texte_source": {
+        "texte_reglementaire_exact": "(a) AI systems intended to be used by or on behalf of competent public authorities or by Union institutions, bodies, offices or agencies as polygraphs or similar tools;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "04d4a3c0f8c34e62a1f9c82f8361beeb26ccf82afa26bf2acf052095c993db2d",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "7",
+          "sous_point": "a"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P7A dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
+        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P7B",
+      "texte_source": {
+        "texte_reglementaire_exact": "(b) AI systems intended to be used by or on behalf of competent public authorities or by Union institutions, bodies, offices or agencies to assess a risk, including a security risk, a risk of irregular migration, or a health risk, posed by a natural person who intends to enter or who has entered into the territory of a Member State;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "d3b40bacd1cb39fba6b901162f11738336ecdf7b6c90ee31ff54223a978691b6",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "7",
+          "sous_point": "b"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [
+            "member state"
+          ],
+          "statut": "propose",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P7B dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P7C",
+      "texte_source": {
+        "texte_reglementaire_exact": "(c) AI systems intended to be used by or on behalf of competent public authorities or by Union institutions, bodies, offices or agencies to assist competent public authorities for the examination of applications for asylum, visa or residence permits and for associated complaints with regard to the eligibility of the natural persons applying for a status, including related assessments of the reliability of evidence;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "011b5f5c1f21899baa2b2959ec5f4dfaea84034c1335d1774cc1ec35974fb790",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "7",
+          "sous_point": "c"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P7C dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
+        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P7D",
+      "texte_source": {
+        "texte_reglementaire_exact": "(d) AI systems intended to be used by or on behalf of competent public authorities, or by Union institutions, bodies, offices or agencies, in the context of migration, asylum or border control management, for the purpose of detecting, recognising or identifying natural persons, with the exception of the verification of travel documents.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "77cad27f912381ca20937e3c5d0e0e2f8befa63f3b833d5817334a15676b0aec",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "7",
+          "sous_point": "d"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P7D dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
+        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P8",
+      "texte_source": {
+        "texte_reglementaire_exact": "8. Administration of justice and democratic processes: (a) AI systems intended to be used by a judicial authority or on their behalf to assist a judicial authority in researching and interpreting facts and the law and in applying the law to a concrete set of facts, or to be used in a similar way in alternative dispute resolution; (b) AI systems intended to be used for influencing the outcome of an election or referendum or the voting behaviour of natural persons in the exercise of their vote in elections or referenda. This does not include AI systems to the output of which natural persons are not directly exposed, such as tools used to organise, optimise or structure political campaigns from an administrative or logistical point of view.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "da46f7a66524161f78460700811fc174c9be5f11b0754c138420b9a74077ca68",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "8",
+          "sous_point": null
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P8 dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
+        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P8A",
+      "texte_source": {
+        "texte_reglementaire_exact": "(a) AI systems intended to be used by a judicial authority or on their behalf to assist a judicial authority in researching and interpreting facts and the law and in applying the law to a concrete set of facts, or to be used in a similar way in alternative dispute resolution;",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "f2665ea409fa12fa4266a4aaae04446284bcebcd30ac0110691a0b1b87cdf3b2",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "8",
+          "sous_point": "a"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P8A dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
+        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    },
+    {
+      "identifiant_stable": "AIA-ANXIII-P8B",
+      "texte_source": {
+        "texte_reglementaire_exact": "(b) AI systems intended to be used for influencing the outcome of an election or referendum or the voting behaviour of natural persons in the exercise of their vote in elections or referenda. This does not include AI systems to the output of which natural persons are not directly exposed, such as tools used to organise, optimise or structure political campaigns from an administrative or logistical point of view.",
+        "reference_officielle_eli": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "empreinte_sha256": "26d184e5321fa96dbaabdfd65addfc69b669c18a1e0951ce55a8d3fea5b854cf",
+        "fichier_source": "base-32024R1689.xhtml",
+        "position_hierarchique": {
+          "annexe": "III",
+          "intitule_officiel_de_l_annexe": "High-risk AI systems referred to in Article 6(2)",
+          "point": "8",
+          "sous_point": "b"
+        },
+        "⚠": "Octets du Journal officiel. Personne ne les modifie."
+      },
+      "analyse_produite": {
+        "force_normative_et_heritage": {
+          "du_chapeau_de_l_annexe": "ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+          "nature": "definition",
+          "⚠": "l heritage est une LECTURE, pas une mesure. Cet element ne porte pas d obligation propre."
+        },
+        "nature_de_l_exigence_proposee": "definition",
+        "acteur_concerne": {
+          "nommes_dans_le_texte_de_l_element": [],
+          "statut": "indetermine",
+          "⚠": "Un element d annexe ne nomme presque jamais son acteur : c est l article qui RENVOIE a l annexe qui le porte. Deduire l acteur du renvoi est une LECTURE, et elle appartient au relecteur."
+        },
+        "conditions_d_applicabilite": [],
+        "exceptions": [],
+        "reserves_sans_prejudice": [],
+        "dependances_reglementaires": [],
+        "nature_des_preuves_susceptibles_de_documenter": {
+          "proposee": "indeterminee",
+          "indices_de_forme": [],
+          "⚠": "Une nature PROPOSEE ne dit pas qu une preuve existe, ni qu elle serait recevable."
+        },
+        "proposition_d_interpretation": {
+          "formulation_PROPOSEE": "L element pourrait constituer un CRITERE DE QUALIFICATION, et non une obligation.",
+          "chaine_d_argumentation": [
+            "Le chapeau de l annexe III est de nature `definition` : « ANNEX III High-risk AI systems referred to in Article 6(2) High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas »",
+            "Cet element occupe la position AIA-ANXIII-P8B dans la hierarchie du Journal officiel.",
+            "Le chapeau DEFINISSANT un perimetre, ses points en fixent les bornes. Les compter comme des obligations ferait apparaitre des exigences la ou le texte qualifie.",
+            "Aucun indice de forme ne fait pencher sur la nature de la preuve."
+          ],
+          "difficulte_de_revue": "complexe",
+          "⚠": "PROPOSITION, et non interpretation retenue. Elle est produite par lecture de FORME, jamais par lecture juridique, et le relecteur peut l accepter, la corriger ou la refuser."
+        },
+        "ambiguites_residuelles": [
+          "force_DEFINITIONNELLE_et_non_obligatoire : le chapeau DEFINIT un perimetre au lieu d imposer une conduite. Compter cet element comme une obligation ferait apparaitre une exigence la ou le texte qualifie.",
+          "nature_de_preuve_indeterminee : aucun indice de forme ne fait pencher. Proposer une nature serait l inventer."
+        ],
+        "difficulte_de_revue": {
+          "classe": "complexe",
+          "criteres_releves": [
+            "nature_de_preuve_indeterminee"
+          ],
+          "⚠": "Une CLASSE, pas une duree. Aucune duree ni aucun cout de validation juridique n est avance ici."
+        },
+        "⚠": "Produite par ce depot, par lecture de FORME. Revisable, et jamais une decision."
+      },
+      "questions_au_relecteur": [
+        "Cet element fixe-t-il une borne d APPLICABILITE, ou impose-t-il une conduite ? La reponse decide s il entre au denominateur des exigences ou au perimetre des systemes concernes.",
+        "Aucun acteur n est nomme dans le texte de cet element. Sur qui pese l obligation -- le fournisseur par l article qui renvoie a l annexe, ou un autre operateur ?",
+        "Par quoi cet element se documente-t-il : une mesure technique, une piece organisationnelle, ou une appreciation ? La reponse decide s il est couvrable par un Evidence Pack."
+      ],
+      "decision_juridique": {
+        "decision": null,
+        "vocabulaire_ferme": [
+          "accepter",
+          "corriger",
+          "refuser",
+          "demander_un_complement",
+          "ambiguite_non_resolue"
+        ],
+        "interpretation_corrigee": null,
+        "justification": null,
+        "auteur": null,
+        "date": null,
+        "referential_content_revision_visee": null,
+        "🔴": "VIDE par construction. Aucune valeur de ce vocabulaire ne signifie « juridiquement valide » -- pas meme `accepter`. La validation est un acte DISTINCT, qui renseigne `checked_on` dans le referentiel, et ce module ne l ecrit JAMAIS."
+      },
+      "review_status": "extracted",
+      "checked_on": null
+    }
+  ],
+  "limites": [
+    "🔴 `decisions_renseignees` vaut ZERO, et doit valoir zero dans tout dossier produit par ce module. Une epreuve l exige.",
+    "⚠ Les questions sont deduites de la FORME de l element. Une question que la forme ne suggere pas n est pas posee, et l absence de question ne prouve pas l absence de difficulte.",
+    "⚠ L acteur d un element d annexe est presque toujours `indetermine` : c est l article qui RENVOIE a l annexe qui le porte, et ce renvoi est une lecture."
+  ]
+}
