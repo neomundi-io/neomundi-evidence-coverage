@@ -40,14 +40,20 @@
     "articles_distincts": 19,
     "verdicts": {
       "collationnee_sur_l_acte_de_base": 22,
-      "recollation_requise_acte_modifie": 19
+      "exposee_la_portee_recouvre_le_paragraphe": 5,
+      "hors_portee_l_amendement_touche_un_autre_paragraphe": 4,
+      "portee_indeterminee_exigence_sans_paragraphe": 10
     },
     "exigences_sur_un_article_amende": 19,
+    "exigences_EXPOSEES_par_intersection_de_portee": 5,
+    "exigences_INDETERMINEES_faute_de_paragraphe": 10,
     "miroirs_remplaces_par_un_localisateur_officiel": 41
   },
   "constats": [
     "🔴 Les 41 exigences portaient toutes un `source_text_url` vers un MIROIR non officiel. Ce fichier leur donne un localisateur ELI officiel.",
-    "🔴 19 exigence(s) sur 41 portent sur un article MODIFIE par 2026/1744. Pour celles-la, l acte de base n est PAS le texte applicable, et les items d amendement a lire sont nommes ligne par ligne.",
+    "🔴 19 exigence(s) portent sur un article MODIFIE par 2026/1744. Mais « article modifie » ne veut PAS dire « exigence exposee » : par intersection de la PORTEE de l item avec le PARAGRAPHE de l exigence, 5 seulement sont EXPOSEES, 4 sont HORS PORTEE, et 10 sont INDETERMINEES faute de paragraphe cite.",
+    "🔴 10 exigence(s) ne citent AUCUN paragraphe. Elles ne peuvent donc pas etre intersectees avec la portee d un amendement, et c est un defaut du REFERENTIEL -- pas une raison de les declarer hors portee.",
+    "⚠ L extracteur de portee est SUR-INCLUSIF : il releve tout numero de paragraphe present dans l extrait. Un verdict HORS PORTEE est donc sur ; un verdict EXPOSEE peut etre un faux positif. C est l asymetrie voulue.",
     "⚠ Les octets officiels ont ete archives le 2026-12-01, alors que 30 exigence(s) portent `checked_on` ANTERIEUR. Leur verification initiale ne peut donc pas avoir porte sur cette source."
   ],
   "exigences": [
@@ -55,7 +61,7 @@
       "id": "AIA-ART72-1",
       "article": "72",
       "paragraph": "1",
-      "verdict": "recollation_requise_acte_modifie",
+      "verdict": "hors_portee_l_amendement_touche_un_autre_paragraphe",
       "checked_on_declare": "2026-11-27",
       "source_text_url_declaree": "https://artificialintelligenceact.eu/article/72/",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_72",
@@ -70,13 +76,20 @@
           "item": 30,
           "nature": "remplacement"
         }
-      ]
+      ],
+      "portee_de_l_amendement": [
+        "3"
+      ],
+      "paragraphes_de_l_exigence": [
+        "1"
+      ],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART72-2",
       "article": "72",
       "paragraph": "2",
-      "verdict": "recollation_requise_acte_modifie",
+      "verdict": "hors_portee_l_amendement_touche_un_autre_paragraphe",
       "checked_on_declare": "2026-11-27",
       "source_text_url_declaree": "https://artificialintelligenceact.eu/article/72/",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_72",
@@ -91,13 +104,20 @@
           "item": 30,
           "nature": "remplacement"
         }
-      ]
+      ],
+      "portee_de_l_amendement": [
+        "3"
+      ],
+      "paragraphes_de_l_exigence": [
+        "2"
+      ],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART72-3",
       "article": "72",
       "paragraph": "3",
-      "verdict": "recollation_requise_acte_modifie",
+      "verdict": "exposee_la_portee_recouvre_le_paragraphe",
       "checked_on_declare": "2026-11-27",
       "source_text_url_declaree": "https://artificialintelligenceact.eu/article/72/",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_72",
@@ -112,13 +132,22 @@
           "item": 30,
           "nature": "remplacement"
         }
+      ],
+      "portee_de_l_amendement": [
+        "3"
+      ],
+      "paragraphes_de_l_exigence": [
+        "3"
+      ],
+      "recouvrement": [
+        "3"
       ]
     },
     {
       "id": "AIA-ANNEXIV-9",
       "article": "11",
       "paragraph": null,
-      "verdict": "recollation_requise_acte_modifie",
+      "verdict": "portee_indeterminee_exigence_sans_paragraphe",
       "checked_on_declare": "2026-11-27",
       "source_text_url_declaree": "https://artificialintelligenceact.eu/annex/4/",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
@@ -133,13 +162,18 @@
           "item": 10,
           "nature": "remplacement"
         }
-      ]
+      ],
+      "portee_de_l_amendement": [
+        "1"
+      ],
+      "paragraphes_de_l_exigence": [],
+      "recouvrement": []
     },
     {
       "id": "AIA-ANNEXIV-2G",
       "article": "11",
       "paragraph": null,
-      "verdict": "recollation_requise_acte_modifie",
+      "verdict": "portee_indeterminee_exigence_sans_paragraphe",
       "checked_on_declare": "2026-11-27",
       "source_text_url_declaree": "https://artificialintelligenceact.eu/annex/4/",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
@@ -154,7 +188,12 @@
           "item": 10,
           "nature": "remplacement"
         }
-      ]
+      ],
+      "portee_de_l_amendement": [
+        "1"
+      ],
+      "paragraphes_de_l_exigence": [],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART26-5",
@@ -170,7 +209,12 @@
       "article_modifie_par_2026_1744": false,
       "texte_de_l_article_sha256": "a3fa5c3c4128ddc4801dfae7af13bd91e45e93cf7ce6d3eb792ad12847b8a9c4",
       "texte_de_l_article_caracteres": 7484,
-      "items_d_amendement_a_lire": []
+      "items_d_amendement_a_lire": [],
+      "portee_de_l_amendement": [],
+      "paragraphes_de_l_exigence": [
+        "5"
+      ],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART26-6",
@@ -186,7 +230,12 @@
       "article_modifie_par_2026_1744": false,
       "texte_de_l_article_sha256": "a3fa5c3c4128ddc4801dfae7af13bd91e45e93cf7ce6d3eb792ad12847b8a9c4",
       "texte_de_l_article_caracteres": 7484,
-      "items_d_amendement_a_lire": []
+      "items_d_amendement_a_lire": [],
+      "portee_de_l_amendement": [],
+      "paragraphes_de_l_exigence": [
+        "6"
+      ],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART15-3",
@@ -202,7 +251,12 @@
       "article_modifie_par_2026_1744": false,
       "texte_de_l_article_sha256": "9d7c610d7125be1128a105ea00402b1064689e97667c19793738b93db76515d2",
       "texte_de_l_article_caracteres": 2499,
-      "items_d_amendement_a_lire": []
+      "items_d_amendement_a_lire": [],
+      "portee_de_l_amendement": [],
+      "paragraphes_de_l_exigence": [
+        "3"
+      ],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART15-4",
@@ -218,7 +272,12 @@
       "article_modifie_par_2026_1744": false,
       "texte_de_l_article_sha256": "9d7c610d7125be1128a105ea00402b1064689e97667c19793738b93db76515d2",
       "texte_de_l_article_caracteres": 2499,
-      "items_d_amendement_a_lire": []
+      "items_d_amendement_a_lire": [],
+      "portee_de_l_amendement": [],
+      "paragraphes_de_l_exigence": [
+        "4"
+      ],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART14",
@@ -234,7 +293,10 @@
       "article_modifie_par_2026_1744": false,
       "texte_de_l_article_sha256": "0e1e4700af76ac2f3b7dfc83a20881a2bd682b0adc814cad0109ea25fae0d681",
       "texte_de_l_article_caracteres": 3148,
-      "items_d_amendement_a_lire": []
+      "items_d_amendement_a_lire": [],
+      "portee_de_l_amendement": [],
+      "paragraphes_de_l_exigence": [],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART12-1-2",
@@ -250,7 +312,13 @@
       "article_modifie_par_2026_1744": false,
       "texte_de_l_article_sha256": "6ede0f56bc42c894796c0f9ccf9603e22398733884ddd3334712fca4639219e9",
       "texte_de_l_article_caracteres": 1191,
-      "items_d_amendement_a_lire": []
+      "items_d_amendement_a_lire": [],
+      "portee_de_l_amendement": [],
+      "paragraphes_de_l_exigence": [
+        "1",
+        "2"
+      ],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART19",
@@ -266,7 +334,10 @@
       "article_modifie_par_2026_1744": false,
       "texte_de_l_article_sha256": "474593b1b53d17ce9c3530721fb241f161e7c375bd617d76f484348e153bc301",
       "texte_de_l_article_caracteres": 861,
-      "items_d_amendement_a_lire": []
+      "items_d_amendement_a_lire": [],
+      "portee_de_l_amendement": [],
+      "paragraphes_de_l_exigence": [],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART73",
@@ -282,7 +353,10 @@
       "article_modifie_par_2026_1744": false,
       "texte_de_l_article_sha256": "b2fa52f7c64642c676304254915c814747be7a8f8dc6fc7a42762637ab50b59f",
       "texte_de_l_article_caracteres": 4078,
-      "items_d_amendement_a_lire": []
+      "items_d_amendement_a_lire": [],
+      "portee_de_l_amendement": [],
+      "paragraphes_de_l_exigence": [],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART9",
@@ -298,7 +372,10 @@
       "article_modifie_par_2026_1744": false,
       "texte_de_l_article_sha256": "0cb4966d8980391b2ff0fc506353e2b49a1088644aecc95b71ceff8f8f164b21",
       "texte_de_l_article_caracteres": 4159,
-      "items_d_amendement_a_lire": []
+      "items_d_amendement_a_lire": [],
+      "portee_de_l_amendement": [],
+      "paragraphes_de_l_exigence": [],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART55-1A",
@@ -314,7 +391,12 @@
       "article_modifie_par_2026_1744": false,
       "texte_de_l_article_sha256": "75716a1884e03d2f1045ed06db86e0bbc504572c7877b5bd8ded3870f5bd5666",
       "texte_de_l_article_caracteres": 1927,
-      "items_d_amendement_a_lire": []
+      "items_d_amendement_a_lire": [],
+      "portee_de_l_amendement": [],
+      "paragraphes_de_l_exigence": [
+        "1"
+      ],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART55-1C",
@@ -330,7 +412,12 @@
       "article_modifie_par_2026_1744": false,
       "texte_de_l_article_sha256": "75716a1884e03d2f1045ed06db86e0bbc504572c7877b5bd8ded3870f5bd5666",
       "texte_de_l_article_caracteres": 1927,
-      "items_d_amendement_a_lire": []
+      "items_d_amendement_a_lire": [],
+      "portee_de_l_amendement": [],
+      "paragraphes_de_l_exigence": [
+        "1"
+      ],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART53-1A",
@@ -346,13 +433,18 @@
       "article_modifie_par_2026_1744": false,
       "texte_de_l_article_sha256": "586718802a70e6d3c61138a73633f050607b5743886e2c11c54d157575ca803c",
       "texte_de_l_article_caracteres": 3530,
-      "items_d_amendement_a_lire": []
+      "items_d_amendement_a_lire": [],
+      "portee_de_l_amendement": [],
+      "paragraphes_de_l_exigence": [
+        "1"
+      ],
+      "recouvrement": []
     },
     {
       "id": "AIA-ANNEXIV-3",
       "article": "11",
       "paragraph": "annexe IV §3",
-      "verdict": "recollation_requise_acte_modifie",
+      "verdict": "portee_indeterminee_exigence_sans_paragraphe",
       "checked_on_declare": "2026-11-27",
       "source_text_url_declaree": "https://artificialintelligenceact.eu/annex/4/",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
@@ -367,13 +459,18 @@
           "item": 10,
           "nature": "remplacement"
         }
-      ]
+      ],
+      "portee_de_l_amendement": [
+        "1"
+      ],
+      "paragraphes_de_l_exigence": [],
+      "recouvrement": []
     },
     {
       "id": "AIA-ANNEXIV-4",
       "article": "11",
       "paragraph": "annexe IV §4",
-      "verdict": "recollation_requise_acte_modifie",
+      "verdict": "portee_indeterminee_exigence_sans_paragraphe",
       "checked_on_declare": "2026-11-27",
       "source_text_url_declaree": "https://artificialintelligenceact.eu/annex/4/",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
@@ -388,13 +485,18 @@
           "item": 10,
           "nature": "remplacement"
         }
-      ]
+      ],
+      "portee_de_l_amendement": [
+        "1"
+      ],
+      "paragraphes_de_l_exigence": [],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART11",
       "article": "11",
       "paragraph": "1",
-      "verdict": "recollation_requise_acte_modifie",
+      "verdict": "exposee_la_portee_recouvre_le_paragraphe",
       "checked_on_declare": "2026-11-27",
       "source_text_url_declaree": "https://artificialintelligenceact.eu/article/11/",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
@@ -409,6 +511,15 @@
           "item": 10,
           "nature": "remplacement"
         }
+      ],
+      "portee_de_l_amendement": [
+        "1"
+      ],
+      "paragraphes_de_l_exigence": [
+        "1"
+      ],
+      "recouvrement": [
+        "1"
       ]
     },
     {
@@ -425,7 +536,12 @@
       "article_modifie_par_2026_1744": false,
       "texte_de_l_article_sha256": "9d7c610d7125be1128a105ea00402b1064689e97667c19793738b93db76515d2",
       "texte_de_l_article_caracteres": 2499,
-      "items_d_amendement_a_lire": []
+      "items_d_amendement_a_lire": [],
+      "portee_de_l_amendement": [],
+      "paragraphes_de_l_exigence": [
+        "1"
+      ],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART12-3",
@@ -441,7 +557,12 @@
       "article_modifie_par_2026_1744": false,
       "texte_de_l_article_sha256": "6ede0f56bc42c894796c0f9ccf9603e22398733884ddd3334712fca4639219e9",
       "texte_de_l_article_caracteres": 1191,
-      "items_d_amendement_a_lire": []
+      "items_d_amendement_a_lire": [],
+      "portee_de_l_amendement": [],
+      "paragraphes_de_l_exigence": [
+        "3"
+      ],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART55-1B",
@@ -457,13 +578,18 @@
       "article_modifie_par_2026_1744": false,
       "texte_de_l_article_sha256": "75716a1884e03d2f1045ed06db86e0bbc504572c7877b5bd8ded3870f5bd5666",
       "texte_de_l_article_caracteres": 1927,
-      "items_d_amendement_a_lire": []
+      "items_d_amendement_a_lire": [],
+      "portee_de_l_amendement": [],
+      "paragraphes_de_l_exigence": [
+        "1"
+      ],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART17",
       "article": "17",
       "paragraph": "1",
-      "verdict": "recollation_requise_acte_modifie",
+      "verdict": "exposee_la_portee_recouvre_le_paragraphe",
       "checked_on_declare": "2026-11-27",
       "source_text_url_declaree": "https://artificialintelligenceact.eu/article/17/",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_17",
@@ -478,6 +604,16 @@
           "item": 11,
           "nature": "remplacement"
         }
+      ],
+      "portee_de_l_amendement": [
+        "2",
+        "1"
+      ],
+      "paragraphes_de_l_exigence": [
+        "1"
+      ],
+      "recouvrement": [
+        "1"
       ]
     },
     {
@@ -494,13 +630,18 @@
       "article_modifie_par_2026_1744": false,
       "texte_de_l_article_sha256": "75716a1884e03d2f1045ed06db86e0bbc504572c7877b5bd8ded3870f5bd5666",
       "texte_de_l_article_caracteres": 1927,
-      "items_d_amendement_a_lire": []
+      "items_d_amendement_a_lire": [],
+      "portee_de_l_amendement": [],
+      "paragraphes_de_l_exigence": [
+        "1"
+      ],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART10",
       "article": "10",
       "paragraph": "1",
-      "verdict": "recollation_requise_acte_modifie",
+      "verdict": "exposee_la_portee_recouvre_le_paragraphe",
       "checked_on_declare": "2026-11-27",
       "source_text_url_declaree": "https://artificialintelligenceact.eu/article/10/",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_10",
@@ -515,6 +656,15 @@
           "item": 9,
           "nature": "remplacement"
         }
+      ],
+      "portee_de_l_amendement": [
+        "1"
+      ],
+      "paragraphes_de_l_exigence": [
+        "1"
+      ],
+      "recouvrement": [
+        "1"
       ]
     },
     {
@@ -531,13 +681,18 @@
       "article_modifie_par_2026_1744": false,
       "texte_de_l_article_sha256": "a6d9d580aefb5443e6cf8a81ee9868f87790c009248ae715460f9848ac425567",
       "texte_de_l_article_caracteres": 3123,
-      "items_d_amendement_a_lire": []
+      "items_d_amendement_a_lire": [],
+      "portee_de_l_amendement": [],
+      "paragraphes_de_l_exigence": [
+        "1"
+      ],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART27",
       "article": "27",
       "paragraph": "1",
-      "verdict": "recollation_requise_acte_modifie",
+      "verdict": "hors_portee_l_amendement_touche_un_autre_paragraphe",
       "checked_on_declare": "2026-11-27",
       "source_text_url_declaree": "https://artificialintelligenceact.eu/article/27/",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_27",
@@ -552,13 +707,20 @@
           "item": 13,
           "nature": "remplacement"
         }
-      ]
+      ],
+      "portee_de_l_amendement": [
+        "4"
+      ],
+      "paragraphes_de_l_exigence": [
+        "1"
+      ],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART50",
       "article": "50",
       "paragraph": "1(2)(4)",
-      "verdict": "recollation_requise_acte_modifie",
+      "verdict": "hors_portee_l_amendement_touche_un_autre_paragraphe",
       "checked_on_declare": "2026-11-27",
       "source_text_url_declaree": "https://artificialintelligenceact.eu/article/50/",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_50",
@@ -573,13 +735,22 @@
           "item": 20,
           "nature": "remplacement"
         }
-      ]
+      ],
+      "portee_de_l_amendement": [
+        "7"
+      ],
+      "paragraphes_de_l_exigence": [
+        "1",
+        "2",
+        "4"
+      ],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART6-1A-1C",
       "article": "6",
       "paragraph": "1a–1c",
-      "verdict": "recollation_requise_acte_modifie",
+      "verdict": "exposee_la_portee_recouvre_le_paragraphe",
       "checked_on_declare": "2026-11-27",
       "source_text_url_declaree": "https://artificialintelligenceact.eu/article/6/",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_6",
@@ -594,6 +765,17 @@
           "item": 8,
           "nature": "insertion_dans_la_disposition"
         }
+      ],
+      "portee_de_l_amendement": [
+        "1",
+        "1a"
+      ],
+      "paragraphes_de_l_exigence": [
+        "1a",
+        "1c"
+      ],
+      "recouvrement": [
+        "1a"
       ]
     },
     {
@@ -610,7 +792,12 @@
       "article_modifie_par_2026_1744": false,
       "texte_de_l_article_sha256": "947935f4ea93dcdab8037f5c39571a09908bea3ac009c1defe4c99be85b45644",
       "texte_de_l_article_caracteres": 2621,
-      "items_d_amendement_a_lire": []
+      "items_d_amendement_a_lire": [],
+      "portee_de_l_amendement": [],
+      "paragraphes_de_l_exigence": [
+        "3"
+      ],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART23-5",
@@ -626,7 +813,12 @@
       "article_modifie_par_2026_1744": false,
       "texte_de_l_article_sha256": "947935f4ea93dcdab8037f5c39571a09908bea3ac009c1defe4c99be85b45644",
       "texte_de_l_article_caracteres": 2621,
-      "items_d_amendement_a_lire": []
+      "items_d_amendement_a_lire": [],
+      "portee_de_l_amendement": [],
+      "paragraphes_de_l_exigence": [
+        "5"
+      ],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART23-6",
@@ -642,7 +834,12 @@
       "article_modifie_par_2026_1744": false,
       "texte_de_l_article_sha256": "947935f4ea93dcdab8037f5c39571a09908bea3ac009c1defe4c99be85b45644",
       "texte_de_l_article_caracteres": 2621,
-      "items_d_amendement_a_lire": []
+      "items_d_amendement_a_lire": [],
+      "portee_de_l_amendement": [],
+      "paragraphes_de_l_exigence": [
+        "6"
+      ],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART24-1",
@@ -658,7 +855,12 @@
       "article_modifie_par_2026_1744": false,
       "texte_de_l_article_sha256": "9caad7e9bfc4a3ea2b9b998daa00653f8423da60ed769d2dc1a459a1b314ab50",
       "texte_de_l_article_caracteres": 2654,
-      "items_d_amendement_a_lire": []
+      "items_d_amendement_a_lire": [],
+      "portee_de_l_amendement": [],
+      "paragraphes_de_l_exigence": [
+        "1"
+      ],
+      "recouvrement": []
     },
     {
       "id": "AIA-ART24-6",
@@ -674,13 +876,18 @@
       "article_modifie_par_2026_1744": false,
       "texte_de_l_article_sha256": "9caad7e9bfc4a3ea2b9b998daa00653f8423da60ed769d2dc1a459a1b314ab50",
       "texte_de_l_article_caracteres": 2654,
-      "items_d_amendement_a_lire": []
+      "items_d_amendement_a_lire": [],
+      "portee_de_l_amendement": [],
+      "paragraphes_de_l_exigence": [
+        "6"
+      ],
+      "recouvrement": []
     },
     {
       "id": "AIA-ANNEXIV-1",
       "article": "11",
       "paragraph": null,
-      "verdict": "recollation_requise_acte_modifie",
+      "verdict": "portee_indeterminee_exigence_sans_paragraphe",
       "checked_on_declare": "2026-12-01",
       "source_text_url_declaree": "https://artificialintelligenceact.eu/annex/4/",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
@@ -695,13 +902,18 @@
           "item": 10,
           "nature": "remplacement"
         }
-      ]
+      ],
+      "portee_de_l_amendement": [
+        "1"
+      ],
+      "paragraphes_de_l_exigence": [],
+      "recouvrement": []
     },
     {
       "id": "AIA-ANNEXIV-2A-2F",
       "article": "11",
       "paragraph": null,
-      "verdict": "recollation_requise_acte_modifie",
+      "verdict": "portee_indeterminee_exigence_sans_paragraphe",
       "checked_on_declare": "2026-12-01",
       "source_text_url_declaree": "https://artificialintelligenceact.eu/annex/4/",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
@@ -716,13 +928,18 @@
           "item": 10,
           "nature": "remplacement"
         }
-      ]
+      ],
+      "portee_de_l_amendement": [
+        "1"
+      ],
+      "paragraphes_de_l_exigence": [],
+      "recouvrement": []
     },
     {
       "id": "AIA-ANNEXIV-5",
       "article": "11",
       "paragraph": null,
-      "verdict": "recollation_requise_acte_modifie",
+      "verdict": "portee_indeterminee_exigence_sans_paragraphe",
       "checked_on_declare": "2026-12-01",
       "source_text_url_declaree": "https://artificialintelligenceact.eu/annex/4/",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
@@ -737,13 +954,18 @@
           "item": 10,
           "nature": "remplacement"
         }
-      ]
+      ],
+      "portee_de_l_amendement": [
+        "1"
+      ],
+      "paragraphes_de_l_exigence": [],
+      "recouvrement": []
     },
     {
       "id": "AIA-ANNEXIV-6",
       "article": "11",
       "paragraph": null,
-      "verdict": "recollation_requise_acte_modifie",
+      "verdict": "portee_indeterminee_exigence_sans_paragraphe",
       "checked_on_declare": "2026-12-01",
       "source_text_url_declaree": "https://artificialintelligenceact.eu/annex/4/",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
@@ -758,13 +980,18 @@
           "item": 10,
           "nature": "remplacement"
         }
-      ]
+      ],
+      "portee_de_l_amendement": [
+        "1"
+      ],
+      "paragraphes_de_l_exigence": [],
+      "recouvrement": []
     },
     {
       "id": "AIA-ANNEXIV-7",
       "article": "11",
       "paragraph": null,
-      "verdict": "recollation_requise_acte_modifie",
+      "verdict": "portee_indeterminee_exigence_sans_paragraphe",
       "checked_on_declare": "2026-12-01",
       "source_text_url_declaree": "https://artificialintelligenceact.eu/annex/4/",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
@@ -779,13 +1006,18 @@
           "item": 10,
           "nature": "remplacement"
         }
-      ]
+      ],
+      "portee_de_l_amendement": [
+        "1"
+      ],
+      "paragraphes_de_l_exigence": [],
+      "recouvrement": []
     },
     {
       "id": "AIA-ANNEXIV-8",
       "article": "11",
       "paragraph": null,
-      "verdict": "recollation_requise_acte_modifie",
+      "verdict": "portee_indeterminee_exigence_sans_paragraphe",
       "checked_on_declare": "2026-12-01",
       "source_text_url_declaree": "https://artificialintelligenceact.eu/annex/4/",
       "localisateur_officiel": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
@@ -800,7 +1032,12 @@
           "item": 10,
           "nature": "remplacement"
         }
-      ]
+      ],
+      "portee_de_l_amendement": [
+        "1"
+      ],
+      "paragraphes_de_l_exigence": [],
+      "recouvrement": []
     }
   ]
 }

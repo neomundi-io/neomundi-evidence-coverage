@@ -51,15 +51,43 @@ def test_aucune_exigence_ne_garde_le_miroir_comme_localisateur(document) -> None
 def test_un_article_amende_n_est_jamais_declare_collationne(document) -> None:
     """🔴 L'acte de base n'est PAS le texte applicable d'un article modifié.
 
-    `SOURCES.json` le dit : « Ce ne sont PAS des versions consolidées. » Déclarer
-    une exigence « collationnée » sur un article remplacé serait affirmer avoir
-    lu un texte qui n'est plus celui qui s'applique.
+    `SOURCES.json` le dit : « Ce ne sont PAS des versions consolidées. »
+
+    ⚠ Mais « article modifié » ne veut pas dire « exigence exposée », et la
+    première version de cette épreuve le confondait. L'item 11 de 2026/1744
+    touche le **paragraphe 2** de l'article 17 ; l'exigence de cet article cite
+    le **paragraphe 1**. Elle est HORS PORTÉE, et la déclarer exposée aurait
+    surestimé l'exposition d'un facteur quatre — 19 au lieu de 5.
     """
+    attendus = {
+        "exposee_la_portee_recouvre_le_paragraphe",
+        "hors_portee_l_amendement_touche_un_autre_paragraphe",
+        "portee_indeterminee_exigence_sans_paragraphe",
+        "portee_indeterminee_item_sans_numero",
+    }
     for ligne in document["exigences"]:
         if ligne["article_modifie_par_2026_1744"]:
-            assert ligne["verdict"] == "recollation_requise_acte_modifie"
+            assert ligne["verdict"] in attendus, ligne["verdict"]
             # Et il doit NOMMER ce qu'il faut lire, sans quoi le verdict est stérile.
             assert ligne["items_d_amendement_a_lire"]
+            # 🔴 Un verdict d intersection sans ses deux termes est inverifiable.
+            assert "portee_de_l_amendement" in ligne
+            assert "paragraphes_de_l_exigence" in ligne
+
+
+def test_un_verdict_hors_portee_exige_un_recouvrement_VIDE(document) -> None:
+    """🔴 La garantie du verdict : il ne se contredit pas lui-même."""
+    for ligne in document["exigences"]:
+        v = ligne["verdict"]
+        if v == "hors_portee_l_amendement_touche_un_autre_paragraphe":
+            assert ligne["recouvrement"] == []
+            assert ligne["paragraphes_de_l_exigence"]
+            assert ligne["portee_de_l_amendement"]
+        elif v == "exposee_la_portee_recouvre_le_paragraphe":
+            assert ligne["recouvrement"], ligne["id"]
+        elif v == "portee_indeterminee_exigence_sans_paragraphe":
+            # ⚠ INDETERMINE n est pas HORS PORTEE : c est un defaut du referentiel.
+            assert ligne["paragraphes_de_l_exigence"] == []
 
 
 def test_un_article_non_amende_porte_l_empreinte_de_son_texte(document) -> None:
