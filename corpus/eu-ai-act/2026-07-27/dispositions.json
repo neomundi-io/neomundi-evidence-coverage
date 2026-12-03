@@ -33,21 +33,21 @@
   },
   "decomptes": {
     "articles_de_l_inventaire": 119,
-    "articles_analyses_mecaniquement": 113,
-    "articles_NON_analyses_mecaniquement": 6,
-    "marqueurs_bruts": 868,
-    "phrases_normatives": 781,
+    "articles_analyses_mecaniquement": 119,
+    "articles_NON_analyses_mecaniquement": 0,
+    "marqueurs_bruts": 929,
+    "phrases_normatives": 838,
     "phrases_par_classe": {
       "autorite_nationale": 47,
-      "etat_membre": 30,
-      "indetermine": 336,
-      "institution_union": 127,
-      "operateur": 132,
+      "etat_membre": 33,
+      "indetermine": 363,
+      "institution_union": 147,
+      "operateur": 135,
       "organisme_notifie": 67,
-      "plusieurs_classes": 42
+      "plusieurs_classes": 46
     },
-    "articles_portant_au_moins_une_obligation_d_operateur": 44,
-    "articles_portant_au_moins_une_phrase_a_plusieurs_classes": 24
+    "articles_portant_au_moins_une_obligation_d_operateur": 46,
+    "articles_portant_au_moins_une_phrase_a_plusieurs_classes": 27
   },
   "articles": [
     {
@@ -8615,57 +8615,610 @@
     },
     {
       "numero": "4a",
-      "analyse_mecanique": "non_faite",
-      "raison": "article INSERE par le reglement 2026/1744 : son texte vit a l interieur d une citation de l acte modificatif, et non dans l acte de base. L extraction sur l acte de base ne peut donc pas le voir. Lacune NOMMEE, a combler par une extraction dediee sur l acte modificatif.",
-      "phrases_normatives": 0,
-      "marqueurs_bruts": 0,
-      "par_classe": {},
-      "detail": []
+      "analyse_mecanique": "faite",
+      "source": "acte_modificatif",
+      "caracteres_du_corps": 2709,
+      "phrases_normatives": 1,
+      "marqueurs_bruts": 1,
+      "par_classe": {
+        "indetermine": 1
+      },
+      "detail": [
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "In addition to the provisions set out in Regulations (EU) 2016/679 and (EU) 2018/1725 and Directive (EU) 2016/680, as applicable, all the following conditions",
+          "extrait": "In addition to the provisions set out in Regulations (EU) 2016/679 and (EU) 2018/1725 and Directive (EU) 2016/680, as applicable, all the following conditions shall be met in order for such processing"
+        }
+      ]
     },
     {
       "numero": "60a",
-      "analyse_mecanique": "non_faite",
-      "raison": "article INSERE par le reglement 2026/1744 : son texte vit a l interieur d une citation de l acte modificatif, et non dans l acte de base. L extraction sur l acte de base ne peut donc pas le voir. Lacune NOMMEE, a combler par une extraction dediee sur l acte modificatif.",
-      "phrases_normatives": 0,
-      "marqueurs_bruts": 0,
-      "par_classe": {},
-      "detail": []
+      "analyse_mecanique": "faite",
+      "source": "acte_modificatif",
+      "caracteres_du_corps": 2928,
+      "phrases_normatives": 8,
+      "marqueurs_bruts": 10,
+      "par_classe": {
+        "etat_membre": 3,
+        "indetermine": 5
+      },
+      "detail": [
+        {
+          "classe": "etat_membre",
+          "classes_trouvees": [
+            "etat_membre"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "Member States that choose to allow testing as referred to in paragraph 1",
+          "extrait": "Member States that choose to allow testing as referred to in paragraph 1 shall, individually or jointly, adopt frameworks for real-world testing."
+        },
+        {
+          "classe": "etat_membre",
+          "classes_trouvees": [
+            "etat_membre"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "Each Member State",
+          "extrait": "Each Member State shall notify the Commission of any real-world testing framework it adopts before implementing it."
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "interdiction",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "This",
+          "extrait": "This shall not affect the competences of the Commission under the Union harmonisation legislation listed in Section B of Annex I."
+        },
+        {
+          "classe": "etat_membre",
+          "classes_trouvees": [
+            "etat_membre"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "Member States that have adopted real-world testing frameworks",
+          "extrait": "Member States that have adopted real-world testing frameworks shall ensure that the relevant national competent authorities, relevant authorities and public authorities responsible for the management "
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 2,
+          "prefixe": "The frameworks for real-world testing",
+          "extrait": "The frameworks for real-world testing shall lay down the requirements under which testing in real-world conditions shall occur."
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 2,
+          "prefixe": "Those frameworks",
+          "extrait": "Those frameworks shall: (a) include the provision of a mandatory real-world testing plan to be agreed between the provider or prospective provider and the national competent authority or relevant auth"
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "The real-world testing",
+          "extrait": "The real-world testing shall comply with the applicable provisions laid down in the Union harmonisation legislation listed in Section B of Annex I."
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "interdiction",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "Any requirements laid down in those provisions",
+          "extrait": "Any requirements laid down in those provisions shall not affect the application of this Article to the extent necessary to enable the testing referred to in paragraph 1.’ ;"
+        }
+      ]
     },
     {
       "numero": "75a",
-      "analyse_mecanique": "non_faite",
-      "raison": "article INSERE par le reglement 2026/1744 : son texte vit a l interieur d une citation de l acte modificatif, et non dans l acte de base. L extraction sur l acte de base ne peut donc pas le voir. Lacune NOMMEE, a combler par une extraction dediee sur l acte modificatif.",
-      "phrases_normatives": 0,
-      "marqueurs_bruts": 0,
-      "par_classe": {},
-      "detail": []
+      "analyse_mecanique": "faite",
+      "source": "acte_modificatif",
+      "caracteres_du_corps": 7834,
+      "phrases_normatives": 18,
+      "marqueurs_bruts": 18,
+      "par_classe": {
+        "indetermine": 5,
+        "institution_union": 11,
+        "plusieurs_classes": 2
+      },
+      "detail": [
+        {
+          "classe": "institution_union",
+          "classes_trouvees": [
+            "institution_union"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "When exercising its tasks of supervision and enforcement laid down in Article 75(1) of this Regulation, the AI Office",
+          "extrait": "When exercising its tasks of supervision and enforcement laid down in Article 75(1) of this Regulation, the AI Office shall have all the powers of a market surveillance authority provided for in this "
+        },
+        {
+          "classe": "institution_union",
+          "classes_trouvees": [
+            "institution_union"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "The AI Office",
+          "extrait": "The AI Office shall be authorised to fully reclaim from the relevant operator the totality of the costs of its supervision and enforcement activities with respect to instances of non-compliance, inclu"
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "Article 17 of Regulation (EU) 2019/1020",
+          "extrait": "Article 17 of Regulation (EU) 2019/1020 shall apply mutatis mutandis ."
+        },
+        {
+          "classe": "institution_union",
+          "classes_trouvees": [
+            "institution_union"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "Upon starting such an investigation, the AI Office",
+          "extrait": "Upon starting such an investigation, the AI Office shall notify the operator of the AI system concerned."
+        },
+        {
+          "classe": "institution_union",
+          "classes_trouvees": [
+            "institution_union"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "When requesting information, the AI Office",
+          "extrait": "When requesting information, the AI Office shall state the legal basis and the purpose of the request, specify what information is required, and set the period within which the information is to be pr"
+        },
+        {
+          "classe": "institution_union",
+          "classes_trouvees": [
+            "institution_union"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "Where the request is a simple request, the AI Office",
+          "extrait": "Where the request is a simple request, the AI Office shall additionally indicate that although there is no obligation to provide the information requested, in the case of a voluntary reply, the inform"
+        },
+        {
+          "classe": "institution_union",
+          "classes_trouvees": [
+            "institution_union"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "Where the request is made by decision, the AI Office",
+          "extrait": "Where the request is made by decision, the AI Office shall additionally indicate the fines provided for in Article 99(5) for supplying incorrect, incomplete or misleading information and indicate the "
+        },
+        {
+          "classe": "institution_union",
+          "classes_trouvees": [
+            "institution_union"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "The AI Office",
+          "extrait": "The AI Office shall send a copy of the request to the market surveillance authority of the Member State in the territory of which the operator or its legal representative is situated."
+        },
+        {
+          "classe": "institution_union",
+          "classes_trouvees": [
+            "institution_union"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "When conducting an inspection, the AI Office",
+          "extrait": "When conducting an inspection, the AI Office shall inform the provider concerned of the subject matter and purpose of the investigation, the relevant fines referred to in Article 99(5) of this Regulat"
+        },
+        {
+          "classe": "institution_union",
+          "classes_trouvees": [
+            "institution_union"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "Prior to conducting an inspection, the AI Office",
+          "extrait": "Prior to conducting an inspection, the AI Office shall inform the market surveillance authority of the Member State in the territory of which the operator or its legal representative is situated."
+        },
+        {
+          "classe": "institution_union",
+          "classes_trouvees": [
+            "institution_union"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "During such an inspection, the officials of the AI Office",
+          "extrait": "During such an inspection, the officials of the AI Office shall be empowered to: (a) enter any of the business premises, land or property located in the Union of the operator concerned; (b) examine th"
+        },
+        {
+          "classe": "plusieurs_classes",
+          "classes_trouvees": [
+            "autorite_nationale",
+            "institution_union",
+            "etat_membre"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "Where the AI Office finds that a natural or legal person opposes or obstructs an inspection, the national competent authority of the Member State concerned",
+          "extrait": "Where the AI Office finds that a natural or legal person opposes or obstructs an inspection, the national competent authority of the Member State concerned shall afford it the necessary assistance, re"
+        },
+        {
+          "classe": "institution_union",
+          "classes_trouvees": [
+            "institution_union"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "Where an on-site inspection of business premises, land or property requires authorisation by a judicial authority in accordance with national law, the AI Office",
+          "extrait": "Where an on-site inspection of business premises, land or property requires authorisation by a judicial authority in accordance with national law, the AI Office shall apply for such an authorisation."
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "Where such an authorisation is applied for, the national judicial authority",
+          "extrait": "Where such an authorisation is applied for, the national judicial authority shall promptly verify that the coercive measures envisaged are neither arbitrary nor excessive having regard to the subject "
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "interdiction",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "The national judicial authority",
+          "extrait": "The national judicial authority shall not review the necessity of the investigation or inspection nor demand information from the case file of the AI Office."
+        },
+        {
+          "classe": "plusieurs_classes",
+          "classes_trouvees": [
+            "autorite_nationale",
+            "etat_membre"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "cials of the competent authorities of the Member States who are responsible for conducting such investigations, inspections, or fact-finding measures, as well as those authorised or appointed by them,",
+          "extrait": "The officials of the competent authorities of the Member States who are responsible for conducting such investigations, inspections, or fact-finding measures, as well as those authorised or appointed "
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "Information obtained as a result of such monitoring actions",
+          "extrait": "Information obtained as a result of such monitoring actions shall be shared with the relevant competent authorities of the Member States."
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "Information collected pursuant to this Article",
+          "extrait": "Information collected pursuant to this Article shall be used only for the purpose of this Regulation."
+        }
+      ]
     },
     {
       "numero": "75b",
-      "analyse_mecanique": "non_faite",
-      "raison": "article INSERE par le reglement 2026/1744 : son texte vit a l interieur d une citation de l acte modificatif, et non dans l acte de base. L extraction sur l acte de base ne peut donc pas le voir. Lacune NOMMEE, a combler par une extraction dediee sur l acte modificatif.",
-      "phrases_normatives": 0,
-      "marqueurs_bruts": 0,
-      "par_classe": {},
-      "detail": []
+      "analyse_mecanique": "faite",
+      "source": "acte_modificatif",
+      "caracteres_du_corps": 940,
+      "phrases_normatives": 1,
+      "marqueurs_bruts": 1,
+      "par_classe": {
+        "plusieurs_classes": 1
+      },
+      "detail": [
+        {
+          "classe": "plusieurs_classes",
+          "classes_trouvees": [
+            "operateur",
+            "institution_union"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "Where the AI Office considers that the commitments offered by the operator concerned are unable to ensure effective compliance with the relevant provisions of this Regulation, it",
+          "extrait": "Where the AI Office considers that the commitments offered by the operator concerned are unable to ensure effective compliance with the relevant provisions of this Regulation, it shall reject those co"
+        }
+      ]
     },
     {
       "numero": "75c",
-      "analyse_mecanique": "non_faite",
-      "raison": "article INSERE par le reglement 2026/1744 : son texte vit a l interieur d une citation de l acte modificatif, et non dans l acte de base. L extraction sur l acte de base ne peut donc pas le voir. Lacune NOMMEE, a combler par une extraction dediee sur l acte modificatif.",
-      "phrases_normatives": 0,
-      "marqueurs_bruts": 0,
-      "par_classe": {},
-      "detail": []
+      "analyse_mecanique": "faite",
+      "source": "acte_modificatif",
+      "caracteres_du_corps": 4911,
+      "phrases_normatives": 19,
+      "marqueurs_bruts": 21,
+      "par_classe": {
+        "indetermine": 10,
+        "institution_union": 7,
+        "operateur": 1,
+        "plusieurs_classes": 1
+      },
+      "detail": [
+        {
+          "classe": "plusieurs_classes",
+          "classes_trouvees": [
+            "operateur",
+            "institution_union"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": " AI Office finds that an operator falling within the scope of Article 75(1) does not comply with the relevant provisions of this Regulation or with commitments made binding pursuant to Article 75b, it",
+          "extrait": "Where the AI Office finds that an operator falling within the scope of Article 75(1) does not comply with the relevant provisions of this Regulation or with commitments made binding pursuant to Articl"
+        },
+        {
+          "classe": "institution_union",
+          "classes_trouvees": [
+            "institution_union"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "Before adopting a decision pursuant to paragraph 1, the AI Office",
+          "extrait": "Before adopting a decision pursuant to paragraph 1, the AI Office shall communicate its preliminary findings to the operator concerned."
+        },
+        {
+          "classe": "institution_union",
+          "classes_trouvees": [
+            "institution_union"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "In the preliminary findings, the AI Office",
+          "extrait": "In the preliminary findings, the AI Office shall explain the measures that it is considering taking, or that it considers that the operator concerned should take, in order to effectively address the p"
+        },
+        {
+          "classe": "institution_union",
+          "classes_trouvees": [
+            "institution_union"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "In the decision pursuant to paragraph 1 of this Article, the AI Office",
+          "extrait": "In the decision pursuant to paragraph 1 of this Article, the AI Office shall, where relevant, order the operator concerned to take the necessary measures to ensure compliance with the relevant provisi"
+        },
+        {
+          "classe": "operateur",
+          "classes_trouvees": [
+            "operateur"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "The operator concerned",
+          "extrait": "The operator concerned shall provide the AI Office with a description of the measures it has taken to ensure compliance with the decision upon their implementation."
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "A decision adopted pursuant to paragraph 1 of this Article may be accompanied by the imposition of penalties in accordance with Article 99(3) to (7), which provisions",
+          "extrait": "A decision adopted pursuant to paragraph 1 of this Article may be accompanied by the imposition of penalties in accordance with Article 99(3) to (7), which provisions shall apply mutatis mutandis to t"
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "In particular, the following",
+          "extrait": "In particular, the following shall be subject to administrative fines as referred to in Article 99(4): (a) infringement of any applicable provision of this Regulation, including those not listed in Ar"
+        },
+        {
+          "classe": "institution_union",
+          "classes_trouvees": [
+            "institution_union"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "The supply of incorrect, incomplete or misleading information to the AI Office in reply to a request",
+          "extrait": "The supply of incorrect, incomplete or misleading information to the AI Office in reply to a request shall be subject to administrative fines as referred to in Article 99(5)."
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 2,
+          "prefixe": "Those penalty payments",
+          "extrait": "Those penalty payments shall be effective and proportionate, and, where applicable, shall not exceed 5 % of the average daily income or worldwide annual turnover in the preceding financial year per da"
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "The Court of Justice of the European Union",
+          "extrait": "The Court of Justice of the European Union shall have unlimited jurisdiction to review decisions of the AI Office fixing a fine or periodic penalty payment pursuant to this Article."
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "Funds collected through the imposition of fines or periodic penalty payments pursuant to this Article",
+          "extrait": "Funds collected through the imposition of fines or periodic penalty payments pursuant to this Article shall contribute to the general budget of the Union."
+        },
+        {
+          "classe": "institution_union",
+          "classes_trouvees": [
+            "institution_union"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "The powers conferred on the AI Office by this Article",
+          "extrait": "The powers conferred on the AI Office by this Article shall be subject to a limitation period of five years."
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "The limitation period",
+          "extrait": "The limitation period shall begin to run on the day on which the infringement is committed."
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "However, in the case of continuing or repeated infringements, the limitation period",
+          "extrait": "However, in the case of continuing or repeated infringements, the limitation period shall begin to run on the day on which the infringement ceases."
+        },
+        {
+          "classe": "institution_union",
+          "classes_trouvees": [
+            "institution_union"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "The power of the AI Office to enforce decisions taken pursuant to this Article",
+          "extrait": "The power of the AI Office to enforce decisions taken pursuant to this Article shall be subject to a limitation period of five years."
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "The limitation period",
+          "extrait": "The limitation period shall begin to run on the day on which the decision becomes final."
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 2,
+          "prefixe": "The implementing act referred to in Article 75d(3)",
+          "extrait": "The implementing act referred to in Article 75d(3) shall specify the first and second subparagraphs of this paragraph, including the circumstances in which the limitation periods shall be interrupted."
+        },
+        {
+          "classe": "institution_union",
+          "classes_trouvees": [
+            "institution_union"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "Where the AI Office determines that there are no grounds to adopt a decision of non-compliance, it",
+          "extrait": "Where the AI Office determines that there are no grounds to adopt a decision of non-compliance, it shall close the proceeding by a decision."
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "That decision",
+          "extrait": "That decision shall apply with immediate effect."
+        }
+      ]
     },
     {
       "numero": "75d",
-      "analyse_mecanique": "non_faite",
-      "raison": "article INSERE par le reglement 2026/1744 : son texte vit a l interieur d une citation de l acte modificatif, et non dans l acte de base. L extraction sur l acte de base ne peut donc pas le voir. Lacune NOMMEE, a combler par une extraction dediee sur l acte modificatif.",
-      "phrases_normatives": 0,
-      "marqueurs_bruts": 0,
-      "par_classe": {},
-      "detail": []
+      "analyse_mecanique": "faite",
+      "source": "acte_modificatif",
+      "caracteres_du_corps": 1917,
+      "phrases_normatives": 10,
+      "marqueurs_bruts": 10,
+      "par_classe": {
+        "indetermine": 6,
+        "institution_union": 2,
+        "operateur": 2
+      },
+      "detail": [
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "Article 18 of Regulation (EU) 2019/1020",
+          "extrait": "Article 18 of Regulation (EU) 2019/1020 shall apply mutatis mutandis to operators subject to the AI Office’s competence pursuant to Article 75(1) of this Regulation, without prejudice to more specific"
+        },
+        {
+          "classe": "operateur",
+          "classes_trouvees": [
+            "operateur"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "The rights of defence and of access to the file of operators falling within the scope of Article 75(1)",
+          "extrait": "The rights of defence and of access to the file of operators falling within the scope of Article 75(1) shall be fully respected in proceedings."
+        },
+        {
+          "classe": "operateur",
+          "classes_trouvees": [
+            "operateur"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "In view of the possible adoption of decisions on the basis of Article 75c(1), those operators",
+          "extrait": "In view of the possible adoption of decisions on the basis of Article 75c(1), those operators shall be entitled to have access to the AI Office file under the terms of a negotiated disclosure, subject"
+        },
+        {
+          "classe": "institution_union",
+          "classes_trouvees": [
+            "institution_union"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "The AI Office",
+          "extrait": "The AI Office shall have the power to adopt decisions setting out such terms of disclosure in the case of disagreement between the parties."
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "interdiction",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "The right of access to the file",
+          "extrait": "The right of access to the file shall not extend to confidential information and internal documents of the AI Office, the Board, competent market surveillance authorities or other public authorities o"
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "interdiction",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "In particular, the right of access",
+          "extrait": "In particular, the right of access shall not extend to correspondence between the AI Office and those authorities."
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "Nothing in this paragraph",
+          "extrait": "Nothing in this paragraph shall prevent the AI Office from disclosing and using information necessary to prove an infringement."
+        },
+        {
+          "classe": "institution_union",
+          "classes_trouvees": [
+            "institution_union"
+          ],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "The AI Office",
+          "extrait": "The AI Office shall publish the decisions it adopts pursuant to Articles 75b and 75c."
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "Such publication",
+          "extrait": "Such publication shall state the names of the parties and the main content of the decision, including any penalties imposed."
+        },
+        {
+          "classe": "indetermine",
+          "classes_trouvees": [],
+          "nature": "obligation",
+          "marqueurs_dans_la_phrase": 1,
+          "prefixe": "The publication",
+          "extrait": "The publication shall have regard to the rights and legitimate interests of any person concerned in the protection of their confidential information.’ ;"
+        }
+      ]
     }
   ]
 }

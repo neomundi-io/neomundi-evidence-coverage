@@ -204,21 +204,76 @@ def _dispositions(corps: str) -> tuple[list[dict[str, Any]], int]:
     return trouvees, brut
 
 
+#: 🔴 Un TITRE d article se distingue d un RENVOI par ce qui le SUIT. Mesure
+#: sur l item 32 de 2026/1744, qui insere quatre articles : il porte
+#: **4 titres** et **10 renvois** a ces memes numeros.
+#:
+#:     Article 75d  Safeguards and further specification    -> TITRE
+#:     Article 75d(3) shall specify the first and second    -> renvoi
+#:
+#: ⚠ La premiere version gardait la PREMIERE occurrence de chaque numero.
+#: Pour `75d`, c etait un renvoi situe DANS l article 75c : le corps extrait
+#: commencait au milieu d un autre article. **Un renvoi n est pas une
+#: definition** -- c est la meme regle que la coupe au premier guillemet, un
+#: cran plus bas.
+MOTIF_TITRE_INSERE = r"Article\s+(\d+[a-z]+)(?=\s+[A-Z])"
+
+
+def _corps_des_articles_inseres(texte_modificatif: str) -> dict[str, str]:
+    """Le corps de chaque article insere, borne DANS la citation qui l insere.
+
+    🔴 POURQUOI LA BORNE EST LA CITATION, et non le titre d article suivant.
+    Les articles inseres ne sont pas contigus dans l acte modificatif : chacun
+    vit dans un item different. Couper de `Article 4a` au titre d article
+    SUIVANT avale tous les items intermediaires -- mesure : 27 347 caracteres
+    au lieu de 2 709, soit dix fois trop, et le corps de l article 4a
+    contenait alors du texte des articles 6, 10 et 57.
+
+    ⚠ L extracteur d items est REUTILISE (`construire_corpus`), jamais
+    reecrit : deux lecteurs du meme texte ne doivent pas en avoir deux
+    decoupages.
+    """
+    from construire_corpus import _items_d_amendement
+
+    corps: dict[str, str] = {}
+    for item in _items_d_amendement(texte_modificatif):
+        texte = str(item["texte"])
+        chapeau = re.split(r"[‘“«]", texte, maxsplit=1)[0]
+        if not re.search(r"following [Aa]rticles? (?:is|are) inserted", chapeau):
+            continue
+        titres = [
+            (trouve.start(), trouve.group(1))
+            for trouve in re.finditer(MOTIF_TITRE_INSERE, texte)
+        ]
+        for rang, (debut, numero) in enumerate(titres):
+            fin = titres[rang + 1][0] if rang + 1 < len(titres) else len(texte)
+            corps[numero] = texte[debut:fin]
+    return corps
+
+
 def analyser(racine: Path) -> dict[str, Any]:
     """L analyse des dispositions, derivee des seuls octets officiels archives."""
     sources = json.loads((racine / "SOURCES.json").read_text(encoding="utf-8"))
-    declaration = {str(s["role"]): s for s in sources["sources"]}["acte_de_base"]
+    par_role = {str(s["role"]): s for s in sources["sources"]}
+    declaration = par_role["acte_de_base"]
 
-    cible = racine / "sources" / str(declaration["fichier"])
-    octets = cible.read_bytes()
-    obtenue = _empreinte(octets)
-    if obtenue != str(declaration["sha256"]):
-        msg = (
-            f"{cible.name} ne porte pas l empreinte declaree -- attendue "
-            f"{declaration['sha256']}, obtenue {obtenue}"
-        )
-        raise AnalyseRefusee(msg)
-    texte = octets.decode("utf-8")
+    def _lire(declaree: dict[str, Any]) -> str:
+        """Les octets d une source officielle, APRES verification d empreinte."""
+        cible = racine / "sources" / str(declaree["fichier"])
+        octets = cible.read_bytes()
+        obtenue = _empreinte(octets)
+        if obtenue != str(declaree["sha256"]):
+            msg = (
+                f"{cible.name} ne porte pas l empreinte declaree -- attendue "
+                f"{declaree['sha256']}, obtenue {obtenue}"
+            )
+            raise AnalyseRefusee(msg)
+        return octets.decode("utf-8")
+
+    texte = _lire(declaration)
+    # 🔴 L acte MODIFICATIF est lu lui aussi, et son empreinte est verifiee de
+    # la meme facon : les six articles inseres n existent que la.
+    texte_modificatif = _lire(par_role["acte_modificatif"])
 
     inventaire = json.loads((racine / "articles.json").read_text(encoding="utf-8"))
     inseres = [
@@ -254,27 +309,51 @@ def analyser(racine: Path) -> dict[str, Any]:
             }
         )
 
-    # 🔴 Les articles INSERES par l acte modificatif : leur texte vit a
-    # l interieur des guillemets de l acte modificatif, pas dans l acte de base.
-    # Ils sont inscrits comme NON analyses, avec la raison -- les omettre les
-    # ferait disparaitre du denominateur, et un denominateur ampute surevalue
-    # tout taux au-dessus.
+    # 🔴 Les articles INSERES par l acte modificatif. Leur texte vit a
+    # l interieur des guillemets de l acte modificatif, pas dans l acte de
+    # base. La version precedente les inscrivait `non_faite` avec la raison, et
+    # cette lacune nommee est desormais COMBLEE : ils sont analyses par le MEME
+    # extracteur, sur l acte modificatif.
+    #
+    # ⚠ Six articles sur 119 portaient `phrases_normatives: 0`, et ce sont les
+    # articles NOUVEAUX -- donc les plus susceptibles de porter des obligations
+    # neuves. Un zero qui vient du lecteur, et non du texte, se lit comme un
+    # article sans obligation.
+    corps_inseres = _corps_des_articles_inseres(texte_modificatif)
+
+    # 🔴 Le rapprochement AVANT l analyse. Si l extracteur ne retrouve pas
+    # exactement les articles que l inventaire annonce comme inseres, le
+    # decompte serait faux dans un sens qu aucune epreuve d aval ne verrait.
+    if set(corps_inseres) != set(inseres):
+        msg = (
+            "les articles inseres extraits de l acte modificatif ne concordent "
+            f"pas avec l inventaire -- inventaire {sorted(inseres)}, extraits "
+            f"{sorted(corps_inseres)}"
+        )
+        raise AnalyseRefusee(msg)
+
     for numero in inseres:
+        dispositions, brut = _dispositions(corps_inseres[numero])
+        total_brut += brut
+        decomptes = {}
+        for disposition in dispositions:
+            classe = str(disposition["classe"])
+            decomptes[classe] = decomptes.get(classe, 0) + 1
+            par_classe[classe] = par_classe.get(classe, 0) + 1
+        total += len(dispositions)
         lignes.append(
             {
                 "numero": numero,
-                "analyse_mecanique": "non_faite",
-                "raison": (
-                    "article INSERE par le reglement 2026/1744 : son texte vit a "
-                    "l interieur d une citation de l acte modificatif, et non dans "
-                    "l acte de base. L extraction sur l acte de base ne peut donc "
-                    "pas le voir. Lacune NOMMEE, a combler par une extraction "
-                    "dediee sur l acte modificatif."
-                ),
-                "phrases_normatives": 0,
-                "marqueurs_bruts": 0,
-                "par_classe": {},
-                "detail": [],
+                "analyse_mecanique": "faite",
+                # 🔴 La SOURCE est declaree, parce qu elle differe : ces six
+                # articles ne sont pas dans l acte de base, et un lecteur qui
+                # verifierait leur texte la ne le trouverait pas.
+                "source": "acte_modificatif",
+                "caracteres_du_corps": len(corps_inseres[numero]),
+                "phrases_normatives": len(dispositions),
+                "marqueurs_bruts": brut,
+                "par_classe": dict(sorted(decomptes.items())),
+                "detail": dispositions,
             }
         )
 

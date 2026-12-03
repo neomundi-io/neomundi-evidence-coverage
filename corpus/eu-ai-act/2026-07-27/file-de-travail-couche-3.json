@@ -14,15 +14,15 @@
     "pourquoi_deux": "🔴 Un article peut porter une obligation dont le destinataire est l operateur SEUL, ou l un de plusieurs. Les additionner rendait la file incoherente avec la mesure de reference : elle annoncait « 44 a instruire » quand la reference dit « 44 articles AU TOTAL », dont 17 deja instruits.",
     "strict": {
       "critere": "au moins une phrase dont le destinataire est l operateur SEUL",
-      "total": 44,
+      "total": 46,
       "deja_instruits": 13,
-      "a_instruire": 31
+      "a_instruire": 33
     },
     "large": {
       "critere": "l operateur est l UN des destinataires",
-      "total": 55,
+      "total": 59,
       "deja_instruits": 13,
-      "a_instruire": 42
+      "a_instruire": 46
     }
   },
   "le_constat_le_plus_IMPORTANT": {
@@ -39,12 +39,12 @@
   },
   "mesures_de_reference": {
     "articles_du_corpus": 119,
-    "articles_a_obligation_d_operateur_STRICT": 44,
+    "articles_a_obligation_d_operateur_STRICT": 46,
     "articles_deja_instruits": 19,
     "articles_deja_instruits_a_completer": 18,
-    "phrases_normatives": 781,
-    "obligations_operateur": 132,
-    "phrases_a_destinataire_indetermine": 336
+    "phrases_normatives": 838,
+    "obligations_operateur": 135,
+    "phrases_a_destinataire_indetermine": 363
   },
   "articles_a_instruire_perimetre_STRICT": [
     {
@@ -106,6 +106,11 @@
       "article": "20",
       "obligations_d_operateur": 2,
       "phrases_a_destinataire_indetermine": 1
+    },
+    {
+      "article": "75d",
+      "obligations_d_operateur": 2,
+      "phrases_a_destinataire_indetermine": 6
     },
     {
       "article": "79",
@@ -176,6 +181,11 @@
       "article": "74",
       "obligations_d_operateur": 1,
       "phrases_a_destinataire_indetermine": 5
+    },
+    {
+      "article": "75c",
+      "obligations_d_operateur": 1,
+      "phrases_a_destinataire_indetermine": 10
     },
     {
       "article": "78",
@@ -320,6 +330,21 @@
       "phrases_a_destinataire_indetermine": 5
     },
     {
+      "article": "75a",
+      "obligations_d_operateur": 2,
+      "phrases_a_destinataire_indetermine": 5
+    },
+    {
+      "article": "75c",
+      "obligations_d_operateur": 2,
+      "phrases_a_destinataire_indetermine": 10
+    },
+    {
+      "article": "75d",
+      "obligations_d_operateur": 2,
+      "phrases_a_destinataire_indetermine": 6
+    },
+    {
       "article": "8",
       "obligations_d_operateur": 2,
       "phrases_a_destinataire_indetermine": 2
@@ -391,6 +416,11 @@
     },
     {
       "article": "62",
+      "obligations_d_operateur": 1,
+      "phrases_a_destinataire_indetermine": 0
+    },
+    {
+      "article": "75b",
       "obligations_d_operateur": 1,
       "phrases_a_destinataire_indetermine": 0
     },
@@ -509,7 +539,7 @@
   ],
   "limites": [
     "🔴 La classification des destinataires est MECANIQUE : elle sort du sujet grammatical des phrases normatives. Un article peut figurer ici et ne rien valoir -- c est a la relecture de le dire.",
-    "⚠ 336 phrases normatives sur 781 ont un destinataire INDETERMINE. Ce n est pas une absence d obligation : c est une absence de certitude sur qui la porte, et elle est comptee a part.",
+    "⚠ 363 phrases normatives sur 838 ont un destinataire INDETERMINE. Ce n est pas une absence d obligation : c est une absence de certitude sur qui la porte, et elle est comptee a part.",
     "🔴 6 articles instruits echappent a l analyse mecanique. La file n est donc pas un sur-ensemble : elle dit ou regarder, pas tout ce qu il reste.",
     "⚠ Les annexes ne figurent pas dans cette file. L annexe IV porte la liste des elements de documentation technique attendus -- le gisement le plus dense du texte -- et sa decomposition demande une methode differente de celle des articles."
   ]
