@@ -145,8 +145,33 @@ AUTORITE_ATTENDUE = "neomundi-io/neomundi-evidence-dossiers"
 TYPE_DECLARATION_ATTENDU = "https://in-toto.io/Statement/v1"
 
 
+def _reference_est_suivie_par_git(chemin: Path) -> bool:
+    """La reference est-elle un fichier VERSIONNE de ce depot ?
+
+    🔴 En cas de doute, on repond OUI -- donc on refuse. Un refus se corrige ;
+    un accord accorde a tort ne se voit pas.
+    """
+    try:
+        relatif = chemin.resolve().relative_to(RACINE)
+    except ValueError:
+        # Hors de l arbre : aucun commit d ici ne peut l atteindre.
+        return False
+    try:
+        acheve = subprocess.run(
+            ["git", "-C", str(RACINE), "ls-files", "--error-unmatch", str(relatif)],
+            capture_output=True,
+            check=False,
+        )
+    except OSError:
+        # 🔴 Sans git, on ne PEUT PAS repondre. On refuse plutot que de
+        # supposer : c est la meme regle que « une reconciliation sans source
+        # rend NON TESTE, jamais un accord ».
+        return True
+    return acheve.returncode == 0
+
+
 def _reference_est_independante(chemin: Path) -> bool:
-    """La reference vit-elle HORS de ce depot ?
+    """La reference peut-elle etre alteree par un commit de CE depot ?
 
     🔴 L EXIGENCE QUI FONDE CE CONTROLE, posee le 2026-12-03 : « une empreinte
     modifiable conjointement avec la copie qu elle controle ne constitue pas
@@ -155,16 +180,29 @@ def _reference_est_independante(chemin: Path) -> bool:
     dans le MEME depot que la copie -- un seul commit change les deux, et
     aucun controle ne peut le voir.
 
-    ⚠ Ce garde ne rend pas la reference infalsifiable : il rend seulement
-    impossible de l alterer PAR LE MEME COMMIT que la copie. La detection
-    d une substitution deliberee demande une signature, et elle est declaree
-    comme une limite ouverte, jamais supposee acquise.
+    🔴 CORRECTION DU 2026-12-04, trouvee par la CI et pas par moi. La premiere
+    version testait l APPARTENANCE AU REPERTOIRE : « le chemin est-il sous la
+    racine ? ». C est un proxy, et il etait faux.
+    L execution `47281650720` l a montre : le travail quotidien tire la
+    declaration depuis GHCR vers `amont/`, **dans l espace de travail** --
+    parce que c est la que `actions/checkout` place le depot. Le garde a donc
+    refuse une reference parfaitement legitime, `[REFUS] ... vit DANS ce
+    depot`, code 3. Un garde qui refuse dans le cas NORMAL finit desarme : la
+    meme lecon que `_commit_connu` porte quelques lignes plus bas.
+
+    🟢 La bonne question n est pas « ou est ce fichier ? » mais « un commit de
+    ce depot peut-il le changer ? », et elle se mesure : un fichier SUIVI par
+    git l est, un fichier non suivi ne l est pas. Le fichier tire du registre
+    est non suivi ; `contrat-l3/PROVENANCE.json` est suivi, et reste refuse.
+
+    ⚠ CE QUE CE GARDE N ETABLIT PAS. Il rend impossible d alterer la reference
+    PAR LE MEME COMMIT que la copie. Il ne protege ni d une etape de workflow
+    qui ecrirait un faux fichier dans l espace de travail, ni d une
+    substitution deliberee dans le registre : l une et l autre demandent une
+    signature, et elles restent des limites ouvertes, jamais supposees
+    acquises.
     """
-    try:
-        chemin.resolve().relative_to(RACINE)
-    except ValueError:
-        return True
-    return False
+    return not _reference_est_suivie_par_git(chemin)
 
 
 def _charger_reference(chemin: Path) -> tuple[dict | None, str | None]:
