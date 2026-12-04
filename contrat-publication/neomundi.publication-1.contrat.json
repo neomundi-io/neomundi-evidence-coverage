@@ -41,7 +41,7 @@
       ]
     },
     "ce_que_AUCUN_des_deux_ne_tranche": [
-      "🔴 la LICENCE. Mesure le 2026-12-04 : 15 des 39 depots publics de l organisation n en portent aucune. Sans licence, « public » ne confere aucun droit de reutilisation -- c est un arbitrage du titulaire des droits, pas une decision d ingenierie.",
+      "🔴 la LICENCE. Mesure le 2026-12-04 : 16 des 39 depots publics de l organisation ne portent AUCUN FICHIER de licence a la racine -- 23 en portent un. ⚠ Le critere compte : `licenseInfo` de l API mesure la DETECTION de GitHub et non la presence d une licence, et il rend `other` sur un depot sans fichier, au vu d un document d audit classe `NOASSERTION`. Sans licence, « public » ne confere aucun droit de reutilisation -- c est un arbitrage du titulaire des droits, pas une decision d ingenierie.",
       "🔴 le PRIX, et donc tout taux de retour sur investissement.",
       "🔴 la VALIDATION JURIDIQUE -- `checked_on` reste a 0 sur 1 007 unites de decision, et aucun module ne peut l ecrire."
     ]
