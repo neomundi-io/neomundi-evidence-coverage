@@ -7,7 +7,7 @@
     "depot": "neomundi-io/neomundi-evidence-dossiers",
     "visibilite": "prive",
     "ref": "origin/main",
-    "commit": "9fc471c38887e540f00fb60ba6f57aba0e35f858",
+    "commit": "04af7d09477455eba4ca972d89e3e7b7aceaa74a",
     "chemin": "referentials/eu-ai-act/2026-07-27/referential.yaml",
     "octets": 32309,
     "sha256": "0548035125dbc34108408f1cf0474924053d9033946e112fcf273fb279466f7e",
@@ -224,7 +224,7 @@
       "statut": "candidate",
       "couverture_du_besoin": "besoin_non_couvert",
       "capacites_candidates": [],
-      "ce_que_les_capacites_documentent": "Rien. 🔴 NeoMundi ne detecte pas d incident et n en signale aucun.",
+      "ce_que_les_capacites_documentent": "Aucune capacite ne documente cette exigence. 🟢 Une degradation de NOTRE canal de mesure est mesuree -- debit d achevement de ~2,4/s a ~0,4/s, facteur 6, et latence mediane de 1,4 s a 10,6 s, en continu (releve RUNTIME-EXT-50, CONFIRME). ⚠ Mais c est une excursion de l hote d embeddings, le releve declare lui-meme qu il n est PAS une capacite predictive qualifiee, et aucune mesure ne vaut signalement d un incident grave a une autorite.",
       "ce_qui_manque": "Le signalement des incidents graves aux autorites de surveillance du marche, dans les delais prescrits. Cela suppose de QUALIFIER un incident comme grave -- un jugement -- puis de l adresser a une autorite.",
       "limites": [
         "⚠ `observation_class: flagged` n est pas un incident grave. Un signal hors bornes est une observation, pas une qualification juridique."
