@@ -41,6 +41,14 @@ on:
     # qui demarre avec vingt minutes de retard se lit comme une panne.
     - cron: "41 6 * * *"
   workflow_dispatch:
+    inputs:
+      etiquette:
+        description: >-
+          Etiquette du paquet a confronter. `latest` est la declaration en
+          service. Toute autre valeur sert une CONTRE-EPREUVE : un controle
+          qu on ne voit jamais refuser ne garde rien.
+        required: false
+        default: latest
 
 # 🔴 Moindre privilege : lire ce depot, lire UN paquet. Rien d autre.
 # Pas de `contents: write`, pas de secret, pas de jeton d acces personnel.
@@ -59,6 +67,7 @@ jobs:
     timeout-minutes: 5
     env:
       PAQUET: ghcr.io/neomundi-io/neomundi-evidence-contrats
+      ETIQUETTE: ${{ inputs.etiquette || 'latest' }}
       REFERENCE: ${{ github.workspace }}/amont/EMPREINTES.intoto.json
     steps:
       - uses: actions/checkout@v4
@@ -87,7 +96,7 @@ jobs:
             sed -n '1,5p' login.txt
             exit 0
           fi
-          if ! oras pull "${PAQUET}:latest" --output amont 2>pull.txt; then
+          if ! oras pull "${PAQUET}:${ETIQUETTE}" --output amont 2>pull.txt; then
             echo "etat=REFERENCE_INACCESSIBLE" >> "$GITHUB_OUTPUT"
             sed -n '1,5p' pull.txt
             exit 0
@@ -97,7 +106,7 @@ jobs:
             ls -R amont || true
             exit 0
           fi
-          empreinte=$(oras manifest fetch --descriptor "${PAQUET}:latest" | python -c "import json,sys; print(json.load(sys.stdin)['digest'])")
+          empreinte=$(oras manifest fetch --descriptor "${PAQUET}:${ETIQUETTE}" | python -c "import json,sys; print(json.load(sys.stdin)['digest'])")
           echo "etat=RECUPEREE" >> "$GITHUB_OUTPUT"
           echo "manifeste=${empreinte}" >> "$GITHUB_OUTPUT"
           echo "manifeste recupere : ${empreinte}"
@@ -118,7 +127,7 @@ jobs:
               echo "| | |"
               echo "|---|---|"
               echo "| etat | <code>${etat_recuperation}</code> |"
-              echo "| paquet attendu | <code>${PAQUET}</code> |"
+              echo "| paquet attendu | <code>${PAQUET}:${ETIQUETTE}</code> |"
               echo ""
               echo "<b>Ce n est pas un accord.</b> La copie locale n a ete confrontee a rien."
               echo ""
@@ -151,7 +160,8 @@ jobs:
             echo "|---|---|"
             echo "| code de sortie | <code>${code}</code> |"
             echo "| sens | ${sens} |"
-            echo "| paquet | <code>${PAQUET}</code> |"
+            echo "| paquet | <code>${PAQUET}:${ETIQUETTE}</code> |"
+            echo "| étiquette confrontée | <code>${ETIQUETTE}</code> |"
             echo "| manifeste | <code>${{ steps.recuperer.outputs.manifeste }}</code> |"
             echo ""
             echo "<pre>"
