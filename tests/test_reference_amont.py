@@ -236,6 +236,78 @@ def test_08quater_reference_dans_ce_depot_est_refusee() -> None:
     assert "vit DANS ce depot" in acheve.stdout
 
 
+def test_08quinquies_une_reference_NON_SUIVIE_dans_l_espace_de_travail_est_ACCEPTEE(
+    tmp_path: Path,
+) -> None:
+    """🔴 LE CAS QUE LA CI A TROUVE, et que mon garde refusait a tort.
+
+    L execution `47281650720` du 2026-12-04 a tire la declaration depuis GHCR
+    vers `amont/` -- **dans l espace de travail**, parce que c est la que
+    `actions/checkout` place le depot. Le garde testait l appartenance au
+    REPERTOIRE, et il a donc refuse une reference legitime : `[REFUS] ... vit
+    DANS ce depot`, code 3.
+
+    ⚠ Un garde qui refuse dans le cas NORMAL finit desarme. La bonne question
+    n est pas « ou est ce fichier ? » mais « un commit de ce depot peut-il le
+    changer ? » -- et un fichier NON SUIVI par git ne peut pas.
+
+    Cette epreuve reproduit la condition exacte : un fichier valide, **dans
+    l arbre de travail**, **non suivi**. Il doit etre ACCEPTE.
+    """
+    amont = RACINE / "amont-epreuve"
+    amont.mkdir(exist_ok=True)
+    chemin = amont / "EMPREINTES.intoto.json"
+    try:
+        chemin.write_text(json.dumps(_declaration(), indent=2), encoding="utf-8")
+        suivi = subprocess.run(
+            ["git", "-C", str(RACINE), "ls-files", "--error-unmatch", "amont-epreuve/EMPREINTES.intoto.json"],
+            capture_output=True, check=False,
+        )
+        assert suivi.returncode != 0, "l epreuve exige un fichier NON SUIVI"
+        acheve = _lancer(chemin)
+        assert acheve.returncode == 0, acheve.stdout + acheve.stderr
+        assert "[A JOUR]" in acheve.stdout
+    finally:
+        chemin.unlink(missing_ok=True)
+        amont.rmdir()
+
+
+def test_08sexies_sans_git_le_garde_REFUSE_au_lieu_de_supposer(monkeypatch) -> None:
+    """🔴 CONTRE-EPREUVE ajoutee parce que la mutation P3 n etait PAS discriminante.
+
+    La branche « git indisponible » existait et aucune epreuve ne la touchait :
+    inverser son verdict -- accorder au lieu de refuser -- laissait la suite
+    verte. C est le meme defaut que `N3` cote autorite : un garde sans epreuve
+    ne garde rien.
+
+    🔴 La regle est celle de la maison : en cas de doute, on REFUSE. Un refus se
+    corrige ; un accord accorde a tort ne se voit pas.
+    """
+    import importlib.util
+
+    specification = importlib.util.spec_from_file_location("reconciliateur", SCRIPT)
+    assert specification and specification.loader
+    module = importlib.util.module_from_spec(specification)
+    specification.loader.exec_module(module)
+
+    def refuser_tout_appel(*args: object, **kwargs: object) -> None:
+        raise OSError("git indisponible")
+
+    monkeypatch.setattr(module.subprocess, "run", refuser_tout_appel)
+
+    dans_l_arbre = module.RACINE / "contrat-l3" / "PROVENANCE.json"
+    assert module._reference_est_suivie_par_git(dans_l_arbre) is True, (
+        "sans git, un chemin de l arbre doit etre tenu pour SUIVI -- donc refuse"
+    )
+    assert module._reference_est_independante(dans_l_arbre) is False
+
+    # ⚠ Hors de l arbre, aucun commit d ici ne peut atteindre le fichier :
+    # le verdict ne depend pas de git, et il reste un accord.
+    hors_arbre = module.RACINE.parent / "ailleurs" / "EMPREINTES.intoto.json"
+    assert module._reference_est_suivie_par_git(hors_arbre) is False
+    assert module._reference_est_independante(hors_arbre) is True
+
+
 # ------------------------------- 9. evolution du contrat sans commit consommateur
 def test_09_aucun_commit_de_ce_depot_n_est_necessaire(tmp_path: Path) -> None:
     """🔴 Le defaut de DECLENCHEMENT, eprouve.
