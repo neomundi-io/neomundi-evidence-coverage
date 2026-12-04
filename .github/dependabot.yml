@@ -1,0 +1,57 @@
+# Maintenance des dependances -- PERIMETRE DELIBEREMENT ETROIT.
+#
+# 🔴 UN SEUL ECOSYSTEME : `github-actions`. Ce n est pas un oubli.
+#
+# L audit du 2026-12-04 a mesure quatre travaux periodiques deja en service dans
+# l organisation, et l un est PLUS FORT qu un gestionnaire de versions :
+# `Upstream drift watch` de `neomundi-integrations` rejoue la suite de chaque
+# integration contre la DERNIERE version publiee de son hote, et ouvre une issue
+# si elle casse. Un gestionnaire de versions dirait « litellm est passe en
+# 1.112.1 » ; celui-la rejoue les 42 epreuves contre 1.112.1.
+#
+# ⚠ Ajouter l ecosysteme `pip` ici le dupliquerait, en moins bien : deux signaux
+# pour la meme question, dont un purement declaratif. La decision est consignee
+# dans `architecture/DEPENDANCES_STRATEGIE_2026-12-04.md` du depot
+# `neomundi-technical-architecture`.
+#
+# 🔴 LE TROU QUE CE FICHIER FERME, et il est mesure : 72 usages d actions dans
+# six depots actifs, ZERO epingle par empreinte. Toutes les references sont des
+# etiquettes mutables -- `v4`, `v5`, `release/v1` -- repointables par leur
+# editeur, y compris dans des travaux qui portent `packages: write`.
+#
+# ⚠ Et la maison tient la doctrine INVERSE sur ce qu elle deploie : le playbook
+# de deploiement de l API refuse nommement `main`, `latest`, `develop`, `edge`,
+# `stable` et exige une empreinte. La regle ne s appliquait pas aux actions qui
+# construisent ces images. C est le controle `Pinned-Dependencies` d OpenSSF
+# Scorecard.
+#
+# 🔴 LE GESTIONNAIRE AVANT L EPINGLAGE, et l ordre n est pas negociable.
+# Epingler 72 usages sans mise a jour remplacerait un risque par un autre : des
+# actions figees a une version qui vieillit, sans signal. Et l epinglage ne doit
+# pas etre fait a la main -- Dependabot reecrit l empreinte EN CONSERVANT la
+# version en commentaire, ce qui garde la revue lisible.
+
+version: 2
+
+updates:
+  - package-ecosystem: "github-actions"
+    # Pour `github-actions`, `/` est la valeur attendue : Dependabot y cherche
+    # `.github/workflows` ainsi qu un `action.yml` a la racine.
+    directory: "/"
+    schedule:
+      # MENSUELLE, pas hebdomadaire. Une action majeure ne sort pas chaque
+      # semaine, et une cadence hebdomadaire sur quatorze depots ferait du bruit
+      # -- or un signal bruyant finit desarme.
+      interval: "monthly"
+    # 🔴 Le plafond est la BORNE DURE, et il est a 1 a dessein : une pull request
+    # de dependances qui s empile derriere une autre ne se lit plus.
+    open-pull-requests-limit: 1
+    groups:
+      # Toutes les actions dans UNE pull request. ⚠ Si le regroupement n etait
+      # pas honore, le plafond ci-dessus borne quand meme le bruit a une pull
+      # request ouverte : la propriete qui compte ne depend pas de ce bloc.
+      actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "deps"
