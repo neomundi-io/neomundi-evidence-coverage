@@ -1638,6 +1638,52 @@ jobs:
       # qualification DERIVE du minimum de trois axes, et les deux niveaux hors
       # portee NOMMES. ⚠ Le bloc qui disparait en silence est toujours celui des
       # limites.
+      - name: le contrat de PUBLICATION, et ses deux causes de refus distinctes
+        run: |
+          python -m pytest tests/test_contrat_publication.py -q
+
+      - name: contre-epreuve -- le controle de publication REFUSE, et pour la bonne cause
+        run: |
+          python - <<'FIN'
+          import json, pathlib, subprocess, sys, tempfile
+          # 🔴 Une porte qu on ne voit jamais refuser ne garde rien. Cette etape
+          # confronte le controle a DEUX defauts et verifie qu il rend DEUX codes
+          # differents -- 4 pour un objet hors perimetre, 1 pour une surface
+          # perimee. Les confondre rendrait un compte juste et une lecture fausse.
+          controle = "scripts/verifier_contrat_publication.py"
+          decl = json.loads(pathlib.Path(
+              "contrat-publication/exemples/surface-publique-de-verification.declaration.json"
+          ).read_text(encoding="utf-8"))
+          decl = {k: v for k, v in decl.items() if not k.startswith("_")}
+          tmp = pathlib.Path(tempfile.mkdtemp())
+          (tmp / "d.json").write_text(json.dumps(decl), encoding="utf-8")
+          def man(nom, fichiers, le):
+              q = tmp / nom
+              q.write_text(json.dumps({"generated_on": le, "files": [
+                  {"file": f, "bytes": 1, "sha256": "00" * 32} for f in fichiers]}),
+                  encoding="utf-8")
+              return q
+          cas = [
+              ("hors perimetre", man("a.json", ["interne/client.json"], "2026-11-30"), 4),
+              ("perimee",        man("b.json", ["data/coverage.json"], "2026-01-01"), 1),
+              ("conforme",       man("c.json", ["data/coverage.json"], "2026-11-30"), 0),
+          ]
+          echecs = []
+          for nom, m, attendu in cas:
+              a = subprocess.run([sys.executable, controle, "--declaration",
+                                  str(tmp / "d.json"), "--manifeste", str(m),
+                                  "--a-la-date", "2026-12-04"],
+                                 capture_output=True, text=True, check=False)
+              print("--- " + nom + " : attendu " + str(attendu)
+                    + ", rendu " + str(a.returncode))
+              print(a.stdout.strip())
+              if a.returncode != attendu:
+                  echecs.append(nom)
+          if echecs:
+              raise SystemExit("contre-epreuve NON TENUE : " + ", ".join(echecs))
+          print("contre-epreuve tenue : 4 pour le perimetre, 1 pour la peremption, 0 pour le cas sain")
+          FIN
+
       - name: le contrat de restitution porte six blocs et un niveau derive
         run: |
           python -m pytest -q \

@@ -1,0 +1,122 @@
+{
+  "document": "contrat-de-publication-du-prive-vers-une-surface-publique",
+  "contrat": "neomundi.publication",
+  "version": 1,
+  "date": "2026-12-04",
+
+  "ce_que_ce_contrat_est": "Le point de jonction entre DEUX chantiers. Il declare ce qui peut quitter le cote prive, sous quelle forme, avec quelle provenance resolvable de l exterieur, et a quelle cadence cela doit etre rafraichi. Il est versionne : une surface qui le lit sait exactement a quelle revision du contrat elle se conforme.",
+
+  "ce_que_ce_contrat_N_EST_PAS": [
+    "🔴 Ce n est PAS un second registre. Il ne porte aucune donnee : il porte des REGLES sur des donnees qui vivent ailleurs, et il nomme ou.",
+    "🔴 Ce n est PAS un moteur. Il ne construit, ne joint et ne publie rien. Les trois mecanismes qu il compose existent deja et sont en service.",
+    "🔴 Ce n est PAS le contrat de FORME de ce qu une surface affiche. Celui-la existe : `neomundi.restitution-1`, six blocs, et ce contrat-ci le REFERENCE au lieu de le redire.",
+    "🔴 Ce n est PAS une autorisation de publier. Chaque publication reste une decision ECRITE et nommee -- le patron est `references/AUTORISATION_DE_PUBLICATION_DEMO.md` de `neomundi-evidence-gateway`.",
+    "⚠ Et ce n est pas une promesse de visibilite : aucun depot ne change de visibilite du fait de ce contrat."
+  ],
+
+  "la_frontiere_des_deux_chantiers": {
+    "pourquoi_elle_est_ecrite_ici": "🔴 Deux chantiers qui avancent en parallele sur une meme chaine finissent par se marcher dessus a l endroit exact ou leurs responsabilites ne sont pas ecrites. Ce bloc est cet endroit.",
+    "GITHUB-ARCHITECTURE": {
+      "repond_de": [
+        "l integrite des sources de verite -- une autorite par contrat, et aucune copie qui derive en silence",
+        "le versionnement -- un contrat porte un numero, et une copie porte l empreinte de son amont",
+        "les automatisations -- les portes, leur declenchement, et la preuve qu elles ont ete VUES refuser"
+      ],
+      "ne_repond_PAS_de": [
+        "ce qui est publie, ni du moment ou cela l est",
+        "la forme d une surface, sa navigation, sa langue, son ergonomie",
+        "la decision commerciale d exposer une capacite"
+      ]
+    },
+    "EVIDENCE-PUBLIC-SURFACE": {
+      "repond_de": [
+        "l empaquetage -- quels octets partent, sous quel nom, dans quel artefact",
+        "la navigation et la restitution -- ce qu un lecteur externe trouve, et dans quel ordre",
+        "l exposition publique des capacites -- et les denegations obligatoires qui l accompagnent"
+      ],
+      "ne_repond_PAS_de": [
+        "l empreinte d un contrat amont, ni de la detection de sa derive",
+        "la qualification d une capacite, ni du palier qu elle atteint",
+        "le contenu du registre maitre des constats"
+      ]
+    },
+    "ce_que_AUCUN_des_deux_ne_tranche": [
+      "🔴 la LICENCE. Mesure le 2026-12-04 : 15 des 39 depots publics de l organisation n en portent aucune. Sans licence, « public » ne confere aucun droit de reutilisation -- c est un arbitrage du titulaire des droits, pas une decision d ingenierie.",
+      "🔴 le PRIX, et donc tout taux de retour sur investissement.",
+      "🔴 la VALIDATION JURIDIQUE -- `checked_on` reste a 0 sur 1 007 unites de decision, et aucun module ne peut l ecrire."
+    ]
+  },
+
+  "les_quatre_declarations_obligatoires": {
+    "regle": "🔴 QUATRE, et le controle est EXACT. Une surface qui en declare trois n est pas partiellement conforme : elle est non conforme. Et une declaration de plus est aussi un ecart -- un champ inconnu est un champ que personne ne verifie.",
+
+    "publiable": {
+      "ce_qu_elle_dit": "la liste CLOSE des objets qui peuvent quitter le cote prive, chacun nomme par son chemin et son depot d origine.",
+      "pourquoi_une_liste_CLOSE": "⚠ Une liste ouverte -- « tout ce qui n est pas sensible » -- deplace la decision vers celui qui publie, au moment ou il publie. Une liste close la rend anterieure et relisible.",
+      "forme": "tableau d objets {objet, depot, chemin, raison}",
+      "refus_associe": "tout octet servi dont le chemin ne figure pas dans cette liste est HORS PERIMETRE, et le controle sort en 4."
+    },
+
+    "format": {
+      "ce_qu_elle_dit": "le contrat de forme que la surface honore, par son nom ET sa version.",
+      "contrat_reference": "neomundi.restitution-1",
+      "pourquoi_une_REFERENCE_et_pas_une_copie": "🔴 Redire ici les six blocs de `restitution-1` creerait une seconde verite sur la meme question, et elle divergerait au premier correctif. Le contrat de forme a une autorite, et ce n est pas celui-ci.",
+      "refus_associe": "une surface qui declare un contrat de forme inconnu, ou sans version, est refusee en 2."
+    },
+
+    "provenance": {
+      "ce_qu_elle_dit": "pour chaque objet publie, de quoi un tiers peut verifier qu il tient ce que nous disons qu il tient, SANS acces au cote prive.",
+      "les_trois_degres_et_leur_ordre": [
+        "autoportant -- l empreinte du contenu voyage AVEC l objet et se recalcule sur les octets servis. C est le seul degre qui ne depend de rien.",
+        "resolvable_publiquement -- l objet cite une revision d un depot PUBLIC, qu un tiers peut aller lire.",
+        "resolvable_en_prive -- l objet cite une revision d un depot PRIVE. 🔴 Un tiers lit un identifiant qu il ne peut pas resoudre."
+      ],
+      "mecanisme_REUTILISE": "le manifeste d empreintes du cote publiant -- {file, bytes, sha256} par objet -- et, du cote prive, l artefact OCI `neomundi-evidence-contrats` qui transporte une declaration in-toto ET son verificateur.",
+      "refus_associe": "un objet publie dont le degre est `resolvable_en_prive` SANS empreinte autoportante doit etre declare comme tel dans les limites de la surface. Une surface qui ne le declare pas est refusee en 2."
+    },
+
+    "actualisation": {
+      "ce_qu_elle_dit": "a quelle cadence la surface doit etre rafraichie, et au bout de combien de temps ce qu elle sert doit etre lu comme PERIME plutot que comme courant.",
+      "pourquoi_c_est_une_declaration_et_pas_une_promesse": "🔴 Une surface qui ne declare aucune fraicheur ne peut pas etre perimee : elle est indefiniment presentable, et c est exactement la propriete qu un lecteur ne doit pas lui accorder. Declarer une borne rend la peremption MESURABLE.",
+      "forme": "{fraicheur_max_jours: entier > 0, declare_le: champ du manifeste servi qui porte la date de generation}",
+      "refus_associe": "un ecart de fraicheur sort en 1 -- JAMAIS en 4. ⚠ Confondre « perime » et « hors perimetre » sous un seul code rendrait un compte juste et une lecture fausse."
+    }
+  },
+
+  "mecanismes_REUTILISES_sans_duplication": {
+    "regle": "🔴 Chacune des quatre declarations s appuie sur un mecanisme DEJA EN SERVICE, audite le 2026-12-04. Ce contrat n en reconstruit aucun ; il les nomme et les lie.",
+    "manifeste_d_empreintes_servi": "neomundi-evidence-gateway · docs/demo/data/manifest.json -- 7 entrees {file, bytes, sha256}, servi publiquement et verifie 7/7 concordants le 2026-12-04",
+    "porte_de_publication": "neomundi-evidence-gateway · tests/test_demo_publique.py -- exige le suivi git, l egalite d ensembles annonce/present, les denegations obligatoires, et l absence de liens morts",
+    "decision_ecrite": "neomundi-evidence-gateway · references/AUTORISATION_DE_PUBLICATION_DEMO.md -- nomme le dossier, son schema, l empreinte des octets publies et la PR qui a publie",
+    "contrat_de_forme": "neomundi-evidence-coverage · contrat-restitution/neomundi.restitution-1.contrat.json",
+    "detection_de_derive_amont": "neomundi-evidence-dossiers → ghcr.io/neomundi-io/neomundi-evidence-contrats -- declaration in-toto et verificateur distribues dans le MEME artefact, qualifies en CI sur trois copies"
+  },
+
+  "refus_obligatoires": [
+    "🔴 Aucun verdict de conformite juridique. Une surface publique porte une contribution DOCUMENTAIRE a une obligation, jamais une conformite.",
+    "🔴 Aucun nombre sans son etat. Un chiffre servi sans son etat se lit comme une mesure.",
+    "🔴 Aucun objet servi hors de la liste `publiable`. Le silence n est pas une autorisation.",
+    "🔴 Aucune surface sans borne de fraicheur declaree.",
+    "🔴 Aucune provenance `resolvable_en_prive` presentee comme verifiable par un tiers.",
+    "🔴 Aucune donnee de client reel. Les situations servies sont des situations TYPES.",
+    "🔴 Aucun secret, aucune cle, aucune adresse nominative dans les octets servis.",
+    "⚠ Aucune publication sans decision ECRITE et nommee, portant l empreinte des octets publies."
+  ],
+
+  "comment_une_surface_se_declare_CONFORME": "Elle porte les quatre declarations, elle les rend toutes lisibles, et elle n en calcule aucune. Un controle du cote publiant verifie que ce qui est SERVI correspond a ce qui est DECLARE -- octet par octet pour les empreintes, chemin par chemin pour le perimetre, et date contre borne pour la fraicheur.",
+
+  "codes_de_sortie": {
+    "0": "CONFORME -- les quatre declarations tiennent contre les octets servis",
+    "1": "PERIME -- la borne de fraicheur declaree est depassee",
+    "2": "USAGE ou DECLARATION ALTEREE -- le contrat ou la declaration de la surface est illisible, incomplet, ou porte un champ inconnu",
+    "3": "NON TESTE -- la surface n a pas pu etre atteinte, et aucun verdict n est rendu",
+    "4": "HORS PERIMETRE -- un objet servi ne figure pas dans la liste `publiable`"
+  },
+
+  "limites": [
+    "🔴 Ce contrat ne garantit pas que ce qui est publie soit VRAI. Il garantit que chaque objet arrive avec sa provenance, son etat et sa date -- et qu un ecart se voie.",
+    "🔴 Il ne cree aucune porte EXIGIBLE. Mesure le 2026-12-04 : les six depots des deux chantiers portent un ruleset, et AUCUN ne declare de controle de statut requis. Une porte qui n est pas celle de la fusion ne garde rien, et rendre un controle obligatoire exige d abord de reconcilier les PR ouvertes.",
+    "⚠ Il ne dit rien de la LANGUE de la surface. Trois options sont documentees dans le diagnostic du 2026-12-03 ; aucune n est tranchee ici.",
+    "⚠ Et sa version 1 ne couvre qu une surface : celle qui est en service. Une seconde surface demandera de verifier que la liste `publiable` est bien close pour elle aussi -- pas de l elargir par defaut."
+  ]
+}

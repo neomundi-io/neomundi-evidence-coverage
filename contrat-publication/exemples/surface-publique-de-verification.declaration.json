@@ -1,0 +1,34 @@
+{
+  "_ceci_est_un_EXEMPLE": "🔴 Cette declaration est un EXEMPLE DE REFERENCE, mesure le 2026-12-04 contre la surface publique en service. Elle n est PAS la declaration faisant autorite : celle-la appartient au chantier EVIDENCE-PUBLIC-SURFACE et vivra du cote publiant, aupres des octets qu elle declare. Elle est fournie ici pour que le controle soit eprouvable, et pour que l adoption n ait rien a inventer.",
+  "_surface": "https://neomundi-io.github.io/neomundi-evidence-gateway/demo/",
+  "_mesure_le": "2026-12-04 — manifeste servi 200 en anonyme, 7 objets sur 7 concordants avec leur empreinte annoncee",
+
+  "publiable": [
+    {
+      "objet": "artefacts de demonstration",
+      "depot": "neomundi-evidence-gateway",
+      "chemin": "artifacts/",
+      "raison": "dossier de demonstration publie sur decision ecrite — references/AUTORISATION_DE_PUBLICATION_DEMO.md"
+    },
+    {
+      "objet": "donnees de la surface",
+      "depot": "neomundi-evidence-gateway",
+      "chemin": "data/",
+      "raison": "couverture, integrations et observations — situations TYPES, aucune donnee de client reel"
+    }
+  ],
+
+  "format": "neomundi.restitution-1",
+
+  "provenance": {
+    "degre": "autoportant",
+    "pourquoi": "🟢 Mesure, et non suppose : le `coverage.json` servi epingle son referentiel par une empreinte de CONTENU — `sha256: fa53ead8…` — et ne cite AUCUNE revision de depot. Zero empreinte de 40 caracteres hexadecimaux dans les octets servis. Un tiers verifie donc sans acces au cote prive.",
+    "mecanisme": "docs/demo/data/manifest.json — {file, bytes, sha256} par objet, servi avec les objets"
+  },
+
+  "actualisation": {
+    "fraicheur_max_jours": 30,
+    "declare_le": "generated_on",
+    "pourquoi_30": "⚠ Borne PROPOSEE, et c est un arbitrage du chantier publiant, pas une mesure. Elle est choisie pour que la peremption soit mesurable des aujourd hui plutot que pour decrire une cadence observee : aucune cadence ne l est, puisque les deux travaux du depot public ne portent aucun `schedule`."
+  }
+}
