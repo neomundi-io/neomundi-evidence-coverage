@@ -1,0 +1,170 @@
+# Confronter la copie locale du contrat L3 a la declaration de son AUTORITE.
+#
+# 🔴 LE DEFAUT QUE CE TRAVAIL FERME
+#
+# `contrat-l3/` porte une copie a l octet d un artefact de
+# `neomundi-io/neomundi-evidence-dossiers`. La CI de ce depot verifie -- et
+# c est correct -- que la copie est intacte vis-a-vis de SA PROPRE empreinte,
+# declaree dans `contrat-l3/PROVENANCE.json`. Mais cette empreinte vit dans CE
+# depot : un seul commit change la copie ET son empreinte.
+#
+# Mesure : le 2026-12-03 a 20:29:37Z, le lot `B3` a change le schema en amont.
+# La copie est restee perimee 26 min 36 s, et aucun controle ne l a dit.
+#
+# 🔴 ET LE DECLENCHEUR NE PEUT PAS DEPENDRE D UN CHEMIN DE CE DEPOT. Une
+# autorite peut bouger sans qu un seul fichier d ici ne change. C est la lecon
+# deja payee par le SDK, ecrite dans son propre workflow : « la restriction
+# `paths` precedente ne declenchait ce controle que si SES PROPRES fichiers
+# changeaient : la production a derive sur les DEUX contrats et rien n est
+# passe au rouge ». D ou `schedule`.
+#
+# 🔴 CE TRAVAIL N EST PAS UN CONTROLE REQUIS, et il ne doit pas le devenir. Il
+# depend d un registre et d une publication qui ne vivent pas dans ce depot :
+# sa rougeur signale une CHAINE, pas un defaut de la branche courante. Le
+# rendre exigible bloquerait des fusions sans rapport.
+#
+# ⚠ IL NE REPARE RIEN. Reconcilier une copie est une decision : la nouvelle
+# version du schema peut avoir elargi un domaine ferme, et c est precisement le
+# genre de changement qui doit etre vu par quelqu un.
+#
+# ⚠ AUCUNE ANTIQUOTE dans les corps d etape ci-dessous, et c est une regle de
+# ce depot : `COV-003` a mesure que bash les substitue AVANT Python, et que le
+# texte entre antiquotes DISPARAIT. Les mises en forme emploient donc du HTML,
+# que `$GITHUB_STEP_SUMMARY` rend aussi bien.
+
+name: empreintes amont
+
+on:
+  schedule:
+    # 06:41 UTC. Decale de l heure ronde a dessein : les files d attente de
+    # GitHub Actions sont encombrees a l heure pile, et un controle quotidien
+    # qui demarre avec vingt minutes de retard se lit comme une panne.
+    - cron: "41 6 * * *"
+  workflow_dispatch:
+
+# 🔴 Moindre privilege : lire ce depot, lire UN paquet. Rien d autre.
+# Pas de `contents: write`, pas de secret, pas de jeton d acces personnel.
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: empreintes-amont
+  cancel-in-progress: false
+
+jobs:
+  confronter:
+    name: la copie du contrat L3 concorde avec son autorite
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PAQUET: ghcr.io/neomundi-io/neomundi-evidence-contrats
+      REFERENCE: ${{ github.workspace }}/amont/EMPREINTES.intoto.json
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: installer ORAS
+        uses: oras-project/setup-oras@v1
+
+      # 🔴 L ACCES EST MESURE, PAS SUPPOSE. Si le jeton de ce depot n a pas
+      # recu l acces en lecture au paquet, l etape le DIT -- elle ne se tait
+      # pas, et elle ne continue pas comme si la reference etait absente par
+      # nature. Un refus d acces et une absence de publication sont deux etats
+      # differents, et les confondre a deja coute cher ailleurs : un garde-fou
+      # a pris un refus de pare-feu pour un refus de l API.
+      - name: recuperer la declaration de l autorite
+        id: recuperer
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          mkdir -p amont
+          if ! echo "${{ secrets.GITHUB_TOKEN }}" | oras login ghcr.io --username "${{ github.actor }}" --password-stdin 2>login.txt; then
+            echo "etat=CONNEXION_REFUSEE" >> "$GITHUB_OUTPUT"
+            sed -n '1,5p' login.txt
+            exit 0
+          fi
+          if ! oras pull "${PAQUET}:latest" --output amont 2>pull.txt; then
+            echo "etat=REFERENCE_INACCESSIBLE" >> "$GITHUB_OUTPUT"
+            sed -n '1,5p' pull.txt
+            exit 0
+          fi
+          if [ ! -f "${REFERENCE}" ]; then
+            echo "etat=REFERENCE_ABSENTE_DU_PAQUET" >> "$GITHUB_OUTPUT"
+            ls -R amont || true
+            exit 0
+          fi
+          empreinte=$(oras manifest fetch --descriptor "${PAQUET}:latest" | python -c "import json,sys; print(json.load(sys.stdin)['digest'])")
+          echo "etat=RECUPEREE" >> "$GITHUB_OUTPUT"
+          echo "manifeste=${empreinte}" >> "$GITHUB_OUTPUT"
+          echo "manifeste recupere : ${empreinte}"
+
+      # 🔴 LA LISIBILITE DU DIAGNOSTIC EST UNE EXIGENCE, pas un confort. Chaque
+      # code de sortie porte un nom, et aucun ne se lit a la place d un autre.
+      # Le code 3 -- NON TESTE -- n est PAS un accord, et ce n est pas une
+      # divergence non plus : c est l ignorance, et elle se nomme.
+      - name: confronter la copie a la declaration
+        id: confronter
+        run: |
+          set -uo pipefail
+          etat_recuperation="${{ steps.recuperer.outputs.etat }}"
+          if [ "${etat_recuperation}" != "RECUPEREE" ]; then
+            {
+              echo "## 🔴 NON TESTE -- la reference n a pas pu etre obtenue"
+              echo ""
+              echo "| | |"
+              echo "|---|---|"
+              echo "| etat | <code>${etat_recuperation}</code> |"
+              echo "| paquet attendu | <code>${PAQUET}</code> |"
+              echo ""
+              echo "<b>Ce n est pas un accord.</b> La copie locale n a ete confrontee a rien."
+              echo ""
+              echo "Un etat CONNEXION_REFUSEE ou REFERENCE_INACCESSIBLE signifie que le jeton"
+              echo "de ce depot n a pas l acces en lecture au paquet. C est le moindre"
+              echo "privilege qui s applique, et l octroi est un geste d administration :"
+              echo "parametres du paquet, Manage Actions access, ajouter ce depot en Read."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error title=NON TESTE::${etat_recuperation} -- la copie n a ete confrontee a rien"
+            exit 1
+          fi
+
+          python scripts/reconcilier_contrat_l3.py --reference "${REFERENCE}" | tee verdict.txt
+          code=${PIPESTATUS[0]}
+          echo "code=${code}" >> "$GITHUB_OUTPUT"
+
+          case "${code}" in
+            0) titre="🟢 A JOUR" ; sens="la copie concorde avec la declaration de l autorite" ;;
+            1) titre="🔴 EN RETARD" ; sens="l autorite a bouge -- reconcilier, et verifier si le DOMAINE FERME a change" ;;
+            2) titre="🔴 ALTEREE" ; sens="la copie ne correspond plus a sa propre provenance" ;;
+            3) titre="🔴 NON TESTE" ; sens="aucune comparaison n a eu lieu -- ce n est pas un accord" ;;
+            4) titre="🔴 ETIQUETTE PERIMEE" ; sens="copies intactes, mais la provenance declare un autre commit" ;;
+            *) titre="🔴 CODE INATTENDU" ; sens="code ${code} -- a instruire, ne pas interpreter" ;;
+          esac
+
+          {
+            echo "## ${titre}"
+            echo ""
+            echo "| | |"
+            echo "|---|---|"
+            echo "| code de sortie | <code>${code}</code> |"
+            echo "| sens | ${sens} |"
+            echo "| paquet | <code>${PAQUET}</code> |"
+            echo "| manifeste | <code>${{ steps.recuperer.outputs.manifeste }}</code> |"
+            echo ""
+            echo "<pre>"
+            cat verdict.txt
+            echo "</pre>"
+            echo ""
+            echo "⚠ Ce travail ne repare rien. Reconcilier est une decision, et son"
+            echo "geste est le mode --source du meme script, depuis un poste qui voit"
+            echo "les deux depots."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "${code}" -ne 0 ]; then
+            echo "::error title=${titre}::${sens}"
+            exit 1
+          fi
+          echo "${titre} -- ${sens}"
