@@ -1,6 +1,6 @@
 # NeoMundi Evidence Coverage — couche 4
 
-**PRIVÉ.** Applicabilité réglementaire, agrégation de couverture, catalogue des
+Applicabilité réglementaire, agrégation de couverture, catalogue des
 tâches documentaires, modèle économique.
 
 > 🔴 **Ce dépôt ne mesure rien, ne vérifie rien, n'assemble aucun dossier et ne
@@ -20,13 +20,13 @@ sur les octets du Journal officiel — **119 articles, 14 annexes** — et la
 | 3 — interprétation *(exigences atomiques tirées)* | **19** / 119 |
 | 4 — **validation juridique** | 🔴 **0** / 119 |
 
-> ⚠ **Cet en-tête annonçait `C00`→`C02` et une interprétation à `17 / 119`
-> jusqu'au 2026-12-02, et les deux étaient faux.** Les lots `C03` à `C07`
-> étaient fusionnés sur ce même `main`, et `analyse.json` restait épinglé à une
-> révision périmée du référentiel. C'est `EVIDENCE-PRODUIT-05` et
-> `EVIDENCE-PRODUIT-01` : un état d'avancement **écrit** ne bouge pas avec la
-> donnée, et il se lit comme un fait. 🟢 La porte qui le ferme est
-> `scripts/verifier_provenances.py`, et elle refuse **six** cas construits.
+> ⚠ **Un écart a été mesuré et corrigé le 2026-12-02** : l'état d'avancement
+> affiché (`C00`→`C02`, interprétation à `17 / 119`) ne correspondait plus aux
+> lots réellement fusionnés sur `main` (`C03` à `C07`), ni à la révision du
+> référentiel réellement utilisée par `analyse.json`. Un état d'avancement
+> **écrit** ne bouge pas automatiquement avec la donnée. 🟢 La porte qui
+> empêche cette dérive de se reproduire est `scripts/verifier_provenances.py`,
+> qui refuse **six** cas construits à l'épreuve.
 
 🔴 **Le registre des capacités a quitté ce dépôt.** Il est devenu un **actif
 transversal** dans `neomundi-io/neomundi-capability-registry` — **41 capacités
