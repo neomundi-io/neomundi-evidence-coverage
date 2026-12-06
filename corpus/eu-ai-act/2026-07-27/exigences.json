@@ -34,18 +34,18 @@
   "provenance": {
     "depot": "neomundi-io/neomundi-evidence-dossiers",
     "visibilite": "prive",
-    "ref": "origin/main",
-    "commit": "04af7d09477455eba4ca972d89e3e7b7aceaa74a",
+    "ref": "53ad5bd",
+    "commit": "53ad5bd93cc0d402cffd4b60296ff2f061d6701d",
     "chemin": "referentials/eu-ai-act/2026-07-27/referential.yaml",
-    "octets": 32309,
-    "sha256": "0548035125dbc34108408f1cf0474924053d9033946e112fcf273fb279466f7e",
+    "octets": 33761,
+    "sha256": "16f0ca0fa9e5bf54e3ba1a67e516884d571490786d275b5086f5960209dc13b6",
     "referential_version": "2026-07-27",
-    "referential_content_revision": "2026-12-03",
+    "referential_content_revision": "2026-12-06",
     "status_du_referentiel": "proposed"
   },
   "decomptes": {
-    "exigences": 41,
-    "articles_distincts": 19,
+    "exigences": 43,
+    "articles_distincts": 21,
     "exigences_tirees_d_une_annexe": 10,
     "annexes_distinctes": 1,
     "exigences_sans_date_pour_une_categorie": 1
@@ -1024,6 +1024,55 @@
       "besoin_de_preuve": "Que la documentation technique contient une copie de la déclaration UE de conformité visée à l'article 47.",
       "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
       "relu_le": "2026-12-01"
+    },
+    {
+      "exigence": "AIA-ART47",
+      "article": "47",
+      "paragraphe": "1, 2, 3, 4",
+      "point": null,
+      "annexe": null,
+      "intitule": "Déclaration UE de conformité",
+      "roles": [
+        "provider"
+      ],
+      "categories": [
+        "annex_i_high_risk",
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_i_high_risk": "2028-08-02",
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [],
+      "besoin_de_preuve": "Une déclaration UE de conformité écrite, lisible par machine, signée, établie par le fournisseur pour le système à haut risque, attestant sa conformité aux exigences de la Section 2, tenue à disposition des autorités nationales compétentes pendant 10 ans et mise à jour.",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_47",
+      "relu_le": "2026-12-06"
+    },
+    {
+      "exigence": "AIA-ART49",
+      "article": "49",
+      "paragraphe": "1, 2, 3, 5",
+      "point": null,
+      "annexe": null,
+      "intitule": "Enregistrement dans la base de données UE",
+      "roles": [
+        "deployer",
+        "provider"
+      ],
+      "categories": [
+        "annex_i_high_risk",
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_i_high_risk": "2028-08-02",
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [],
+      "besoin_de_preuve": "L'enregistrement effectif du fournisseur (ou représentant autorisé) et de son système dans la base de données UE visée à l'article 71, avant sa mise sur le marché ou son service ; ou, pour les systèmes visés au point 2 de l'annexe III, au niveau national.",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_49",
+      "relu_le": "2026-12-06"
     }
   ],
   "limites": [
