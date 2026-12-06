@@ -673,6 +673,29 @@
    "limites": [
     "🔴 Aucune capacite ne choisit ni ne mene une procedure d'evaluation de la conformite."
    ]
+  },
+  {
+   "exigence": "AIA-ART47",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_hors_portee_technique",
+   "capacites_candidates": [],
+   "ce_que_les_capacites_documentent": "Rien. Aucune capacité ne produit ni ne signe un acte d'attestation juridique au nom du fournisseur.",
+   "ce_qui_manque": "La déclaration UE de conformité elle-même (art. 47) : document écrit, lisible par machine, signé, attestant la conformité du système à la Section 2, établi et tenu à jour par le fournisseur.",
+   "limites": [
+    "🔴 Un dossier de preuves NeoMundi (CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER) peut être CITÉ comme pièce annexe d'une telle déclaration — il ne la remplace pas, ne la constitue pas, et ne signifie jamais conforme.",
+    "⚠ Même objet que AIA-ANNEXIV-8 (copie de cette même déclaration citée en annexe), même verdict."
+   ]
+  },
+  {
+   "exigence": "AIA-ART49",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_hors_portee_technique",
+   "capacites_candidates": [],
+   "ce_que_les_capacites_documentent": "Rien. NeoMundi n'enregistre aucun système dans une base de données externe.",
+   "ce_qui_manque": "L'enregistrement effectif du fournisseur/déployeur et du système dans la base de données UE visée à l'article 71, ou au niveau national pour les systèmes de l'annexe III point 2.",
+   "limites": [
+    "🔴 Acte administratif réservé exclusivement au fournisseur, au déployeur ou à l'autorité publique concernée — aucune mesure runtime ne peut l'établir ni s'y substituer."
+   ]
   }
  ],
  "limites": [
