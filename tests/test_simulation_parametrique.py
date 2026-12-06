@@ -226,11 +226,12 @@ def test_les_QUATRE_granularites_rendent_des_denominateurs_DIFFERENTS(
     contrib, _catalogue, _jeux = materiel
     d = contrib.denominateurs_par_granularite()
     assert set(d) == set(GRANULARITES_DE_PREUVE)
-    assert d["par_exigence"] == 26
-    assert d["par_signature_de_preuve"] == 25
-    assert d["par_intersection_de_preuve"] == 15
+    # 🔴 26/25/15/38 -> 28/27/16/39 le 2026-12-06 : AIA-ART16-K et AIA-ART18.
+    assert d["par_exigence"] == 28
+    assert d["par_signature_de_preuve"] == 27
+    assert d["par_intersection_de_preuve"] == 16
     # 🔴 Plus que `par_exigence` : compter par capacité AUGMENTERAIT la charge.
-    assert d["par_capacite_mobilisee"] == 38
+    assert d["par_capacite_mobilisee"] == 39
     assert d["par_capacite_mobilisee"] > d["par_exigence"]
 
 
@@ -263,12 +264,14 @@ def test_une_exigence_SANS_capacite_est_toujours_SA_PROPRE_unite(materiel) -> No
         for x in contrib.lignes
         if not x.capacites_candidates
     ]
-    assert len(sans_preuve) == 14
+    # 🔴 14 -> 15 le 2026-12-06 : AIA-ART18 (besoin_non_couvert, aucune
+    # capacite candidate). AIA-ART16-K en cite une, donc n y entre pas.
+    assert len(sans_preuve) == 15
     groupes = dict(contrib.groupes_de_preuve("par_intersection_de_preuve"))
     propres = [
         c for c in groupes if c.startswith("sans-preuve-partagee::")
     ]
-    assert len(propres) == 14
+    assert len(propres) == 15
     assert all(len(groupes[c]) == 1 for c in propres)
 
 
@@ -329,7 +332,9 @@ def test_le_resultat_DECLARE_sa_granularite_et_sa_part(materiel) -> None:
     rendu = calculer(contrib, catalogue, jeux["median"]).decomptes()
     assert rendu["granularite_de_preuve"] == "par_intersection_de_preuve"
     assert rendu["part_incrementale_sur_preuve_partagee"] == 0.25
-    assert rendu["exigences_partageant_une_preuve"] == 11
+    # 🔴 11 -> 12 le 2026-12-06 : AIA-ART16-K rejoint un groupe de preuve
+    # deja partage (CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER).
+    assert rendu["exigences_partageant_une_preuve"] == 12
 
 
 # --------------------------------------------------------------------------

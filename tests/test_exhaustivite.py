@@ -59,9 +59,12 @@ def test_l_axe_1_vaut_19_sur_119(axe) -> None:
     ⚠ Le compte reste EXACT, jamais `>=` : un nombre qui ne peut plus baisser
     ne detecte plus une perte.
     """
-    assert axe.articles.numerateur == 19
+    # 🔴 19 -> 21 le 2026-12-06 : AIA-ART16-K et AIA-ART18 instruites
+    # sur deux articles (16, 18) qui n'avaient encore aucune exigence.
+    assert axe.articles.numerateur == 21
     assert axe.articles.denominateur == 119
-    assert axe.exigences_atomiques == 41
+    # 🔴 41 -> 43 le 2026-12-06.
+    assert axe.exigences_atomiques == 43
 
 
 def test_les_30_exigences_ne_font_PAS_30_sur_119(axe) -> None:
@@ -118,7 +121,7 @@ def test_le_taux_ne_voyage_jamais_sans_ses_deux_termes(axe) -> None:
     """Un pourcentage se recopie ; ses deux termes, non."""
     assert axe.articles.signifie
     assert "conformite" in axe.articles.signifie
-    assert axe.articles.taux == pytest.approx(19 / 119)
+    assert axe.articles.taux == pytest.approx(21 / 119)
 
 
 # --------------------------------------------------------------------------

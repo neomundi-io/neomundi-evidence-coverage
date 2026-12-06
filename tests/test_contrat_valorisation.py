@@ -413,7 +413,8 @@ def test_REFUS_DOUBLE_COMPTAGE_DE_PREUVE(materiel, refus: dict) -> None:
     assert "REFUS-DOUBLE-COMPTAGE-DE-PREUVE" in refus
 
     # 🔴 La granularite retenue trouve du partage reel.
-    assert contrib.exigences_partageant_une_preuve("par_intersection_de_preuve") == 11
+    # 🔴 11 -> 12 le 2026-12-06 : AIA-ART16-K.
+    assert contrib.exigences_partageant_une_preuve("par_intersection_de_preuve") == 12
     # ⚠ Et l egalite EXACTE des ensembles n en trouve presque aucun.
     assert contrib.exigences_partageant_une_preuve("par_signature_de_preuve") == 1
 

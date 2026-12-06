@@ -47,17 +47,17 @@
           "couverture_technique": {
             "referentiel": "eu-ai-act/2026-07-27",
             "profil": "provider / annex_iii_high_risk / 2028-01-01",
-            "exigences_applicables": 26,
+            "exigences_applicables": 28,
             "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
             "exigences_mobilisables": {
-              "plancher": 14,
-              "plafond": 14,
+              "plancher": 15,
+              "plafond": 15,
               "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
             },
             "couverture_par_exigence": {
               "entierement_couvertes": 0,
               "partiellement_couvertes": 0,
-              "non_couvertes": 21,
+              "non_couvertes": 23,
               "hors_portee_technique": 5
             },
             "potentiel_theorique": {
@@ -65,8 +65,8 @@
               "capacites_distinctes_mobilisables": 24,
               "couverture": {
                 "entierement_couvertes": 0,
-                "partiellement_couvertes": 12,
-                "non_couvertes": 9,
+                "partiellement_couvertes": 13,
+                "non_couvertes": 10,
                 "hors_portee_technique": 5
               }
             },
@@ -78,7 +78,7 @@
             "constats_inspectes": {}
           },
           "travail_restant": {
-            "exigences_non_couvertes": 21,
+            "exigences_non_couvertes": 23,
             "exigences_hors_portee_technique": 5,
             "taches_residuelles": [
               {
@@ -195,8 +195,8 @@
             "etat": "simule",
             "scenario": "prudent",
             "reference_annuelle": {
-              "plancher": 505.4,
-              "plafond": 505.4,
+              "plancher": 540.4,
+              "plafond": 540.4,
               "etat": "estime"
             },
             "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
@@ -248,7 +248,7 @@
             ],
             "campagne": null,
             "exigences_indeterminees": 0,
-            "exigences_detaillees": 26
+            "exigences_detaillees": 28
           },
           "niveau_de_qualification": {
             "niveau": "simulation",
@@ -288,17 +288,17 @@
           "couverture_technique": {
             "referentiel": "eu-ai-act/2026-07-27",
             "profil": "provider / annex_iii_high_risk / 2028-01-01",
-            "exigences_applicables": 26,
+            "exigences_applicables": 28,
             "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
             "exigences_mobilisables": {
-              "plancher": 14,
-              "plafond": 14,
+              "plancher": 15,
+              "plafond": 15,
               "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
             },
             "couverture_par_exigence": {
               "entierement_couvertes": 0,
               "partiellement_couvertes": 0,
-              "non_couvertes": 21,
+              "non_couvertes": 23,
               "hors_portee_technique": 5
             },
             "potentiel_theorique": {
@@ -306,8 +306,8 @@
               "capacites_distinctes_mobilisables": 24,
               "couverture": {
                 "entierement_couvertes": 0,
-                "partiellement_couvertes": 12,
-                "non_couvertes": 9,
+                "partiellement_couvertes": 13,
+                "non_couvertes": 10,
                 "hors_portee_technique": 5
               }
             },
@@ -319,7 +319,7 @@
             "constats_inspectes": {}
           },
           "travail_restant": {
-            "exigences_non_couvertes": 21,
+            "exigences_non_couvertes": 23,
             "exigences_hors_portee_technique": 5,
             "taches_residuelles": [
               {
@@ -436,8 +436,8 @@
             "etat": "simule",
             "scenario": "median",
             "reference_annuelle": {
-              "plancher": 794.0,
-              "plafond": 794.0,
+              "plancher": 844.0,
+              "plafond": 844.0,
               "etat": "estime"
             },
             "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
@@ -489,7 +489,7 @@
             ],
             "campagne": null,
             "exigences_indeterminees": 0,
-            "exigences_detaillees": 26
+            "exigences_detaillees": 28
           },
           "niveau_de_qualification": {
             "niveau": "simulation",
@@ -529,17 +529,17 @@
           "couverture_technique": {
             "referentiel": "eu-ai-act/2026-07-27",
             "profil": "provider / annex_iii_high_risk / 2028-01-01",
-            "exigences_applicables": 26,
+            "exigences_applicables": 28,
             "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
             "exigences_mobilisables": {
-              "plancher": 14,
-              "plafond": 14,
+              "plancher": 15,
+              "plafond": 15,
               "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
             },
             "couverture_par_exigence": {
               "entierement_couvertes": 0,
               "partiellement_couvertes": 0,
-              "non_couvertes": 21,
+              "non_couvertes": 23,
               "hors_portee_technique": 5
             },
             "potentiel_theorique": {
@@ -547,8 +547,8 @@
               "capacites_distinctes_mobilisables": 24,
               "couverture": {
                 "entierement_couvertes": 0,
-                "partiellement_couvertes": 12,
-                "non_couvertes": 9,
+                "partiellement_couvertes": 13,
+                "non_couvertes": 10,
                 "hors_portee_technique": 5
               }
             },
@@ -560,7 +560,7 @@
             "constats_inspectes": {}
           },
           "travail_restant": {
-            "exigences_non_couvertes": 21,
+            "exigences_non_couvertes": 23,
             "exigences_hors_portee_technique": 5,
             "taches_residuelles": [
               {
@@ -677,8 +677,8 @@
             "etat": "simule",
             "scenario": "optimiste",
             "reference_annuelle": {
-              "plancher": 1219.4,
-              "plafond": 1219.4,
+              "plancher": 1284.4,
+              "plafond": 1284.4,
               "etat": "estime"
             },
             "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
@@ -730,7 +730,7 @@
             ],
             "campagne": null,
             "exigences_indeterminees": 0,
-            "exigences_detaillees": 26
+            "exigences_detaillees": 28
           },
           "niveau_de_qualification": {
             "niveau": "simulation",
@@ -775,17 +775,17 @@
           "couverture_technique": {
             "referentiel": "eu-ai-act/2026-07-27",
             "profil": "provider / annex_iii_high_risk / 2028-01-01",
-            "exigences_applicables": 26,
+            "exigences_applicables": 28,
             "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
             "exigences_mobilisables": {
-              "plancher": 22,
-              "plafond": 22,
+              "plancher": 24,
+              "plafond": 24,
               "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
             },
             "couverture_par_exigence": {
               "entierement_couvertes": 0,
-              "partiellement_couvertes": 8,
-              "non_couvertes": 13,
+              "partiellement_couvertes": 9,
+              "non_couvertes": 14,
               "hors_portee_technique": 5
             },
             "potentiel_theorique": {
@@ -793,8 +793,8 @@
               "capacites_distinctes_mobilisables": 24,
               "couverture": {
                 "entierement_couvertes": 0,
-                "partiellement_couvertes": 12,
-                "non_couvertes": 9,
+                "partiellement_couvertes": 13,
+                "non_couvertes": 10,
                 "hors_portee_technique": 5
               }
             },
@@ -808,7 +808,7 @@
             }
           },
           "travail_restant": {
-            "exigences_non_couvertes": 13,
+            "exigences_non_couvertes": 14,
             "exigences_hors_portee_technique": 5,
             "taches_residuelles": [
               {
@@ -920,21 +920,21 @@
             "pourquoi_hors_portee_est_DISTINCT": "🔴 « Non couverte » veut dire que NeoMundi pourrait contribuer et ne le fait pas encore ; « hors portee technique » veut dire qu aucun instrument ne peut y contribuer. Les confondre promettrait un travail impossible."
           },
           "heures_potentiellement_evitees": {
-            "plancher": 9.21,
-            "plafond": 9.21,
+            "plancher": 9.82,
+            "plafond": 9.82,
             "etat": "simule",
             "scenario": "prudent",
             "reference_annuelle": {
-              "plancher": 505.4,
-              "plafond": 505.4,
+              "plancher": 540.4,
+              "plafond": 540.4,
               "etat": "estime"
             },
             "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
           },
           "economie": {
             "economies_brutes_eur": {
-              "plancher": 506.42,
-              "plafond": 506.42,
+              "plancher": 540.08,
+              "plafond": 540.08,
               "etat": "simule"
             },
             "prix_neomundi_eur": {
@@ -977,7 +977,7 @@
             ],
             "campagne": null,
             "exigences_indeterminees": 0,
-            "exigences_detaillees": 26
+            "exigences_detaillees": 28
           },
           "niveau_de_qualification": {
             "niveau": "simulation",
@@ -1017,17 +1017,17 @@
           "couverture_technique": {
             "referentiel": "eu-ai-act/2026-07-27",
             "profil": "provider / annex_iii_high_risk / 2028-01-01",
-            "exigences_applicables": 26,
+            "exigences_applicables": 28,
             "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
             "exigences_mobilisables": {
-              "plancher": 22,
-              "plafond": 22,
+              "plancher": 24,
+              "plafond": 24,
               "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
             },
             "couverture_par_exigence": {
               "entierement_couvertes": 0,
-              "partiellement_couvertes": 8,
-              "non_couvertes": 13,
+              "partiellement_couvertes": 9,
+              "non_couvertes": 14,
               "hors_portee_technique": 5
             },
             "potentiel_theorique": {
@@ -1035,8 +1035,8 @@
               "capacites_distinctes_mobilisables": 24,
               "couverture": {
                 "entierement_couvertes": 0,
-                "partiellement_couvertes": 12,
-                "non_couvertes": 9,
+                "partiellement_couvertes": 13,
+                "non_couvertes": 10,
                 "hors_portee_technique": 5
               }
             },
@@ -1050,7 +1050,7 @@
             }
           },
           "travail_restant": {
-            "exigences_non_couvertes": 13,
+            "exigences_non_couvertes": 14,
             "exigences_hors_portee_technique": 5,
             "taches_residuelles": [
               {
@@ -1162,21 +1162,21 @@
             "pourquoi_hors_portee_est_DISTINCT": "🔴 « Non couverte » veut dire que NeoMundi pourrait contribuer et ne le fait pas encore ; « hors portee technique » veut dire qu aucun instrument ne peut y contribuer. Les confondre promettrait un travail impossible."
           },
           "heures_potentiellement_evitees": {
-            "plancher": 55.77,
-            "plafond": 55.77,
+            "plancher": 60.27,
+            "plafond": 60.27,
             "etat": "simule",
             "scenario": "median",
             "reference_annuelle": {
-              "plancher": 794.0,
-              "plafond": 794.0,
+              "plancher": 844.0,
+              "plafond": 844.0,
               "etat": "estime"
             },
             "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
           },
           "economie": {
             "economies_brutes_eur": {
-              "plancher": 4182.69,
-              "plafond": 4182.69,
+              "plancher": 4520.09,
+              "plafond": 4520.09,
               "etat": "simule"
             },
             "prix_neomundi_eur": {
@@ -1194,8 +1194,8 @@
               "etat": "non_calculable"
             },
             "etp_libere": {
-              "plancher": 0.035,
-              "plafond": 0.035,
+              "plancher": 0.038,
+              "plafond": 0.038,
               "etat": "simule"
             },
             "alertes": []
@@ -1219,7 +1219,7 @@
             ],
             "campagne": null,
             "exigences_indeterminees": 0,
-            "exigences_detaillees": 26
+            "exigences_detaillees": 28
           },
           "niveau_de_qualification": {
             "niveau": "simulation",
@@ -1259,17 +1259,17 @@
           "couverture_technique": {
             "referentiel": "eu-ai-act/2026-07-27",
             "profil": "provider / annex_iii_high_risk / 2028-01-01",
-            "exigences_applicables": 26,
+            "exigences_applicables": 28,
             "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
             "exigences_mobilisables": {
-              "plancher": 22,
-              "plafond": 22,
+              "plancher": 24,
+              "plafond": 24,
               "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
             },
             "couverture_par_exigence": {
               "entierement_couvertes": 0,
-              "partiellement_couvertes": 8,
-              "non_couvertes": 13,
+              "partiellement_couvertes": 9,
+              "non_couvertes": 14,
               "hors_portee_technique": 5
             },
             "potentiel_theorique": {
@@ -1277,8 +1277,8 @@
               "capacites_distinctes_mobilisables": 24,
               "couverture": {
                 "entierement_couvertes": 0,
-                "partiellement_couvertes": 12,
-                "non_couvertes": 9,
+                "partiellement_couvertes": 13,
+                "non_couvertes": 10,
                 "hors_portee_technique": 5
               }
             },
@@ -1292,7 +1292,7 @@
             }
           },
           "travail_restant": {
-            "exigences_non_couvertes": 13,
+            "exigences_non_couvertes": 14,
             "exigences_hors_portee_technique": 5,
             "taches_residuelles": [
               {
@@ -1404,21 +1404,21 @@
             "pourquoi_hors_portee_est_DISTINCT": "🔴 « Non couverte » veut dire que NeoMundi pourrait contribuer et ne le fait pas encore ; « hors portee technique » veut dire qu aucun instrument ne peut y contribuer. Les confondre promettrait un travail impossible."
           },
           "heures_potentiellement_evitees": {
-            "plancher": 143.75,
-            "plafond": 143.75,
+            "plancher": 153.98,
+            "plafond": 153.98,
             "etat": "simule",
             "scenario": "optimiste",
             "reference_annuelle": {
-              "plancher": 1219.4,
-              "plafond": 1219.4,
+              "plancher": 1284.4,
+              "plafond": 1284.4,
               "etat": "estime"
             },
             "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
           },
           "economie": {
             "economies_brutes_eur": {
-              "plancher": 15812.08,
-              "plafond": 15812.08,
+              "plancher": 16937.84,
+              "plafond": 16937.84,
               "etat": "simule"
             },
             "prix_neomundi_eur": {
@@ -1436,8 +1436,8 @@
               "etat": "non_calculable"
             },
             "etp_libere": {
-              "plancher": 0.089,
-              "plafond": 0.089,
+              "plancher": 0.096,
+              "plafond": 0.096,
               "etat": "simule"
             },
             "alertes": []
@@ -1461,7 +1461,7 @@
             ],
             "campagne": null,
             "exigences_indeterminees": 0,
-            "exigences_detaillees": 26
+            "exigences_detaillees": 28
           },
           "niveau_de_qualification": {
             "niveau": "simulation",
@@ -1506,17 +1506,17 @@
           "couverture_technique": {
             "referentiel": "eu-ai-act/2026-07-27",
             "profil": "provider / annex_iii_high_risk / 2028-01-01",
-            "exigences_applicables": 26,
+            "exigences_applicables": 28,
             "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
             "exigences_mobilisables": {
-              "plancher": 18,
-              "plafond": 22,
+              "plancher": 19,
+              "plafond": 24,
               "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
             },
             "couverture_par_exigence": {
               "entierement_couvertes": 0,
               "partiellement_couvertes": 4,
-              "non_couvertes": 17,
+              "non_couvertes": 19,
               "hors_portee_technique": 5
             },
             "potentiel_theorique": {
@@ -1524,8 +1524,8 @@
               "capacites_distinctes_mobilisables": 24,
               "couverture": {
                 "entierement_couvertes": 0,
-                "partiellement_couvertes": 12,
-                "non_couvertes": 9,
+                "partiellement_couvertes": 13,
+                "non_couvertes": 10,
                 "hors_portee_technique": 5
               }
             },
@@ -1537,7 +1537,7 @@
             "constats_inspectes": {}
           },
           "travail_restant": {
-            "exigences_non_couvertes": 17,
+            "exigences_non_couvertes": 19,
             "exigences_hors_portee_technique": 5,
             "taches_residuelles": [
               {
@@ -1649,21 +1649,21 @@
             "pourquoi_hors_portee_est_DISTINCT": "🔴 « Non couverte » veut dire que NeoMundi pourrait contribuer et ne le fait pas encore ; « hors portee technique » veut dire qu aucun instrument ne peut y contribuer. Les confondre promettrait un travail impossible."
           },
           "heures_potentiellement_evitees": {
-            "plancher": 4.6,
-            "plafond": 9.21,
+            "plancher": 4.36,
+            "plafond": 9.82,
             "etat": "simule",
             "scenario": "prudent",
             "reference_annuelle": {
-              "plancher": 505.4,
-              "plafond": 505.4,
+              "plancher": 540.4,
+              "plafond": 540.4,
               "etat": "estime"
             },
             "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
           },
           "economie": {
             "economies_brutes_eur": {
-              "plancher": 253.21,
-              "plafond": 506.42,
+              "plancher": 240.04,
+              "plafond": 540.08,
               "etat": "simule"
             },
             "prix_neomundi_eur": {
@@ -1708,7 +1708,7 @@
             ],
             "campagne": null,
             "exigences_indeterminees": 0,
-            "exigences_detaillees": 26
+            "exigences_detaillees": 28
           },
           "niveau_de_qualification": {
             "niveau": "simulation",
@@ -1748,17 +1748,17 @@
           "couverture_technique": {
             "referentiel": "eu-ai-act/2026-07-27",
             "profil": "provider / annex_iii_high_risk / 2028-01-01",
-            "exigences_applicables": 26,
+            "exigences_applicables": 28,
             "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
             "exigences_mobilisables": {
-              "plancher": 18,
-              "plafond": 22,
+              "plancher": 19,
+              "plafond": 24,
               "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
             },
             "couverture_par_exigence": {
               "entierement_couvertes": 0,
               "partiellement_couvertes": 4,
-              "non_couvertes": 17,
+              "non_couvertes": 19,
               "hors_portee_technique": 5
             },
             "potentiel_theorique": {
@@ -1766,8 +1766,8 @@
               "capacites_distinctes_mobilisables": 24,
               "couverture": {
                 "entierement_couvertes": 0,
-                "partiellement_couvertes": 12,
-                "non_couvertes": 9,
+                "partiellement_couvertes": 13,
+                "non_couvertes": 10,
                 "hors_portee_technique": 5
               }
             },
@@ -1779,7 +1779,7 @@
             "constats_inspectes": {}
           },
           "travail_restant": {
-            "exigences_non_couvertes": 17,
+            "exigences_non_couvertes": 19,
             "exigences_hors_portee_technique": 5,
             "taches_residuelles": [
               {
@@ -1891,21 +1891,21 @@
             "pourquoi_hors_portee_est_DISTINCT": "🔴 « Non couverte » veut dire que NeoMundi pourrait contribuer et ne le fait pas encore ; « hors portee technique » veut dire qu aucun instrument ne peut y contribuer. Les confondre promettrait un travail impossible."
           },
           "heures_potentiellement_evitees": {
-            "plancher": 27.88,
-            "plafond": 55.77,
+            "plancher": 26.79,
+            "plafond": 60.27,
             "etat": "simule",
             "scenario": "median",
             "reference_annuelle": {
-              "plancher": 794.0,
-              "plafond": 794.0,
+              "plancher": 844.0,
+              "plafond": 844.0,
               "etat": "estime"
             },
             "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
           },
           "economie": {
             "economies_brutes_eur": {
-              "plancher": 2091.35,
-              "plafond": 4182.69,
+              "plancher": 2008.93,
+              "plafond": 4520.09,
               "etat": "simule"
             },
             "prix_neomundi_eur": {
@@ -1924,7 +1924,7 @@
             },
             "etp_libere": {
               "plancher": 0.017,
-              "plafond": 0.035,
+              "plafond": 0.038,
               "etat": "simule"
             },
             "alertes": []
@@ -1950,7 +1950,7 @@
             ],
             "campagne": null,
             "exigences_indeterminees": 0,
-            "exigences_detaillees": 26
+            "exigences_detaillees": 28
           },
           "niveau_de_qualification": {
             "niveau": "simulation",
@@ -1990,17 +1990,17 @@
           "couverture_technique": {
             "referentiel": "eu-ai-act/2026-07-27",
             "profil": "provider / annex_iii_high_risk / 2028-01-01",
-            "exigences_applicables": 26,
+            "exigences_applicables": 28,
             "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
             "exigences_mobilisables": {
-              "plancher": 18,
-              "plafond": 22,
+              "plancher": 19,
+              "plafond": 24,
               "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
             },
             "couverture_par_exigence": {
               "entierement_couvertes": 0,
               "partiellement_couvertes": 4,
-              "non_couvertes": 17,
+              "non_couvertes": 19,
               "hors_portee_technique": 5
             },
             "potentiel_theorique": {
@@ -2008,8 +2008,8 @@
               "capacites_distinctes_mobilisables": 24,
               "couverture": {
                 "entierement_couvertes": 0,
-                "partiellement_couvertes": 12,
-                "non_couvertes": 9,
+                "partiellement_couvertes": 13,
+                "non_couvertes": 10,
                 "hors_portee_technique": 5
               }
             },
@@ -2021,7 +2021,7 @@
             "constats_inspectes": {}
           },
           "travail_restant": {
-            "exigences_non_couvertes": 17,
+            "exigences_non_couvertes": 19,
             "exigences_hors_portee_technique": 5,
             "taches_residuelles": [
               {
@@ -2133,21 +2133,21 @@
             "pourquoi_hors_portee_est_DISTINCT": "🔴 « Non couverte » veut dire que NeoMundi pourrait contribuer et ne le fait pas encore ; « hors portee technique » veut dire qu aucun instrument ne peut y contribuer. Les confondre promettrait un travail impossible."
           },
           "heures_potentiellement_evitees": {
-            "plancher": 71.87,
-            "plafond": 143.75,
+            "plancher": 68.44,
+            "plafond": 153.98,
             "etat": "simule",
             "scenario": "optimiste",
             "reference_annuelle": {
-              "plancher": 1219.4,
-              "plafond": 1219.4,
+              "plancher": 1284.4,
+              "plafond": 1284.4,
               "etat": "estime"
             },
             "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
           },
           "economie": {
             "economies_brutes_eur": {
-              "plancher": 7906.04,
-              "plafond": 15812.08,
+              "plancher": 7527.93,
+              "plafond": 16937.84,
               "etat": "simule"
             },
             "prix_neomundi_eur": {
@@ -2165,8 +2165,8 @@
               "etat": "non_calculable"
             },
             "etp_libere": {
-              "plancher": 0.045,
-              "plafond": 0.089,
+              "plancher": 0.043,
+              "plafond": 0.096,
               "etat": "simule"
             },
             "alertes": []
@@ -2192,7 +2192,7 @@
             ],
             "campagne": null,
             "exigences_indeterminees": 0,
-            "exigences_detaillees": 26
+            "exigences_detaillees": 28
           },
           "niveau_de_qualification": {
             "niveau": "simulation",
@@ -2237,17 +2237,17 @@
           "couverture_technique": {
             "referentiel": "eu-ai-act/2026-07-27",
             "profil": "provider / annex_iii_high_risk / 2028-01-01",
-            "exigences_applicables": 26,
+            "exigences_applicables": 28,
             "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
             "exigences_mobilisables": {
-              "plancher": 14,
-              "plafond": 14,
+              "plancher": 15,
+              "plafond": 15,
               "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
             },
             "couverture_par_exigence": {
               "entierement_couvertes": 0,
               "partiellement_couvertes": 0,
-              "non_couvertes": 21,
+              "non_couvertes": 23,
               "hors_portee_technique": 5
             },
             "potentiel_theorique": {
@@ -2255,8 +2255,8 @@
               "capacites_distinctes_mobilisables": 24,
               "couverture": {
                 "entierement_couvertes": 0,
-                "partiellement_couvertes": 12,
-                "non_couvertes": 9,
+                "partiellement_couvertes": 13,
+                "non_couvertes": 10,
                 "hors_portee_technique": 5
               }
             },
@@ -2268,7 +2268,7 @@
             "constats_inspectes": {}
           },
           "travail_restant": {
-            "exigences_non_couvertes": 21,
+            "exigences_non_couvertes": 23,
             "exigences_hors_portee_technique": 5,
             "taches_residuelles": [
               {
@@ -2385,8 +2385,8 @@
             "etat": "simule",
             "scenario": "prudent",
             "reference_annuelle": {
-              "plancher": 505.4,
-              "plafond": 505.4,
+              "plancher": 540.4,
+              "plafond": 540.4,
               "etat": "estime"
             },
             "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
@@ -2440,7 +2440,7 @@
             ],
             "campagne": null,
             "exigences_indeterminees": 0,
-            "exigences_detaillees": 26
+            "exigences_detaillees": 28
           },
           "niveau_de_qualification": {
             "niveau": "simulation",
@@ -2480,17 +2480,17 @@
           "couverture_technique": {
             "referentiel": "eu-ai-act/2026-07-27",
             "profil": "provider / annex_iii_high_risk / 2028-01-01",
-            "exigences_applicables": 26,
+            "exigences_applicables": 28,
             "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
             "exigences_mobilisables": {
-              "plancher": 14,
-              "plafond": 14,
+              "plancher": 15,
+              "plafond": 15,
               "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
             },
             "couverture_par_exigence": {
               "entierement_couvertes": 0,
               "partiellement_couvertes": 0,
-              "non_couvertes": 21,
+              "non_couvertes": 23,
               "hors_portee_technique": 5
             },
             "potentiel_theorique": {
@@ -2498,8 +2498,8 @@
               "capacites_distinctes_mobilisables": 24,
               "couverture": {
                 "entierement_couvertes": 0,
-                "partiellement_couvertes": 12,
-                "non_couvertes": 9,
+                "partiellement_couvertes": 13,
+                "non_couvertes": 10,
                 "hors_portee_technique": 5
               }
             },
@@ -2511,7 +2511,7 @@
             "constats_inspectes": {}
           },
           "travail_restant": {
-            "exigences_non_couvertes": 21,
+            "exigences_non_couvertes": 23,
             "exigences_hors_portee_technique": 5,
             "taches_residuelles": [
               {
@@ -2628,8 +2628,8 @@
             "etat": "simule",
             "scenario": "median",
             "reference_annuelle": {
-              "plancher": 794.0,
-              "plafond": 794.0,
+              "plancher": 844.0,
+              "plafond": 844.0,
               "etat": "estime"
             },
             "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
@@ -2683,7 +2683,7 @@
             ],
             "campagne": null,
             "exigences_indeterminees": 0,
-            "exigences_detaillees": 26
+            "exigences_detaillees": 28
           },
           "niveau_de_qualification": {
             "niveau": "simulation",
@@ -2723,17 +2723,17 @@
           "couverture_technique": {
             "referentiel": "eu-ai-act/2026-07-27",
             "profil": "provider / annex_iii_high_risk / 2028-01-01",
-            "exigences_applicables": 26,
+            "exigences_applicables": 28,
             "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
             "exigences_mobilisables": {
-              "plancher": 14,
-              "plafond": 14,
+              "plancher": 15,
+              "plafond": 15,
               "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
             },
             "couverture_par_exigence": {
               "entierement_couvertes": 0,
               "partiellement_couvertes": 0,
-              "non_couvertes": 21,
+              "non_couvertes": 23,
               "hors_portee_technique": 5
             },
             "potentiel_theorique": {
@@ -2741,8 +2741,8 @@
               "capacites_distinctes_mobilisables": 24,
               "couverture": {
                 "entierement_couvertes": 0,
-                "partiellement_couvertes": 12,
-                "non_couvertes": 9,
+                "partiellement_couvertes": 13,
+                "non_couvertes": 10,
                 "hors_portee_technique": 5
               }
             },
@@ -2754,7 +2754,7 @@
             "constats_inspectes": {}
           },
           "travail_restant": {
-            "exigences_non_couvertes": 21,
+            "exigences_non_couvertes": 23,
             "exigences_hors_portee_technique": 5,
             "taches_residuelles": [
               {
@@ -2871,8 +2871,8 @@
             "etat": "simule",
             "scenario": "optimiste",
             "reference_annuelle": {
-              "plancher": 1219.4,
-              "plafond": 1219.4,
+              "plancher": 1284.4,
+              "plafond": 1284.4,
               "etat": "estime"
             },
             "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
@@ -2926,7 +2926,7 @@
             ],
             "campagne": null,
             "exigences_indeterminees": 0,
-            "exigences_detaillees": 26
+            "exigences_detaillees": 28
           },
           "niveau_de_qualification": {
             "niveau": "simulation",
@@ -2971,17 +2971,17 @@
           "couverture_technique": {
             "referentiel": "eu-ai-act/2026-07-27",
             "profil": "provider / annex_iii_high_risk / 2028-01-01",
-            "exigences_applicables": 26,
+            "exigences_applicables": 28,
             "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
             "exigences_mobilisables": {
-              "plancher": 14,
-              "plafond": 14,
+              "plancher": 15,
+              "plafond": 15,
               "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
             },
             "couverture_par_exigence": {
               "entierement_couvertes": 0,
               "partiellement_couvertes": 0,
-              "non_couvertes": 21,
+              "non_couvertes": 23,
               "hors_portee_technique": 5
             },
             "potentiel_theorique": {
@@ -2989,8 +2989,8 @@
               "capacites_distinctes_mobilisables": 24,
               "couverture": {
                 "entierement_couvertes": 0,
-                "partiellement_couvertes": 12,
-                "non_couvertes": 9,
+                "partiellement_couvertes": 13,
+                "non_couvertes": 10,
                 "hors_portee_technique": 5
               }
             },
@@ -3002,7 +3002,7 @@
             "constats_inspectes": {}
           },
           "travail_restant": {
-            "exigences_non_couvertes": 21,
+            "exigences_non_couvertes": 23,
             "exigences_hors_portee_technique": 5,
             "taches_residuelles": [
               {
@@ -3119,8 +3119,8 @@
             "etat": "simule",
             "scenario": "prudent",
             "reference_annuelle": {
-              "plancher": 505.4,
-              "plafond": 505.4,
+              "plancher": 540.4,
+              "plafond": 540.4,
               "etat": "estime"
             },
             "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
@@ -3174,7 +3174,7 @@
             ],
             "campagne": null,
             "exigences_indeterminees": 0,
-            "exigences_detaillees": 26
+            "exigences_detaillees": 28
           },
           "niveau_de_qualification": {
             "niveau": "simulation",
@@ -3214,17 +3214,17 @@
           "couverture_technique": {
             "referentiel": "eu-ai-act/2026-07-27",
             "profil": "provider / annex_iii_high_risk / 2028-01-01",
-            "exigences_applicables": 26,
+            "exigences_applicables": 28,
             "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
             "exigences_mobilisables": {
-              "plancher": 14,
-              "plafond": 14,
+              "plancher": 15,
+              "plafond": 15,
               "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
             },
             "couverture_par_exigence": {
               "entierement_couvertes": 0,
               "partiellement_couvertes": 0,
-              "non_couvertes": 21,
+              "non_couvertes": 23,
               "hors_portee_technique": 5
             },
             "potentiel_theorique": {
@@ -3232,8 +3232,8 @@
               "capacites_distinctes_mobilisables": 24,
               "couverture": {
                 "entierement_couvertes": 0,
-                "partiellement_couvertes": 12,
-                "non_couvertes": 9,
+                "partiellement_couvertes": 13,
+                "non_couvertes": 10,
                 "hors_portee_technique": 5
               }
             },
@@ -3245,7 +3245,7 @@
             "constats_inspectes": {}
           },
           "travail_restant": {
-            "exigences_non_couvertes": 21,
+            "exigences_non_couvertes": 23,
             "exigences_hors_portee_technique": 5,
             "taches_residuelles": [
               {
@@ -3362,8 +3362,8 @@
             "etat": "simule",
             "scenario": "median",
             "reference_annuelle": {
-              "plancher": 794.0,
-              "plafond": 794.0,
+              "plancher": 844.0,
+              "plafond": 844.0,
               "etat": "estime"
             },
             "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
@@ -3417,7 +3417,7 @@
             ],
             "campagne": null,
             "exigences_indeterminees": 0,
-            "exigences_detaillees": 26
+            "exigences_detaillees": 28
           },
           "niveau_de_qualification": {
             "niveau": "simulation",
@@ -3457,17 +3457,17 @@
           "couverture_technique": {
             "referentiel": "eu-ai-act/2026-07-27",
             "profil": "provider / annex_iii_high_risk / 2028-01-01",
-            "exigences_applicables": 26,
+            "exigences_applicables": 28,
             "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
             "exigences_mobilisables": {
-              "plancher": 14,
-              "plafond": 14,
+              "plancher": 15,
+              "plafond": 15,
               "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
             },
             "couverture_par_exigence": {
               "entierement_couvertes": 0,
               "partiellement_couvertes": 0,
-              "non_couvertes": 21,
+              "non_couvertes": 23,
               "hors_portee_technique": 5
             },
             "potentiel_theorique": {
@@ -3475,8 +3475,8 @@
               "capacites_distinctes_mobilisables": 24,
               "couverture": {
                 "entierement_couvertes": 0,
-                "partiellement_couvertes": 12,
-                "non_couvertes": 9,
+                "partiellement_couvertes": 13,
+                "non_couvertes": 10,
                 "hors_portee_technique": 5
               }
             },
@@ -3488,7 +3488,7 @@
             "constats_inspectes": {}
           },
           "travail_restant": {
-            "exigences_non_couvertes": 21,
+            "exigences_non_couvertes": 23,
             "exigences_hors_portee_technique": 5,
             "taches_residuelles": [
               {
@@ -3605,8 +3605,8 @@
             "etat": "simule",
             "scenario": "optimiste",
             "reference_annuelle": {
-              "plancher": 1219.4,
-              "plafond": 1219.4,
+              "plancher": 1284.4,
+              "plafond": 1284.4,
               "etat": "estime"
             },
             "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
@@ -3660,7 +3660,7 @@
             ],
             "campagne": null,
             "exigences_indeterminees": 0,
-            "exigences_detaillees": 26
+            "exigences_detaillees": 28
           },
           "niveau_de_qualification": {
             "niveau": "simulation",
@@ -3705,17 +3705,17 @@
           "couverture_technique": {
             "referentiel": "eu-ai-act/2026-07-27",
             "profil": "provider / annex_iii_high_risk / 2028-01-01",
-            "exigences_applicables": 26,
+            "exigences_applicables": 28,
             "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
             "exigences_mobilisables": {
-              "plancher": 26,
-              "plafond": 26,
+              "plancher": 28,
+              "plafond": 28,
               "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
             },
             "couverture_par_exigence": {
               "entierement_couvertes": 0,
-              "partiellement_couvertes": 12,
-              "non_couvertes": 9,
+              "partiellement_couvertes": 13,
+              "non_couvertes": 10,
               "hors_portee_technique": 5
             },
             "potentiel_theorique": {
@@ -3723,8 +3723,8 @@
               "capacites_distinctes_mobilisables": 24,
               "couverture": {
                 "entierement_couvertes": 0,
-                "partiellement_couvertes": 12,
-                "non_couvertes": 9,
+                "partiellement_couvertes": 13,
+                "non_couvertes": 10,
                 "hors_portee_technique": 5
               }
             },
@@ -3736,7 +3736,7 @@
             "constats_inspectes": {}
           },
           "travail_restant": {
-            "exigences_non_couvertes": 9,
+            "exigences_non_couvertes": 10,
             "exigences_hors_portee_technique": 5,
             "taches_residuelles": [
               {
@@ -3848,21 +3848,21 @@
             "pourquoi_hors_portee_est_DISTINCT": "🔴 « Non couverte » veut dire que NeoMundi pourrait contribuer et ne le fait pas encore ; « hors portee technique » veut dire qu aucun instrument ne peut y contribuer. Les confondre promettrait un travail impossible."
           },
           "heures_potentiellement_evitees": {
-            "plancher": 14.75,
-            "plafond": 14.75,
+            "plancher": 15.12,
+            "plafond": 15.12,
             "etat": "simule",
             "scenario": "prudent",
             "reference_annuelle": {
-              "plancher": 505.4,
-              "plafond": 505.4,
+              "plancher": 540.4,
+              "plafond": 540.4,
               "etat": "estime"
             },
             "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
           },
           "economie": {
             "economies_brutes_eur": {
-              "plancher": 811.2,
-              "plafond": 811.2,
+              "plancher": 831.68,
+              "plafond": 831.68,
               "etat": "simule"
             },
             "prix_neomundi_eur": {
@@ -3908,7 +3908,7 @@
             ],
             "campagne": null,
             "exigences_indeterminees": 0,
-            "exigences_detaillees": 26
+            "exigences_detaillees": 28
           },
           "niveau_de_qualification": {
             "niveau": "simulation",
@@ -3948,17 +3948,17 @@
           "couverture_technique": {
             "referentiel": "eu-ai-act/2026-07-27",
             "profil": "provider / annex_iii_high_risk / 2028-01-01",
-            "exigences_applicables": 26,
+            "exigences_applicables": 28,
             "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
             "exigences_mobilisables": {
-              "plancher": 26,
-              "plafond": 26,
+              "plancher": 28,
+              "plafond": 28,
               "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
             },
             "couverture_par_exigence": {
               "entierement_couvertes": 0,
-              "partiellement_couvertes": 12,
-              "non_couvertes": 9,
+              "partiellement_couvertes": 13,
+              "non_couvertes": 10,
               "hors_portee_technique": 5
             },
             "potentiel_theorique": {
@@ -3966,8 +3966,8 @@
               "capacites_distinctes_mobilisables": 24,
               "couverture": {
                 "entierement_couvertes": 0,
-                "partiellement_couvertes": 12,
-                "non_couvertes": 9,
+                "partiellement_couvertes": 13,
+                "non_couvertes": 10,
                 "hors_portee_technique": 5
               }
             },
@@ -3979,7 +3979,7 @@
             "constats_inspectes": {}
           },
           "travail_restant": {
-            "exigences_non_couvertes": 9,
+            "exigences_non_couvertes": 10,
             "exigences_hors_portee_technique": 5,
             "taches_residuelles": [
               {
@@ -4091,21 +4091,21 @@
             "pourquoi_hors_portee_est_DISTINCT": "🔴 « Non couverte » veut dire que NeoMundi pourrait contribuer et ne le fait pas encore ; « hors portee technique » veut dire qu aucun instrument ne peut y contribuer. Les confondre promettrait un travail impossible."
           },
           "heures_potentiellement_evitees": {
-            "plancher": 93.03,
-            "plafond": 93.03,
+            "plancher": 96.43,
+            "plafond": 96.43,
             "etat": "simule",
             "scenario": "median",
             "reference_annuelle": {
-              "plancher": 794.0,
-              "plafond": 794.0,
+              "plancher": 844.0,
+              "plafond": 844.0,
               "etat": "estime"
             },
             "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
           },
           "economie": {
             "economies_brutes_eur": {
-              "plancher": 6977.16,
-              "plafond": 6977.16,
+              "plancher": 7232.14,
+              "plafond": 7232.14,
               "etat": "simule"
             },
             "prix_neomundi_eur": {
@@ -4123,8 +4123,8 @@
               "etat": "non_calculable"
             },
             "etp_libere": {
-              "plancher": 0.058,
-              "plafond": 0.058,
+              "plancher": 0.06,
+              "plafond": 0.06,
               "etat": "simule"
             },
             "alertes": []
@@ -4151,7 +4151,7 @@
             ],
             "campagne": null,
             "exigences_indeterminees": 0,
-            "exigences_detaillees": 26
+            "exigences_detaillees": 28
           },
           "niveau_de_qualification": {
             "niveau": "simulation",
@@ -4191,17 +4191,17 @@
           "couverture_technique": {
             "referentiel": "eu-ai-act/2026-07-27",
             "profil": "provider / annex_iii_high_risk / 2028-01-01",
-            "exigences_applicables": 26,
+            "exigences_applicables": 28,
             "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
             "exigences_mobilisables": {
-              "plancher": 26,
-              "plafond": 26,
+              "plancher": 28,
+              "plafond": 28,
               "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
             },
             "couverture_par_exigence": {
               "entierement_couvertes": 0,
-              "partiellement_couvertes": 12,
-              "non_couvertes": 9,
+              "partiellement_couvertes": 13,
+              "non_couvertes": 10,
               "hors_portee_technique": 5
             },
             "potentiel_theorique": {
@@ -4209,8 +4209,8 @@
               "capacites_distinctes_mobilisables": 24,
               "couverture": {
                 "entierement_couvertes": 0,
-                "partiellement_couvertes": 12,
-                "non_couvertes": 9,
+                "partiellement_couvertes": 13,
+                "non_couvertes": 10,
                 "hors_portee_technique": 5
               }
             },
@@ -4222,7 +4222,7 @@
             "constats_inspectes": {}
           },
           "travail_restant": {
-            "exigences_non_couvertes": 9,
+            "exigences_non_couvertes": 10,
             "exigences_hors_portee_technique": 5,
             "taches_residuelles": [
               {
@@ -4334,21 +4334,21 @@
             "pourquoi_hors_portee_est_DISTINCT": "🔴 « Non couverte » veut dire que NeoMundi pourrait contribuer et ne le fait pas encore ; « hors portee technique » veut dire qu aucun instrument ne peut y contribuer. Les confondre promettrait un travail impossible."
           },
           "heures_potentiellement_evitees": {
-            "plancher": 233.43,
-            "plafond": 233.43,
+            "plancher": 240.23,
+            "plafond": 240.23,
             "etat": "simule",
             "scenario": "optimiste",
             "reference_annuelle": {
-              "plancher": 1219.4,
-              "plafond": 1219.4,
+              "plancher": 1284.4,
+              "plafond": 1284.4,
               "etat": "estime"
             },
             "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
           },
           "economie": {
             "economies_brutes_eur": {
-              "plancher": 25677.49,
-              "plafond": 25677.49,
+              "plancher": 26425.14,
+              "plafond": 26425.14,
               "etat": "simule"
             },
             "prix_neomundi_eur": {
@@ -4366,8 +4366,8 @@
               "etat": "non_calculable"
             },
             "etp_libere": {
-              "plancher": 0.145,
-              "plafond": 0.145,
+              "plancher": 0.149,
+              "plafond": 0.149,
               "etat": "simule"
             },
             "alertes": []
@@ -4394,7 +4394,7 @@
             ],
             "campagne": null,
             "exigences_indeterminees": 0,
-            "exigences_detaillees": 26
+            "exigences_detaillees": 28
           },
           "niveau_de_qualification": {
             "niveau": "simulation",
@@ -4439,17 +4439,17 @@
           "couverture_technique": {
             "referentiel": "eu-ai-act/2026-07-27",
             "profil": "provider / annex_iii_high_risk / 2028-01-01",
-            "exigences_applicables": 26,
+            "exigences_applicables": 28,
             "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
             "exigences_mobilisables": {
-              "plancher": 14,
-              "plafond": 26,
+              "plancher": 15,
+              "plafond": 28,
               "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
             },
             "couverture_par_exigence": {
               "entierement_couvertes": 0,
               "partiellement_couvertes": 0,
-              "non_couvertes": 21,
+              "non_couvertes": 23,
               "hors_portee_technique": 5
             },
             "potentiel_theorique": {
@@ -4457,8 +4457,8 @@
               "capacites_distinctes_mobilisables": 24,
               "couverture": {
                 "entierement_couvertes": 0,
-                "partiellement_couvertes": 12,
-                "non_couvertes": 9,
+                "partiellement_couvertes": 13,
+                "non_couvertes": 10,
                 "hors_portee_technique": 5
               }
             },
@@ -4470,7 +4470,7 @@
             "constats_inspectes": {}
           },
           "travail_restant": {
-            "exigences_non_couvertes": 21,
+            "exigences_non_couvertes": 23,
             "exigences_hors_portee_technique": 5,
             "taches_residuelles": [
               {
@@ -4583,12 +4583,12 @@
           },
           "heures_potentiellement_evitees": {
             "plancher": 0.0,
-            "plafond": 14.75,
+            "plafond": 15.12,
             "etat": "simule",
             "scenario": "prudent",
             "reference_annuelle": {
-              "plancher": 505.4,
-              "plafond": 505.4,
+              "plancher": 540.4,
+              "plafond": 540.4,
               "etat": "estime"
             },
             "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
@@ -4596,7 +4596,7 @@
           "economie": {
             "economies_brutes_eur": {
               "plancher": 0.0,
-              "plafond": 811.2,
+              "plafond": 831.68,
               "etat": "simule"
             },
             "prix_neomundi_eur": {
@@ -4640,7 +4640,7 @@
             ],
             "campagne": null,
             "exigences_indeterminees": 0,
-            "exigences_detaillees": 26
+            "exigences_detaillees": 28
           },
           "niveau_de_qualification": {
             "niveau": "simulation",
@@ -4680,17 +4680,17 @@
           "couverture_technique": {
             "referentiel": "eu-ai-act/2026-07-27",
             "profil": "provider / annex_iii_high_risk / 2028-01-01",
-            "exigences_applicables": 26,
+            "exigences_applicables": 28,
             "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
             "exigences_mobilisables": {
-              "plancher": 14,
-              "plafond": 26,
+              "plancher": 15,
+              "plafond": 28,
               "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
             },
             "couverture_par_exigence": {
               "entierement_couvertes": 0,
               "partiellement_couvertes": 0,
-              "non_couvertes": 21,
+              "non_couvertes": 23,
               "hors_portee_technique": 5
             },
             "potentiel_theorique": {
@@ -4698,8 +4698,8 @@
               "capacites_distinctes_mobilisables": 24,
               "couverture": {
                 "entierement_couvertes": 0,
-                "partiellement_couvertes": 12,
-                "non_couvertes": 9,
+                "partiellement_couvertes": 13,
+                "non_couvertes": 10,
                 "hors_portee_technique": 5
               }
             },
@@ -4711,7 +4711,7 @@
             "constats_inspectes": {}
           },
           "travail_restant": {
-            "exigences_non_couvertes": 21,
+            "exigences_non_couvertes": 23,
             "exigences_hors_portee_technique": 5,
             "taches_residuelles": [
               {
@@ -4824,12 +4824,12 @@
           },
           "heures_potentiellement_evitees": {
             "plancher": 0.0,
-            "plafond": 93.03,
+            "plafond": 96.43,
             "etat": "simule",
             "scenario": "median",
             "reference_annuelle": {
-              "plancher": 794.0,
-              "plafond": 794.0,
+              "plancher": 844.0,
+              "plafond": 844.0,
               "etat": "estime"
             },
             "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
@@ -4837,7 +4837,7 @@
           "economie": {
             "economies_brutes_eur": {
               "plancher": 0.0,
-              "plafond": 6977.16,
+              "plafond": 7232.14,
               "etat": "simule"
             },
             "prix_neomundi_eur": {
@@ -4856,7 +4856,7 @@
             },
             "etp_libere": {
               "plancher": 0.0,
-              "plafond": 0.058,
+              "plafond": 0.06,
               "etat": "simule"
             },
             "alertes": []
@@ -4881,7 +4881,7 @@
             ],
             "campagne": null,
             "exigences_indeterminees": 0,
-            "exigences_detaillees": 26
+            "exigences_detaillees": 28
           },
           "niveau_de_qualification": {
             "niveau": "simulation",
@@ -4921,17 +4921,17 @@
           "couverture_technique": {
             "referentiel": "eu-ai-act/2026-07-27",
             "profil": "provider / annex_iii_high_risk / 2028-01-01",
-            "exigences_applicables": 26,
+            "exigences_applicables": 28,
             "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
             "exigences_mobilisables": {
-              "plancher": 14,
-              "plafond": 26,
+              "plancher": 15,
+              "plafond": 28,
               "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
             },
             "couverture_par_exigence": {
               "entierement_couvertes": 0,
               "partiellement_couvertes": 0,
-              "non_couvertes": 21,
+              "non_couvertes": 23,
               "hors_portee_technique": 5
             },
             "potentiel_theorique": {
@@ -4939,8 +4939,8 @@
               "capacites_distinctes_mobilisables": 24,
               "couverture": {
                 "entierement_couvertes": 0,
-                "partiellement_couvertes": 12,
-                "non_couvertes": 9,
+                "partiellement_couvertes": 13,
+                "non_couvertes": 10,
                 "hors_portee_technique": 5
               }
             },
@@ -4952,7 +4952,7 @@
             "constats_inspectes": {}
           },
           "travail_restant": {
-            "exigences_non_couvertes": 21,
+            "exigences_non_couvertes": 23,
             "exigences_hors_portee_technique": 5,
             "taches_residuelles": [
               {
@@ -5065,12 +5065,12 @@
           },
           "heures_potentiellement_evitees": {
             "plancher": 0.0,
-            "plafond": 233.43,
+            "plafond": 240.23,
             "etat": "simule",
             "scenario": "optimiste",
             "reference_annuelle": {
-              "plancher": 1219.4,
-              "plafond": 1219.4,
+              "plancher": 1284.4,
+              "plafond": 1284.4,
               "etat": "estime"
             },
             "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
@@ -5078,7 +5078,7 @@
           "economie": {
             "economies_brutes_eur": {
               "plancher": 0.0,
-              "plafond": 25677.49,
+              "plafond": 26425.14,
               "etat": "simule"
             },
             "prix_neomundi_eur": {
@@ -5097,7 +5097,7 @@
             },
             "etp_libere": {
               "plancher": 0.0,
-              "plafond": 0.145,
+              "plafond": 0.149,
               "etat": "simule"
             },
             "alertes": []
@@ -5122,7 +5122,7 @@
             ],
             "campagne": null,
             "exigences_indeterminees": 0,
-            "exigences_detaillees": 26
+            "exigences_detaillees": 28
           },
           "niveau_de_qualification": {
             "niveau": "simulation",
@@ -5167,17 +5167,17 @@
           "couverture_technique": {
             "referentiel": "eu-ai-act/2026-07-27",
             "profil": "provider / annex_iii_high_risk / 2028-01-01",
-            "exigences_applicables": 26,
+            "exigences_applicables": 28,
             "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
             "exigences_mobilisables": {
-              "plancher": 18,
-              "plafond": 18,
+              "plancher": 19,
+              "plafond": 19,
               "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
             },
             "couverture_par_exigence": {
               "entierement_couvertes": 0,
               "partiellement_couvertes": 4,
-              "non_couvertes": 17,
+              "non_couvertes": 19,
               "hors_portee_technique": 5
             },
             "potentiel_theorique": {
@@ -5185,8 +5185,8 @@
               "capacites_distinctes_mobilisables": 24,
               "couverture": {
                 "entierement_couvertes": 0,
-                "partiellement_couvertes": 12,
-                "non_couvertes": 9,
+                "partiellement_couvertes": 13,
+                "non_couvertes": 10,
                 "hors_portee_technique": 5
               }
             },
@@ -5198,7 +5198,7 @@
             "constats_inspectes": {}
           },
           "travail_restant": {
-            "exigences_non_couvertes": 17,
+            "exigences_non_couvertes": 19,
             "exigences_hors_portee_technique": 5,
             "taches_residuelles": [
               {
@@ -5310,21 +5310,21 @@
             "pourquoi_hors_portee_est_DISTINCT": "🔴 « Non couverte » veut dire que NeoMundi pourrait contribuer et ne le fait pas encore ; « hors portee technique » veut dire qu aucun instrument ne peut y contribuer. Les confondre promettrait un travail impossible."
           },
           "heures_potentiellement_evitees": {
-            "plancher": 4.6,
-            "plafond": 4.6,
+            "plancher": 4.36,
+            "plafond": 4.36,
             "etat": "simule",
             "scenario": "prudent",
             "reference_annuelle": {
-              "plancher": 505.4,
-              "plafond": 505.4,
+              "plancher": 540.4,
+              "plafond": 540.4,
               "etat": "estime"
             },
             "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
           },
           "economie": {
             "economies_brutes_eur": {
-              "plancher": 253.21,
-              "plafond": 253.21,
+              "plancher": 240.04,
+              "plafond": 240.04,
               "etat": "simule"
             },
             "prix_neomundi_eur": {
@@ -5368,7 +5368,7 @@
             ],
             "campagne": null,
             "exigences_indeterminees": 0,
-            "exigences_detaillees": 26
+            "exigences_detaillees": 28
           },
           "niveau_de_qualification": {
             "niveau": "simulation",
@@ -5408,17 +5408,17 @@
           "couverture_technique": {
             "referentiel": "eu-ai-act/2026-07-27",
             "profil": "provider / annex_iii_high_risk / 2028-01-01",
-            "exigences_applicables": 26,
+            "exigences_applicables": 28,
             "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
             "exigences_mobilisables": {
-              "plancher": 18,
-              "plafond": 18,
+              "plancher": 19,
+              "plafond": 19,
               "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
             },
             "couverture_par_exigence": {
               "entierement_couvertes": 0,
               "partiellement_couvertes": 4,
-              "non_couvertes": 17,
+              "non_couvertes": 19,
               "hors_portee_technique": 5
             },
             "potentiel_theorique": {
@@ -5426,8 +5426,8 @@
               "capacites_distinctes_mobilisables": 24,
               "couverture": {
                 "entierement_couvertes": 0,
-                "partiellement_couvertes": 12,
-                "non_couvertes": 9,
+                "partiellement_couvertes": 13,
+                "non_couvertes": 10,
                 "hors_portee_technique": 5
               }
             },
@@ -5439,7 +5439,7 @@
             "constats_inspectes": {}
           },
           "travail_restant": {
-            "exigences_non_couvertes": 17,
+            "exigences_non_couvertes": 19,
             "exigences_hors_portee_technique": 5,
             "taches_residuelles": [
               {
@@ -5551,21 +5551,21 @@
             "pourquoi_hors_portee_est_DISTINCT": "🔴 « Non couverte » veut dire que NeoMundi pourrait contribuer et ne le fait pas encore ; « hors portee technique » veut dire qu aucun instrument ne peut y contribuer. Les confondre promettrait un travail impossible."
           },
           "heures_potentiellement_evitees": {
-            "plancher": 27.88,
-            "plafond": 27.88,
+            "plancher": 26.79,
+            "plafond": 26.79,
             "etat": "simule",
             "scenario": "median",
             "reference_annuelle": {
-              "plancher": 794.0,
-              "plafond": 794.0,
+              "plancher": 844.0,
+              "plafond": 844.0,
               "etat": "estime"
             },
             "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
           },
           "economie": {
             "economies_brutes_eur": {
-              "plancher": 2091.35,
-              "plafond": 2091.35,
+              "plancher": 2008.93,
+              "plafond": 2008.93,
               "etat": "simule"
             },
             "prix_neomundi_eur": {
@@ -5609,7 +5609,7 @@
             ],
             "campagne": null,
             "exigences_indeterminees": 0,
-            "exigences_detaillees": 26
+            "exigences_detaillees": 28
           },
           "niveau_de_qualification": {
             "niveau": "simulation",
@@ -5649,17 +5649,17 @@
           "couverture_technique": {
             "referentiel": "eu-ai-act/2026-07-27",
             "profil": "provider / annex_iii_high_risk / 2028-01-01",
-            "exigences_applicables": 26,
+            "exigences_applicables": 28,
             "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
             "exigences_mobilisables": {
-              "plancher": 18,
-              "plafond": 18,
+              "plancher": 19,
+              "plafond": 19,
               "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
             },
             "couverture_par_exigence": {
               "entierement_couvertes": 0,
               "partiellement_couvertes": 4,
-              "non_couvertes": 17,
+              "non_couvertes": 19,
               "hors_portee_technique": 5
             },
             "potentiel_theorique": {
@@ -5667,8 +5667,8 @@
               "capacites_distinctes_mobilisables": 24,
               "couverture": {
                 "entierement_couvertes": 0,
-                "partiellement_couvertes": 12,
-                "non_couvertes": 9,
+                "partiellement_couvertes": 13,
+                "non_couvertes": 10,
                 "hors_portee_technique": 5
               }
             },
@@ -5680,7 +5680,7 @@
             "constats_inspectes": {}
           },
           "travail_restant": {
-            "exigences_non_couvertes": 17,
+            "exigences_non_couvertes": 19,
             "exigences_hors_portee_technique": 5,
             "taches_residuelles": [
               {
@@ -5792,21 +5792,21 @@
             "pourquoi_hors_portee_est_DISTINCT": "🔴 « Non couverte » veut dire que NeoMundi pourrait contribuer et ne le fait pas encore ; « hors portee technique » veut dire qu aucun instrument ne peut y contribuer. Les confondre promettrait un travail impossible."
           },
           "heures_potentiellement_evitees": {
-            "plancher": 71.87,
-            "plafond": 71.87,
+            "plancher": 68.44,
+            "plafond": 68.44,
             "etat": "simule",
             "scenario": "optimiste",
             "reference_annuelle": {
-              "plancher": 1219.4,
-              "plafond": 1219.4,
+              "plancher": 1284.4,
+              "plafond": 1284.4,
               "etat": "estime"
             },
             "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
           },
           "economie": {
             "economies_brutes_eur": {
-              "plancher": 7906.04,
-              "plafond": 7906.04,
+              "plancher": 7527.93,
+              "plafond": 7527.93,
               "etat": "simule"
             },
             "prix_neomundi_eur": {
@@ -5824,8 +5824,8 @@
               "etat": "non_calculable"
             },
             "etp_libere": {
-              "plancher": 0.045,
-              "plafond": 0.045,
+              "plancher": 0.043,
+              "plafond": 0.043,
               "etat": "simule"
             },
             "alertes": []
@@ -5850,7 +5850,7 @@
             ],
             "campagne": null,
             "exigences_indeterminees": 0,
-            "exigences_detaillees": 26
+            "exigences_detaillees": 28
           },
           "niveau_de_qualification": {
             "niveau": "simulation",
@@ -5898,17 +5898,17 @@
         "couverture_technique": {
           "referentiel": "eu-ai-act/2026-07-27",
           "profil": "provider / annex_iii_high_risk / 2028-01-01",
-          "exigences_applicables": 26,
+          "exigences_applicables": 28,
           "pourquoi_ce_denominateur": "🔴 Les exigences APPLICABLES a ce profil, et non les 41 exigences atomiques du referentiel. Un pourcentage calcule sur le mauvais denominateur est plausible et faux.",
           "exigences_mobilisables": {
-            "plancher": 14,
-            "plafond": 14,
+            "plancher": 15,
+            "plafond": 15,
             "sens": "le plancher compte toute source INCONNUE comme absente ; le plafond la compte comme disponible. L ecart est l information utile."
           },
           "couverture_par_exigence": {
             "entierement_couvertes": 0,
             "partiellement_couvertes": 0,
-            "non_couvertes": 21,
+            "non_couvertes": 23,
             "hors_portee_technique": 5
           },
           "potentiel_theorique": {
@@ -5916,8 +5916,8 @@
             "capacites_distinctes_mobilisables": 24,
             "couverture": {
               "entierement_couvertes": 0,
-              "partiellement_couvertes": 12,
-              "non_couvertes": 9,
+              "partiellement_couvertes": 13,
+              "non_couvertes": 10,
               "hors_portee_technique": 5
             }
           },
@@ -5929,7 +5929,7 @@
           "constats_inspectes": {}
         },
         "travail_restant": {
-          "exigences_non_couvertes": 21,
+          "exigences_non_couvertes": 23,
           "exigences_hors_portee_technique": 5,
           "taches_residuelles": [
             {
@@ -6046,8 +6046,8 @@
           "etat": "simule",
           "scenario": "median",
           "reference_annuelle": {
-            "plancher": 794.0,
-            "plafond": 794.0,
+            "plancher": 844.0,
+            "plafond": 844.0,
             "etat": "estime"
           },
           "ce_que_ces_heures_NE_SONT_PAS": "🔴 Elles ne sont pas mesurees. Elles viennent de durees `estime` combinees a des parametres de modele, et aucun resultat MACHINE n y est presente comme un gain de temps HUMAIN : le temps machine est un PLANCHER du residuel, jamais le residuel."
@@ -6159,7 +6159,7 @@
             "note": "Campagne d epreuve du dispositif. 🔴 Elle sort DEGRADEE a dessein : l ordre n est pas contrebalance et deux facteurs de biais restent non declares. Une campagne degradee doit pouvoir traverser le dispositif en portant son affaiblissement — c est ce que cette declaration demontre."
           },
           "exigences_indeterminees": 0,
-          "exigences_detaillees": 26
+          "exigences_detaillees": 28
         },
         "niveau_de_qualification": {
           "niveau": "simulation",

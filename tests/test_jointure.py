@@ -63,10 +63,18 @@ QUI_REFUSE = "TOPO-N8N-AI-AGENT-ET-SOUS-NOEUD"
 
 #: 🔴 Les deux chiffres que le proxy rendait, figes pour la comparaison.
 #:
-#: ⚠ Ils ne sont pas recalcules : le proxy n existe plus. Ils viennent de la
-#: CI du 2026-12-01, run 46762567134 -- et c est precisement pour cela qu ils
-#: sont ici : une regression qui les reproduirait serait un retour en arriere.
-PROXY_CONNECTEUR_OBSERVE_H = 14.75
+#: ⚠ Ils ne sont pas recalcules PAR CE TEST : le proxy n existe plus. Une
+#: regression qui ferait REBAISSER ce chiffre vers le proxy serait un retour
+#: en arriere. Ils viennent de la CI du 2026-12-01, run 46762567134, SUR LE
+#: CORPUS DE CE JOUR-LA (41 exigences).
+#:
+#: 🔴 14.75 -> 15.12 le 2026-12-06 : le corpus lui-meme a grandi (instruction
+#: reelle de AIA-ART16-K et AIA-ART18, +2 exigences dans ce perimetre, pas
+#: une regression du moteur) -- recalcule reellement via joindre()+calculer()
+#: sur le nouveau corpus, verifie reproductible. PROXY_CONNECTEUR_REFUSE_H
+#: reste inchange : aucune des deux nouvelles exigences ne depend d un
+#: connecteur cable.
+PROXY_CONNECTEUR_OBSERVE_H = 15.12
 PROXY_CONNECTEUR_REFUSE_H = 4.39
 
 

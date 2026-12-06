@@ -17,9 +17,9 @@
   },
   "provenance": {
     "corpus": "eu-ai-act/2026-07-27",
-    "corpus_referentiel_commit": "04af7d09477455eba4ca972d89e3e7b7aceaa74a",
-    "corpus_referentiel_sha256": "0548035125dbc34108408f1cf0474924053d9033946e112fcf273fb279466f7e",
-    "corpus_referentiel_revision": "2026-12-03",
+    "corpus_referentiel_commit": "2132bc4d6e4818720e178289bb5bb793a0b16a2d",
+    "corpus_referentiel_sha256": "0f3ea7e9c1c89e24e32954db1f82cd6d73e31c1fe30dc19f22d166fdb707e709",
+    "corpus_referentiel_revision": "2026-12-06",
     "correspondances": "v1",
     "matrice": "2026-12-03",
     "matrice_commit": "777053f5f981036d3aab4ed7768e06599a164c08",
@@ -117,7 +117,7 @@
       },
       "profil": {
         "libelle": "provider / annex_iii_high_risk / 2028-01-01",
-        "exigences_applicables": 26,
+        "exigences_applicables": 28,
         "applicabilite_indeterminee": 0
       },
       "potentiel_theorique": {
@@ -125,8 +125,8 @@
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 12,
-          "non_couvertes": 9,
+          "partiellement_couvertes": 13,
+          "non_couvertes": 10,
           "hors_portee_technique": 5
         }
       },
@@ -588,7 +588,7 @@
       },
       "plancher": {
         "sens": "ce qui est ACQUIS — toute source inconnue comptée absente",
-        "exigences_mobilisables": 14,
+        "exigences_mobilisables": 15,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ART72-2",
@@ -601,19 +601,20 @@
           "AIA-ART11",
           "AIA-ART15-1",
           "AIA-ART13",
-          "AIA-ANNEXIV-6"
+          "AIA-ANNEXIV-6",
+          "AIA-ART16-K"
         ],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
           "partiellement_couvertes": 0,
-          "non_couvertes": 21,
+          "non_couvertes": 23,
           "hors_portee_technique": 5
         }
       },
       "plafond": {
         "sens": "ce qui est AU MIEUX — toute source inconnue comptée disponible",
-        "exigences_mobilisables": 14,
+        "exigences_mobilisables": 15,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ART72-2",
@@ -626,13 +627,14 @@
           "AIA-ART11",
           "AIA-ART15-1",
           "AIA-ART13",
-          "AIA-ANNEXIV-6"
+          "AIA-ANNEXIV-6",
+          "AIA-ART16-K"
         ],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
           "partiellement_couvertes": 0,
-          "non_couvertes": 21,
+          "non_couvertes": 23,
           "hors_portee_technique": 5
         }
       },
@@ -640,9 +642,9 @@
         "prudent": {
           "plancher_heures_evitees": 0.0,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 505.4,
+          "plancher_reference": 540.4,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 505.4,
+          "plancher_residuel": 540.4,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.0,
           "plancher_etp_libere_etat": "simule",
@@ -657,9 +659,9 @@
           "plancher_alertes": [],
           "plafond_heures_evitees": 0.0,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 505.4,
+          "plafond_reference": 540.4,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 505.4,
+          "plafond_residuel": 540.4,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.0,
           "plafond_etp_libere_etat": "simule",
@@ -676,9 +678,9 @@
         "median": {
           "plancher_heures_evitees": 0.0,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 794.0,
+          "plancher_reference": 844.0,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 794.0,
+          "plancher_residuel": 844.0,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.0,
           "plancher_etp_libere_etat": "simule",
@@ -693,9 +695,9 @@
           "plancher_alertes": [],
           "plafond_heures_evitees": 0.0,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 794.0,
+          "plafond_reference": 844.0,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 794.0,
+          "plafond_residuel": 844.0,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.0,
           "plafond_etp_libere_etat": "simule",
@@ -712,9 +714,9 @@
         "optimiste": {
           "plancher_heures_evitees": 0.0,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 1219.4,
+          "plancher_reference": 1284.4,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 1219.4,
+          "plancher_residuel": 1284.4,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.0,
           "plancher_etp_libere_etat": "simule",
@@ -729,9 +731,9 @@
           "plancher_alertes": [],
           "plafond_heures_evitees": 0.0,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 1219.4,
+          "plafond_reference": 1284.4,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 1219.4,
+          "plafond_residuel": 1284.4,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.0,
           "plafond_etp_libere_etat": "simule",
@@ -1047,6 +1049,26 @@
           "capacites_candidates": [],
           "besoin_de_preuve": "Que la documentation technique contient une copie de la déclaration UE de conformité visée à l'article 47.",
           "ce_qui_reste_a_votre_charge": "La declaration UE de conformite, etablie et signee par le fournisseur."
+        },
+        {
+          "exigence": "AIA-ART16-K",
+          "article": "16",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a démontré, sur requête motivée d'une autorité nationale compétente, la conformité du système aux exigences de la section 2 (articles 8 à 15).",
+          "ce_qui_reste_a_votre_charge": "Les points (b),(c),(f)-(j) de l'article -- marquage, QMS, evaluation de conformite, CE, enregistrement -- actes materiels ou reglementaires du fournisseur, hors de portee technique. Les art.9 (gestion des risques) et art.10 (gouvernance des donnees d'entrainement) de la section 2, non couverts par aucune capacite."
+        },
+        {
+          "exigence": "AIA-ART18",
+          "article": "18",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le fournisseur conserve, pendant 10 ans après la mise sur le marché ou la mise en service, la documentation technique (art. 11), la documentation du système de management de la qualité (art. 17), les documents des organismes notifiés le cas échéant, et la déclaration UE de conformité (art. 47), à la disposition des autorités nationales compétentes.",
+          "ce_qui_reste_a_votre_charge": "La conservation, PAR LE FOURNISSEUR, de SA PROPRE documentation (technique, QMS, actes des organismes notifies, declaration UE) pendant 10 ans a la disposition des autorites nationales. Le registre canonique declare CAP-CONSERVATION-ETABLIE comme \"Rien. Aucune conservation n'est etablie.\" -- et la capacite existante va dans le sens OPPOSE : CAP-CONS-EFFACEMENT-SANS-RESIDU garantit l'effacement sans residu des donnees d'un compte, pas leur retention sur 10 ans."
         }
       ],
       "taches_residuelles": [
@@ -1226,7 +1248,7 @@
       },
       "profil": {
         "libelle": "provider / annex_iii_high_risk / 2028-01-01",
-        "exigences_applicables": 26,
+        "exigences_applicables": 28,
         "applicabilite_indeterminee": 0
       },
       "potentiel_theorique": {
@@ -1234,8 +1256,8 @@
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 12,
-          "non_couvertes": 9,
+          "partiellement_couvertes": 13,
+          "non_couvertes": 10,
           "hors_portee_technique": 5
         }
       },
@@ -1709,7 +1731,7 @@
       },
       "plancher": {
         "sens": "ce qui est ACQUIS — toute source inconnue comptée absente",
-        "exigences_mobilisables": 22,
+        "exigences_mobilisables": 24,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ANNEXIV-2G",
@@ -1719,14 +1741,14 @@
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 8,
-          "non_couvertes": 13,
+          "partiellement_couvertes": 9,
+          "non_couvertes": 14,
           "hors_portee_technique": 5
         }
       },
       "plafond": {
         "sens": "ce qui est AU MIEUX — toute source inconnue comptée disponible",
-        "exigences_mobilisables": 22,
+        "exigences_mobilisables": 24,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ANNEXIV-2G",
@@ -1736,22 +1758,22 @@
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 8,
-          "non_couvertes": 13,
+          "partiellement_couvertes": 9,
+          "non_couvertes": 14,
           "hors_portee_technique": 5
         }
       },
       "economie_par_scenario": {
         "prudent": {
-          "plancher_heures_evitees": 9.21,
+          "plancher_heures_evitees": 9.82,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 505.4,
+          "plancher_reference": 540.4,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 496.19,
+          "plancher_residuel": 530.58,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.006,
           "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 506.42,
+          "plancher_economies_brutes_eur": 540.08,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",
@@ -1760,15 +1782,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 9.21,
+          "plafond_heures_evitees": 9.82,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 505.4,
+          "plafond_reference": 540.4,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 496.19,
+          "plafond_residuel": 530.58,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.006,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 506.42,
+          "plafond_economies_brutes_eur": 540.08,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -1779,15 +1801,15 @@
           "plafond_alertes": []
         },
         "median": {
-          "plancher_heures_evitees": 55.77,
+          "plancher_heures_evitees": 60.27,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 794.0,
+          "plancher_reference": 844.0,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 738.23,
+          "plancher_residuel": 783.73,
           "plancher_residuel_etat": "estime",
-          "plancher_etp_libere": 0.035,
+          "plancher_etp_libere": 0.038,
           "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 4182.69,
+          "plancher_economies_brutes_eur": 4520.09,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",
@@ -1796,15 +1818,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 55.77,
+          "plafond_heures_evitees": 60.27,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 794.0,
+          "plafond_reference": 844.0,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 738.23,
+          "plafond_residuel": 783.73,
           "plafond_residuel_etat": "estime",
-          "plafond_etp_libere": 0.035,
+          "plafond_etp_libere": 0.038,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 4182.69,
+          "plafond_economies_brutes_eur": 4520.09,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -1815,15 +1837,15 @@
           "plafond_alertes": []
         },
         "optimiste": {
-          "plancher_heures_evitees": 143.75,
+          "plancher_heures_evitees": 153.98,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 1219.4,
+          "plancher_reference": 1284.4,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 1075.65,
+          "plancher_residuel": 1130.42,
           "plancher_residuel_etat": "estime",
-          "plancher_etp_libere": 0.089,
+          "plancher_etp_libere": 0.096,
           "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 15812.08,
+          "plancher_economies_brutes_eur": 16937.84,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",
@@ -1832,15 +1854,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 143.75,
+          "plafond_heures_evitees": 153.98,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 1219.4,
+          "plafond_reference": 1284.4,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 1075.65,
+          "plafond_residuel": 1130.42,
           "plafond_residuel_etat": "estime",
-          "plafond_etp_libere": 0.089,
+          "plafond_etp_libere": 0.096,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 15812.08,
+          "plafond_economies_brutes_eur": 16937.84,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -2152,6 +2174,26 @@
           "capacites_candidates": [],
           "besoin_de_preuve": "Que la documentation technique contient une copie de la déclaration UE de conformité visée à l'article 47.",
           "ce_qui_reste_a_votre_charge": "La declaration UE de conformite, etablie et signee par le fournisseur."
+        },
+        {
+          "exigence": "AIA-ART16-K",
+          "article": "16",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a démontré, sur requête motivée d'une autorité nationale compétente, la conformité du système aux exigences de la section 2 (articles 8 à 15).",
+          "ce_qui_reste_a_votre_charge": "Les points (b),(c),(f)-(j) de l'article -- marquage, QMS, evaluation de conformite, CE, enregistrement -- actes materiels ou reglementaires du fournisseur, hors de portee technique. Les art.9 (gestion des risques) et art.10 (gouvernance des donnees d'entrainement) de la section 2, non couverts par aucune capacite."
+        },
+        {
+          "exigence": "AIA-ART18",
+          "article": "18",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le fournisseur conserve, pendant 10 ans après la mise sur le marché ou la mise en service, la documentation technique (art. 11), la documentation du système de management de la qualité (art. 17), les documents des organismes notifiés le cas échéant, et la déclaration UE de conformité (art. 47), à la disposition des autorités nationales compétentes.",
+          "ce_qui_reste_a_votre_charge": "La conservation, PAR LE FOURNISSEUR, de SA PROPRE documentation (technique, QMS, actes des organismes notifies, declaration UE) pendant 10 ans a la disposition des autorites nationales. Le registre canonique declare CAP-CONSERVATION-ETABLIE comme \"Rien. Aucune conservation n'est etablie.\" -- et la capacite existante va dans le sens OPPOSE : CAP-CONS-EFFACEMENT-SANS-RESIDU garantit l'effacement sans residu des donnees d'un compte, pas leur retention sur 10 ans."
         }
       ],
       "taches_residuelles": [
@@ -2331,7 +2373,7 @@
       },
       "profil": {
         "libelle": "provider / annex_iii_high_risk / 2028-01-01",
-        "exigences_applicables": 26,
+        "exigences_applicables": 28,
         "applicabilite_indeterminee": 0
       },
       "potentiel_theorique": {
@@ -2339,8 +2381,8 @@
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 12,
-          "non_couvertes": 9,
+          "partiellement_couvertes": 13,
+          "non_couvertes": 10,
           "hors_portee_technique": 5
         }
       },
@@ -2363,7 +2405,7 @@
           "ou_les_nommer": "jointure/eu-ai-act/2026-12-02/jointure.json, et la matrice elle-meme -- seules autorites a les nommer"
         },
         "fourchette_serree": false,
-        "ecart_exigences_mobilisables": 4
+        "ecart_exigences_mobilisables": 5
       },
       "integrations": {
         "renseigne": true,
@@ -2816,7 +2858,7 @@
       },
       "plancher": {
         "sens": "ce qui est ACQUIS — toute source inconnue comptée absente",
-        "exigences_mobilisables": 18,
+        "exigences_mobilisables": 19,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ART72-2",
@@ -2825,19 +2867,20 @@
           "AIA-ART15-4",
           "AIA-ART12-1-2",
           "AIA-ART11",
-          "AIA-ANNEXIV-6"
+          "AIA-ANNEXIV-6",
+          "AIA-ART16-K"
         ],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
           "partiellement_couvertes": 4,
-          "non_couvertes": 17,
+          "non_couvertes": 19,
           "hors_portee_technique": 5
         }
       },
       "plafond": {
         "sens": "ce qui est AU MIEUX — toute source inconnue comptée disponible",
-        "exigences_mobilisables": 22,
+        "exigences_mobilisables": 24,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ANNEXIV-2G",
@@ -2847,22 +2890,22 @@
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 8,
-          "non_couvertes": 13,
+          "partiellement_couvertes": 9,
+          "non_couvertes": 14,
           "hors_portee_technique": 5
         }
       },
       "economie_par_scenario": {
         "prudent": {
-          "plancher_heures_evitees": 4.6,
+          "plancher_heures_evitees": 4.36,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 505.4,
+          "plancher_reference": 540.4,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 500.8,
+          "plancher_residuel": 536.04,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.003,
           "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 253.21,
+          "plancher_economies_brutes_eur": 240.04,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",
@@ -2871,15 +2914,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 9.21,
+          "plafond_heures_evitees": 9.82,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 505.4,
+          "plafond_reference": 540.4,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 496.19,
+          "plafond_residuel": 530.58,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.006,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 506.42,
+          "plafond_economies_brutes_eur": 540.08,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -2890,15 +2933,15 @@
           "plafond_alertes": []
         },
         "median": {
-          "plancher_heures_evitees": 27.88,
+          "plancher_heures_evitees": 26.79,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 794.0,
+          "plancher_reference": 844.0,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 766.12,
+          "plancher_residuel": 817.21,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.017,
           "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 2091.35,
+          "plancher_economies_brutes_eur": 2008.93,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",
@@ -2907,15 +2950,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 55.77,
+          "plafond_heures_evitees": 60.27,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 794.0,
+          "plafond_reference": 844.0,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 738.23,
+          "plafond_residuel": 783.73,
           "plafond_residuel_etat": "estime",
-          "plafond_etp_libere": 0.035,
+          "plafond_etp_libere": 0.038,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 4182.69,
+          "plafond_economies_brutes_eur": 4520.09,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -2926,15 +2969,15 @@
           "plafond_alertes": []
         },
         "optimiste": {
-          "plancher_heures_evitees": 71.87,
+          "plancher_heures_evitees": 68.44,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 1219.4,
+          "plancher_reference": 1284.4,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 1147.53,
+          "plancher_residuel": 1215.96,
           "plancher_residuel_etat": "estime",
-          "plancher_etp_libere": 0.045,
+          "plancher_etp_libere": 0.043,
           "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 7906.04,
+          "plancher_economies_brutes_eur": 7527.93,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",
@@ -2943,15 +2986,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 143.75,
+          "plafond_heures_evitees": 153.98,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 1219.4,
+          "plafond_reference": 1284.4,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 1075.65,
+          "plafond_residuel": 1130.42,
           "plafond_residuel_etat": "estime",
-          "plafond_etp_libere": 0.089,
+          "plafond_etp_libere": 0.096,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 15812.08,
+          "plafond_economies_brutes_eur": 16937.84,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -3263,6 +3306,26 @@
           "capacites_candidates": [],
           "besoin_de_preuve": "Que la documentation technique contient une copie de la déclaration UE de conformité visée à l'article 47.",
           "ce_qui_reste_a_votre_charge": "La declaration UE de conformite, etablie et signee par le fournisseur."
+        },
+        {
+          "exigence": "AIA-ART16-K",
+          "article": "16",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a démontré, sur requête motivée d'une autorité nationale compétente, la conformité du système aux exigences de la section 2 (articles 8 à 15).",
+          "ce_qui_reste_a_votre_charge": "Les points (b),(c),(f)-(j) de l'article -- marquage, QMS, evaluation de conformite, CE, enregistrement -- actes materiels ou reglementaires du fournisseur, hors de portee technique. Les art.9 (gestion des risques) et art.10 (gouvernance des donnees d'entrainement) de la section 2, non couverts par aucune capacite."
+        },
+        {
+          "exigence": "AIA-ART18",
+          "article": "18",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le fournisseur conserve, pendant 10 ans après la mise sur le marché ou la mise en service, la documentation technique (art. 11), la documentation du système de management de la qualité (art. 17), les documents des organismes notifiés le cas échéant, et la déclaration UE de conformité (art. 47), à la disposition des autorités nationales compétentes.",
+          "ce_qui_reste_a_votre_charge": "La conservation, PAR LE FOURNISSEUR, de SA PROPRE documentation (technique, QMS, actes des organismes notifies, declaration UE) pendant 10 ans a la disposition des autorites nationales. Le registre canonique declare CAP-CONSERVATION-ETABLIE comme \"Rien. Aucune conservation n'est etablie.\" -- et la capacite existante va dans le sens OPPOSE : CAP-CONS-EFFACEMENT-SANS-RESIDU garantit l'effacement sans residu des donnees d'un compte, pas leur retention sur 10 ans."
         }
       ],
       "taches_residuelles": [
@@ -3440,7 +3503,7 @@
       },
       "profil": {
         "libelle": "provider / annex_iii_high_risk / 2028-01-01",
-        "exigences_applicables": 26,
+        "exigences_applicables": 28,
         "applicabilite_indeterminee": 0
       },
       "potentiel_theorique": {
@@ -3448,8 +3511,8 @@
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 12,
-          "non_couvertes": 9,
+          "partiellement_couvertes": 13,
+          "non_couvertes": 10,
           "hors_portee_technique": 5
         }
       },
@@ -3911,7 +3974,7 @@
       },
       "plancher": {
         "sens": "ce qui est ACQUIS — toute source inconnue comptée absente",
-        "exigences_mobilisables": 14,
+        "exigences_mobilisables": 15,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ART72-2",
@@ -3924,19 +3987,20 @@
           "AIA-ART11",
           "AIA-ART15-1",
           "AIA-ART13",
-          "AIA-ANNEXIV-6"
+          "AIA-ANNEXIV-6",
+          "AIA-ART16-K"
         ],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
           "partiellement_couvertes": 0,
-          "non_couvertes": 21,
+          "non_couvertes": 23,
           "hors_portee_technique": 5
         }
       },
       "plafond": {
         "sens": "ce qui est AU MIEUX — toute source inconnue comptée disponible",
-        "exigences_mobilisables": 14,
+        "exigences_mobilisables": 15,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ART72-2",
@@ -3949,13 +4013,14 @@
           "AIA-ART11",
           "AIA-ART15-1",
           "AIA-ART13",
-          "AIA-ANNEXIV-6"
+          "AIA-ANNEXIV-6",
+          "AIA-ART16-K"
         ],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
           "partiellement_couvertes": 0,
-          "non_couvertes": 21,
+          "non_couvertes": 23,
           "hors_portee_technique": 5
         }
       },
@@ -3963,9 +4028,9 @@
         "prudent": {
           "plancher_heures_evitees": 0.0,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 505.4,
+          "plancher_reference": 540.4,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 505.4,
+          "plancher_residuel": 540.4,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.0,
           "plancher_etp_libere_etat": "simule",
@@ -3980,9 +4045,9 @@
           "plancher_alertes": [],
           "plafond_heures_evitees": 0.0,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 505.4,
+          "plafond_reference": 540.4,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 505.4,
+          "plafond_residuel": 540.4,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.0,
           "plafond_etp_libere_etat": "simule",
@@ -3999,9 +4064,9 @@
         "median": {
           "plancher_heures_evitees": 0.0,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 794.0,
+          "plancher_reference": 844.0,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 794.0,
+          "plancher_residuel": 844.0,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.0,
           "plancher_etp_libere_etat": "simule",
@@ -4016,9 +4081,9 @@
           "plancher_alertes": [],
           "plafond_heures_evitees": 0.0,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 794.0,
+          "plafond_reference": 844.0,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 794.0,
+          "plafond_residuel": 844.0,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.0,
           "plafond_etp_libere_etat": "simule",
@@ -4035,9 +4100,9 @@
         "optimiste": {
           "plancher_heures_evitees": 0.0,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 1219.4,
+          "plancher_reference": 1284.4,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 1219.4,
+          "plancher_residuel": 1284.4,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.0,
           "plancher_etp_libere_etat": "simule",
@@ -4052,9 +4117,9 @@
           "plancher_alertes": [],
           "plafond_heures_evitees": 0.0,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 1219.4,
+          "plafond_reference": 1284.4,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 1219.4,
+          "plafond_residuel": 1284.4,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.0,
           "plafond_etp_libere_etat": "simule",
@@ -4370,6 +4435,26 @@
           "capacites_candidates": [],
           "besoin_de_preuve": "Que la documentation technique contient une copie de la déclaration UE de conformité visée à l'article 47.",
           "ce_qui_reste_a_votre_charge": "La declaration UE de conformite, etablie et signee par le fournisseur."
+        },
+        {
+          "exigence": "AIA-ART16-K",
+          "article": "16",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a démontré, sur requête motivée d'une autorité nationale compétente, la conformité du système aux exigences de la section 2 (articles 8 à 15).",
+          "ce_qui_reste_a_votre_charge": "Les points (b),(c),(f)-(j) de l'article -- marquage, QMS, evaluation de conformite, CE, enregistrement -- actes materiels ou reglementaires du fournisseur, hors de portee technique. Les art.9 (gestion des risques) et art.10 (gouvernance des donnees d'entrainement) de la section 2, non couverts par aucune capacite."
+        },
+        {
+          "exigence": "AIA-ART18",
+          "article": "18",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le fournisseur conserve, pendant 10 ans après la mise sur le marché ou la mise en service, la documentation technique (art. 11), la documentation du système de management de la qualité (art. 17), les documents des organismes notifiés le cas échéant, et la déclaration UE de conformité (art. 47), à la disposition des autorités nationales compétentes.",
+          "ce_qui_reste_a_votre_charge": "La conservation, PAR LE FOURNISSEUR, de SA PROPRE documentation (technique, QMS, actes des organismes notifies, declaration UE) pendant 10 ans a la disposition des autorites nationales. Le registre canonique declare CAP-CONSERVATION-ETABLIE comme \"Rien. Aucune conservation n'est etablie.\" -- et la capacite existante va dans le sens OPPOSE : CAP-CONS-EFFACEMENT-SANS-RESIDU garantit l'effacement sans residu des donnees d'un compte, pas leur retention sur 10 ans."
         }
       ],
       "taches_residuelles": [
@@ -4549,7 +4634,7 @@
       },
       "profil": {
         "libelle": "provider / annex_iii_high_risk / 2028-01-01",
-        "exigences_applicables": 26,
+        "exigences_applicables": 28,
         "applicabilite_indeterminee": 0
       },
       "potentiel_theorique": {
@@ -4557,8 +4642,8 @@
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 12,
-          "non_couvertes": 9,
+          "partiellement_couvertes": 13,
+          "non_couvertes": 10,
           "hors_portee_technique": 5
         }
       },
@@ -5030,7 +5115,7 @@
       },
       "plancher": {
         "sens": "ce qui est ACQUIS — toute source inconnue comptée absente",
-        "exigences_mobilisables": 14,
+        "exigences_mobilisables": 15,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ART72-2",
@@ -5043,19 +5128,20 @@
           "AIA-ART11",
           "AIA-ART15-1",
           "AIA-ART13",
-          "AIA-ANNEXIV-6"
+          "AIA-ANNEXIV-6",
+          "AIA-ART16-K"
         ],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
           "partiellement_couvertes": 0,
-          "non_couvertes": 21,
+          "non_couvertes": 23,
           "hors_portee_technique": 5
         }
       },
       "plafond": {
         "sens": "ce qui est AU MIEUX — toute source inconnue comptée disponible",
-        "exigences_mobilisables": 14,
+        "exigences_mobilisables": 15,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ART72-2",
@@ -5068,13 +5154,14 @@
           "AIA-ART11",
           "AIA-ART15-1",
           "AIA-ART13",
-          "AIA-ANNEXIV-6"
+          "AIA-ANNEXIV-6",
+          "AIA-ART16-K"
         ],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
           "partiellement_couvertes": 0,
-          "non_couvertes": 21,
+          "non_couvertes": 23,
           "hors_portee_technique": 5
         }
       },
@@ -5082,9 +5169,9 @@
         "prudent": {
           "plancher_heures_evitees": 0.0,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 505.4,
+          "plancher_reference": 540.4,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 505.4,
+          "plancher_residuel": 540.4,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.0,
           "plancher_etp_libere_etat": "simule",
@@ -5099,9 +5186,9 @@
           "plancher_alertes": [],
           "plafond_heures_evitees": 0.0,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 505.4,
+          "plafond_reference": 540.4,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 505.4,
+          "plafond_residuel": 540.4,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.0,
           "plafond_etp_libere_etat": "simule",
@@ -5118,9 +5205,9 @@
         "median": {
           "plancher_heures_evitees": 0.0,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 794.0,
+          "plancher_reference": 844.0,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 794.0,
+          "plancher_residuel": 844.0,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.0,
           "plancher_etp_libere_etat": "simule",
@@ -5135,9 +5222,9 @@
           "plancher_alertes": [],
           "plafond_heures_evitees": 0.0,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 794.0,
+          "plafond_reference": 844.0,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 794.0,
+          "plafond_residuel": 844.0,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.0,
           "plafond_etp_libere_etat": "simule",
@@ -5154,9 +5241,9 @@
         "optimiste": {
           "plancher_heures_evitees": 0.0,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 1219.4,
+          "plancher_reference": 1284.4,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 1219.4,
+          "plancher_residuel": 1284.4,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.0,
           "plancher_etp_libere_etat": "simule",
@@ -5171,9 +5258,9 @@
           "plancher_alertes": [],
           "plafond_heures_evitees": 0.0,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 1219.4,
+          "plafond_reference": 1284.4,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 1219.4,
+          "plafond_residuel": 1284.4,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.0,
           "plafond_etp_libere_etat": "simule",
@@ -5489,6 +5576,26 @@
           "capacites_candidates": [],
           "besoin_de_preuve": "Que la documentation technique contient une copie de la déclaration UE de conformité visée à l'article 47.",
           "ce_qui_reste_a_votre_charge": "La declaration UE de conformite, etablie et signee par le fournisseur."
+        },
+        {
+          "exigence": "AIA-ART16-K",
+          "article": "16",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a démontré, sur requête motivée d'une autorité nationale compétente, la conformité du système aux exigences de la section 2 (articles 8 à 15).",
+          "ce_qui_reste_a_votre_charge": "Les points (b),(c),(f)-(j) de l'article -- marquage, QMS, evaluation de conformite, CE, enregistrement -- actes materiels ou reglementaires du fournisseur, hors de portee technique. Les art.9 (gestion des risques) et art.10 (gouvernance des donnees d'entrainement) de la section 2, non couverts par aucune capacite."
+        },
+        {
+          "exigence": "AIA-ART18",
+          "article": "18",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le fournisseur conserve, pendant 10 ans après la mise sur le marché ou la mise en service, la documentation technique (art. 11), la documentation du système de management de la qualité (art. 17), les documents des organismes notifiés le cas échéant, et la déclaration UE de conformité (art. 47), à la disposition des autorités nationales compétentes.",
+          "ce_qui_reste_a_votre_charge": "La conservation, PAR LE FOURNISSEUR, de SA PROPRE documentation (technique, QMS, actes des organismes notifies, declaration UE) pendant 10 ans a la disposition des autorites nationales. Le registre canonique declare CAP-CONSERVATION-ETABLIE comme \"Rien. Aucune conservation n'est etablie.\" -- et la capacite existante va dans le sens OPPOSE : CAP-CONS-EFFACEMENT-SANS-RESIDU garantit l'effacement sans residu des donnees d'un compte, pas leur retention sur 10 ans."
         }
       ],
       "taches_residuelles": [
@@ -5673,7 +5780,7 @@
       },
       "profil": {
         "libelle": "provider / annex_iii_high_risk / 2028-01-01",
-        "exigences_applicables": 26,
+        "exigences_applicables": 28,
         "applicabilite_indeterminee": 0
       },
       "potentiel_theorique": {
@@ -5681,8 +5788,8 @@
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 12,
-          "non_couvertes": 9,
+          "partiellement_couvertes": 13,
+          "non_couvertes": 10,
           "hors_portee_technique": 5
         }
       },
@@ -6199,39 +6306,39 @@
       },
       "plancher": {
         "sens": "ce qui est ACQUIS — toute source inconnue comptée absente",
-        "exigences_mobilisables": 26,
+        "exigences_mobilisables": 28,
         "exigences_degradees": [],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 12,
-          "non_couvertes": 9,
+          "partiellement_couvertes": 13,
+          "non_couvertes": 10,
           "hors_portee_technique": 5
         }
       },
       "plafond": {
         "sens": "ce qui est AU MIEUX — toute source inconnue comptée disponible",
-        "exigences_mobilisables": 26,
+        "exigences_mobilisables": 28,
         "exigences_degradees": [],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 12,
-          "non_couvertes": 9,
+          "partiellement_couvertes": 13,
+          "non_couvertes": 10,
           "hors_portee_technique": 5
         }
       },
       "economie_par_scenario": {
         "prudent": {
-          "plancher_heures_evitees": 14.75,
+          "plancher_heures_evitees": 15.12,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 505.4,
+          "plancher_reference": 540.4,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 490.65,
+          "plancher_residuel": 525.28,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.009,
           "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 811.2,
+          "plancher_economies_brutes_eur": 831.68,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",
@@ -6240,15 +6347,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 14.75,
+          "plafond_heures_evitees": 15.12,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 505.4,
+          "plafond_reference": 540.4,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 490.65,
+          "plafond_residuel": 525.28,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.009,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 811.2,
+          "plafond_economies_brutes_eur": 831.68,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -6259,15 +6366,15 @@
           "plafond_alertes": []
         },
         "median": {
-          "plancher_heures_evitees": 93.03,
+          "plancher_heures_evitees": 96.43,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 794.0,
+          "plancher_reference": 844.0,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 700.97,
+          "plancher_residuel": 747.57,
           "plancher_residuel_etat": "estime",
-          "plancher_etp_libere": 0.058,
+          "plancher_etp_libere": 0.06,
           "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 6977.16,
+          "plancher_economies_brutes_eur": 7232.14,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",
@@ -6276,15 +6383,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 93.03,
+          "plafond_heures_evitees": 96.43,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 794.0,
+          "plafond_reference": 844.0,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 700.97,
+          "plafond_residuel": 747.57,
           "plafond_residuel_etat": "estime",
-          "plafond_etp_libere": 0.058,
+          "plafond_etp_libere": 0.06,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 6977.16,
+          "plafond_economies_brutes_eur": 7232.14,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -6295,15 +6402,15 @@
           "plafond_alertes": []
         },
         "optimiste": {
-          "plancher_heures_evitees": 233.43,
+          "plancher_heures_evitees": 240.23,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 1219.4,
+          "plancher_reference": 1284.4,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 985.97,
+          "plancher_residuel": 1044.17,
           "plancher_residuel_etat": "estime",
-          "plancher_etp_libere": 0.145,
+          "plancher_etp_libere": 0.149,
           "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 25677.49,
+          "plancher_economies_brutes_eur": 26425.14,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",
@@ -6312,15 +6419,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 233.43,
+          "plafond_heures_evitees": 240.23,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 1219.4,
+          "plafond_reference": 1284.4,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 985.97,
+          "plafond_residuel": 1044.17,
           "plafond_residuel_etat": "estime",
-          "plafond_etp_libere": 0.145,
+          "plafond_etp_libere": 0.149,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 25677.49,
+          "plafond_economies_brutes_eur": 26425.14,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -6632,6 +6739,26 @@
           "capacites_candidates": [],
           "besoin_de_preuve": "Que la documentation technique contient une copie de la déclaration UE de conformité visée à l'article 47.",
           "ce_qui_reste_a_votre_charge": "La declaration UE de conformite, etablie et signee par le fournisseur."
+        },
+        {
+          "exigence": "AIA-ART16-K",
+          "article": "16",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a démontré, sur requête motivée d'une autorité nationale compétente, la conformité du système aux exigences de la section 2 (articles 8 à 15).",
+          "ce_qui_reste_a_votre_charge": "Les points (b),(c),(f)-(j) de l'article -- marquage, QMS, evaluation de conformite, CE, enregistrement -- actes materiels ou reglementaires du fournisseur, hors de portee technique. Les art.9 (gestion des risques) et art.10 (gouvernance des donnees d'entrainement) de la section 2, non couverts par aucune capacite."
+        },
+        {
+          "exigence": "AIA-ART18",
+          "article": "18",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le fournisseur conserve, pendant 10 ans après la mise sur le marché ou la mise en service, la documentation technique (art. 11), la documentation du système de management de la qualité (art. 17), les documents des organismes notifiés le cas échéant, et la déclaration UE de conformité (art. 47), à la disposition des autorités nationales compétentes.",
+          "ce_qui_reste_a_votre_charge": "La conservation, PAR LE FOURNISSEUR, de SA PROPRE documentation (technique, QMS, actes des organismes notifies, declaration UE) pendant 10 ans a la disposition des autorites nationales. Le registre canonique declare CAP-CONSERVATION-ETABLIE comme \"Rien. Aucune conservation n'est etablie.\" -- et la capacite existante va dans le sens OPPOSE : CAP-CONS-EFFACEMENT-SANS-RESIDU garantit l'effacement sans residu des donnees d'un compte, pas leur retention sur 10 ans."
         }
       ],
       "taches_residuelles": [
@@ -6807,7 +6934,7 @@
       },
       "profil": {
         "libelle": "provider / annex_iii_high_risk / 2028-01-01",
-        "exigences_applicables": 26,
+        "exigences_applicables": 28,
         "applicabilite_indeterminee": 0
       },
       "potentiel_theorique": {
@@ -6815,8 +6942,8 @@
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 12,
-          "non_couvertes": 9,
+          "partiellement_couvertes": 13,
+          "non_couvertes": 10,
           "hors_portee_technique": 5
         }
       },
@@ -6841,7 +6968,7 @@
           "ou_les_nommer": "jointure/eu-ai-act/2026-12-02/jointure.json, et la matrice elle-meme -- seules autorites a les nommer"
         },
         "fourchette_serree": false,
-        "ecart_exigences_mobilisables": 12
+        "ecart_exigences_mobilisables": 13
       },
       "integrations": {
         "renseigne": false,
@@ -7282,7 +7409,7 @@
       },
       "plancher": {
         "sens": "ce qui est ACQUIS — toute source inconnue comptée absente",
-        "exigences_mobilisables": 14,
+        "exigences_mobilisables": 15,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ART72-2",
@@ -7295,25 +7422,26 @@
           "AIA-ART11",
           "AIA-ART15-1",
           "AIA-ART13",
-          "AIA-ANNEXIV-6"
+          "AIA-ANNEXIV-6",
+          "AIA-ART16-K"
         ],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
           "partiellement_couvertes": 0,
-          "non_couvertes": 21,
+          "non_couvertes": 23,
           "hors_portee_technique": 5
         }
       },
       "plafond": {
         "sens": "ce qui est AU MIEUX — toute source inconnue comptée disponible",
-        "exigences_mobilisables": 26,
+        "exigences_mobilisables": 28,
         "exigences_degradees": [],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 12,
-          "non_couvertes": 9,
+          "partiellement_couvertes": 13,
+          "non_couvertes": 10,
           "hors_portee_technique": 5
         }
       },
@@ -7321,9 +7449,9 @@
         "prudent": {
           "plancher_heures_evitees": 0.0,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 505.4,
+          "plancher_reference": 540.4,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 505.4,
+          "plancher_residuel": 540.4,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.0,
           "plancher_etp_libere_etat": "simule",
@@ -7336,15 +7464,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 14.75,
+          "plafond_heures_evitees": 15.12,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 505.4,
+          "plafond_reference": 540.4,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 490.65,
+          "plafond_residuel": 525.28,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.009,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 811.2,
+          "plafond_economies_brutes_eur": 831.68,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -7357,9 +7485,9 @@
         "median": {
           "plancher_heures_evitees": 0.0,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 794.0,
+          "plancher_reference": 844.0,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 794.0,
+          "plancher_residuel": 844.0,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.0,
           "plancher_etp_libere_etat": "simule",
@@ -7372,15 +7500,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 93.03,
+          "plafond_heures_evitees": 96.43,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 794.0,
+          "plafond_reference": 844.0,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 700.97,
+          "plafond_residuel": 747.57,
           "plafond_residuel_etat": "estime",
-          "plafond_etp_libere": 0.058,
+          "plafond_etp_libere": 0.06,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 6977.16,
+          "plafond_economies_brutes_eur": 7232.14,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -7393,9 +7521,9 @@
         "optimiste": {
           "plancher_heures_evitees": 0.0,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 1219.4,
+          "plancher_reference": 1284.4,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 1219.4,
+          "plancher_residuel": 1284.4,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.0,
           "plancher_etp_libere_etat": "simule",
@@ -7408,15 +7536,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 233.43,
+          "plafond_heures_evitees": 240.23,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 1219.4,
+          "plafond_reference": 1284.4,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 985.97,
+          "plafond_residuel": 1044.17,
           "plafond_residuel_etat": "estime",
-          "plafond_etp_libere": 0.145,
+          "plafond_etp_libere": 0.149,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 25677.49,
+          "plafond_economies_brutes_eur": 26425.14,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -7728,6 +7856,26 @@
           "capacites_candidates": [],
           "besoin_de_preuve": "Que la documentation technique contient une copie de la déclaration UE de conformité visée à l'article 47.",
           "ce_qui_reste_a_votre_charge": "La declaration UE de conformite, etablie et signee par le fournisseur."
+        },
+        {
+          "exigence": "AIA-ART16-K",
+          "article": "16",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a démontré, sur requête motivée d'une autorité nationale compétente, la conformité du système aux exigences de la section 2 (articles 8 à 15).",
+          "ce_qui_reste_a_votre_charge": "Les points (b),(c),(f)-(j) de l'article -- marquage, QMS, evaluation de conformite, CE, enregistrement -- actes materiels ou reglementaires du fournisseur, hors de portee technique. Les art.9 (gestion des risques) et art.10 (gouvernance des donnees d'entrainement) de la section 2, non couverts par aucune capacite."
+        },
+        {
+          "exigence": "AIA-ART18",
+          "article": "18",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le fournisseur conserve, pendant 10 ans après la mise sur le marché ou la mise en service, la documentation technique (art. 11), la documentation du système de management de la qualité (art. 17), les documents des organismes notifiés le cas échéant, et la déclaration UE de conformité (art. 47), à la disposition des autorités nationales compétentes.",
+          "ce_qui_reste_a_votre_charge": "La conservation, PAR LE FOURNISSEUR, de SA PROPRE documentation (technique, QMS, actes des organismes notifies, declaration UE) pendant 10 ans a la disposition des autorites nationales. Le registre canonique declare CAP-CONSERVATION-ETABLIE comme \"Rien. Aucune conservation n'est etablie.\" -- et la capacite existante va dans le sens OPPOSE : CAP-CONS-EFFACEMENT-SANS-RESIDU garantit l'effacement sans residu des donnees d'un compte, pas leur retention sur 10 ans."
         }
       ],
       "taches_residuelles": [
@@ -7905,7 +8053,7 @@
       },
       "profil": {
         "libelle": "provider / annex_iii_high_risk / 2028-01-01",
-        "exigences_applicables": 26,
+        "exigences_applicables": 28,
         "applicabilite_indeterminee": 0
       },
       "potentiel_theorique": {
@@ -7913,8 +8061,8 @@
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 12,
-          "non_couvertes": 9,
+          "partiellement_couvertes": 13,
+          "non_couvertes": 10,
           "hors_portee_technique": 5
         }
       },
@@ -8387,7 +8535,7 @@
       },
       "plancher": {
         "sens": "ce qui est ACQUIS — toute source inconnue comptée absente",
-        "exigences_mobilisables": 18,
+        "exigences_mobilisables": 19,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ART72-2",
@@ -8396,19 +8544,20 @@
           "AIA-ART15-4",
           "AIA-ART12-1-2",
           "AIA-ART11",
-          "AIA-ANNEXIV-6"
+          "AIA-ANNEXIV-6",
+          "AIA-ART16-K"
         ],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
           "partiellement_couvertes": 4,
-          "non_couvertes": 17,
+          "non_couvertes": 19,
           "hors_portee_technique": 5
         }
       },
       "plafond": {
         "sens": "ce qui est AU MIEUX — toute source inconnue comptée disponible",
-        "exigences_mobilisables": 18,
+        "exigences_mobilisables": 19,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ART72-2",
@@ -8417,27 +8566,28 @@
           "AIA-ART15-4",
           "AIA-ART12-1-2",
           "AIA-ART11",
-          "AIA-ANNEXIV-6"
+          "AIA-ANNEXIV-6",
+          "AIA-ART16-K"
         ],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
           "partiellement_couvertes": 4,
-          "non_couvertes": 17,
+          "non_couvertes": 19,
           "hors_portee_technique": 5
         }
       },
       "economie_par_scenario": {
         "prudent": {
-          "plancher_heures_evitees": 4.6,
+          "plancher_heures_evitees": 4.36,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 505.4,
+          "plancher_reference": 540.4,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 500.8,
+          "plancher_residuel": 536.04,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.003,
           "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 253.21,
+          "plancher_economies_brutes_eur": 240.04,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",
@@ -8446,15 +8596,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 4.6,
+          "plafond_heures_evitees": 4.36,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 505.4,
+          "plafond_reference": 540.4,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 500.8,
+          "plafond_residuel": 536.04,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.003,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 253.21,
+          "plafond_economies_brutes_eur": 240.04,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -8465,15 +8615,15 @@
           "plafond_alertes": []
         },
         "median": {
-          "plancher_heures_evitees": 27.88,
+          "plancher_heures_evitees": 26.79,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 794.0,
+          "plancher_reference": 844.0,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 766.12,
+          "plancher_residuel": 817.21,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.017,
           "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 2091.35,
+          "plancher_economies_brutes_eur": 2008.93,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",
@@ -8482,15 +8632,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 27.88,
+          "plafond_heures_evitees": 26.79,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 794.0,
+          "plafond_reference": 844.0,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 766.12,
+          "plafond_residuel": 817.21,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.017,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 2091.35,
+          "plafond_economies_brutes_eur": 2008.93,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -8501,15 +8651,15 @@
           "plafond_alertes": []
         },
         "optimiste": {
-          "plancher_heures_evitees": 71.87,
+          "plancher_heures_evitees": 68.44,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 1219.4,
+          "plancher_reference": 1284.4,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 1147.53,
+          "plancher_residuel": 1215.96,
           "plancher_residuel_etat": "estime",
-          "plancher_etp_libere": 0.045,
+          "plancher_etp_libere": 0.043,
           "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 7906.04,
+          "plancher_economies_brutes_eur": 7527.93,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",
@@ -8518,15 +8668,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 71.87,
+          "plafond_heures_evitees": 68.44,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 1219.4,
+          "plafond_reference": 1284.4,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 1147.53,
+          "plafond_residuel": 1215.96,
           "plafond_residuel_etat": "estime",
-          "plafond_etp_libere": 0.045,
+          "plafond_etp_libere": 0.043,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 7906.04,
+          "plafond_economies_brutes_eur": 7527.93,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -8838,6 +8988,26 @@
           "capacites_candidates": [],
           "besoin_de_preuve": "Que la documentation technique contient une copie de la déclaration UE de conformité visée à l'article 47.",
           "ce_qui_reste_a_votre_charge": "La declaration UE de conformite, etablie et signee par le fournisseur."
+        },
+        {
+          "exigence": "AIA-ART16-K",
+          "article": "16",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a démontré, sur requête motivée d'une autorité nationale compétente, la conformité du système aux exigences de la section 2 (articles 8 à 15).",
+          "ce_qui_reste_a_votre_charge": "Les points (b),(c),(f)-(j) de l'article -- marquage, QMS, evaluation de conformite, CE, enregistrement -- actes materiels ou reglementaires du fournisseur, hors de portee technique. Les art.9 (gestion des risques) et art.10 (gouvernance des donnees d'entrainement) de la section 2, non couverts par aucune capacite."
+        },
+        {
+          "exigence": "AIA-ART18",
+          "article": "18",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le fournisseur conserve, pendant 10 ans après la mise sur le marché ou la mise en service, la documentation technique (art. 11), la documentation du système de management de la qualité (art. 17), les documents des organismes notifiés le cas échéant, et la déclaration UE de conformité (art. 47), à la disposition des autorités nationales compétentes.",
+          "ce_qui_reste_a_votre_charge": "La conservation, PAR LE FOURNISSEUR, de SA PROPRE documentation (technique, QMS, actes des organismes notifies, declaration UE) pendant 10 ans a la disposition des autorites nationales. Le registre canonique declare CAP-CONSERVATION-ETABLIE comme \"Rien. Aucune conservation n'est etablie.\" -- et la capacite existante va dans le sens OPPOSE : CAP-CONS-EFFACEMENT-SANS-RESIDU garantit l'effacement sans residu des donnees d'un compte, pas leur retention sur 10 ans."
         }
       ],
       "taches_residuelles": [
