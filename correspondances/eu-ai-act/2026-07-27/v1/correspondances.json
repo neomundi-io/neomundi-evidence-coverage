@@ -574,6 +574,43 @@
       "limites": [
         "🔴 C est l endroit du reglement ou la confusion serait la plus grave : un dossier de preuves NeoMundi n est PAS une declaration de conformite, et aucun de ses niveaux ne signifie « conforme »."
       ]
+    },
+    {
+      "exigence": "AIA-ART60",
+      "statut": "candidate",
+      "couverture_du_besoin": "besoin_hors_portee_technique",
+      "capacites_candidates": [],
+      "ce_que_les_capacites_documentent": "Rien pour cet article. Aucune des 41 capacites ne redige un plan d'essai, ne le soumet a une autorite de surveillance du marche, n'enregistre un essai dans la base UE, ni ne recueille un consentement eclaire de sujets humains.",
+      "ce_qui_manque": "Le regime reglementaire entier de l'essai en conditions reelles pre-commercialisation : plan d'essai approuve, enregistrement, consentement eclaire, supervision par des personnes qualifiees, signalement d'incident.",
+      "limites": [
+        "🔴 L'hypothese initiale (coverage-113.json, 2026-12-04) comparait cet article a l'art.72 (surveillance post-marche, deja vert) -- une analogie de surface qui ne tient pas : l'art.60 est un essai BORNE, PRE-marche, fonde sur le consentement de sujets humains, pas une surveillance continue d'un systeme deja deploye.",
+        "⬜ CAP-STATION-CAMPAGNE-REPRENABLE documente une campagne de MESURE de sorties d'IA, jamais un essai reglementaire avec sujets humains."
+      ]
+    },
+    {
+      "exigence": "AIA-ART86",
+      "statut": "candidate",
+      "couverture_du_besoin": "besoin_non_couvert",
+      "capacites_candidates": [],
+      "ce_que_les_capacites_documentent": "Rien pour cet article. CAP-EVAL-JUGE-D-ANCRAGE produit un score d'ancrage dans des documents FOURNIS -- un signal de qualite de texte, pas une explication decisionnelle -- et n'est donc pas retenue comme contribution reelle apres la sonde empirique.",
+      "ce_qui_manque": "L'explication CLAIRE ET SIGNIFICATIVE du role du systeme d'IA dans la procedure decisionnelle et des elements principaux de la decision, adressee a la PERSONNE AFFECTEE. Sonde reelle executee le 2026-12-06 (POST /v1/govern, mode post-hoc, request_id 4d8339a5-357a-435f-90db-8f1b205c9357, cout fournisseur nul) sur un cas simule de refus de credit explique au demandeur : le moteur a rendu governance.decision=ALLOW avec pour motif 'stability_score=0.915, regime=STABLE' -- c'est-a-dire qu'il a juge la QUALITE LINGUISTIQUE du texte fourni, jamais si ce texte explique reellement le role du systeme ou les elements de la decision. Preuve empirique, pas seulement un raisonnement.",
+      "limites": [
+        "🔴 Demontre empiriquement le 2026-12-06 : aucune capacite ne verifie le contenu substantiel d'une explication decisionnelle individuelle.",
+        "🔴 Toutes les capacites produisent des observations pour un operateur/auditeur/developpeur, jamais une sortie adressee a une personne affectee."
+      ]
+    },
+    {
+      "exigence": "AIA-ART43",
+      "statut": "candidate",
+      "couverture_du_besoin": "besoin_partiellement_couvert",
+      "capacites_candidates": [
+        "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+      ],
+      "ce_que_les_capacites_documentent": "Un dossier de preuves assemble, qui peut etre CITE comme piece annexe dans la documentation technique (Annexe IV) soumise a l'evaluation de conformite.",
+      "ce_qui_manque": "Le choix et la conduite de la procedure d'evaluation de la conformite elle-meme (controle interne Annexe VI, ou evaluation QMS/documentation avec organisme notifie, Annexe VII) -- un acte reserve au fournisseur et/ou a l'organisme notifie. Meme raison structurelle que AIA-ART47 et AIA-ANNEXIV-8 : un dossier NeoMundi n'est, au mieux, qu'une piece citee -- jamais l'evaluation elle-meme ni son issue.",
+      "limites": [
+        "🔴 Aucune capacite ne choisit ni ne mene une procedure d'evaluation de la conformite."
+      ]
     }
   ],
   "limites": [

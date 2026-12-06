@@ -34,18 +34,18 @@
   "provenance": {
     "depot": "neomundi-io/neomundi-evidence-dossiers",
     "visibilite": "prive",
-    "ref": "origin/main",
-    "commit": "04af7d09477455eba4ca972d89e3e7b7aceaa74a",
+    "ref": "eu-ai-act-instruction-60-86-43-20261206",
+    "commit": "ab8543385ac7c1ad2e8d31826433763aec370289",
     "chemin": "referentials/eu-ai-act/2026-07-27/referential.yaml",
-    "octets": 32309,
-    "sha256": "0548035125dbc34108408f1cf0474924053d9033946e112fcf273fb279466f7e",
+    "octets": 34656,
+    "sha256": "3885a916815819a73a303e98dcdb0f7f5cc9c370e3e1768a288714ecefc64ded",
     "referential_version": "2026-07-27",
-    "referential_content_revision": "2026-12-03",
+    "referential_content_revision": "2026-12-06",
     "status_du_referentiel": "proposed"
   },
   "decomptes": {
-    "exigences": 41,
-    "articles_distincts": 19,
+    "exigences": 44,
+    "articles_distincts": 22,
     "exigences_tirees_d_une_annexe": 10,
     "annexes_distinctes": 1,
     "exigences_sans_date_pour_une_categorie": 1
@@ -1024,6 +1024,82 @@
       "besoin_de_preuve": "Que la documentation technique contient une copie de la déclaration UE de conformité visée à l'article 47.",
       "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
       "relu_le": "2026-12-01"
+    },
+    {
+      "exigence": "AIA-ART60",
+      "article": "60",
+      "paragraphe": "4",
+      "point": null,
+      "annexe": null,
+      "intitule": "Plan d'essai en conditions réelles, approuvé et enregistré, à consentement éclairé",
+      "roles": [
+        "provider"
+      ],
+      "categories": [
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [
+        "draft",
+        "submit",
+        "register",
+        "obtain_consent",
+        "oversee"
+      ],
+      "besoin_de_preuve": "Qu'un plan d'essai en conditions réelles a été soumis et approuvé par l'autorité de surveillance du marché, l'essai enregistré dans la base de données UE avec un identifiant unique, le consentement éclairé des sujets recueilli, et l'essai effectivement supervisé par des personnes qualifiées — dans la limite des six (plus six) mois prévus.",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_60",
+      "relu_le": "2026-12-06"
+    },
+    {
+      "exigence": "AIA-ART86",
+      "article": "86",
+      "paragraphe": "1",
+      "point": null,
+      "annexe": null,
+      "intitule": "Explication claire et significative d'une décision individuelle",
+      "roles": [
+        "deployer"
+      ],
+      "categories": [
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [
+        "explain"
+      ],
+      "besoin_de_preuve": "Que la personne affectée par une décision du déployeur fondée sur la sortie d'un système à haut risque (hors point 2 de l'annexe III) a obtenu une explication claire et significative du rôle du système dans la procédure décisionnelle et des éléments principaux de la décision prise.",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_86",
+      "relu_le": "2026-12-06"
+    },
+    {
+      "exigence": "AIA-ART43",
+      "article": "43",
+      "paragraphe": "1",
+      "point": null,
+      "annexe": null,
+      "intitule": "Procédure d'évaluation de la conformité (contrôle interne ou organisme notifié)",
+      "roles": [
+        "provider"
+      ],
+      "categories": [
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [
+        "assess"
+      ],
+      "besoin_de_preuve": "Que le fournisseur a choisi et suivi l'une des procédures d'évaluation de la conformité prévues (contrôle interne, annexe VI ; ou évaluation du système de gestion de la qualité et de la documentation technique avec un organisme notifié, annexe VII), selon les conditions de l'article 43(1).",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_43",
+      "relu_le": "2026-12-06"
     }
   ],
   "limites": [
