@@ -934,8 +934,9 @@ jobs:
 
       # 🔴 La page de LECTURE ne montre jamais un scenario sans sa fourchette.
       # Elle annoncait 93,03 h et ne nommait ni `prudent` ni `optimiste` --
-      # zero occurrence des deux -- alors que l etendue honnete va de 14,75 h a
-      # 233,43 h. Un seul nombre se lit comme bien plus solide qu il n est.
+      # zero occurrence des deux -- alors que l etendue honnete va de 14,97 h a
+      # 240,93 h (26-12-06 : instruction des 10 derniers articles candidats,
+      # 14,75/233,43 avant). Un seul nombre se lit comme bien plus solide qu il n est.
       - name: la page de lecture montre les TROIS scenarios et leur ecart
         run: |
           python -c "
@@ -946,7 +947,7 @@ jobs:
               n = page.count(s)
               assert n >= len(PROFILS), (s, n)
           assert page.count('trois scénarios') == len(PROFILS)
-          assert '14,75' in page and '233,43' in page
+          assert '14,97' in page and '240,93' in page
           assert page.count('zéro dans les trois') == 3
           assert page.count('l’apparence d’une mesure') == len(PROFILS)
           print(len(PROFILS), 'fiches, chacune avec ses trois scenarios et son ecart')
@@ -1044,8 +1045,9 @@ jobs:
       # et elle ne doit pas pouvoir regresser en silence.
       #
       # Le proxy rendait 4,39 h pour un client sans connecteur mesurable. La
-      # verite depend de ses AUTRES sources : 14,75 h avec campagnes, 0,00 h
-      # sans rien. Le proxy se trompait dans les DEUX sens.
+      # verite depend de ses AUTRES sources : 14,97 h avec campagnes (14,75 h
+      # avant le 2026-12-06), 0,00 h sans rien. Le proxy se trompait dans les
+      # DEUX sens.
       - name: le proxy sous-estimait de 70 pourcent, et ne pouvait jamais rendre zero
         run: |
           python -c "
@@ -1074,7 +1076,7 @@ jobs:
               )
               f = joindre(s, perim, rap, matrice, registre)
               return f, calculer(contribution_sous_situation(f, perim, borne), catalogue, jeu)
-          PROXY_OBSERVE, PROXY_REFUSE = 14.75, 4.39
+          PROXY_OBSERVE, PROXY_REFUSE = 14.97, 4.39
           f1, r1 = heures((refuse,), 'disponible', 'disponible', 'plancher')
           f2, r2 = heures((refuse,), 'indisponible', 'indisponible', 'plancher')
           f3, r3 = heures((observe,), 'inconnu', 'inconnu', 'plancher')
@@ -1231,7 +1233,7 @@ jobs:
       - name: les artefacts actifs declarent la MEME provenance
         run: python scripts/verifier_provenances.py
 
-      # 🔴 `EVIDENCE-PRODUIT-07`. Les 41 correspondances de la couche 4 sont le
+      # 🔴 `EVIDENCE-PRODUIT-07`. Les 51 correspondances de la couche 4 sont le
       # denominateur de l axe 2 et l entree du moteur economique : elles
       # composent CHAQUE heure annoncee. Elles etaient le seul artefact derive
       # sans provenance -- on ne pouvait pas dire de quelle revision du
@@ -1256,7 +1258,7 @@ jobs:
       # 🔴 `EVIDENCE-PRODUIT-01`, le chiffre que la derive cachait. Le compte
       # reste EXACT, jamais `>=` : un nombre qui ne peut plus baisser ne
       # detecte plus une perte.
-      - name: l axe d exhaustivite vaut 19 sur 119, et 41 exigences
+      - name: l axe d exhaustivite vaut 28 sur 119, et 51 exigences
         run: |
           python -c "
           import json
@@ -1264,11 +1266,11 @@ jobs:
           d = json.loads(Path('corpus/eu-ai-act/2026-07-27/analyse.json')
                          .read_text(encoding='utf-8'))['decomptes']
           assert d['articles_du_corpus'] == 119, d
-          assert d['articles_avec_exigences_extraites'] == 19, d
-          assert d['exigences_atomiques'] == 41, d
+          assert d['articles_avec_exigences_extraites'] == 28, d
+          assert d['exigences_atomiques'] == 51, d
           e = json.loads(Path('corpus/eu-ai-act/2026-07-27/exigences.json')
                          .read_text(encoding='utf-8'))['decomptes']
-          assert e['exigences'] == 41 and e['articles_distincts'] == 19, e
+          assert e['exigences'] == 51 and e['articles_distincts'] == 28, e
           print('axe 1 =', d['articles_avec_exigences_extraites'], '/',
                 d['articles_du_corpus'], 'pour', d['exigences_atomiques'], 'exigences')
           "
