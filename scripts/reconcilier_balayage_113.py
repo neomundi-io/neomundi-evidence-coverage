@@ -191,7 +191,6 @@ def reconcilier(
 
         entries_mapping = mapping.get(n, [])
         pertinent = cat != "hors_perimetre"
-        a_une_exigence_couche3 = bool(entries_mapping)
 
         # Une contradiction reelle : la couche 3 dit "couvert/documente" alors
         # que le balayage public dit hors-perimetre, SANS qu aucune note
