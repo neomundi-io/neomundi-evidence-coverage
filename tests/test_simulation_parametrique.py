@@ -226,11 +226,17 @@ def test_les_QUATRE_granularites_rendent_des_denominateurs_DIFFERENTS(
     contrib, _catalogue, _jeux = materiel
     d = contrib.denominateurs_par_granularite()
     assert set(d) == set(GRANULARITES_DE_PREUVE)
-    assert d["par_exigence"] == 26
-    assert d["par_signature_de_preuve"] == 25
-    assert d["par_intersection_de_preuve"] == 15
+    # Porte de 26 a 29 le 2026-12-06 : art. 20 et 21-1/21-2 instruits.
+    assert d["par_exigence"] == 29
+    # Porte de 25 a 28 le 2026-12-06 : art. 20, 21-1, 21-2 instruits.
+    assert d["par_signature_de_preuve"] == 28
+    # Porte de 15 a 17 le 2026-12-06 : art. 20, 21-1, 21-2 instruits.
+    assert d["par_intersection_de_preuve"] == 17
     # 🔴 Plus que `par_exigence` : compter par capacité AUGMENTERAIT la charge.
-    assert d["par_capacite_mobilisee"] == 38
+    # Porte de 38 a 40 le 2026-12-06 : art. 20 et 21-2 (sans capacite, chacun
+    # sa propre unite) ; art. 21-1 reutilise CAP-EVIDENCE-ASSEMBLAGE-DE-
+    # DOSSIER, deja mobilisee ailleurs -- pas d'unite supplementaire pour lui.
+    assert d["par_capacite_mobilisee"] == 40
     assert d["par_capacite_mobilisee"] > d["par_exigence"]
 
 
@@ -263,12 +269,17 @@ def test_une_exigence_SANS_capacite_est_toujours_SA_PROPRE_unite(materiel) -> No
         for x in contrib.lignes
         if not x.capacites_candidates
     ]
-    assert len(sans_preuve) == 14
+    # Porte de 14 a 16 le 2026-12-06 : art. 20 (hors_portee_technique) et
+    # art. 21-2 (non_couvert) n'ont ni l'un ni l'autre de capacite candidate.
+    assert len(sans_preuve) == 16
     groupes = dict(contrib.groupes_de_preuve("par_intersection_de_preuve"))
     propres = [
         c for c in groupes if c.startswith("sans-preuve-partagee::")
     ]
-    assert len(propres) == 14
+    # Porte de 14 a 16 le 2026-12-06 : art. 20 et 21-2 instruits, tous deux
+    # sans capacite candidate. Contribution.groupes_de_preuve() le declare
+    # lui-meme : "Jamais une unite commune vide -- chacune est la sienne."
+    assert len(propres) == 16
     assert all(len(groupes[c]) == 1 for c in propres)
 
 
@@ -329,7 +340,8 @@ def test_le_resultat_DECLARE_sa_granularite_et_sa_part(materiel) -> None:
     rendu = calculer(contrib, catalogue, jeux["median"]).decomptes()
     assert rendu["granularite_de_preuve"] == "par_intersection_de_preuve"
     assert rendu["part_incrementale_sur_preuve_partagee"] == 0.25
-    assert rendu["exigences_partageant_une_preuve"] == 11
+    # Porte de 11 a 12 le 2026-12-06 : art. 21-2 partage la raison de l'art. 19.
+    assert rendu["exigences_partageant_une_preuve"] == 12
 
 
 # --------------------------------------------------------------------------

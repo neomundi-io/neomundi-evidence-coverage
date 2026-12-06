@@ -34,7 +34,7 @@ def cascade():
 # --------------------------------------------------------------------------
 
 
-def test_la_cascade_est_119_113_19_0(cascade) -> None:
+def test_la_cascade_est_119_119_21_0(cascade) -> None:
     """🔴 Les quatre marches, et aucune ne se deduit d une autre.
 
     | date | cascade | cause |
@@ -42,16 +42,17 @@ def test_la_cascade_est_119_113_19_0(cascade) -> None:
     | 2026-12-02 | 119 / 113 / 17 / 0 | `analyse.json` etait epingle a une revision perimee -- `EVIDENCE-PRODUIT-01` |
     | 2026-12-02 | 119 / 113 / **19** / 0 | reconciliation de la provenance, sans travail nouveau |
     | 2026-12-03 | 119 / **119** / 19 / 0 | les six articles INSERES par 2026/1744 sont analyses sur l acte modificatif |
+    | 2026-12-06 | 119 / 119 / **21** / 0 | articles 20 et 21 (21-1, 21-2) instruits sur le texte officiel |
 
     🔴 La marche `analyse` atteint le denominateur. ⚠ Cela ne veut PAS dire que
-    le corpus est interprete : la marche `interpretation` reste a **19**, et
+    le corpus est interprete : la marche `interpretation` reste a **21**, et
     `validation_juridique` a **0**. Une analyse mecanique complete n est pas une
     interpretation, et une interpretation n est pas une validation.
     """
     assert cascade.denominateur == 119
     assert cascade.numerateur("inventaire") == 119
     assert cascade.numerateur("analyse") == 119
-    assert cascade.numerateur("interpretation") == 19
+    assert cascade.numerateur("interpretation") == 21
     assert cascade.numerateur("validation_juridique") == 0
 
 
@@ -172,8 +173,10 @@ def test_la_file_etroite_est_un_PLANCHER_et_l_elargie_la_borne(cascade) -> None:
     # il arrivait PREMIER de la file STRICT avec 9 obligations. ⚠ L article 113
     # est « Entry into force and application » : il ne porte AUCUNE obligation
     # substantielle, et l instruction aurait commence par lui.
-    assert plancher == 32
-    assert elargie == 80
+    # | 2026-12-06 | 30 | 78 | art. 20 et 21 interpretes : deux articles de
+    # plus sortent de la file, meme sens que le 2026-12-02 |
+    assert plancher == 30
+    assert elargie == 78
     assert plancher < elargie, (
         "la file elargie doit contenir l etroite : un article a operateur nomme "
         "porte par construction du normatif"

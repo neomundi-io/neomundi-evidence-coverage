@@ -48,20 +48,24 @@ def axe(corpus):
 # --------------------------------------------------------------------------
 
 
-def test_l_axe_1_vaut_19_sur_119(axe) -> None:
+def test_l_axe_1_vaut_21_sur_119(axe) -> None:
     """🔴 Le premier chiffre reel du Goal, et il est bas.
 
     La demonstration visee presente « les 113 articles analyses ». Le constat
-    du 2026-12-02 est **19 articles sur 119**, pour **41** exigences atomiques.
+    du 2026-12-02 est 19 articles sur 119, pour 41 exigences atomiques.
     L ecart n est pas une mauvaise nouvelle a cacher : c est la mesure qui dit
     ou est le travail.
+
+    🔴 Porte a **21 articles sur 119**, pour **44** exigences atomiques, le
+    2026-12-06 : les articles 20 et 21 instruits (21 en deux exigences, 21-1
+    et 21-2).
 
     ⚠ Le compte reste EXACT, jamais `>=` : un nombre qui ne peut plus baisser
     ne detecte plus une perte.
     """
-    assert axe.articles.numerateur == 19
+    assert axe.articles.numerateur == 21
     assert axe.articles.denominateur == 119
-    assert axe.exigences_atomiques == 41
+    assert axe.exigences_atomiques == 44
 
 
 def test_les_30_exigences_ne_font_PAS_30_sur_119(axe) -> None:
@@ -118,7 +122,8 @@ def test_le_taux_ne_voyage_jamais_sans_ses_deux_termes(axe) -> None:
     """Un pourcentage se recopie ; ses deux termes, non."""
     assert axe.articles.signifie
     assert "conformite" in axe.articles.signifie
-    assert axe.articles.taux == pytest.approx(19 / 119)
+    # Porte de 19/119 a 21/119 le 2026-12-06 : art. 20 et 21 instruits.
+    assert axe.articles.taux == pytest.approx(21 / 119)
 
 
 # --------------------------------------------------------------------------

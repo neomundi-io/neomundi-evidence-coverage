@@ -1,1036 +1,1108 @@
 {
-  "document": "exigences-et-applicabilite",
-  "schema_version": 1,
-  "corpus_id": "eu-ai-act",
-  "corpus_version": "2026-07-27",
-  "ce_que_ce_fichier_est": "Les exigences atomiques du referentiel de la couche 3, avec leur applicabilite -- roles, categories de systeme, dates par categorie -- et leur BESOIN DE PREUVE. C est une EXTRACTION declaree, pas une analyse : le contenu reste l interpretation de la couche 3.",
-  "vocabulaire_ferme": {
-    "roles": [
-      "provider",
-      "deployer",
-      "gpai_provider",
-      "gpai_systemic_provider",
-      "importer",
-      "distributor"
-    ],
-    "categories": [
-      "annex_iii_high_risk",
-      "annex_i_high_risk",
-      "gpai",
-      "gpai_systemic",
-      "transparency_only",
-      "other"
-    ]
-  },
-  "dates_d_application_du_referentiel": {
-    "prohibitions_initial": "2025-02-02",
-    "gpai_rules": "2025-08-02",
-    "general_provisions": "2026-08-02",
-    "additional_prohibitions_and_art50_transitional": "2026-12-02",
-    "national_sandboxes": "2027-08-02",
-    "annex_iii_high_risk": "2027-12-02",
-    "annex_i_high_risk": "2028-08-02"
-  },
-  "provenance": {
-    "depot": "neomundi-io/neomundi-evidence-dossiers",
-    "visibilite": "prive",
-    "ref": "origin/main",
-    "commit": "04af7d09477455eba4ca972d89e3e7b7aceaa74a",
-    "chemin": "referentials/eu-ai-act/2026-07-27/referential.yaml",
-    "octets": 32309,
-    "sha256": "0548035125dbc34108408f1cf0474924053d9033946e112fcf273fb279466f7e",
-    "referential_version": "2026-07-27",
-    "referential_content_revision": "2026-12-03",
-    "status_du_referentiel": "proposed"
-  },
-  "decomptes": {
-    "exigences": 41,
-    "articles_distincts": 19,
-    "exigences_tirees_d_une_annexe": 10,
-    "annexes_distinctes": 1,
-    "exigences_sans_date_pour_une_categorie": 1
-  },
-  "exigences": [
-    {
-      "exigence": "AIA-ART72-1",
-      "article": "72",
-      "paragraphe": "1",
-      "point": null,
-      "annexe": null,
-      "intitule": "Établir et documenter un système de surveillance après commercialisation",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Que le fournisseur a établi et documenté un système de surveillance après commercialisation, proportionné à la nature des technologies employées et aux risques du système.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_72",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART72-2",
-      "article": "72",
-      "paragraphe": "2",
-      "point": null,
-      "annexe": null,
-      "intitule": "Collecter, documenter et analyser les données de performance sur tout le cycle de vie",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [
-        "collect",
-        "document",
-        "analyse"
-      ],
-      "besoin_de_preuve": "Que des données pertinentes sur la performance du système ont été collectées de façon active et systématique, documentées et analysées tout au long du cycle de vie, permettant d'évaluer la conformité continue aux exigences du chapitre III section 2.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_72",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART72-3",
-      "article": "72",
-      "paragraphe": "3",
-      "point": null,
-      "annexe": null,
-      "intitule": "Plan de surveillance, partie de la documentation technique",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Un plan de surveillance après commercialisation, faisant partie de la documentation technique de l'annexe IV.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_72",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ANNEXIV-9",
-      "article": "11",
-      "paragraphe": null,
-      "point": "9",
-      "annexe": "IV",
-      "intitule": "Description du système d'évaluation de la performance post-commercialisation",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Description détaillée du système en place pour évaluer la performance du système d'IA en phase post-commercialisation, dont le plan.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ANNEXIV-2G",
-      "article": "11",
-      "paragraphe": null,
-      "point": "2(g)",
-      "annexe": "IV",
-      "intitule": "Procédures de validation et d'essai ; métriques employées",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Les procédures de validation et d'essai employées, les données d'essai et leurs principales caractéristiques, et les métriques employées pour mesurer l'exactitude, la robustesse et la conformité.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART26-5",
-      "article": "26",
-      "paragraphe": "5",
-      "point": null,
-      "annexe": null,
-      "intitule": "Le déployeur surveille le fonctionnement sur la base de la notice",
-      "roles": [
-        "deployer"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Que le déployeur a surveillé le fonctionnement du système sur la base de la notice d'utilisation, et informé le fournisseur puis les autorités en cas de risque ou d'incident grave.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_26",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART26-6",
-      "article": "26",
-      "paragraphe": "6",
-      "point": null,
-      "annexe": null,
-      "intitule": "Le déployeur conserve les journaux au moins six mois",
-      "roles": [
-        "deployer"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Conservation des journaux générés automatiquement par le système, dans la mesure où ils sont sous le contrôle du déployeur, pour une durée appropriée et d'au moins six mois.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_26",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART15-3",
-      "article": "15",
-      "paragraphe": "3",
-      "point": null,
-      "annexe": null,
-      "intitule": "Déclarer les niveaux et les métriques d'exactitude dans la notice",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Les niveaux d'exactitude et les métriques d'exactitude pertinentes sont déclarés dans la notice d'utilisation accompagnant le système.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_15",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART15-4",
-      "article": "15",
-      "paragraphe": "4",
-      "point": null,
-      "annexe": null,
-      "intitule": "Résilience aux erreurs, défaillances et incohérences",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Résilience aux erreurs, défaillances et incohérences pouvant survenir, et pour les systèmes à apprentissage continu, atténuation des boucles de rétroaction.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_15",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART14",
-      "article": "14",
-      "paragraphe": "1",
-      "point": null,
-      "annexe": null,
-      "intitule": "Surveillance humaine effective",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Que le système est conçu et développé de façon à permettre une surveillance humaine effective pendant son utilisation.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_14",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART12-1-2",
-      "article": "12",
-      "paragraphe": "1-2",
-      "point": null,
-      "annexe": null,
-      "intitule": "Enregistrement automatique d'événements sur la durée de vie",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Que le système permet techniquement l'enregistrement automatique d'événements sur sa durée de vie, aux fins d'identifier les situations à risque, de faciliter la surveillance post-commercialisation et de surveiller le fonctionnement.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_12",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART19",
-      "article": "19",
-      "paragraphe": "1",
-      "point": null,
-      "annexe": null,
-      "intitule": "Le fournisseur conserve les journaux générés automatiquement",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Conservation par le fournisseur des journaux générés automatiquement par ses systèmes à haut risque.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_19",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART73",
-      "article": "73",
-      "paragraphe": "1, 2, 3, 4",
-      "point": null,
-      "annexe": null,
-      "intitule": "Signalement des incidents graves",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Signalement de tout incident grave aux autorités de surveillance du marché, dans les délais prescrits.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_73",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART9",
-      "article": "9",
-      "paragraphe": "1, 2",
-      "point": null,
-      "annexe": null,
-      "intitule": "Système de gestion des risques",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Un système de gestion des risques établi, mis en œuvre, documenté et maintenu, itératif sur tout le cycle de vie.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_9",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART55-1A",
-      "article": "55",
-      "paragraphe": "1(a)",
-      "point": null,
-      "annexe": null,
-      "intitule": "Évaluation de modèle et essais contradictoires documentés",
-      "roles": [
-        "gpai_systemic_provider"
-      ],
-      "categories": [
-        "gpai_systemic"
-      ],
-      "applicable_depuis": {
-        "gpai_systemic": "2026-08-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Évaluation du modèle selon des protocoles et outils normalisés reflétant l'état de l'art, dont la conduite et la documentation d'essais contradictoires.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_55",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART55-1C",
-      "article": "55",
-      "paragraphe": "1(c)",
-      "point": null,
-      "annexe": null,
-      "intitule": "Suivre, documenter et signaler les incidents graves",
-      "roles": [
-        "gpai_systemic_provider"
-      ],
-      "categories": [
-        "gpai_systemic"
-      ],
-      "applicable_depuis": {
-        "gpai_systemic": "2026-08-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Suivi, documentation et signalement sans délai injustifié au Bureau de l'IA des informations pertinentes sur les incidents graves.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_55",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART53-1A",
-      "article": "53",
-      "paragraphe": "1(a)",
-      "point": null,
-      "annexe": null,
-      "intitule": "Documentation technique du modèle, dont les résultats d'évaluation",
-      "roles": [
-        "gpai_provider"
-      ],
-      "categories": [
-        "gpai",
-        "gpai_systemic"
-      ],
-      "applicable_depuis": {
-        "gpai": "2025-08-02"
-      },
-      "categories_sans_date": [
-        "gpai_systemic"
-      ],
-      "verbes": [],
-      "besoin_de_preuve": "Documentation technique du modèle, dont le processus d'entraînement et d'essai et les résultats de son évaluation.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_53",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ANNEXIV-3",
-      "article": "11",
-      "paragraphe": null,
-      "point": "3",
-      "annexe": "IV",
-      "intitule": "Capacités, limites de performance et résultats non intentionnels prévisibles",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Description des capacités et des limites de performance du système, des degrés d'exactitude pour les personnes ou groupes visés, et des résultats non intentionnels raisonnablement prévisibles.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ANNEXIV-4",
-      "article": "11",
-      "paragraphe": null,
-      "point": "4",
-      "annexe": "IV",
-      "intitule": "Pertinence des métriques de performance pour ce système",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Démonstration que les métriques de performance retenues sont pertinentes pour le système considéré et pour son usage prévu.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART11",
-      "article": "11",
-      "paragraphe": "1",
-      "point": null,
-      "annexe": null,
-      "intitule": "Documentation technique conforme à l'annexe IV",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Documentation technique établie avant la mise sur le marché, tenue à jour, contenant au minimum les éléments de l'annexe IV.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART15-1",
-      "article": "15",
-      "paragraphe": "1",
-      "point": null,
-      "annexe": null,
-      "intitule": "Niveau approprié d'exactitude, de robustesse et de cybersécurité",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Que le système atteint un niveau approprié d'exactitude, de robustesse et de cybersécurité, et qu'il se comporte de façon constante à cet égard sur tout son cycle de vie.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_15",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART12-3",
-      "article": "12",
-      "paragraphe": "3",
-      "point": null,
-      "annexe": null,
-      "intitule": "Journalisation minimale spécifique (annexe III, point 1(a))",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Pour les systèmes de l'annexe III point 1(a) : période d'usage, base de données de référence utilisée, données d'entrée appariées, et identité des personnes ayant vérifié les résultats.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_12",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART55-1B",
-      "article": "55",
-      "paragraphe": "1(b)",
-      "point": null,
-      "annexe": null,
-      "intitule": "Évaluer et atténuer les risques systémiques",
-      "roles": [
-        "gpai_systemic_provider"
-      ],
-      "categories": [
-        "gpai_systemic"
-      ],
-      "applicable_depuis": {
-        "gpai_systemic": "2026-08-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Évaluation et atténuation des risques systémiques possibles à l'échelle de l'Union, y compris leurs sources, découlant du modèle.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_55",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART17",
-      "article": "17",
-      "paragraphe": "1",
-      "point": null,
-      "annexe": null,
-      "intitule": "Système de management de la qualité",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Système de management de la qualité documenté, couvrant notamment les stratégies de conformité, la conception, la vérification, le contrôle qualité et le système de surveillance après commercialisation.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_17",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART55-1D",
-      "article": "55",
-      "paragraphe": "1(d)",
-      "point": null,
-      "annexe": null,
-      "intitule": "Protection de cybersécurité du modèle et de son infrastructure",
-      "roles": [
-        "gpai_systemic_provider"
-      ],
-      "categories": [
-        "gpai_systemic"
-      ],
-      "applicable_depuis": {
-        "gpai_systemic": "2026-08-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Niveau adéquat de protection de cybersécurité du modèle et de l'infrastructure physique qui le sert.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_55",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART10",
-      "article": "10",
-      "paragraphe": "1",
-      "point": null,
-      "annexe": null,
-      "intitule": "Gouvernance des données d'entraînement, de validation et d'essai",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Pratiques de gouvernance et de gestion des jeux de données d'entraînement, de validation et d'essai, portant notamment sur leur pertinence, leur représentativité et l'examen des biais.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_10",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART13",
-      "article": "13",
-      "paragraphe": "1",
-      "point": null,
-      "annexe": null,
-      "intitule": "Transparence et notice d'utilisation",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Conception et notice d'utilisation permettant aux déployeurs d'interpréter la sortie du système et de l'utiliser de façon appropriée.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_13",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART27",
-      "article": "27",
-      "paragraphe": "1",
-      "point": null,
-      "annexe": null,
-      "intitule": "Analyse d'impact sur les droits fondamentaux",
-      "roles": [
-        "deployer"
-      ],
-      "categories": [
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Pour les déployeurs visés : analyse de l'impact sur les droits fondamentaux, préalable au déploiement, décrivant les processus, les catégories de personnes concernées et les risques spécifiques.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_27",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART50",
-      "article": "50",
-      "paragraphe": "1(2)(4)",
-      "point": null,
-      "annexe": null,
-      "intitule": "Information de la personne, marquage machine, divulgation des hypertrucages",
-      "roles": [
-        "deployer",
-        "provider"
-      ],
-      "categories": [
-        "transparency_only"
-      ],
-      "applicable_depuis": {
-        "transparency_only": "2026-08-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Information de la personne qu'elle interagit avec un système d'IA ; marquage lisible par machine des contenus générés ; divulgation des contenus constituant des hypertrucages.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_50",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART6-1A-1C",
-      "article": "6",
-      "paragraphe": "1a–1c",
-      "point": null,
-      "annexe": null,
-      "intitule": "Qualification comme composant de sécurité",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "other"
-      ],
-      "applicable_depuis": {
-        "other": "2026-07-27"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Détermination de la qualification du système au regard des critères des paragraphes 1a à 1c, introduits par le règlement (UE) 2026/1744.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_6",
-      "relu_le": "2026-11-27"
-    },
-    {
-      "exigence": "AIA-ART23-3",
-      "article": "23",
-      "paragraphe": "3",
-      "point": null,
-      "annexe": null,
-      "intitule": "Apposer son identification sur le système et sa documentation",
-      "roles": [
-        "importer"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Que l'importateur a indiqué son nom, sa raison sociale ou sa marque déposée, et une adresse de contact, sur le système à haut risque et sur son emballage ou la documentation qui l'accompagne.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_23",
-      "relu_le": "2026-12-01"
-    },
-    {
-      "exigence": "AIA-ART23-5",
-      "article": "23",
-      "paragraphe": "5",
-      "point": null,
-      "annexe": null,
-      "intitule": "Conserver dix ans le certificat, les instructions et la déclaration UE",
-      "roles": [
-        "importer"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Que l'importateur conserve, pendant dix ans à compter de la mise sur le marché ou de la mise en service, une copie du certificat délivré par l'organisme notifié le cas échéant, des instructions d'utilisation et de la déclaration UE de conformité.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_23",
-      "relu_le": "2026-12-01"
-    },
-    {
-      "exigence": "AIA-ART23-6",
-      "article": "23",
-      "paragraphe": "6",
-      "point": null,
-      "annexe": null,
-      "intitule": "Fournir sur demande motivée l'information et la documentation de conformité",
-      "roles": [
-        "importer"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Que l'importateur a fourni aux autorités compétentes, sur demande motivée, toute information et documentation nécessaires à démontrer la conformité du système, et qu'il assure que la documentation technique peut leur être mise à disposition.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_23",
-      "relu_le": "2026-12-01"
-    },
-    {
-      "exigence": "AIA-ART24-1",
-      "article": "24",
-      "paragraphe": "1",
-      "point": null,
-      "annexe": null,
-      "intitule": "Vérifier marquage CE, déclaration UE et instructions avant mise à disposition",
-      "roles": [
-        "distributor"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Que le distributeur a vérifié, AVANT de rendre le système disponible, qu'il porte le marquage CE requis, qu'il est accompagné d'une copie de la déclaration UE de conformité et des instructions d'utilisation, et que le fournisseur et l'importateur ont rempli leurs obligations respectives.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_24",
-      "relu_le": "2026-12-01"
-    },
-    {
-      "exigence": "AIA-ART24-6",
-      "article": "24",
-      "paragraphe": "6",
-      "point": null,
-      "annexe": null,
-      "intitule": "Fournir sur demande motivée l'information sur son action de distribution",
-      "roles": [
-        "distributor"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Que le distributeur a fourni à l'autorité compétente, sur demande motivée, toute information et documentation relatives à son action de distribution, et qu'il coopère à toute mesure prise au sujet du système.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_24",
-      "relu_le": "2026-12-01"
-    },
-    {
-      "exigence": "AIA-ANNEXIV-1",
-      "article": "11",
-      "paragraphe": null,
-      "point": "1",
-      "annexe": "IV",
-      "intitule": "Documentation technique — description générale du système",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Que la documentation technique porte une description générale du système : finalité prévue, fournisseur et version ; interactions avec du matériel ou du logiciel extérieurs ; versions de logiciel ou de micrologiciel et exigences de mise à jour ; formes de mise sur le marché ; matériel visé ; aspect externe lorsque le système est un composant de produit ; interface fournie au déployeur et instructions d'utilisation.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
-      "relu_le": "2026-12-01"
-    },
-    {
-      "exigence": "AIA-ANNEXIV-2A-2F",
-      "article": "11",
-      "paragraphe": null,
-      "point": "2 (a) à (f)",
-      "annexe": "IV",
-      "intitule": "Documentation technique — conception et processus de développement",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Que la documentation technique décrit les méthodes et étapes de développement, y compris le recours à des systèmes pré-entraînés ; les spécifications de conception, la logique générale et les choix clés avec leur justification ; l'architecture du système ; les exigences de données sous forme de fiches décrivant les jeux d'entraînement ; l'évaluation des mesures de surveillance humaine requises par l'article 14 ; et, le cas échéant, les changements prédéterminés du système et de sa performance.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
-      "relu_le": "2026-12-01"
-    },
-    {
-      "exigence": "AIA-ANNEXIV-5",
-      "article": "11",
-      "paragraphe": null,
-      "point": "5",
-      "annexe": "IV",
-      "intitule": "Documentation technique — système de gestion des risques",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Que la documentation technique porte une description détaillée du système de gestion des risques établi conformément à l'article 9.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
-      "relu_le": "2026-12-01"
-    },
-    {
-      "exigence": "AIA-ANNEXIV-6",
-      "article": "11",
-      "paragraphe": null,
-      "point": "6",
-      "annexe": "IV",
-      "intitule": "Documentation technique — changements au long du cycle de vie",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Que la documentation technique décrit les changements pertinents apportés au système par le fournisseur au long de son cycle de vie.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
-      "relu_le": "2026-12-01"
-    },
-    {
-      "exigence": "AIA-ANNEXIV-7",
-      "article": "11",
-      "paragraphe": null,
-      "point": "7",
-      "annexe": "IV",
-      "intitule": "Documentation technique — normes harmonisées appliquées",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Que la documentation technique porte la liste des normes harmonisées appliquées en tout ou en partie, avec leurs références publiées au Journal officiel de l'Union européenne — et, lorsqu'aucune n'est appliquée, la description des solutions retenues pour satisfaire aux exigences.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
-      "relu_le": "2026-12-01"
-    },
-    {
-      "exigence": "AIA-ANNEXIV-8",
-      "article": "11",
-      "paragraphe": null,
-      "point": "8",
-      "annexe": "IV",
-      "intitule": "Documentation technique — copie de la déclaration UE de conformité",
-      "roles": [
-        "provider"
-      ],
-      "categories": [
-        "annex_i_high_risk",
-        "annex_iii_high_risk"
-      ],
-      "applicable_depuis": {
-        "annex_i_high_risk": "2028-08-02",
-        "annex_iii_high_risk": "2027-12-02"
-      },
-      "categories_sans_date": [],
-      "verbes": [],
-      "besoin_de_preuve": "Que la documentation technique contient une copie de la déclaration UE de conformité visée à l'article 47.",
-      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
-      "relu_le": "2026-12-01"
-    }
+ "document": "exigences-et-applicabilite",
+ "schema_version": 1,
+ "corpus_id": "eu-ai-act",
+ "corpus_version": "2026-07-27",
+ "ce_que_ce_fichier_est": "Les exigences atomiques du referentiel de la couche 3, avec leur applicabilite -- roles, categories de systeme, dates par categorie -- et leur BESOIN DE PREUVE. C est une EXTRACTION declaree, pas une analyse : le contenu reste l interpretation de la couche 3.",
+ "vocabulaire_ferme": {
+  "roles": [
+   "provider",
+   "deployer",
+   "gpai_provider",
+   "gpai_systemic_provider",
+   "importer",
+   "distributor"
   ],
-  "limites": [
-    "🔴 `status: proposed` et aucune relecture juridique. Les roles, les categories et les dates sont l interpretation de la couche 3, et elles ENGAGENT quand elles sont publiees -- pas avant.",
-    "🔴 Les dates sont celles du referentiel, lui-meme etabli sur un MIROIR non officiel pour les textes d article. Le corpus, lui, est collationne sur le Journal officiel ; les deux ne sont pas au meme niveau de preuve.",
-    "⚠ Une categorie declaree SANS date rend une applicabilite INDETERMINEE. Elle est nommee dans `categories_sans_date` et jamais comblee par une date voisine : l annexe I echoit HUIT MOIS apres l annexe III.",
-    "⚠ Aucune CONDITION d applicabilite autre que role, categorie et date n est portee ici, parce que le referentiel n en porte pas. L article 6 de 2026/1744 a pourtant introduit des conditions de qualification (composant de securite, aspects non lies a la securite) et l article 17 une proportionnalite a la TAILLE du fournisseur. Ces dimensions manquent, et leur absence est une LACUNE du referentiel, pas une absence de condition.",
-    "⚠ Les trente exigences couvrent dix-sept articles sur cent dix-neuf. Le denominateur d applicabilite est donc celui de l INTERPRETATION faite, pas celui du reglement."
+  "categories": [
+   "annex_iii_high_risk",
+   "annex_i_high_risk",
+   "gpai",
+   "gpai_systemic",
+   "transparency_only",
+   "other"
   ]
+ },
+ "dates_d_application_du_referentiel": {
+  "prohibitions_initial": "2025-02-02",
+  "gpai_rules": "2025-08-02",
+  "general_provisions": "2026-08-02",
+  "additional_prohibitions_and_art50_transitional": "2026-12-02",
+  "national_sandboxes": "2027-08-02",
+  "annex_iii_high_risk": "2027-12-02",
+  "annex_i_high_risk": "2028-08-02"
+ },
+ "provenance": {
+  "depot": "neomundi-io/neomundi-evidence-dossiers",
+  "visibilite": "prive",
+  "ref": "origin/main",
+  "commit": "04af7d09477455eba4ca972d89e3e7b7aceaa74a",
+  "chemin": "referentials/eu-ai-act/2026-07-27/referential.yaml",
+  "octets": 32309,
+  "sha256": "0548035125dbc34108408f1cf0474924053d9033946e112fcf273fb279466f7e",
+  "referential_version": "2026-07-27",
+  "referential_content_revision": "2026-12-03",
+  "status_du_referentiel": "proposed"
+ },
+ "decomptes": {
+  "exigences": 44,
+  "articles_distincts": 21,
+  "exigences_tirees_d_une_annexe": 10,
+  "annexes_distinctes": 1,
+  "exigences_sans_date_pour_une_categorie": 1
+ },
+ "exigences": [
+  {
+   "exigence": "AIA-ART72-1",
+   "article": "72",
+   "paragraphe": "1",
+   "point": null,
+   "annexe": null,
+   "intitule": "Établir et documenter un système de surveillance après commercialisation",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Que le fournisseur a établi et documenté un système de surveillance après commercialisation, proportionné à la nature des technologies employées et aux risques du système.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_72",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART72-2",
+   "article": "72",
+   "paragraphe": "2",
+   "point": null,
+   "annexe": null,
+   "intitule": "Collecter, documenter et analyser les données de performance sur tout le cycle de vie",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [
+    "collect",
+    "document",
+    "analyse"
+   ],
+   "besoin_de_preuve": "Que des données pertinentes sur la performance du système ont été collectées de façon active et systématique, documentées et analysées tout au long du cycle de vie, permettant d'évaluer la conformité continue aux exigences du chapitre III section 2.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_72",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART72-3",
+   "article": "72",
+   "paragraphe": "3",
+   "point": null,
+   "annexe": null,
+   "intitule": "Plan de surveillance, partie de la documentation technique",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Un plan de surveillance après commercialisation, faisant partie de la documentation technique de l'annexe IV.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_72",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ANNEXIV-9",
+   "article": "11",
+   "paragraphe": null,
+   "point": "9",
+   "annexe": "IV",
+   "intitule": "Description du système d'évaluation de la performance post-commercialisation",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Description détaillée du système en place pour évaluer la performance du système d'IA en phase post-commercialisation, dont le plan.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ANNEXIV-2G",
+   "article": "11",
+   "paragraphe": null,
+   "point": "2(g)",
+   "annexe": "IV",
+   "intitule": "Procédures de validation et d'essai ; métriques employées",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Les procédures de validation et d'essai employées, les données d'essai et leurs principales caractéristiques, et les métriques employées pour mesurer l'exactitude, la robustesse et la conformité.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART26-5",
+   "article": "26",
+   "paragraphe": "5",
+   "point": null,
+   "annexe": null,
+   "intitule": "Le déployeur surveille le fonctionnement sur la base de la notice",
+   "roles": [
+    "deployer"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Que le déployeur a surveillé le fonctionnement du système sur la base de la notice d'utilisation, et informé le fournisseur puis les autorités en cas de risque ou d'incident grave.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_26",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART26-6",
+   "article": "26",
+   "paragraphe": "6",
+   "point": null,
+   "annexe": null,
+   "intitule": "Le déployeur conserve les journaux au moins six mois",
+   "roles": [
+    "deployer"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Conservation des journaux générés automatiquement par le système, dans la mesure où ils sont sous le contrôle du déployeur, pour une durée appropriée et d'au moins six mois.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_26",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART15-3",
+   "article": "15",
+   "paragraphe": "3",
+   "point": null,
+   "annexe": null,
+   "intitule": "Déclarer les niveaux et les métriques d'exactitude dans la notice",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Les niveaux d'exactitude et les métriques d'exactitude pertinentes sont déclarés dans la notice d'utilisation accompagnant le système.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_15",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART15-4",
+   "article": "15",
+   "paragraphe": "4",
+   "point": null,
+   "annexe": null,
+   "intitule": "Résilience aux erreurs, défaillances et incohérences",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Résilience aux erreurs, défaillances et incohérences pouvant survenir, et pour les systèmes à apprentissage continu, atténuation des boucles de rétroaction.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_15",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART14",
+   "article": "14",
+   "paragraphe": "1",
+   "point": null,
+   "annexe": null,
+   "intitule": "Surveillance humaine effective",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Que le système est conçu et développé de façon à permettre une surveillance humaine effective pendant son utilisation.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_14",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART12-1-2",
+   "article": "12",
+   "paragraphe": "1-2",
+   "point": null,
+   "annexe": null,
+   "intitule": "Enregistrement automatique d'événements sur la durée de vie",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Que le système permet techniquement l'enregistrement automatique d'événements sur sa durée de vie, aux fins d'identifier les situations à risque, de faciliter la surveillance post-commercialisation et de surveiller le fonctionnement.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_12",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART19",
+   "article": "19",
+   "paragraphe": "1",
+   "point": null,
+   "annexe": null,
+   "intitule": "Le fournisseur conserve les journaux générés automatiquement",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Conservation par le fournisseur des journaux générés automatiquement par ses systèmes à haut risque.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_19",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART73",
+   "article": "73",
+   "paragraphe": "1, 2, 3, 4",
+   "point": null,
+   "annexe": null,
+   "intitule": "Signalement des incidents graves",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Signalement de tout incident grave aux autorités de surveillance du marché, dans les délais prescrits.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_73",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART9",
+   "article": "9",
+   "paragraphe": "1, 2",
+   "point": null,
+   "annexe": null,
+   "intitule": "Système de gestion des risques",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Un système de gestion des risques établi, mis en œuvre, documenté et maintenu, itératif sur tout le cycle de vie.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_9",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART55-1A",
+   "article": "55",
+   "paragraphe": "1(a)",
+   "point": null,
+   "annexe": null,
+   "intitule": "Évaluation de modèle et essais contradictoires documentés",
+   "roles": [
+    "gpai_systemic_provider"
+   ],
+   "categories": [
+    "gpai_systemic"
+   ],
+   "applicable_depuis": {
+    "gpai_systemic": "2026-08-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Évaluation du modèle selon des protocoles et outils normalisés reflétant l'état de l'art, dont la conduite et la documentation d'essais contradictoires.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_55",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART55-1C",
+   "article": "55",
+   "paragraphe": "1(c)",
+   "point": null,
+   "annexe": null,
+   "intitule": "Suivre, documenter et signaler les incidents graves",
+   "roles": [
+    "gpai_systemic_provider"
+   ],
+   "categories": [
+    "gpai_systemic"
+   ],
+   "applicable_depuis": {
+    "gpai_systemic": "2026-08-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Suivi, documentation et signalement sans délai injustifié au Bureau de l'IA des informations pertinentes sur les incidents graves.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_55",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART53-1A",
+   "article": "53",
+   "paragraphe": "1(a)",
+   "point": null,
+   "annexe": null,
+   "intitule": "Documentation technique du modèle, dont les résultats d'évaluation",
+   "roles": [
+    "gpai_provider"
+   ],
+   "categories": [
+    "gpai",
+    "gpai_systemic"
+   ],
+   "applicable_depuis": {
+    "gpai": "2025-08-02"
+   },
+   "categories_sans_date": [
+    "gpai_systemic"
+   ],
+   "verbes": [],
+   "besoin_de_preuve": "Documentation technique du modèle, dont le processus d'entraînement et d'essai et les résultats de son évaluation.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_53",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ANNEXIV-3",
+   "article": "11",
+   "paragraphe": null,
+   "point": "3",
+   "annexe": "IV",
+   "intitule": "Capacités, limites de performance et résultats non intentionnels prévisibles",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Description des capacités et des limites de performance du système, des degrés d'exactitude pour les personnes ou groupes visés, et des résultats non intentionnels raisonnablement prévisibles.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ANNEXIV-4",
+   "article": "11",
+   "paragraphe": null,
+   "point": "4",
+   "annexe": "IV",
+   "intitule": "Pertinence des métriques de performance pour ce système",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Démonstration que les métriques de performance retenues sont pertinentes pour le système considéré et pour son usage prévu.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART11",
+   "article": "11",
+   "paragraphe": "1",
+   "point": null,
+   "annexe": null,
+   "intitule": "Documentation technique conforme à l'annexe IV",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Documentation technique établie avant la mise sur le marché, tenue à jour, contenant au minimum les éléments de l'annexe IV.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_11",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART15-1",
+   "article": "15",
+   "paragraphe": "1",
+   "point": null,
+   "annexe": null,
+   "intitule": "Niveau approprié d'exactitude, de robustesse et de cybersécurité",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Que le système atteint un niveau approprié d'exactitude, de robustesse et de cybersécurité, et qu'il se comporte de façon constante à cet égard sur tout son cycle de vie.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_15",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART12-3",
+   "article": "12",
+   "paragraphe": "3",
+   "point": null,
+   "annexe": null,
+   "intitule": "Journalisation minimale spécifique (annexe III, point 1(a))",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Pour les systèmes de l'annexe III point 1(a) : période d'usage, base de données de référence utilisée, données d'entrée appariées, et identité des personnes ayant vérifié les résultats.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_12",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART55-1B",
+   "article": "55",
+   "paragraphe": "1(b)",
+   "point": null,
+   "annexe": null,
+   "intitule": "Évaluer et atténuer les risques systémiques",
+   "roles": [
+    "gpai_systemic_provider"
+   ],
+   "categories": [
+    "gpai_systemic"
+   ],
+   "applicable_depuis": {
+    "gpai_systemic": "2026-08-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Évaluation et atténuation des risques systémiques possibles à l'échelle de l'Union, y compris leurs sources, découlant du modèle.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_55",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART17",
+   "article": "17",
+   "paragraphe": "1",
+   "point": null,
+   "annexe": null,
+   "intitule": "Système de management de la qualité",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Système de management de la qualité documenté, couvrant notamment les stratégies de conformité, la conception, la vérification, le contrôle qualité et le système de surveillance après commercialisation.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_17",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART55-1D",
+   "article": "55",
+   "paragraphe": "1(d)",
+   "point": null,
+   "annexe": null,
+   "intitule": "Protection de cybersécurité du modèle et de son infrastructure",
+   "roles": [
+    "gpai_systemic_provider"
+   ],
+   "categories": [
+    "gpai_systemic"
+   ],
+   "applicable_depuis": {
+    "gpai_systemic": "2026-08-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Niveau adéquat de protection de cybersécurité du modèle et de l'infrastructure physique qui le sert.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_55",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART10",
+   "article": "10",
+   "paragraphe": "1",
+   "point": null,
+   "annexe": null,
+   "intitule": "Gouvernance des données d'entraînement, de validation et d'essai",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Pratiques de gouvernance et de gestion des jeux de données d'entraînement, de validation et d'essai, portant notamment sur leur pertinence, leur représentativité et l'examen des biais.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_10",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART13",
+   "article": "13",
+   "paragraphe": "1",
+   "point": null,
+   "annexe": null,
+   "intitule": "Transparence et notice d'utilisation",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Conception et notice d'utilisation permettant aux déployeurs d'interpréter la sortie du système et de l'utiliser de façon appropriée.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_13",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART27",
+   "article": "27",
+   "paragraphe": "1",
+   "point": null,
+   "annexe": null,
+   "intitule": "Analyse d'impact sur les droits fondamentaux",
+   "roles": [
+    "deployer"
+   ],
+   "categories": [
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Pour les déployeurs visés : analyse de l'impact sur les droits fondamentaux, préalable au déploiement, décrivant les processus, les catégories de personnes concernées et les risques spécifiques.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_27",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART50",
+   "article": "50",
+   "paragraphe": "1(2)(4)",
+   "point": null,
+   "annexe": null,
+   "intitule": "Information de la personne, marquage machine, divulgation des hypertrucages",
+   "roles": [
+    "deployer",
+    "provider"
+   ],
+   "categories": [
+    "transparency_only"
+   ],
+   "applicable_depuis": {
+    "transparency_only": "2026-08-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Information de la personne qu'elle interagit avec un système d'IA ; marquage lisible par machine des contenus générés ; divulgation des contenus constituant des hypertrucages.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_50",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART6-1A-1C",
+   "article": "6",
+   "paragraphe": "1a–1c",
+   "point": null,
+   "annexe": null,
+   "intitule": "Qualification comme composant de sécurité",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "other"
+   ],
+   "applicable_depuis": {
+    "other": "2026-07-27"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Détermination de la qualification du système au regard des critères des paragraphes 1a à 1c, introduits par le règlement (UE) 2026/1744.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_6",
+   "relu_le": "2026-11-27"
+  },
+  {
+   "exigence": "AIA-ART23-3",
+   "article": "23",
+   "paragraphe": "3",
+   "point": null,
+   "annexe": null,
+   "intitule": "Apposer son identification sur le système et sa documentation",
+   "roles": [
+    "importer"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Que l'importateur a indiqué son nom, sa raison sociale ou sa marque déposée, et une adresse de contact, sur le système à haut risque et sur son emballage ou la documentation qui l'accompagne.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_23",
+   "relu_le": "2026-12-01"
+  },
+  {
+   "exigence": "AIA-ART23-5",
+   "article": "23",
+   "paragraphe": "5",
+   "point": null,
+   "annexe": null,
+   "intitule": "Conserver dix ans le certificat, les instructions et la déclaration UE",
+   "roles": [
+    "importer"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Que l'importateur conserve, pendant dix ans à compter de la mise sur le marché ou de la mise en service, une copie du certificat délivré par l'organisme notifié le cas échéant, des instructions d'utilisation et de la déclaration UE de conformité.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_23",
+   "relu_le": "2026-12-01"
+  },
+  {
+   "exigence": "AIA-ART23-6",
+   "article": "23",
+   "paragraphe": "6",
+   "point": null,
+   "annexe": null,
+   "intitule": "Fournir sur demande motivée l'information et la documentation de conformité",
+   "roles": [
+    "importer"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Que l'importateur a fourni aux autorités compétentes, sur demande motivée, toute information et documentation nécessaires à démontrer la conformité du système, et qu'il assure que la documentation technique peut leur être mise à disposition.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_23",
+   "relu_le": "2026-12-01"
+  },
+  {
+   "exigence": "AIA-ART24-1",
+   "article": "24",
+   "paragraphe": "1",
+   "point": null,
+   "annexe": null,
+   "intitule": "Vérifier marquage CE, déclaration UE et instructions avant mise à disposition",
+   "roles": [
+    "distributor"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Que le distributeur a vérifié, AVANT de rendre le système disponible, qu'il porte le marquage CE requis, qu'il est accompagné d'une copie de la déclaration UE de conformité et des instructions d'utilisation, et que le fournisseur et l'importateur ont rempli leurs obligations respectives.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_24",
+   "relu_le": "2026-12-01"
+  },
+  {
+   "exigence": "AIA-ART24-6",
+   "article": "24",
+   "paragraphe": "6",
+   "point": null,
+   "annexe": null,
+   "intitule": "Fournir sur demande motivée l'information sur son action de distribution",
+   "roles": [
+    "distributor"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Que le distributeur a fourni à l'autorité compétente, sur demande motivée, toute information et documentation relatives à son action de distribution, et qu'il coopère à toute mesure prise au sujet du système.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_24",
+   "relu_le": "2026-12-01"
+  },
+  {
+   "exigence": "AIA-ANNEXIV-1",
+   "article": "11",
+   "paragraphe": null,
+   "point": "1",
+   "annexe": "IV",
+   "intitule": "Documentation technique — description générale du système",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Que la documentation technique porte une description générale du système : finalité prévue, fournisseur et version ; interactions avec du matériel ou du logiciel extérieurs ; versions de logiciel ou de micrologiciel et exigences de mise à jour ; formes de mise sur le marché ; matériel visé ; aspect externe lorsque le système est un composant de produit ; interface fournie au déployeur et instructions d'utilisation.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+   "relu_le": "2026-12-01"
+  },
+  {
+   "exigence": "AIA-ANNEXIV-2A-2F",
+   "article": "11",
+   "paragraphe": null,
+   "point": "2 (a) à (f)",
+   "annexe": "IV",
+   "intitule": "Documentation technique — conception et processus de développement",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Que la documentation technique décrit les méthodes et étapes de développement, y compris le recours à des systèmes pré-entraînés ; les spécifications de conception, la logique générale et les choix clés avec leur justification ; l'architecture du système ; les exigences de données sous forme de fiches décrivant les jeux d'entraînement ; l'évaluation des mesures de surveillance humaine requises par l'article 14 ; et, le cas échéant, les changements prédéterminés du système et de sa performance.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+   "relu_le": "2026-12-01"
+  },
+  {
+   "exigence": "AIA-ANNEXIV-5",
+   "article": "11",
+   "paragraphe": null,
+   "point": "5",
+   "annexe": "IV",
+   "intitule": "Documentation technique — système de gestion des risques",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Que la documentation technique porte une description détaillée du système de gestion des risques établi conformément à l'article 9.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+   "relu_le": "2026-12-01"
+  },
+  {
+   "exigence": "AIA-ANNEXIV-6",
+   "article": "11",
+   "paragraphe": null,
+   "point": "6",
+   "annexe": "IV",
+   "intitule": "Documentation technique — changements au long du cycle de vie",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Que la documentation technique décrit les changements pertinents apportés au système par le fournisseur au long de son cycle de vie.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+   "relu_le": "2026-12-01"
+  },
+  {
+   "exigence": "AIA-ANNEXIV-7",
+   "article": "11",
+   "paragraphe": null,
+   "point": "7",
+   "annexe": "IV",
+   "intitule": "Documentation technique — normes harmonisées appliquées",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Que la documentation technique porte la liste des normes harmonisées appliquées en tout ou en partie, avec leurs références publiées au Journal officiel de l'Union européenne — et, lorsqu'aucune n'est appliquée, la description des solutions retenues pour satisfaire aux exigences.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+   "relu_le": "2026-12-01"
+  },
+  {
+   "exigence": "AIA-ANNEXIV-8",
+   "article": "11",
+   "paragraphe": null,
+   "point": "8",
+   "annexe": "IV",
+   "intitule": "Documentation technique — copie de la déclaration UE de conformité",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Que la documentation technique contient une copie de la déclaration UE de conformité visée à l'article 47.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
+   "relu_le": "2026-12-01"
+  },
+  {
+   "exigence": "AIA-ART20",
+   "article": "20",
+   "paragraphe": "1, 2",
+   "point": null,
+   "annexe": null,
+   "intitule": "Le fournisseur prend des actions correctives et informe les autorites",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Que le fournisseur, estimant son systeme non conforme, l'a mis en conformite, retire, desactive ou rappele, en a informe distributeurs/deployeurs, et -- en cas de risque au sens de l'article 79(1) -- a investigue les causes et informe les autorites de surveillance du marche et l'organisme notifie.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_20",
+   "relu_le": "2026-12-06"
+  },
+  {
+   "exigence": "AIA-ART21-1",
+   "article": "21",
+   "paragraphe": "1",
+   "point": null,
+   "annexe": null,
+   "intitule": "Le fournisseur fournit a l'autorite l'information et la documentation demontrant la conformite",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Que le fournisseur a fourni, sur demande motivee d'une autorite competente, toute l'information et la documentation necessaires pour demontrer la conformite du systeme aux exigences de la Section 2.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_21",
+   "relu_le": "2026-12-06"
+  },
+  {
+   "exigence": "AIA-ART21-2",
+   "article": "21",
+   "paragraphe": "2",
+   "point": null,
+   "annexe": null,
+   "intitule": "Le fournisseur donne a l'autorite l'acces aux journaux generes automatiquement",
+   "roles": [
+    "provider"
+   ],
+   "categories": [
+    "annex_i_high_risk",
+    "annex_iii_high_risk"
+   ],
+   "applicable_depuis": {
+    "annex_i_high_risk": "2028-08-02",
+    "annex_iii_high_risk": "2027-12-02"
+   },
+   "categories_sans_date": [],
+   "verbes": [],
+   "besoin_de_preuve": "Que le fournisseur a donne, sur demande motivee d'une autorite competente, acces aux journaux generes automatiquement par le systeme (vises a l'article 12(1)), dans la mesure ou ils sont sous son controle.",
+   "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_21",
+   "relu_le": "2026-12-06"
+  }
+ ],
+ "limites": [
+  "🔴 `status: proposed` et aucune relecture juridique. Les roles, les categories et les dates sont l interpretation de la couche 3, et elles ENGAGENT quand elles sont publiees -- pas avant.",
+  "🔴 Les dates sont celles du referentiel, lui-meme etabli sur un MIROIR non officiel pour les textes d article. Le corpus, lui, est collationne sur le Journal officiel ; les deux ne sont pas au meme niveau de preuve.",
+  "⚠ Une categorie declaree SANS date rend une applicabilite INDETERMINEE. Elle est nommee dans `categories_sans_date` et jamais comblee par une date voisine : l annexe I echoit HUIT MOIS apres l annexe III.",
+  "⚠ Aucune CONDITION d applicabilite autre que role, categorie et date n est portee ici, parce que le referentiel n en porte pas. L article 6 de 2026/1744 a pourtant introduit des conditions de qualification (composant de securite, aspects non lies a la securite) et l article 17 une proportionnalite a la TAILLE du fournisseur. Ces dimensions manquent, et leur absence est une LACUNE du referentiel, pas une absence de condition.",
+  "⚠ Les trente exigences couvrent dix-sept articles sur cent dix-neuf. Le denominateur d applicabilite est donc celui de l INTERPRETATION faite, pas celui du reglement."
+ ]
 }

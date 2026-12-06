@@ -147,17 +147,21 @@ def test_les_correspondances_ACTIVES_portent_une_provenance() -> None:
     assert provenance["ce_que_cette_provenance_N_ETABLIT_PAS"]
 
 
-def test_l_axe_1_est_desormais_19_sur_119_et_41_exigences() -> None:
-    """Le chiffre que la dérive cachait. ⚠ Exact, jamais `>=`."""
+def test_l_axe_1_est_desormais_21_sur_119_et_44_exigences() -> None:
+    """Le chiffre que la dérive cachait. ⚠ Exact, jamais `>=`.
+
+    Porte de 19/41 a 21/44 le 2026-12-06 : articles 20 et 21 (en deux
+    exigences, 21-1 et 21-2) instruits sur le texte officiel.
+    """
     analyse = _lire(CORPUS / "analyse.json")["decomptes"]
     assert analyse["articles_du_corpus"] == 119
-    assert analyse["articles_avec_exigences_extraites"] == 19
-    assert analyse["articles_non_analyses"] == 100
-    assert analyse["exigences_atomiques"] == 41
+    assert analyse["articles_avec_exigences_extraites"] == 21
+    assert analyse["articles_non_analyses"] == 98
+    assert analyse["exigences_atomiques"] == 44
     # 🔴 Et l'accord avec son voisin, qui est tout l'objet du lot.
     exigences = _lire(CORPUS / "exigences.json")["decomptes"]
-    assert exigences["exigences"] == 41
-    assert exigences["articles_distincts"] == 19
+    assert exigences["exigences"] == 44
+    assert exigences["articles_distincts"] == 21
 
 
 # ---------------------------------------- 3. aucun décompte retapé dans la prose

@@ -64,7 +64,8 @@ def rapprochement(registre):
 
 
 def test_les_trente_exigences_sont_extraites_avec_leur_vocabulaire(exigences) -> None:
-    assert len(exigences.lignes) == 41
+    # Porte de 41 a 44 le 2026-12-06 : articles 20 et 21 (1 et 2) instruits.
+    assert len(exigences.lignes) == 44
     assert exigences.roles == (
         "provider", "deployer", "gpai_provider", "gpai_systemic_provider",
         "importer", "distributor",
@@ -139,7 +140,9 @@ def test_AUJOURD_HUI_un_fournisseur_annexe_III_n_a_AUCUNE_exigence_applicable(
     resultat = perimetre(exigences, profil)
     decomptes = resultat.decomptes()
     assert decomptes["denominateur_axe_2"] == 0
-    assert decomptes["par_statut"]["pas_encore_applicable"] == 26
+    # Porte de 26 a 29 le 2026-12-06 : art. 20 et 21-1/21-2 sont role=provider,
+    # categorie=annex_iii_high_risk, donc pas_encore_applicable comme les autres.
+    assert decomptes["par_statut"]["pas_encore_applicable"] == 29
     assert decomptes["par_statut"]["applicable"] == 0
 
 
@@ -152,7 +155,9 @@ def test_l_annexe_I_echoit_HUIT_MOIS_apres_l_annexe_III(exigences) -> None:
     annexe_i = perimetre(
         exigences, exigences.profil("provider", "annex_i_high_risk", au_debut_2028)
     )
-    assert annexe_iii.denominateur_axe_2 == 26
+    # Porte de 26 a 29 le 2026-12-06 : art. 20 et 21-1/21-2 instruits, memes
+    # role/categorie que les autres exigences provider/annex_iii.
+    assert annexe_iii.denominateur_axe_2 == 29
     assert annexe_i.denominateur_axe_2 == 0, (
         "l annexe I ne s applique qu au 2028-08-02 : un applicable ici "
         "signifierait qu une date a ete empruntee a l annexe III"
@@ -161,7 +166,9 @@ def test_l_annexe_I_echoit_HUIT_MOIS_apres_l_annexe_III(exigences) -> None:
         exigences, exigences.profil("provider", "annex_i_high_risk", date(2028, 9, 1))
     )
     # Porte de 19 a 25 le 2026-12-01 avec les six points d annexe IV.
-    assert plus_tard.denominateur_axe_2 == 25
+    # Porte de 25 a 28 le 2026-12-06 : art. 20 et 21-1/21-2 portent
+    # categorie annex_i_high_risk comme les autres exigences provider.
+    assert plus_tard.denominateur_axe_2 == 28
 
 
 def test_l_applicabilite_INDETERMINEE_sort_a_cote_et_jamais_dedans(exigences) -> None:
@@ -184,7 +191,7 @@ def test_chaque_exigence_recoit_UN_statut_et_une_RAISON(exigences) -> None:
     profil = exigences.profil("deployer", "annex_iii_high_risk", date(2028, 1, 1))
     resultat = perimetre(exigences, profil)
     assert len(resultat.lignes) == len(exigences.lignes)
-    assert sum(resultat.decomptes()["par_statut"].values()) == 41
+    assert sum(resultat.decomptes()["par_statut"].values()) == 44
     for ligne in resultat.lignes:
         assert ligne.statut in STATUTS_D_APPLICABILITE
         assert ligne.raison.strip(), ligne.exigence
@@ -202,7 +209,9 @@ def test_le_role_est_examine_AVANT_la_categorie(exigences) -> None:
     # ⚠ Porte de 41 a 38 : l importateur porte desormais TROIS exigences
     # applicables, la ou il en portait zero. Un role declare au vocabulaire
     # et jamais employe promettait ce qu il ne tenait pas.
-    assert resultat.decomptes()["par_statut"]["hors_role"] == 38
+    # Porte de 38 a 41 le 2026-12-06 : art. 20 et 21-1/21-2 sont role=provider,
+    # donc hors_role pour un importateur, comme les autres exigences provider.
+    assert resultat.decomptes()["par_statut"]["hors_role"] == 41
     assert resultat.decomptes()["par_statut"]["hors_categorie"] == 0
 
 
@@ -216,10 +225,14 @@ def test_AUCUNE_exigence_n_a_son_besoin_ENTIEREMENT_couvert(rapprochement) -> No
     compte = rapprochement.decomptes()["par_couverture"]
     assert compte["besoin_entierement_couvert"] == 0
     # Porte de 14 a 15 : UNE seule des onze nouvelles exigences contribue.
-    assert compte["besoin_partiellement_couvert"] == 15
-    assert compte["besoin_non_couvert"] == 14
-    assert compte["besoin_hors_portee_technique"] == 12
-    assert sum(compte.values()) == 41
+    # Porte le 2026-12-06 (art. 20, 21-1, 21-2 instruits) : art. 21-1 contribue
+    # (CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER, meme limite que l'art. 13) ;
+    # art. 21-2 est besoin_non_couvert (memes journaux que l'art. 19) ;
+    # art. 20 est besoin_hors_portee_technique (action corrective du tiers).
+    assert compte["besoin_partiellement_couvert"] == 16
+    assert compte["besoin_non_couvert"] == 15
+    assert compte["besoin_hors_portee_technique"] == 13
+    assert sum(compte.values()) == 44
 
 
 def test_aucune_ligne_ne_se_pretend_validee_juridiquement(rapprochement) -> None:
@@ -434,11 +447,12 @@ def test_l_axe_2_est_VENTILE_et_jamais_somme(exigences, rapprochement) -> None:
     profil = exigences.profil("provider", "annex_iii_high_risk", date(2028, 1, 1))
     resultat = contribution(perimetre(exigences, profil), rapprochement)
     decomptes = resultat.decomptes()
-    assert decomptes["denominateur_exigences_applicables"] == 26
+    # Porte de 26 a 29 le 2026-12-06 : art. 20 et 21-1/21-2 instruits.
+    assert decomptes["denominateur_exigences_applicables"] == 29
     assert decomptes["entierement_couvertes"] == 0
-    assert decomptes["partiellement_couvertes"] == 12
-    assert decomptes["non_couvertes"] == 9
-    assert decomptes["hors_portee_technique"] == 5
+    assert decomptes["partiellement_couvertes"] == 13
+    assert decomptes["non_couvertes"] == 10
+    assert decomptes["hors_portee_technique"] == 6
     # 🔴 Aucune cle ne porte une somme des deux contributives.
     assert "contributives" not in decomptes
     assert "couvertes" not in decomptes

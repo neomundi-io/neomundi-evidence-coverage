@@ -1,595 +1,633 @@
 {
-  "document": "correspondances-candidates-exigence-capacite",
-  "schema_version": 2,
-  "corpus_id": "eu-ai-act",
-  "corpus_version": "2026-07-27",
-  "provenance": {
-    "depot": "neomundi-io/neomundi-evidence-dossiers",
-    "visibilite": "prive",
-    "ref": "origin/main",
-    "commit": "04af7d09477455eba4ca972d89e3e7b7aceaa74a",
-    "chemin": "referentials/eu-ai-act/2026-07-27/referential.yaml",
-    "octets": 32309,
-    "sha256": "0548035125dbc34108408f1cf0474924053d9033946e112fcf273fb279466f7e",
-    "referential_version": "2026-07-27",
-    "referential_content_revision": "2026-12-03",
-    "status_du_referentiel": "proposed",
-    "ce_que_cette_provenance_N_ETABLIT_PAS": "🔴 Que les correspondances aient ete INSTRUITES en regardant cette revision. Leur contenu est un jugement humain, et aucun controle mecanique ne peut l attester. Ce qui est etabli est plus modeste : la revision qu elles DECLARENT viser, et toute divergence avec les autres artefacts actifs fait desormais echouer `verifier_provenances.py`."
+ "document": "correspondances-candidates-exigence-capacite",
+ "schema_version": 2,
+ "corpus_id": "eu-ai-act",
+ "corpus_version": "2026-07-27",
+ "provenance": {
+  "depot": "neomundi-io/neomundi-evidence-dossiers",
+  "visibilite": "prive",
+  "ref": "origin/main",
+  "commit": "04af7d09477455eba4ca972d89e3e7b7aceaa74a",
+  "chemin": "referentials/eu-ai-act/2026-07-27/referential.yaml",
+  "octets": 32309,
+  "sha256": "0548035125dbc34108408f1cf0474924053d9033946e112fcf273fb279466f7e",
+  "referential_version": "2026-07-27",
+  "referential_content_revision": "2026-12-03",
+  "status_du_referentiel": "proposed",
+  "ce_que_cette_provenance_N_ETABLIT_PAS": "🔴 Que les correspondances aient ete INSTRUITES en regardant cette revision. Leur contenu est un jugement humain, et aucun controle mecanique ne peut l attester. Ce qui est etabli est plus modeste : la revision qu elles DECLARENT viser, et toute divergence avec les autres artefacts actifs fait desormais echouer `verifier_provenances.py`."
+ },
+ "correspondances_version": "v1",
+ "ce_que_ce_fichier_est": "Les correspondances CANDIDATES entre chaque exigence atomique et les capacites REELLES de NeoMundi, avec la couverture du BESOIN DE PREUVE, ce qui manque, et les limites. Chaque ligne est une hypothese TECHNIQUE, et aucune n est juridiquement validee.",
+ "ce_que_ce_fichier_N_EST_PAS": [
+  "🔴 Ce n est PAS une couverture documentaire au sens de la couche 3. Celle-la se calcule sur des OBSERVATIONS reelles, exigence par exigence, et porte les cinq niveaux fermes du contrat du dossier. Celle-ci est POTENTIELLE : elle dit ce que les capacites pourraient documenter, sans aucune observation. Les deux vocabulaires sont DISJOINTS a dessein, et un test le verifie.",
+  "🔴 Ce n est PAS une evaluation de conformite. Une exigence dont le besoin de preuve est entierement couvert n est pas une exigence satisfaite : il reste a produire la preuve, a la verifier, et a ce qu un juriste dise que la correspondance tient.",
+  "🔴 Ce n est PAS valide juridiquement. Le domaine de `statut` ne porte qu une valeur -- `candidate` -- et le chargeur refuse toute pretention de validation sans preuve de relecture."
+ ],
+ "etats_declares": {
+  "statut": {
+   "candidate": "hypothese technique, etablie par NOUS, revisable, et SANS valeur juridique. 🔴 C est le seul statut declare a ce jour."
   },
-  "correspondances_version": "v1",
-  "ce_que_ce_fichier_est": "Les correspondances CANDIDATES entre chaque exigence atomique et les capacites REELLES de NeoMundi, avec la couverture du BESOIN DE PREUVE, ce qui manque, et les limites. Chaque ligne est une hypothese TECHNIQUE, et aucune n est juridiquement validee.",
-  "ce_que_ce_fichier_N_EST_PAS": [
-    "🔴 Ce n est PAS une couverture documentaire au sens de la couche 3. Celle-la se calcule sur des OBSERVATIONS reelles, exigence par exigence, et porte les cinq niveaux fermes du contrat du dossier. Celle-ci est POTENTIELLE : elle dit ce que les capacites pourraient documenter, sans aucune observation. Les deux vocabulaires sont DISJOINTS a dessein, et un test le verifie.",
-    "🔴 Ce n est PAS une evaluation de conformite. Une exigence dont le besoin de preuve est entierement couvert n est pas une exigence satisfaite : il reste a produire la preuve, a la verifier, et a ce qu un juriste dise que la correspondance tient.",
-    "🔴 Ce n est PAS valide juridiquement. Le domaine de `statut` ne porte qu une valeur -- `candidate` -- et le chargeur refuse toute pretention de validation sans preuve de relecture."
-  ],
-  "etats_declares": {
-    "statut": {
-      "candidate": "hypothese technique, etablie par NOUS, revisable, et SANS valeur juridique. 🔴 C est le seul statut declare a ce jour."
-    },
-    "couverture_du_besoin": {
-      "besoin_entierement_couvert": "les capacites citees, si elles sont mobilisees, documentent la TOTALITE de l element documentaire attendu",
-      "besoin_partiellement_couvert": "elles en documentent une PART, et ce qui manque est nomme",
-      "besoin_non_couvert": "aucune capacite ne documente cet element, et la raison est nommee",
-      "besoin_hors_portee_technique": "l element attendu est organisationnel, procedural ou juridique : aucune mesure runtime ne peut l etablir"
-    }
-  },
-  "methode": {
-    "comment_la_couverture_est_jugee": "En confrontant le `besoin_de_preuve` de l exigence -- extrait du referentiel de la couche 3 -- aux capacites COMPTABILISEES du registre canonique. Une capacite SANS temoin ne peut pas etre citee : le chargeur la refuse.",
-    "pourquoi_ce_qui_manque_est_toujours_nomme": "🔴 Une couverture partielle sans la part manquante se lit comme une couverture. Nommer ce qui manque est ce qui rend la ligne utile au client : cela lui dit ce qu il doit produire lui-meme.",
-    "le_cas_de_l_article_72_2": "🔴 L exemple qui resume tout le dispositif. L exigence porte TROIS verbes -- collecter, documenter, ANALYSER. NeoMundi collecte et documente. La capacite d ANALYSER existe dans le registre canonique, declaree SANS TEMOIN, et le chargeur interdit donc de la citer ici. La part manquante n est pas une omission de notre part : c est une capacite inexistante, et le dispositif rend impossible de faire comme si elle existait."
-  },
-  "correspondances": [
-    {
-      "exigence": "AIA-ART72-1",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_partiellement_couvert",
-      "capacites_candidates": [
-        "CAP-MES-ABSENCE-PAR-SIGNAL",
-        "CAP-MES-COUVERTURE-RECALCULABLE",
-        "CAP-PROV-VERSION-DE-MESURE",
-        "CAP-STATION-CAMPAGNE-REPRENABLE",
-        "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
-      ],
-      "ce_que_les_capacites_documentent": "Le dispositif d observation effectivement en service sur un perimetre : ce qui est mesure, par quel evaluateur, a quelle frequence, avec quelle couverture et quelles absences -- le tout reproductible et verifiable par un tiers.",
-      "ce_qui_manque": "Le SYSTEME de surveillance au sens de l article : son organisation, ses responsables, ses seuils de declenchement, et la demonstration de sa proportionnalite aux risques du systeme. Un dispositif d observation n est pas un systeme de surveillance.",
-      "limites": [
-        "🔴 Le perimetre observe est celui des interactions INSTRUMENTEES. Aucune capacite n etablit quelle part de l usage reel elles representent.",
-        "⬜ Une affirmation de PERIODE est impossible aujourd hui : `EVPACK-004` empeche d enumerer les observations d une periode."
-      ]
-    },
-    {
-      "exigence": "AIA-ART72-2",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_partiellement_couvert",
-      "capacites_candidates": [
-        "CAP-MES-SIGNAL-STABILITE",
-        "CAP-MES-SIGNAL-COHERENCE",
-        "CAP-MES-SIGNAL-HALLUCINATION",
-        "CAP-MES-SIGNAL-INSTABILITE-SEMANTIQUE",
-        "CAP-MES-SIGNAL-RISQUE-SEMANTIQUE",
-        "CAP-MES-ABSENCE-PAR-SIGNAL",
-        "CAP-PROV-VERSION-DE-MESURE",
-        "CAP-TRAC-EMPREINTE-D-OBSERVATION",
-        "CAP-EVIDENCE-SIGNATURE-DETACHEE"
-      ],
-      "ce_que_les_capacites_documentent": "La COLLECTE active et systematique de donnees de performance runtime, et leur DOCUMENTATION -- datee, versionnee, signee, verifiable sans cle.",
-      "ce_qui_manque": "🔴 L ANALYSE. Le texte exige de collecter, documenter ET analyser. NeoMundi fait les deux premiers. La capacite d analyser figure au registre canonique, declaree SANS TEMOIN -- et le chargeur interdit de la citer ici, ce qui rend impossible de faire comme si elle existait.",
-      "limites": [
-        "🔴 Les signaux ne sont pas des metriques d exactitude. Ils decrivent un comportement observe.",
-        "🔴 Deux observations de version de mesure differente ne sont pas comparables : toute agregation doit les separer.",
-        "⬜ `EVPACK-033` : une observation sans aucun controle tente publie un score parfait. Ouvert, en amont."
-      ]
-    },
-    {
-      "exigence": "AIA-ART72-3",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_non_couvert",
-      "capacites_candidates": [],
-      "ce_que_les_capacites_documentent": "Rien. Un plan est un document que le fournisseur redige.",
-      "ce_qui_manque": "Le plan de surveillance apres commercialisation lui-meme. ⚠ La Commission doit adopter un modele de plan au plus tard le 2027-09-02 (article 72(3) modifie) : ecrire un plan avant ce modele serait un travail a refaire.",
-      "limites": [
-        "⚠ Un dossier de preuves peut etre une ANNEXE d un tel plan. Il ne le constitue pas, et le confondre serait presenter une piece pour le document."
-      ]
-    },
-    {
-      "exigence": "AIA-ANNEXIV-9",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_partiellement_couvert",
-      "capacites_candidates": [
-        "CAP-MES-COUVERTURE-RECALCULABLE",
-        "CAP-MES-ABSENCE-PAR-SIGNAL",
-        "CAP-PROV-BORNE-TEMPORELLE",
-        "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
-      ],
-      "ce_que_les_capacites_documentent": "La description du dispositif d evaluation de la performance en phase post-commercialisation : signaux, statuts, couverture recalculable, bornes de ce que chaque enregistrement etablit et n etablit pas.",
-      "ce_qui_manque": "La description du systeme d evaluation dans son ensemble -- gouvernance, periodicite decidee, criteres de reaction -- dont la mesure n est qu un instrument.",
-      "limites": [
-        "⚠ L annexe IV attend une description du SYSTEME ; les capacites decrivent un INSTRUMENT."
-      ]
-    },
-    {
-      "exigence": "AIA-ANNEXIV-2G",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_partiellement_couvert",
-      "capacites_candidates": [
-        "CAP-PROTO-CHAINE-SANS-NOMMER-DE-DATASET",
-        "CAP-STATION-CAMPAGNE-REPRENABLE",
-        "CAP-STATION-GEL-ET-REGISTRE",
-        "CAP-STATION-MANIFESTE-CONTRADICTOIRE-REFUSE"
-      ],
-      "ce_que_les_capacites_documentent": "Les procedures d essai effectivement executees sur le comportement runtime : protocole compile de maniere deterministe, campagne reprenable, lots geles avec empreintes concordant au registre, manifeste refuse s il se contredit.",
-      "ce_qui_manque": "Les procedures de VALIDATION du systeme au sens de l annexe -- plan de validation, criteres d acceptation, et les donnees d essai du systeme lui-meme. Les essais documentes ici portent sur le comportement observe, pas sur la validation du systeme par son fournisseur.",
-      "limites": [
-        "⚠ Un dataset brut n est pas une preuve runtime : il doit traverser mesure, qualification et normalisation."
-      ]
-    },
-    {
-      "exigence": "AIA-ART26-5",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_partiellement_couvert",
-      "capacites_candidates": [
-        "CAP-MES-ABSENCE-PAR-SIGNAL",
-        "CAP-MES-COUVERTURE-RECALCULABLE",
-        "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER",
-        "CAP-CT-AFFICHER-LE-NORMALISE-ET-PAS-LE-BRUT"
-      ],
-      "ce_que_les_capacites_documentent": "Que le deployeur a effectivement SURVEILLE le fonctionnement : observations datees, signaux et absences declarees, restitution lisible sans verdict.",
-      "ce_qui_manque": "La surveillance SUR LA BASE DE LA NOTICE D UTILISATION -- aucune capacite ne relie les observations aux instructions du fournisseur -- et l INFORMATION du fournisseur, qui est un acte de communication.",
-      "limites": [
-        "🔴 Surveiller et surveiller CONFORMEMENT A UNE NOTICE sont deux choses : la seconde exige de lire la notice, et aucune capacite ne le fait."
-      ]
-    },
-    {
-      "exigence": "AIA-ART26-6",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_non_couvert",
-      "capacites_candidates": [],
-      "ce_que_les_capacites_documentent": "Rien qui satisfasse l exigence.",
-      "ce_qui_manque": "La conservation des journaux generes AUTOMATIQUEMENT PAR LE SYSTEME. 🔴 Deux raisons distinctes : les observations NeoMundi ne sont pas les journaux du systeme du deployeur, et aucune conservation n est etablie de notre cote -- `CAP-CONSERVATION-ETABLIE` figure au registre SANS TEMOIN, donc inutilisable ici.",
-      "limites": [
-        "⬜ `EVPACK-008` est OUVERT : aucune conservation etablie, aucune purge depuis mai 2026.",
-        "⚠ Toucher une ligne ancienne invaliderait le certificat qui en depend, parce que la verification recalcule l empreinte depuis la charge."
-      ]
-    },
-    {
-      "exigence": "AIA-ART15-3",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_non_couvert",
-      "capacites_candidates": [],
-      "ce_que_les_capacites_documentent": "Rien. 🔴 Les signaux NeoMundi NE SONT PAS des metriques d exactitude, et cette phrase est une limite declaree de chaque capacite de mesure.",
-      "ce_qui_manque": "Les niveaux d exactitude et les metriques d exactitude pertinentes, declares dans la notice d utilisation. Aucune mesure de comportement runtime ne donne un taux d exactitude.",
-      "limites": [
-        "🔴 C est la confusion la plus probable du produit, et il faut la refuser explicitement : un `coherence_score` eleve n est pas une exactitude elevee."
-      ]
-    },
-    {
-      "exigence": "AIA-ART15-4",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_partiellement_couvert",
-      "capacites_candidates": [
-        "CAP-MES-SIGNAL-STABILITE",
-        "CAP-MES-SIGNAL-INSTABILITE-SEMANTIQUE",
-        "CAP-MES-AGREGAT-INVARIANT-AU-DECOUPAGE",
-        "CAP-STATION-CAMPAGNE-REPRENABLE"
-      ],
-      "ce_que_les_capacites_documentent": "Le comportement observe sous variation : stabilite, instabilite semantique, et un agregat qui ne depend pas du decoupage de la fenetre d observation -- donc des incoherences effectivement constatees.",
-      "ce_qui_manque": "La RESILIENCE au sens de l article : la demonstration que le systeme resiste aux erreurs et defaillances, et pour les systemes a apprentissage continu, que les boucles de retroaction sont traitees. Observer une incoherence n est pas demontrer une resilience.",
-      "limites": [
-        "⚠ Une incoherence non observee n est pas une absence d incoherence : la couverture du perimetre instrumente n est pas etablie."
-      ]
-    },
-    {
-      "exigence": "AIA-ART14",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_non_couvert",
-      "capacites_candidates": [],
-      "ce_que_les_capacites_documentent": "Rien qui satisfasse l exigence. La recommandation de revue du contrat RGC est un AVIS, graduable, et non une surveillance humaine par conception.",
-      "ce_qui_manque": "Que le systeme soit CONCU ET DEVELOPPE pour permettre une surveillance humaine effective. C est une propriete de conception du systeme du client, pas une propriete d un instrument de mesure externe.",
-      "limites": [
-        "🔴 `advisory.review_recommendation: required` est une recommandation de NeoMundi. La presenter comme une preuve de surveillance humaine serait la faute la plus grave de ce chantier."
-      ]
-    },
-    {
-      "exigence": "AIA-ART12-1-2",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_partiellement_couvert",
-      "capacites_candidates": [
-        "CAP-TRAC-EMPREINTE-D-OBSERVATION",
-        "CAP-PROV-VERSION-DE-MESURE",
-        "CAP-PROV-BORNE-TEMPORELLE",
-        "CAP-API-REJOUABILITE-SANS-INVENTION",
-        "CAP-EVIDENCE-SIGNATURE-DETACHEE"
-      ],
-      "ce_que_les_capacites_documentent": "Que des evenements ont ete enregistres automatiquement, de facon identifiable, datee, versionnee et rejouable sans qu aucune valeur ne soit inventee.",
-      "ce_qui_manque": "Que LE SYSTEME permette techniquement cet enregistrement sur sa duree de vie. L enregistrement documente ici est celui de NeoMundi, pas la capacite de journalisation du systeme.",
-      "limites": [
-        "🔴 L empreinte identifie sans conserver le contenu. Elle ne peut donc pas tenir lieu de journal d evenements du systeme.",
-        "⚠ Les journaux historiques ne respectent pas tous cette discipline : 23 149 lignes portent des extraits de contenu."
-      ]
-    },
-    {
-      "exigence": "AIA-ART19",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_non_couvert",
-      "capacites_candidates": [],
-      "ce_que_les_capacites_documentent": "Rien qui satisfasse l exigence.",
-      "ce_qui_manque": "La conservation par le fournisseur des journaux generes automatiquement par ses systemes. Meme double raison qu a l article 26(6) : les observations NeoMundi ne sont pas ces journaux, et aucune conservation n est etablie de notre cote.",
-      "limites": [
-        "⬜ `EVPACK-008`, OUVERT."
-      ]
-    },
-    {
-      "exigence": "AIA-ART73",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_non_couvert",
-      "capacites_candidates": [],
-      "ce_que_les_capacites_documentent": "Aucune capacite ne documente cette exigence. 🟢 Une degradation de NOTRE canal de mesure est mesuree -- debit d achevement de ~2,4/s a ~0,4/s, facteur 6, et latence mediane de 1,4 s a 10,6 s, en continu (releve RUNTIME-EXT-50, CONFIRME). ⚠ Mais c est une excursion de l hote d embeddings, le releve declare lui-meme qu il n est PAS une capacite predictive qualifiee, et aucune mesure ne vaut signalement d un incident grave a une autorite.",
-      "ce_qui_manque": "Le signalement des incidents graves aux autorites de surveillance du marche, dans les delais prescrits. Cela suppose de QUALIFIER un incident comme grave -- un jugement -- puis de l adresser a une autorite.",
-      "limites": [
-        "⚠ `observation_class: flagged` n est pas un incident grave. Un signal hors bornes est une observation, pas une qualification juridique."
-      ]
-    },
-    {
-      "exigence": "AIA-ART9",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_hors_portee_technique",
-      "capacites_candidates": [],
-      "ce_que_les_capacites_documentent": "Rien. Un systeme de gestion des risques est un processus organisationnel.",
-      "ce_qui_manque": "L etablissement, la mise en oeuvre, la documentation et le maintien d un systeme de gestion des risques, iteratif sur tout le cycle de vie.",
-      "limites": [
-        "⚠ Des observations peuvent ALIMENTER un tel systeme. Elles ne le constituent pas, et l ecart est de nature, pas de degre."
-      ]
-    },
-    {
-      "exigence": "AIA-ART55-1A",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_partiellement_couvert",
-      "capacites_candidates": [
-        "CAP-PROTO-CHAINE-SANS-NOMMER-DE-DATASET",
-        "CAP-STATION-CAMPAGNE-REPRENABLE",
-        "CAP-STATION-GEL-ET-REGISTRE",
-        "CAP-STATION-NON-COMPARABILITE-DECLAREE",
-        "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
-      ],
-      "ce_que_les_capacites_documentent": "Une evaluation du modele conduite selon un protocole DECLARE et compile de maniere deterministe, avec ses lots geles, ses empreintes et sa regle de non-comparabilite inscrite dans l export -- donc une conduite et une documentation d evaluation.",
-      "ce_qui_manque": "Que les protocoles et outils soient NORMALISES et refletent l etat de l art. Un protocole reproductible n est pas un protocole normalise, et nul ne peut se declarer a l etat de l art de sa propre autorite.",
-      "limites": [
-        "🔴 « Reproductible » et « normalise » sont deux proprietes independantes. La premiere est tenue, la seconde ne l est pas."
-      ]
-    },
-    {
-      "exigence": "AIA-ART55-1C",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_non_couvert",
-      "capacites_candidates": [],
-      "ce_que_les_capacites_documentent": "Rien. Meme raison qu a l article 73 : aucune detection ni qualification d incident.",
-      "ce_qui_manque": "Le suivi, la documentation et le signalement sans delai injustifie au Bureau de l IA des informations pertinentes sur les incidents graves.",
-      "limites": [
-        "⚠ « Sans delai injustifie » est une obligation de DELAI, et aucune capacite ne porte d engagement de delai."
-      ]
-    },
-    {
-      "exigence": "AIA-ART53-1A",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_partiellement_couvert",
-      "capacites_candidates": [
-        "CAP-PROTO-CHAINE-SANS-NOMMER-DE-DATASET",
-        "CAP-STATION-CAMPAGNE-REPRENABLE",
-        "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER",
-        "CAP-PROV-VERSION-DE-MESURE"
-      ],
-      "ce_que_les_capacites_documentent": "Les RESULTATS d evaluation du comportement runtime du modele, avec leur protocole, leur version de mesure et leur provenance.",
-      "ce_qui_manque": "Le processus d ENTRAINEMENT et d essai du modele. NeoMundi observe un modele en service ; il ne sait rien de son entrainement.",
-      "limites": [
-        "⬜ L applicabilite de cette exigence a la categorie `gpai_systemic` est INDETERMINEE : le referentiel declare la categorie sans date."
-      ]
-    },
-    {
-      "exigence": "AIA-ANNEXIV-3",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_partiellement_couvert",
-      "capacites_candidates": [
-        "CAP-MES-ABSENCE-PAR-SIGNAL",
-        "CAP-MES-COUVERTURE-RECALCULABLE",
-        "CAP-PROV-BORNE-TEMPORELLE",
-        "CAP-MES-DENSITE-INFORMATIONNELLE"
-      ],
-      "ce_que_les_capacites_documentent": "Les LIMITES de performance observees : quels signaux sont mesures, lesquels ne le sont pas et pourquoi, sur quelle couverture, et ce que chaque enregistrement n etablit pas.",
-      "ce_qui_manque": "Les DEGRES D EXACTITUDE pour les personnes ou groupes de personnes concernes. Aucune capacite ne produit une exactitude, et aucune ne stratifie par groupe.",
-      "limites": [
-        "🔴 Documenter une limite de mesure n est pas documenter une limite de performance du systeme."
-      ]
-    },
-    {
-      "exigence": "AIA-ANNEXIV-4",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_partiellement_couvert",
-      "capacites_candidates": [
-        "CAP-PROV-BORNE-TEMPORELLE",
-        "CAP-MES-COUVERTURE-RECALCULABLE",
-        "CAP-MES-ABSENCE-PAR-SIGNAL",
-        "CAP-MES-DENSITE-INFORMATIONNELLE"
-      ],
-      "ce_que_les_capacites_documentent": "🟢 Ce que chaque metrique MESURE et ce qu elle NE MESURE PAS, declare dans le contrat servi lui-meme -- donc une declaration de pertinence et de portee, verifiable champ par champ.",
-      "ce_qui_manque": "La DEMONSTRATION que les metriques retenues sont pertinentes pour le systeme considere et son usage prevu. Declarer ce qu une metrique mesure n est pas demontrer qu elle est la bonne pour cet usage.",
-      "limites": [
-        "🟢 C est la correspondance la plus solide des trente : la declaration de portee est native au contrat, pas ajoutee apres coup.",
-        "⚠ Elle reste une declaration de NOTRE part sur NOS metriques."
-      ]
-    },
-    {
-      "exigence": "AIA-ART11",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_partiellement_couvert",
-      "capacites_candidates": [
-        "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER",
-        "CAP-EVIDENCE-EMPREINTE-TROIS-CLASSES",
-        "CAP-VERIF-SANS-CLE-HORS-LIGNE",
-        "CAP-EVIDENCE-INDEPENDANCE-DU-SOCLE"
-      ],
-      "ce_que_les_capacites_documentent": "Un artefact documentaire reproductible a l octet, verifiable par un tiers sans detenir de secret, et assemblable pour n importe quel referentiel -- donc une PIECE de la documentation technique.",
-      "ce_qui_manque": "La documentation technique elle-meme, avec tous les elements de l annexe IV, etablie AVANT la mise sur le marche et tenue a jour. Un dossier de preuves en est une annexe possible.",
-      "limites": [
-        "🔴 Une piece n est pas le document. Presenter un dossier comme la documentation technique de l article 11 serait faux."
-      ]
-    },
-    {
-      "exigence": "AIA-ART15-1",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_partiellement_couvert",
-      "capacites_candidates": [
-        "CAP-MES-SIGNAL-STABILITE",
-        "CAP-MES-SIGNAL-COHERENCE",
-        "CAP-MES-AGREGAT-INVARIANT-AU-DECOUPAGE",
-        "CAP-MES-ABSENCE-PAR-SIGNAL"
-      ],
-      "ce_que_les_capacites_documentent": "Que le systeme se comporte de facon COHERENTE sur le perimetre observe -- c est la seule des trois proprietes de l article que la mesure approche.",
-      "ce_qui_manque": "L EXACTITUDE et la CYBERSECURITE, et le caractere APPROPRIE du niveau atteint. ⚠ Noter que l article 15 modifie presume conforme un systeme qui respecte les exigences de cybersecurite du reglement 2024/2847 : ce chemin est juridique, pas metrologique.",
-      "limites": [
-        "🔴 Trois proprietes dans un seul article, dont deux hors de portee. Une couverture annoncee sur « l article 15 » serait trompeuse : elle porte sur un tiers de son objet."
-      ]
-    },
-    {
-      "exigence": "AIA-ART12-3",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_non_couvert",
-      "capacites_candidates": [],
-      "ce_que_les_capacites_documentent": "Rien. Le contenu d enregistrement attendu est specifique aux systemes biometriques de l annexe III point 1(a).",
-      "ce_qui_manque": "La periode d usage, la base de donnees de reference, les donnees d entree ayant conduit a la correspondance, et l identification des personnes intervenues dans la verification. Aucune capacite ne produit ces elements.",
-      "limites": [
-        "🔴 L identification des personnes intervenantes est une donnee a caractere personnel que NeoMundi ne collecte pas, et ne doit pas collecter."
-      ]
-    },
-    {
-      "exigence": "AIA-ART55-1B",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_hors_portee_technique",
-      "capacites_candidates": [],
-      "ce_que_les_capacites_documentent": "Rien. Le risque systemique a l echelle de l Union n est pas une propriete observable d une interaction.",
-      "ce_qui_manque": "L evaluation et l atténuation des risques systemiques possibles a l echelle de l Union, y compris leurs sources.",
-      "limites": [
-        "⚠ Une mesure runtime porte sur une execution. Le risque systemique porte sur un marche."
-      ]
-    },
-    {
-      "exigence": "AIA-ART17",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_hors_portee_technique",
-      "capacites_candidates": [],
-      "ce_que_les_capacites_documentent": "Rien. Un systeme de management de la qualite est un dispositif organisationnel.",
-      "ce_qui_manque": "Le systeme de management de la qualite documente, couvrant strategies de conformite, conception, verification et validation.",
-      "limites": [
-        "⚠ L article 17 modifie rend la mise en oeuvre PROPORTIONNEE a la taille du fournisseur. Cette dimension n est pas portee par le referentiel, et elle changerait le perimetre d un petit fournisseur."
-      ]
-    },
-    {
-      "exigence": "AIA-ART55-1D",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_hors_portee_technique",
-      "capacites_candidates": [],
-      "ce_que_les_capacites_documentent": "Rien. 🔴 L etancheite des sorties NeoMundi protege NeoMundi, pas l infrastructure du client.",
-      "ce_qui_manque": "Un niveau adequat de protection de cybersecurite du modele et de l infrastructure physique qui le sert.",
-      "limites": [
-        "🔴 Citer `CAP-API-ETANCHEITE-DES-SORTIES` ici serait une faute de perimetre : elle garde NOS canaux de sortie."
-      ]
-    },
-    {
-      "exigence": "AIA-ART10",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_non_couvert",
-      "capacites_candidates": [],
-      "ce_que_les_capacites_documentent": "Rien qui satisfasse l exigence.",
-      "ce_qui_manque": "Les pratiques de gouvernance des jeux de donnees d entrainement, de validation et d essai DU SYSTEME. ⚠ Une bibliotheque de datasets existe chez NeoMundi -- manifeste, empreintes, licences, journal d acquisition -- mais elle n est PAS inscrite au registre canonique des capacites : elle ne peut donc pas etre citee. C est une lacune du registre, pas une absence d outil.",
-      "limites": [
-        "⚠ Et meme inscrite, elle gouvernerait NOS corpus de mesure, pas les donnees d entrainement du client.",
-        "🔴 L article 10(5) a ete SUPPRIME par 2026/1744, et les conditions de detection de biais ont migre vers l article 4a insere. Le referentiel ne porte pas encore cette evolution."
-      ]
-    },
-    {
-      "exigence": "AIA-ART13",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_partiellement_couvert",
-      "capacites_candidates": [
-        "CAP-PROV-BORNE-TEMPORELLE",
-        "CAP-CT-AFFICHER-LE-NORMALISE-ET-PAS-LE-BRUT",
-        "CAP-MCP-SURFACE-SANS-ASSESSMENT",
-        "CAP-MES-ABSENCE-PAR-SIGNAL"
-      ],
-      "ce_que_les_capacites_documentent": "Que NOS sorties sont interpretables : ce qu elles etablissent et n etablissent pas, une valeur normalisee plutot que brute, et une transmission qui n interprete pas a la place du destinataire.",
-      "ce_qui_manque": "Que LE SYSTEME DU CLIENT et sa notice d utilisation permettent aux deployeurs d interpreter SA sortie. L interpretabilite documentee est la notre.",
-      "limites": [
-        "🔴 L exigence porte sur la sortie du systeme a haut risque. Nos sorties sont celles d un instrument de mesure."
-      ]
-    },
-    {
-      "exigence": "AIA-ART27",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_hors_portee_technique",
-      "capacites_candidates": [],
-      "ce_que_les_capacites_documentent": "Rien. Une analyse d impact sur les droits fondamentaux est un acte d appreciation.",
-      "ce_qui_manque": "L analyse d impact prealable au deploiement, decrivant les processus, la duree, les categories de personnes concernees et les risques specifiques.",
-      "limites": [
-        "⚠ L article 27 modifie permet de reutiliser une analyse d impact relative a la protection des donnees : le chemin est juridique."
-      ]
-    },
-    {
-      "exigence": "AIA-ART50",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_non_couvert",
-      "capacites_candidates": [],
-      "ce_que_les_capacites_documentent": "Rien. NeoMundi ne marque aucun contenu et n informe aucune personne.",
-      "ce_qui_manque": "L information de la personne qu elle interagit avec un systeme d IA, et le marquage LISIBLE PAR MACHINE des contenus generes.",
-      "limites": [
-        "⚠ Echeance transitoire du 2026-12-02 pour les systemes generatifs preexistants : c est l obligation la plus PROCHE du corpus, et elle n est pas couverte.",
-        "🔴 Une empreinte d observation n est pas un marquage de contenu : elle identifie un enregistrement, pas un media."
-      ]
-    },
-    {
-      "exigence": "AIA-ART6-1A-1C",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_hors_portee_technique",
-      "capacites_candidates": [],
-      "ce_que_les_capacites_documentent": "Rien. La qualification d un systeme au regard des criteres de l article 6 est une determination juridique.",
-      "ce_qui_manque": "La determination de la qualification du systeme au regard des paragraphes 1a a 1c introduits par 2026/1744 -- notamment si le systeme sert UNIQUEMENT des aspects non lies a la securite.",
-      "limites": [
-        "🔴 C est la PREMIERE question a trancher pour tout profil, et elle est entierement hors de portee de la mesure. Un simulateur qui demanderait au prospect de declarer sa categorie lui demande donc de trancher ce point lui-meme -- et doit le DIRE."
-      ]
-    },
-    {
-      "exigence": "AIA-ART23-3",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_hors_portee_technique",
-      "capacites_candidates": [],
-      "ce_qui_manque": "Tout. Apposer un nom et une adresse sur un systeme, son emballage ou sa documentation est un acte MATERIEL. NeoMundi observe des reponses d IA en execution : aucune capacite ne touche au marquage d un produit, et aucun temoin ne pourrait en etablir une.",
-      "limites": [
-        "🔴 `hors_portee_technique` et non `non_couvert` : ce n est pas une capacite manquante, c est un objet etranger a la mesure. La distinction compte -- `non_couvert` invite a combler, `hors_portee` dit qu il n y a rien a combler ici."
-      ]
-    },
-    {
-      "exigence": "AIA-ART23-5",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_non_couvert",
-      "capacites_candidates": [],
-      "ce_qui_manque": "La conservation decennale d un certificat d organisme notifie, des instructions d utilisation et de la declaration UE. Ce sont des documents que NeoMundi ne detient ni ne produit.",
-      "limites": [
-        "🔴 `CAP-CONSERVATION-ETABLIE` existe au registre et elle est DECLAREE SANS TEMOIN, donc non comptabilisee. Elle ne peut rien porter ici -- et c est exactement l endroit ou la tentation de la citer est la plus forte.",
-        "⚠ `non_couvert` et non `hors_portee` : une conservation documentaire horodatee est concevable dans la portee technique. Elle n existe simplement pas avec un temoin."
-      ]
-    },
-    {
-      "exigence": "AIA-ART23-6",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_non_couvert",
-      "capacites_candidates": [],
-      "ce_qui_manque": "La documentation TECHNIQUE du systeme, qui appartient au fournisseur, et une procedure de reponse a demande motivee. Un dossier de preuves NeoMundi peut en etre une annexe, jamais la documentation elle-meme.",
-      "limites": [
-        "🔴 Faire passer une annexe pour le dossier serait la confusion la plus couteuse de tout le chantier : c est ce que l importateur remettrait a une autorite."
-      ]
-    },
-    {
-      "exigence": "AIA-ART24-1",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_hors_portee_technique",
-      "capacites_candidates": [],
-      "ce_qui_manque": "Tout. Verifier un marquage CE, la presence d une declaration UE et des instructions d utilisation est un controle documentaire sur un produit physique, fait avant toute execution.",
-      "limites": [
-        "⚠ L obligation est ANTERIEURE a la mise en service : il n y a pas encore d execution a observer."
-      ]
-    },
-    {
-      "exigence": "AIA-ART24-6",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_hors_portee_technique",
-      "capacites_candidates": [],
-      "ce_qui_manque": "La tracabilite des mises a disposition -- qui a recu quoi, quand, et dans quelles conditions -- et la preuve de la cooperation avec l autorite. C est une tracabilite commerciale.",
-      "limites": [
-        "⚠ NeoMundi trace des OBSERVATIONS, pas des livraisons. Les deux mots se ressemblent et ne designent pas la meme chose."
-      ]
-    },
-    {
-      "exigence": "AIA-ANNEXIV-1",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_non_couvert",
-      "capacites_candidates": [],
-      "ce_qui_manque": "La description generale du systeme : finalite prevue, versions, materiel vise, interface fournie au deployeur, instructions d utilisation. C est une description de CONCEPTION, ecrite par le fournisseur.",
-      "limites": [
-        "🔴 Le contrat de mesure porte un `measurement_version`, mais c est la version de LA MESURE, pas celle du systeme mesure. Les confondre serait une erreur de lecture facile a faire, et elle fabriquerait une couverture."
-      ]
-    },
-    {
-      "exigence": "AIA-ANNEXIV-2A-2F",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_hors_portee_technique",
-      "capacites_candidates": [],
-      "ce_qui_manque": "Methodes de developpement, specifications de conception, architecture logicielle, fiches de jeux d entrainement, evaluation des mesures de surveillance humaine. Tout cela precede l execution.",
-      "limites": [
-        "🔴 Ce qui precede l execution ne laisse aucune trace observable en execution. Le dossier n a rien a en dire, et le dire est plus utile que de produire une ligne vide."
-      ]
-    },
-    {
-      "exigence": "AIA-ANNEXIV-5",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_non_couvert",
-      "capacites_candidates": [],
-      "ce_qui_manque": "La description du systeme de gestion des risques de l article 9 : son organisation, ses revues datees, ses responsables.",
-      "limites": [
-        "⚠ NeoMundi peut fournir des observations qui ALIMENTENT une analyse de risque ; il ne documente pas le systeme de gestion lui-meme. La nuance est celle entre une donnee et un dispositif."
-      ]
-    },
-    {
-      "exigence": "AIA-ANNEXIV-6",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_partiellement_couvert",
-      "capacites_candidates": [
-        "CAP-PROV-VERSION-DE-MESURE",
-        "CAP-PROV-BORNE-TEMPORELLE",
-        "CAP-TRAC-EMPREINTE-D-OBSERVATION",
-        "CAP-STATION-CAMPAGNE-REPRENABLE"
-      ],
-      "ce_que_les_capacites_documentent": "Un releve date du comportement observe sur le perimetre declare, portant sa version de mesure et ses bornes temporelles -- ce qui permet de SITUER DANS LE TEMPS les changements de ce comportement.",
-      "ce_qui_manque": "Le journal des changements du fournisseur, qui seul dit ce qui a ete MODIFIE et quand. La mesure ne voit que des effets, et seulement ceux qui se manifestent dans les reponses observees.",
-      "limites": [
-        "🔴 Un changement OBSERVE n est pas un changement APPORTE. L exigence porte sur ce que le fournisseur a fait ; la mesure voit des effets. C est la seule des onze nouvelles exigences qui porte une contribution, et elle la porte avec cette reserve.",
-        "🔴 Un changement non observe est INVISIBLE : la mesure ne couvre que le perimetre instrumente, et le silence n etablit aucune stabilite.",
-        "⚠ `measurement_version` date le RELEVE, pas la modification."
-      ]
-    },
-    {
-      "exigence": "AIA-ANNEXIV-7",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_hors_portee_technique",
-      "capacites_candidates": [],
-      "ce_qui_manque": "La liste des normes harmonisees appliquees, avec leurs references publiees au Journal officiel. C est une declaration du fournisseur, confrontee a un index de normes.",
-      "limites": [
-        "⚠ NeoMundi ne tient aucun index de normes, et n a aucune raison d en tenir un."
-      ]
-    },
-    {
-      "exigence": "AIA-ANNEXIV-8",
-      "statut": "candidate",
-      "couverture_du_besoin": "besoin_hors_portee_technique",
-      "capacites_candidates": [],
-      "ce_qui_manque": "La declaration UE de conformite, etablie et signee par le fournisseur.",
-      "limites": [
-        "🔴 C est l endroit du reglement ou la confusion serait la plus grave : un dossier de preuves NeoMundi n est PAS une declaration de conformite, et aucun de ses niveaux ne signifie « conforme »."
-      ]
-    }
-  ],
-  "limites": [
-    "🔴 Les trente correspondances sont des HYPOTHESES TECHNIQUES. Aucune n est relue par un juriste, et le referentiel dont elles derivent porte `status: proposed`.",
-    "🔴 AUCUNE exigence n a son besoin de preuve entierement couvert. Ce n est pas une modestie de redaction : c est le resultat, et il est coherent avec le constat de la couche 3 -- aucune exigence integralement documentee par la mesure.",
-    "🔴 Une couverture du besoin de preuve n est PAS une couverture documentaire au sens de la couche 3, et encore moins une conformite. Trois echelles differentes, trois objets differents.",
-    "⚠ Les capacites citees sont CANDIDATES : rien n etablit qu elles ont ete mobilisees sur un perimetre reel. La couverture DEMONTREE exige un dossier et des observations.",
-    "⚠ Deux capacites utiles ne peuvent PAS etre citees faute de temoin au registre canonique : l ANALYSE des donnees de surveillance et la CONSERVATION. Leur absence de ce fichier est donc un fait, pas un oubli.",
-    "⚠ La bibliotheque de datasets de NeoMundi n est pas inscrite au registre canonique : elle ne peut pas etre citee ici. Lacune du registre, nommee a l article 10."
-  ],
-  "le_constat_de_l_extension_du_2026_12_01": "🔴 Le referentiel est passe de 30 a 41 exigences, et UNE SEULE des onze nouvelles porte une contribution de la mesure -- `AIA-ANNEXIV-6`, les changements au long du cycle de vie, et encore avec la reserve qu un changement OBSERVE n est pas un changement APPORTE. Les dix autres portent sur du marquage physique, la conservation de documents tiers, ou la CONCEPTION d un systeme. ⚠ Etendre un referentiel n etend donc PAS la couverture : les deux chiffres bougent dans des directions OPPOSEES, et c est exactement pourquoi couverture documentaire et capacite technique ne doivent jamais etre confondues.",
-  "statut_de_version": "active",
-  "referentiel_vise": {
-    "sha256": "e8e62443a90105b2bf25e4b1b6046e35e90ca1ca5caa68ed88281370d8293e5d",
-    "commit": "91dc62cf18c1c0d11f143ee61c7ff63f83259d23",
-    "exigences": 41,
-    "pourquoi": "🔴 Un rapprochement vise une VERSION de referentiel. Sans le dire, il peut couvrir 30 exigences alors que le referentiel en porte 41, et l ecart ne se voit qu au chargement."
+  "couverture_du_besoin": {
+   "besoin_entierement_couvert": "les capacites citees, si elles sont mobilisees, documentent la TOTALITE de l element documentaire attendu",
+   "besoin_partiellement_couvert": "elles en documentent une PART, et ce qui manque est nomme",
+   "besoin_non_couvert": "aucune capacite ne documente cet element, et la raison est nommee",
+   "besoin_hors_portee_technique": "l element attendu est organisationnel, procedural ou juridique : aucune mesure runtime ne peut l etablir"
   }
+ },
+ "methode": {
+  "comment_la_couverture_est_jugee": "En confrontant le `besoin_de_preuve` de l exigence -- extrait du referentiel de la couche 3 -- aux capacites COMPTABILISEES du registre canonique. Une capacite SANS temoin ne peut pas etre citee : le chargeur la refuse.",
+  "pourquoi_ce_qui_manque_est_toujours_nomme": "🔴 Une couverture partielle sans la part manquante se lit comme une couverture. Nommer ce qui manque est ce qui rend la ligne utile au client : cela lui dit ce qu il doit produire lui-meme.",
+  "le_cas_de_l_article_72_2": "🔴 L exemple qui resume tout le dispositif. L exigence porte TROIS verbes -- collecter, documenter, ANALYSER. NeoMundi collecte et documente. La capacite d ANALYSER existe dans le registre canonique, declaree SANS TEMOIN, et le chargeur interdit donc de la citer ici. La part manquante n est pas une omission de notre part : c est une capacite inexistante, et le dispositif rend impossible de faire comme si elle existait."
+ },
+ "correspondances": [
+  {
+   "exigence": "AIA-ART72-1",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_partiellement_couvert",
+   "capacites_candidates": [
+    "CAP-MES-ABSENCE-PAR-SIGNAL",
+    "CAP-MES-COUVERTURE-RECALCULABLE",
+    "CAP-PROV-VERSION-DE-MESURE",
+    "CAP-STATION-CAMPAGNE-REPRENABLE",
+    "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+   ],
+   "ce_que_les_capacites_documentent": "Le dispositif d observation effectivement en service sur un perimetre : ce qui est mesure, par quel evaluateur, a quelle frequence, avec quelle couverture et quelles absences -- le tout reproductible et verifiable par un tiers.",
+   "ce_qui_manque": "Le SYSTEME de surveillance au sens de l article : son organisation, ses responsables, ses seuils de declenchement, et la demonstration de sa proportionnalite aux risques du systeme. Un dispositif d observation n est pas un systeme de surveillance.",
+   "limites": [
+    "🔴 Le perimetre observe est celui des interactions INSTRUMENTEES. Aucune capacite n etablit quelle part de l usage reel elles representent.",
+    "⬜ Une affirmation de PERIODE est impossible aujourd hui : `EVPACK-004` empeche d enumerer les observations d une periode."
+   ]
+  },
+  {
+   "exigence": "AIA-ART72-2",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_partiellement_couvert",
+   "capacites_candidates": [
+    "CAP-MES-SIGNAL-STABILITE",
+    "CAP-MES-SIGNAL-COHERENCE",
+    "CAP-MES-SIGNAL-HALLUCINATION",
+    "CAP-MES-SIGNAL-INSTABILITE-SEMANTIQUE",
+    "CAP-MES-SIGNAL-RISQUE-SEMANTIQUE",
+    "CAP-MES-ABSENCE-PAR-SIGNAL",
+    "CAP-PROV-VERSION-DE-MESURE",
+    "CAP-TRAC-EMPREINTE-D-OBSERVATION",
+    "CAP-EVIDENCE-SIGNATURE-DETACHEE"
+   ],
+   "ce_que_les_capacites_documentent": "La COLLECTE active et systematique de donnees de performance runtime, et leur DOCUMENTATION -- datee, versionnee, signee, verifiable sans cle.",
+   "ce_qui_manque": "🔴 L ANALYSE. Le texte exige de collecter, documenter ET analyser. NeoMundi fait les deux premiers. La capacite d analyser figure au registre canonique, declaree SANS TEMOIN -- et le chargeur interdit de la citer ici, ce qui rend impossible de faire comme si elle existait.",
+   "limites": [
+    "🔴 Les signaux ne sont pas des metriques d exactitude. Ils decrivent un comportement observe.",
+    "🔴 Deux observations de version de mesure differente ne sont pas comparables : toute agregation doit les separer.",
+    "⬜ `EVPACK-033` : une observation sans aucun controle tente publie un score parfait. Ouvert, en amont."
+   ]
+  },
+  {
+   "exigence": "AIA-ART72-3",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_non_couvert",
+   "capacites_candidates": [],
+   "ce_que_les_capacites_documentent": "Rien. Un plan est un document que le fournisseur redige.",
+   "ce_qui_manque": "Le plan de surveillance apres commercialisation lui-meme. ⚠ La Commission doit adopter un modele de plan au plus tard le 2027-09-02 (article 72(3) modifie) : ecrire un plan avant ce modele serait un travail a refaire.",
+   "limites": [
+    "⚠ Un dossier de preuves peut etre une ANNEXE d un tel plan. Il ne le constitue pas, et le confondre serait presenter une piece pour le document."
+   ]
+  },
+  {
+   "exigence": "AIA-ANNEXIV-9",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_partiellement_couvert",
+   "capacites_candidates": [
+    "CAP-MES-COUVERTURE-RECALCULABLE",
+    "CAP-MES-ABSENCE-PAR-SIGNAL",
+    "CAP-PROV-BORNE-TEMPORELLE",
+    "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+   ],
+   "ce_que_les_capacites_documentent": "La description du dispositif d evaluation de la performance en phase post-commercialisation : signaux, statuts, couverture recalculable, bornes de ce que chaque enregistrement etablit et n etablit pas.",
+   "ce_qui_manque": "La description du systeme d evaluation dans son ensemble -- gouvernance, periodicite decidee, criteres de reaction -- dont la mesure n est qu un instrument.",
+   "limites": [
+    "⚠ L annexe IV attend une description du SYSTEME ; les capacites decrivent un INSTRUMENT."
+   ]
+  },
+  {
+   "exigence": "AIA-ANNEXIV-2G",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_partiellement_couvert",
+   "capacites_candidates": [
+    "CAP-PROTO-CHAINE-SANS-NOMMER-DE-DATASET",
+    "CAP-STATION-CAMPAGNE-REPRENABLE",
+    "CAP-STATION-GEL-ET-REGISTRE",
+    "CAP-STATION-MANIFESTE-CONTRADICTOIRE-REFUSE"
+   ],
+   "ce_que_les_capacites_documentent": "Les procedures d essai effectivement executees sur le comportement runtime : protocole compile de maniere deterministe, campagne reprenable, lots geles avec empreintes concordant au registre, manifeste refuse s il se contredit.",
+   "ce_qui_manque": "Les procedures de VALIDATION du systeme au sens de l annexe -- plan de validation, criteres d acceptation, et les donnees d essai du systeme lui-meme. Les essais documentes ici portent sur le comportement observe, pas sur la validation du systeme par son fournisseur.",
+   "limites": [
+    "⚠ Un dataset brut n est pas une preuve runtime : il doit traverser mesure, qualification et normalisation."
+   ]
+  },
+  {
+   "exigence": "AIA-ART26-5",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_partiellement_couvert",
+   "capacites_candidates": [
+    "CAP-MES-ABSENCE-PAR-SIGNAL",
+    "CAP-MES-COUVERTURE-RECALCULABLE",
+    "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER",
+    "CAP-CT-AFFICHER-LE-NORMALISE-ET-PAS-LE-BRUT"
+   ],
+   "ce_que_les_capacites_documentent": "Que le deployeur a effectivement SURVEILLE le fonctionnement : observations datees, signaux et absences declarees, restitution lisible sans verdict.",
+   "ce_qui_manque": "La surveillance SUR LA BASE DE LA NOTICE D UTILISATION -- aucune capacite ne relie les observations aux instructions du fournisseur -- et l INFORMATION du fournisseur, qui est un acte de communication.",
+   "limites": [
+    "🔴 Surveiller et surveiller CONFORMEMENT A UNE NOTICE sont deux choses : la seconde exige de lire la notice, et aucune capacite ne le fait."
+   ]
+  },
+  {
+   "exigence": "AIA-ART26-6",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_non_couvert",
+   "capacites_candidates": [],
+   "ce_que_les_capacites_documentent": "Rien qui satisfasse l exigence.",
+   "ce_qui_manque": "La conservation des journaux generes AUTOMATIQUEMENT PAR LE SYSTEME. 🔴 Deux raisons distinctes : les observations NeoMundi ne sont pas les journaux du systeme du deployeur, et aucune conservation n est etablie de notre cote -- `CAP-CONSERVATION-ETABLIE` figure au registre SANS TEMOIN, donc inutilisable ici.",
+   "limites": [
+    "⬜ `EVPACK-008` est OUVERT : aucune conservation etablie, aucune purge depuis mai 2026.",
+    "⚠ Toucher une ligne ancienne invaliderait le certificat qui en depend, parce que la verification recalcule l empreinte depuis la charge."
+   ]
+  },
+  {
+   "exigence": "AIA-ART15-3",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_non_couvert",
+   "capacites_candidates": [],
+   "ce_que_les_capacites_documentent": "Rien. 🔴 Les signaux NeoMundi NE SONT PAS des metriques d exactitude, et cette phrase est une limite declaree de chaque capacite de mesure.",
+   "ce_qui_manque": "Les niveaux d exactitude et les metriques d exactitude pertinentes, declares dans la notice d utilisation. Aucune mesure de comportement runtime ne donne un taux d exactitude.",
+   "limites": [
+    "🔴 C est la confusion la plus probable du produit, et il faut la refuser explicitement : un `coherence_score` eleve n est pas une exactitude elevee."
+   ]
+  },
+  {
+   "exigence": "AIA-ART15-4",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_partiellement_couvert",
+   "capacites_candidates": [
+    "CAP-MES-SIGNAL-STABILITE",
+    "CAP-MES-SIGNAL-INSTABILITE-SEMANTIQUE",
+    "CAP-MES-AGREGAT-INVARIANT-AU-DECOUPAGE",
+    "CAP-STATION-CAMPAGNE-REPRENABLE"
+   ],
+   "ce_que_les_capacites_documentent": "Le comportement observe sous variation : stabilite, instabilite semantique, et un agregat qui ne depend pas du decoupage de la fenetre d observation -- donc des incoherences effectivement constatees.",
+   "ce_qui_manque": "La RESILIENCE au sens de l article : la demonstration que le systeme resiste aux erreurs et defaillances, et pour les systemes a apprentissage continu, que les boucles de retroaction sont traitees. Observer une incoherence n est pas demontrer une resilience.",
+   "limites": [
+    "⚠ Une incoherence non observee n est pas une absence d incoherence : la couverture du perimetre instrumente n est pas etablie."
+   ]
+  },
+  {
+   "exigence": "AIA-ART14",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_non_couvert",
+   "capacites_candidates": [],
+   "ce_que_les_capacites_documentent": "Rien qui satisfasse l exigence. La recommandation de revue du contrat RGC est un AVIS, graduable, et non une surveillance humaine par conception.",
+   "ce_qui_manque": "Que le systeme soit CONCU ET DEVELOPPE pour permettre une surveillance humaine effective. C est une propriete de conception du systeme du client, pas une propriete d un instrument de mesure externe.",
+   "limites": [
+    "🔴 `advisory.review_recommendation: required` est une recommandation de NeoMundi. La presenter comme une preuve de surveillance humaine serait la faute la plus grave de ce chantier."
+   ]
+  },
+  {
+   "exigence": "AIA-ART12-1-2",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_partiellement_couvert",
+   "capacites_candidates": [
+    "CAP-TRAC-EMPREINTE-D-OBSERVATION",
+    "CAP-PROV-VERSION-DE-MESURE",
+    "CAP-PROV-BORNE-TEMPORELLE",
+    "CAP-API-REJOUABILITE-SANS-INVENTION",
+    "CAP-EVIDENCE-SIGNATURE-DETACHEE"
+   ],
+   "ce_que_les_capacites_documentent": "Que des evenements ont ete enregistres automatiquement, de facon identifiable, datee, versionnee et rejouable sans qu aucune valeur ne soit inventee.",
+   "ce_qui_manque": "Que LE SYSTEME permette techniquement cet enregistrement sur sa duree de vie. L enregistrement documente ici est celui de NeoMundi, pas la capacite de journalisation du systeme.",
+   "limites": [
+    "🔴 L empreinte identifie sans conserver le contenu. Elle ne peut donc pas tenir lieu de journal d evenements du systeme.",
+    "⚠ Les journaux historiques ne respectent pas tous cette discipline : 23 149 lignes portent des extraits de contenu."
+   ]
+  },
+  {
+   "exigence": "AIA-ART19",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_non_couvert",
+   "capacites_candidates": [],
+   "ce_que_les_capacites_documentent": "Rien qui satisfasse l exigence.",
+   "ce_qui_manque": "La conservation par le fournisseur des journaux generes automatiquement par ses systemes (vises a l'article 12(1)). Instruit le 2026-12-06 sur le texte officiel et confronte aux 41 capacites du registre 2026-12-02 : aucune ne porte sur un journal SOUS CONTROLE D'UN TIERS. Meme double raison qu'a l'article 26(6) : les observations NeoMundi ne sont pas ces journaux, et aucune conservation n'est etablie de notre cote.",
+   "limites": [
+    "⬜ `EVPACK-008`, OUVERT.",
+    "🔴 Verifie contre le registre complet (41/41) le 2026-12-06 : aucune capacite candidate trouvee."
+   ]
+  },
+  {
+   "exigence": "AIA-ART73",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_non_couvert",
+   "capacites_candidates": [],
+   "ce_que_les_capacites_documentent": "Aucune capacite ne documente cette exigence. 🟢 Une degradation de NOTRE canal de mesure est mesuree -- debit d achevement de ~2,4/s a ~0,4/s, facteur 6, et latence mediane de 1,4 s a 10,6 s, en continu (releve RUNTIME-EXT-50, CONFIRME). ⚠ Mais c est une excursion de l hote d embeddings, le releve declare lui-meme qu il n est PAS une capacite predictive qualifiee, et aucune mesure ne vaut signalement d un incident grave a une autorite.",
+   "ce_qui_manque": "Le signalement des incidents graves aux autorites de surveillance du marche, dans les delais prescrits. Cela suppose de QUALIFIER un incident comme grave -- un jugement -- puis de l adresser a une autorite.",
+   "limites": [
+    "⚠ `observation_class: flagged` n est pas un incident grave. Un signal hors bornes est une observation, pas une qualification juridique."
+   ]
+  },
+  {
+   "exigence": "AIA-ART9",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_hors_portee_technique",
+   "capacites_candidates": [],
+   "ce_que_les_capacites_documentent": "Rien. Un systeme de gestion des risques est un processus organisationnel.",
+   "ce_qui_manque": "L etablissement, la mise en oeuvre, la documentation et le maintien d un systeme de gestion des risques, iteratif sur tout le cycle de vie.",
+   "limites": [
+    "⚠ Des observations peuvent ALIMENTER un tel systeme. Elles ne le constituent pas, et l ecart est de nature, pas de degre."
+   ]
+  },
+  {
+   "exigence": "AIA-ART55-1A",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_partiellement_couvert",
+   "capacites_candidates": [
+    "CAP-PROTO-CHAINE-SANS-NOMMER-DE-DATASET",
+    "CAP-STATION-CAMPAGNE-REPRENABLE",
+    "CAP-STATION-GEL-ET-REGISTRE",
+    "CAP-STATION-NON-COMPARABILITE-DECLAREE",
+    "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+   ],
+   "ce_que_les_capacites_documentent": "Une evaluation du modele conduite selon un protocole DECLARE et compile de maniere deterministe, avec ses lots geles, ses empreintes et sa regle de non-comparabilite inscrite dans l export -- donc une conduite et une documentation d evaluation.",
+   "ce_qui_manque": "Que les protocoles et outils soient NORMALISES et refletent l etat de l art. Un protocole reproductible n est pas un protocole normalise, et nul ne peut se declarer a l etat de l art de sa propre autorite.",
+   "limites": [
+    "🔴 « Reproductible » et « normalise » sont deux proprietes independantes. La premiere est tenue, la seconde ne l est pas."
+   ]
+  },
+  {
+   "exigence": "AIA-ART55-1C",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_non_couvert",
+   "capacites_candidates": [],
+   "ce_que_les_capacites_documentent": "Rien. Meme raison qu a l article 73 : aucune detection ni qualification d incident.",
+   "ce_qui_manque": "Le suivi, la documentation et le signalement sans delai injustifie au Bureau de l IA des informations pertinentes sur les incidents graves.",
+   "limites": [
+    "⚠ « Sans delai injustifie » est une obligation de DELAI, et aucune capacite ne porte d engagement de delai."
+   ]
+  },
+  {
+   "exigence": "AIA-ART53-1A",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_partiellement_couvert",
+   "capacites_candidates": [
+    "CAP-PROTO-CHAINE-SANS-NOMMER-DE-DATASET",
+    "CAP-STATION-CAMPAGNE-REPRENABLE",
+    "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER",
+    "CAP-PROV-VERSION-DE-MESURE"
+   ],
+   "ce_que_les_capacites_documentent": "Les RESULTATS d evaluation du comportement runtime du modele, avec leur protocole, leur version de mesure et leur provenance.",
+   "ce_qui_manque": "Le processus d ENTRAINEMENT et d essai du modele. NeoMundi observe un modele en service ; il ne sait rien de son entrainement.",
+   "limites": [
+    "⬜ L applicabilite de cette exigence a la categorie `gpai_systemic` est INDETERMINEE : le referentiel declare la categorie sans date."
+   ]
+  },
+  {
+   "exigence": "AIA-ANNEXIV-3",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_partiellement_couvert",
+   "capacites_candidates": [
+    "CAP-MES-ABSENCE-PAR-SIGNAL",
+    "CAP-MES-COUVERTURE-RECALCULABLE",
+    "CAP-PROV-BORNE-TEMPORELLE",
+    "CAP-MES-DENSITE-INFORMATIONNELLE"
+   ],
+   "ce_que_les_capacites_documentent": "Les LIMITES de performance observees : quels signaux sont mesures, lesquels ne le sont pas et pourquoi, sur quelle couverture, et ce que chaque enregistrement n etablit pas.",
+   "ce_qui_manque": "Les DEGRES D EXACTITUDE pour les personnes ou groupes de personnes concernes. Aucune capacite ne produit une exactitude, et aucune ne stratifie par groupe.",
+   "limites": [
+    "🔴 Documenter une limite de mesure n est pas documenter une limite de performance du systeme."
+   ]
+  },
+  {
+   "exigence": "AIA-ANNEXIV-4",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_partiellement_couvert",
+   "capacites_candidates": [
+    "CAP-PROV-BORNE-TEMPORELLE",
+    "CAP-MES-COUVERTURE-RECALCULABLE",
+    "CAP-MES-ABSENCE-PAR-SIGNAL",
+    "CAP-MES-DENSITE-INFORMATIONNELLE"
+   ],
+   "ce_que_les_capacites_documentent": "🟢 Ce que chaque metrique MESURE et ce qu elle NE MESURE PAS, declare dans le contrat servi lui-meme -- donc une declaration de pertinence et de portee, verifiable champ par champ.",
+   "ce_qui_manque": "La DEMONSTRATION que les metriques retenues sont pertinentes pour le systeme considere et son usage prevu. Declarer ce qu une metrique mesure n est pas demontrer qu elle est la bonne pour cet usage.",
+   "limites": [
+    "🟢 C est la correspondance la plus solide des trente : la declaration de portee est native au contrat, pas ajoutee apres coup.",
+    "⚠ Elle reste une declaration de NOTRE part sur NOS metriques."
+   ]
+  },
+  {
+   "exigence": "AIA-ART11",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_partiellement_couvert",
+   "capacites_candidates": [
+    "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER",
+    "CAP-EVIDENCE-EMPREINTE-TROIS-CLASSES",
+    "CAP-VERIF-SANS-CLE-HORS-LIGNE",
+    "CAP-EVIDENCE-INDEPENDANCE-DU-SOCLE"
+   ],
+   "ce_que_les_capacites_documentent": "Un artefact documentaire reproductible a l octet, verifiable par un tiers sans detenir de secret, et assemblable pour n importe quel referentiel -- donc une PIECE de la documentation technique.",
+   "ce_qui_manque": "La documentation technique elle-meme, avec tous les elements de l annexe IV, etablie AVANT la mise sur le marche et tenue a jour. Un dossier de preuves en est une annexe possible.",
+   "limites": [
+    "🔴 Une piece n est pas le document. Presenter un dossier comme la documentation technique de l article 11 serait faux."
+   ]
+  },
+  {
+   "exigence": "AIA-ART15-1",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_partiellement_couvert",
+   "capacites_candidates": [
+    "CAP-MES-SIGNAL-STABILITE",
+    "CAP-MES-SIGNAL-COHERENCE",
+    "CAP-MES-AGREGAT-INVARIANT-AU-DECOUPAGE",
+    "CAP-MES-ABSENCE-PAR-SIGNAL"
+   ],
+   "ce_que_les_capacites_documentent": "Que le systeme se comporte de facon COHERENTE sur le perimetre observe -- c est la seule des trois proprietes de l article que la mesure approche.",
+   "ce_qui_manque": "L EXACTITUDE et la CYBERSECURITE, et le caractere APPROPRIE du niveau atteint. ⚠ Noter que l article 15 modifie presume conforme un systeme qui respecte les exigences de cybersecurite du reglement 2024/2847 : ce chemin est juridique, pas metrologique.",
+   "limites": [
+    "🔴 Trois proprietes dans un seul article, dont deux hors de portee. Une couverture annoncee sur « l article 15 » serait trompeuse : elle porte sur un tiers de son objet."
+   ]
+  },
+  {
+   "exigence": "AIA-ART12-3",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_non_couvert",
+   "capacites_candidates": [],
+   "ce_que_les_capacites_documentent": "Rien. Le contenu d enregistrement attendu est specifique aux systemes biometriques de l annexe III point 1(a).",
+   "ce_qui_manque": "La periode d usage, la base de donnees de reference, les donnees d entree ayant conduit a la correspondance, et l identification des personnes intervenues dans la verification. Aucune capacite ne produit ces elements.",
+   "limites": [
+    "🔴 L identification des personnes intervenantes est une donnee a caractere personnel que NeoMundi ne collecte pas, et ne doit pas collecter."
+   ]
+  },
+  {
+   "exigence": "AIA-ART55-1B",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_hors_portee_technique",
+   "capacites_candidates": [],
+   "ce_que_les_capacites_documentent": "Rien. Le risque systemique a l echelle de l Union n est pas une propriete observable d une interaction.",
+   "ce_qui_manque": "L evaluation et l atténuation des risques systemiques possibles a l echelle de l Union, y compris leurs sources.",
+   "limites": [
+    "⚠ Une mesure runtime porte sur une execution. Le risque systemique porte sur un marche."
+   ]
+  },
+  {
+   "exigence": "AIA-ART17",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_hors_portee_technique",
+   "capacites_candidates": [],
+   "ce_que_les_capacites_documentent": "Rien. Un systeme de management de la qualite est un dispositif organisationnel.",
+   "ce_qui_manque": "Le systeme de management de la qualite documente, couvrant strategies de conformite, conception, verification et validation.",
+   "limites": [
+    "⚠ L article 17 modifie rend la mise en oeuvre PROPORTIONNEE a la taille du fournisseur. Cette dimension n est pas portee par le referentiel, et elle changerait le perimetre d un petit fournisseur."
+   ]
+  },
+  {
+   "exigence": "AIA-ART55-1D",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_hors_portee_technique",
+   "capacites_candidates": [],
+   "ce_que_les_capacites_documentent": "Rien. 🔴 L etancheite des sorties NeoMundi protege NeoMundi, pas l infrastructure du client.",
+   "ce_qui_manque": "Un niveau adequat de protection de cybersecurite du modele et de l infrastructure physique qui le sert.",
+   "limites": [
+    "🔴 Citer `CAP-API-ETANCHEITE-DES-SORTIES` ici serait une faute de perimetre : elle garde NOS canaux de sortie."
+   ]
+  },
+  {
+   "exigence": "AIA-ART10",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_non_couvert",
+   "capacites_candidates": [],
+   "ce_que_les_capacites_documentent": "Rien qui satisfasse l exigence.",
+   "ce_qui_manque": "Les pratiques de gouvernance des jeux de donnees d entrainement, de validation et d essai DU SYSTEME. ⚠ Une bibliotheque de datasets existe chez NeoMundi -- manifeste, empreintes, licences, journal d acquisition -- mais elle n est PAS inscrite au registre canonique des capacites : elle ne peut donc pas etre citee. C est une lacune du registre, pas une absence d outil.",
+   "limites": [
+    "⚠ Et meme inscrite, elle gouvernerait NOS corpus de mesure, pas les donnees d entrainement du client.",
+    "🔴 L article 10(5) a ete SUPPRIME par 2026/1744, et les conditions de detection de biais ont migre vers l article 4a insere. Le referentiel ne porte pas encore cette evolution."
+   ]
+  },
+  {
+   "exigence": "AIA-ART13",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_partiellement_couvert",
+   "capacites_candidates": [
+    "CAP-PROV-BORNE-TEMPORELLE",
+    "CAP-CT-AFFICHER-LE-NORMALISE-ET-PAS-LE-BRUT",
+    "CAP-MCP-SURFACE-SANS-ASSESSMENT",
+    "CAP-MES-ABSENCE-PAR-SIGNAL"
+   ],
+   "ce_que_les_capacites_documentent": "Que NOS sorties sont interpretables : ce qu elles etablissent et n etablissent pas, une valeur normalisee plutot que brute, et une transmission qui n interprete pas a la place du destinataire.",
+   "ce_qui_manque": "Que LE SYSTEME DU CLIENT et sa notice d utilisation permettent aux deployeurs d interpreter SA sortie. L interpretabilite documentee est la notre.",
+   "limites": [
+    "🔴 L exigence porte sur la sortie du systeme a haut risque. Nos sorties sont celles d un instrument de mesure."
+   ]
+  },
+  {
+   "exigence": "AIA-ART27",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_hors_portee_technique",
+   "capacites_candidates": [],
+   "ce_que_les_capacites_documentent": "Rien. Une analyse d impact sur les droits fondamentaux est un acte d appreciation.",
+   "ce_qui_manque": "L analyse d impact prealable au deploiement, decrivant les processus, la duree, les categories de personnes concernees et les risques specifiques.",
+   "limites": [
+    "⚠ L article 27 modifie permet de reutiliser une analyse d impact relative a la protection des donnees : le chemin est juridique."
+   ]
+  },
+  {
+   "exigence": "AIA-ART50",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_non_couvert",
+   "capacites_candidates": [],
+   "ce_que_les_capacites_documentent": "Rien. NeoMundi ne marque aucun contenu et n informe aucune personne.",
+   "ce_qui_manque": "L information de la personne qu elle interagit avec un systeme d IA, et le marquage LISIBLE PAR MACHINE des contenus generes.",
+   "limites": [
+    "⚠ Echeance transitoire du 2026-12-02 pour les systemes generatifs preexistants : c est l obligation la plus PROCHE du corpus, et elle n est pas couverte.",
+    "🔴 Une empreinte d observation n est pas un marquage de contenu : elle identifie un enregistrement, pas un media."
+   ]
+  },
+  {
+   "exigence": "AIA-ART6-1A-1C",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_hors_portee_technique",
+   "capacites_candidates": [],
+   "ce_que_les_capacites_documentent": "Rien. La qualification d un systeme au regard des criteres de l article 6 est une determination juridique.",
+   "ce_qui_manque": "La determination de la qualification du systeme au regard des paragraphes 1a a 1c introduits par 2026/1744 -- notamment si le systeme sert UNIQUEMENT des aspects non lies a la securite.",
+   "limites": [
+    "🔴 C est la PREMIERE question a trancher pour tout profil, et elle est entierement hors de portee de la mesure. Un simulateur qui demanderait au prospect de declarer sa categorie lui demande donc de trancher ce point lui-meme -- et doit le DIRE."
+   ]
+  },
+  {
+   "exigence": "AIA-ART23-3",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_hors_portee_technique",
+   "capacites_candidates": [],
+   "ce_qui_manque": "Tout. Apposer un nom et une adresse sur un systeme, son emballage ou sa documentation est un acte MATERIEL. NeoMundi observe des reponses d IA en execution : aucune capacite ne touche au marquage d un produit, et aucun temoin ne pourrait en etablir une.",
+   "limites": [
+    "🔴 `hors_portee_technique` et non `non_couvert` : ce n est pas une capacite manquante, c est un objet etranger a la mesure. La distinction compte -- `non_couvert` invite a combler, `hors_portee` dit qu il n y a rien a combler ici."
+   ]
+  },
+  {
+   "exigence": "AIA-ART23-5",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_non_couvert",
+   "capacites_candidates": [],
+   "ce_qui_manque": "La conservation decennale d un certificat d organisme notifie, des instructions d utilisation et de la declaration UE. Ce sont des documents que NeoMundi ne detient ni ne produit.",
+   "limites": [
+    "🔴 `CAP-CONSERVATION-ETABLIE` existe au registre et elle est DECLAREE SANS TEMOIN, donc non comptabilisee. Elle ne peut rien porter ici -- et c est exactement l endroit ou la tentation de la citer est la plus forte.",
+    "⚠ `non_couvert` et non `hors_portee` : une conservation documentaire horodatee est concevable dans la portee technique. Elle n existe simplement pas avec un temoin."
+   ]
+  },
+  {
+   "exigence": "AIA-ART23-6",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_non_couvert",
+   "capacites_candidates": [],
+   "ce_qui_manque": "La documentation TECHNIQUE du systeme, qui appartient au fournisseur, et une procedure de reponse a demande motivee. Un dossier de preuves NeoMundi peut en etre une annexe, jamais la documentation elle-meme.",
+   "limites": [
+    "🔴 Faire passer une annexe pour le dossier serait la confusion la plus couteuse de tout le chantier : c est ce que l importateur remettrait a une autorite."
+   ]
+  },
+  {
+   "exigence": "AIA-ART24-1",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_hors_portee_technique",
+   "capacites_candidates": [],
+   "ce_qui_manque": "Tout. Verifier un marquage CE, la presence d une declaration UE et des instructions d utilisation est un controle documentaire sur un produit physique, fait avant toute execution.",
+   "limites": [
+    "⚠ L obligation est ANTERIEURE a la mise en service : il n y a pas encore d execution a observer."
+   ]
+  },
+  {
+   "exigence": "AIA-ART24-6",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_hors_portee_technique",
+   "capacites_candidates": [],
+   "ce_qui_manque": "La tracabilite des mises a disposition -- qui a recu quoi, quand, et dans quelles conditions -- et la preuve de la cooperation avec l autorite. C est une tracabilite commerciale.",
+   "limites": [
+    "⚠ NeoMundi trace des OBSERVATIONS, pas des livraisons. Les deux mots se ressemblent et ne designent pas la meme chose."
+   ]
+  },
+  {
+   "exigence": "AIA-ANNEXIV-1",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_non_couvert",
+   "capacites_candidates": [],
+   "ce_qui_manque": "La description generale du systeme : finalite prevue, versions, materiel vise, interface fournie au deployeur, instructions d utilisation. C est une description de CONCEPTION, ecrite par le fournisseur.",
+   "limites": [
+    "🔴 Le contrat de mesure porte un `measurement_version`, mais c est la version de LA MESURE, pas celle du systeme mesure. Les confondre serait une erreur de lecture facile a faire, et elle fabriquerait une couverture."
+   ]
+  },
+  {
+   "exigence": "AIA-ANNEXIV-2A-2F",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_hors_portee_technique",
+   "capacites_candidates": [],
+   "ce_qui_manque": "Methodes de developpement, specifications de conception, architecture logicielle, fiches de jeux d entrainement, evaluation des mesures de surveillance humaine. Tout cela precede l execution.",
+   "limites": [
+    "🔴 Ce qui precede l execution ne laisse aucune trace observable en execution. Le dossier n a rien a en dire, et le dire est plus utile que de produire une ligne vide."
+   ]
+  },
+  {
+   "exigence": "AIA-ANNEXIV-5",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_non_couvert",
+   "capacites_candidates": [],
+   "ce_qui_manque": "La description du systeme de gestion des risques de l article 9 : son organisation, ses revues datees, ses responsables.",
+   "limites": [
+    "⚠ NeoMundi peut fournir des observations qui ALIMENTENT une analyse de risque ; il ne documente pas le systeme de gestion lui-meme. La nuance est celle entre une donnee et un dispositif."
+   ]
+  },
+  {
+   "exigence": "AIA-ANNEXIV-6",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_partiellement_couvert",
+   "capacites_candidates": [
+    "CAP-PROV-VERSION-DE-MESURE",
+    "CAP-PROV-BORNE-TEMPORELLE",
+    "CAP-TRAC-EMPREINTE-D-OBSERVATION",
+    "CAP-STATION-CAMPAGNE-REPRENABLE"
+   ],
+   "ce_que_les_capacites_documentent": "Un releve date du comportement observe sur le perimetre declare, portant sa version de mesure et ses bornes temporelles -- ce qui permet de SITUER DANS LE TEMPS les changements de ce comportement.",
+   "ce_qui_manque": "Le journal des changements du fournisseur, qui seul dit ce qui a ete MODIFIE et quand. La mesure ne voit que des effets, et seulement ceux qui se manifestent dans les reponses observees.",
+   "limites": [
+    "🔴 Un changement OBSERVE n est pas un changement APPORTE. L exigence porte sur ce que le fournisseur a fait ; la mesure voit des effets. C est la seule des onze nouvelles exigences qui porte une contribution, et elle la porte avec cette reserve.",
+    "🔴 Un changement non observe est INVISIBLE : la mesure ne couvre que le perimetre instrumente, et le silence n etablit aucune stabilite.",
+    "⚠ `measurement_version` date le RELEVE, pas la modification."
+   ]
+  },
+  {
+   "exigence": "AIA-ANNEXIV-7",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_hors_portee_technique",
+   "capacites_candidates": [],
+   "ce_qui_manque": "La liste des normes harmonisees appliquees, avec leurs references publiees au Journal officiel. C est une declaration du fournisseur, confrontee a un index de normes.",
+   "limites": [
+    "⚠ NeoMundi ne tient aucun index de normes, et n a aucune raison d en tenir un."
+   ]
+  },
+  {
+   "exigence": "AIA-ANNEXIV-8",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_hors_portee_technique",
+   "capacites_candidates": [],
+   "ce_qui_manque": "La declaration UE de conformite, etablie et signee par le fournisseur.",
+   "limites": [
+    "🔴 C est l endroit du reglement ou la confusion serait la plus grave : un dossier de preuves NeoMundi n est PAS une declaration de conformite, et aucun de ses niveaux ne signifie « conforme »."
+   ]
+  },
+  {
+   "exigence": "AIA-ART20",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_hors_portee_technique",
+   "capacites_candidates": [],
+   "ce_que_les_capacites_documentent": "Rien qui satisfasse l'exigence.",
+   "ce_qui_manque": "L'action corrective elle-meme (mise en conformite, retrait, desactivation ou rappel) prise par le FOURNISSEUR sur SON systeme a haut risque, et l'information des distributeurs/autorites/organisme notifie. CAP-API-GARDE-DE-LIGNEE-DE-DEPLOIEMENT, seule piste candidate, a ete verifiee reellement (architecture/DEPLOY_TOPO_02_PROTECTION_BRANCHES_2026-11-22.md) : elle protege la lignee de deploiement INTERNE de NeoMundi, sans aucun rapport avec l'action corrective d'un fournisseur tiers sur son propre systeme.",
+   "limites": [
+    "🔴 Candidate rejetee apres verification reelle, pas seulement ecartee par hypothese.",
+    "⚠ Les signaux mesures peuvent ALIMENTER la decision d'un fournisseur, ils ne l'etablissent pas (meme raison que l'article 9)."
+   ]
+  },
+  {
+   "exigence": "AIA-ART21-1",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_partiellement_couvert",
+   "capacites_candidates": [
+    "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+   ],
+   "ce_que_les_capacites_documentent": "Le dispositif d'observation effectivement en service sur un perimetre : assemble en dossier JSON reproductible a l'octet, signe (protocole Evidence). Mecanisme deja execute reellement le 2026-12-06 pour l'article 13 (request_id e037c3a8..., ~0,0075 CHF) ; meme capacite generique, reutilisee ici.",
+   "ce_qui_manque": "TOUTE l'information et la documentation necessaires pour demontrer la conformite aux exigences de la Section 2 : documentation technique (art. 11), QMS (art. 17), declaration UE (art. 47). Un dossier NeoMundi peut etre CITE en piece annexe, jamais substitue a ces objets.",
+   "limites": [
+    "🔴 Meme limite structurelle et pour la meme raison que l'article 13.",
+    "⚠ Perimetre limite aux interactions INSTRUMENTEES par NeoMundi."
+   ]
+  },
+  {
+   "exigence": "AIA-ART21-2",
+   "statut": "candidate",
+   "couverture_du_besoin": "besoin_non_couvert",
+   "capacites_candidates": [],
+   "ce_que_les_capacites_documentent": "Rien qui satisfasse l'exigence.",
+   "ce_qui_manque": "L'ACCES aux journaux generes automatiquement par le systeme a haut risque, vises a l'article 12(1). Meme double raison qu'a l'article 19 : les observations NeoMundi ne sont pas ces journaux, et aucune conservation n'est etablie de notre cote.",
+   "limites": [
+    "🔴 Verifie contre le registre complet (41/41) le 2026-12-06 : aucune capacite candidate trouvee."
+   ]
+  }
+ ],
+ "limites": [
+  "🔴 Les trente correspondances sont des HYPOTHESES TECHNIQUES. Aucune n est relue par un juriste, et le referentiel dont elles derivent porte `status: proposed`.",
+  "🔴 AUCUNE exigence n a son besoin de preuve entierement couvert. Ce n est pas une modestie de redaction : c est le resultat, et il est coherent avec le constat de la couche 3 -- aucune exigence integralement documentee par la mesure.",
+  "🔴 Une couverture du besoin de preuve n est PAS une couverture documentaire au sens de la couche 3, et encore moins une conformite. Trois echelles differentes, trois objets differents.",
+  "⚠ Les capacites citees sont CANDIDATES : rien n etablit qu elles ont ete mobilisees sur un perimetre reel. La couverture DEMONTREE exige un dossier et des observations.",
+  "⚠ Deux capacites utiles ne peuvent PAS etre citees faute de temoin au registre canonique : l ANALYSE des donnees de surveillance et la CONSERVATION. Leur absence de ce fichier est donc un fait, pas un oubli.",
+  "⚠ La bibliotheque de datasets de NeoMundi n est pas inscrite au registre canonique : elle ne peut pas etre citee ici. Lacune du registre, nommee a l article 10."
+ ],
+ "le_constat_de_l_extension_du_2026_12_01": "🔴 Le referentiel est passe de 30 a 41 exigences, et UNE SEULE des onze nouvelles porte une contribution de la mesure -- `AIA-ANNEXIV-6`, les changements au long du cycle de vie, et encore avec la reserve qu un changement OBSERVE n est pas un changement APPORTE. Les dix autres portent sur du marquage physique, la conservation de documents tiers, ou la CONCEPTION d un systeme. ⚠ Etendre un referentiel n etend donc PAS la couverture : les deux chiffres bougent dans des directions OPPOSEES, et c est exactement pourquoi couverture documentaire et capacite technique ne doivent jamais etre confondues.",
+ "statut_de_version": "active",
+ "referentiel_vise": {
+  "sha256": "e8e62443a90105b2bf25e4b1b6046e35e90ca1ca5caa68ed88281370d8293e5d",
+  "commit": "91dc62cf18c1c0d11f143ee61c7ff63f83259d23",
+  "exigences": 41,
+  "pourquoi": "🔴 Un rapprochement vise une VERSION de referentiel. Sans le dire, il peut couvrir 30 exigences alors que le referentiel en porte 41, et l ecart ne se voit qu au chargement."
+ }
 }

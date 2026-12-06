@@ -89,12 +89,15 @@ def test_la_PART_MESUREE_est_rendue_et_vaut_ZERO_aujourd_hui(payload: dict) -> N
 def test_les_QUATRE_couvertures_ne_sont_jamais_SOMMEES(payload: dict) -> None:
     couverture = payload["couverture"]
     assert couverture["entierement_couvertes"] == 0
-    assert couverture["partiellement_couvertes"] == 12
+    # Porte de 12 a 13 le 2026-12-06 : art. 21-1 contribue.
+    assert couverture["partiellement_couvertes"] == 13
     # 🔴 Aucun champ ne porte un « taux de couverture ».
     assert not any("taux" in k for k in couverture)
     assert not any("pourcentage" in k for k in couverture)
     # 🟢 Mais ce qui RESTE a la charge du client est dit, lui.
-    assert couverture["ce_qui_reste_a_la_charge_du_client"] == 14
+    # Porte de 14 a 16 le 2026-12-06 : art. 20 (hors_portee_technique) et
+    # art. 21-2 (non_couvert) restent a la charge du client.
+    assert couverture["ce_qui_reste_a_la_charge_du_client"] == 16
 
 
 def test_les_sorties_NON_CALCULABLES_sont_listees_AVEC_leur_raison(

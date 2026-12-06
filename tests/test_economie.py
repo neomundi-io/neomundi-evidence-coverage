@@ -274,7 +274,8 @@ def test_une_tache_PAR_DOSSIER_n_est_pas_multipliee_par_le_nombre_d_exigences(
     )
     # Vingt exigences applicables : si l unite etait mal honoree, la reference
     # serait vingt fois plus grande.
-    assert resultat.exigences_applicables == 26
+    # Porte de 26 a 29 le 2026-12-06 : art. 20 et 21-1/21-2 instruits.
+    assert resultat.exigences_applicables == 29
     assert par_tache[consolidation.identifiant]["heures_de_reference"] < attendu * 20
 
 
@@ -514,8 +515,10 @@ def test_les_deux_regles_rendent_des_resultats_DIFFERENTS(
     # `par_intersection_de_preuve`, part 0,25) : les taches par dossier ne sont
     # pas touchees par la deduplication, mais les taches par exigence le sont,
     # et le total change donc des deux cotes.
-    assert resultats["plus_defavorable"] == 46.88
-    assert resultats["pondere_par_couverture"] == 139.18
+    # Porte le 2026-12-06 (art. 20, 21-1, 21-2 instruits) : valeur mesuree,
+    # pas devinee -- recalculee par le meme moteur sur le corpus a jour.
+    assert resultats["plus_defavorable"] == 50.0
+    assert resultats["pondere_par_couverture"] == 139.66
     assert set(REGLES_PAR_DOSSIER) == {"plus_defavorable", "pondere_par_couverture"}
 
 
@@ -724,7 +727,8 @@ def test_la_couverture_est_VENTILEE_et_jamais_SOMMEE(
     # Aucune cle ne porte un total des deux contributives.
     assert not any("couvertes_total" in k for k in ventilation)
     assert ventilation["entierement_couvertes"] == 0
-    assert ventilation["partiellement_couvertes"] == 12
+    # Porte de 12 a 13 le 2026-12-06 : art. 21-1 contribue.
+    assert ventilation["partiellement_couvertes"] == 13
 
 
 # --------------------------------------------------------------------------
@@ -785,7 +789,8 @@ def test_un_perimetre_DANS_le_calibrage_ne_declenche_AUCUNE_alerte(
 ) -> None:
     """⚠ Une alerte qui crie toujours finit desarmee -- j en ai desarme trois."""
     resultat = calculer(contrib_annex_iii, catalogue, jeux["optimiste"])
-    assert resultat.exigences_applicables == 26
+    # Porte de 26 a 29 le 2026-12-06 : art. 20 et 21-1/21-2 instruits.
+    assert resultat.exigences_applicables == 29
     assert resultat.alertes == ()
 
 

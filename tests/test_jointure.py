@@ -66,7 +66,16 @@ QUI_REFUSE = "TOPO-N8N-AI-AGENT-ET-SOUS-NOEUD"
 #: ⚠ Ils ne sont pas recalcules : le proxy n existe plus. Ils viennent de la
 #: CI du 2026-12-01, run 46762567134 -- et c est precisement pour cela qu ils
 #: sont ici : une regression qui les reproduirait serait un retour en arriere.
-PROXY_CONNECTEUR_OBSERVE_H = 14.75
+#:
+#: 🔴 PROXY_CONNECTEUR_OBSERVE_H porte a 14.77 le 2026-12-06 : la voie de
+#: production (jamais le proxy) depend du denominateur d exigences
+#: applicables, qui est passe de 26 a 29 avec l instruction des articles 20
+#: et 21 (21-1, 21-2). Mesure directement (pytest a rendu 14.77, pas devine),
+#: pas un retour au proxy : 4.39 (PROXY_CONNECTEUR_REFUSE_H, inchange) reste
+#: tres distinct de 14.77 -- la signature d une regression resterait
+#: detectable. PROXY_CONNECTEUR_REFUSE_H lui-meme est inchange : la topologie
+#: AI-Agent refuse toujours RGC independamment du denominateur d exigences.
+PROXY_CONNECTEUR_OBSERVE_H = 14.77
 PROXY_CONNECTEUR_REFUSE_H = 4.39
 
 
