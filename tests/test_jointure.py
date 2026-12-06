@@ -68,13 +68,16 @@ QUI_REFUSE = "TOPO-N8N-AI-AGENT-ET-SOUS-NOEUD"
 #: en arriere. Ils viennent de la CI du 2026-12-01, run 46762567134, SUR LE
 #: CORPUS DE CE JOUR-LA (41 exigences).
 #:
-#: 🔴 14.75 -> 15.12 le 2026-12-06 : le corpus lui-meme a grandi (instruction
-#: reelle de AIA-ART16-K et AIA-ART18, +2 exigences dans ce perimetre, pas
-#: une regression du moteur) -- recalcule reellement via joindre()+calculer()
-#: sur le nouveau corpus, verifie reproductible. PROXY_CONNECTEUR_REFUSE_H
-#: reste inchange : aucune des deux nouvelles exigences ne depend d un
-#: connecteur cable.
-PROXY_CONNECTEUR_OBSERVE_H = 15.12
+#: 🔴 14.75 -> 14.97 le 2026-12-06 : le corpus lui-meme a grandi (instruction
+#: reelle des 10 derniers articles candidats dans ce perimetre, pas une
+#: regression du moteur) -- recalcule reellement via joindre()+calculer()
+#: sur le nouveau corpus, verifie reproductible. Plus bas que la valeur
+#: intermediaire (15.12, apres les 2 premieres exigences seules) : plusieurs
+#: des exigences ajoutees ensuite partagent une preuve deja comptee
+#: (dedup active), ce qui REDUIT l incremental malgre un corpus plus large.
+#: PROXY_CONNECTEUR_REFUSE_H reste inchange : aucune des nouvelles
+#: exigences ne depend d un connecteur cable.
+PROXY_CONNECTEUR_OBSERVE_H = 14.97
 PROXY_CONNECTEUR_REFUSE_H = 4.39
 
 

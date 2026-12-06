@@ -563,38 +563,38 @@
       "regle_residuel_par_dossier": "pondere_par_couverture",
       "granularite_de_preuve": "par_intersection_de_preuve",
       "part_incrementale_sur_preuve_partagee": 0.25,
-      "exigences_partageant_une_preuve": 11,
+      "exigences_partageant_une_preuve": 14,
       "catalogue_de_taches": "2026-12-01",
-      "1_exigences_applicables": 26,
+      "1_exigences_applicables": 35,
       "2_couverture_ventilee": {
         "entierement_couvertes": 0,
-        "partiellement_couvertes": 12,
-        "non_couvertes": 9,
-        "hors_portee_technique": 5
+        "partiellement_couvertes": 15,
+        "non_couvertes": 11,
+        "hors_portee_technique": 9
       },
       "3_temps_sans_neomundi_h": {
-        "valeur": 505.4,
+        "valeur": 662.9,
         "etat": "estime",
         "comment": "somme, tache par tache, des durees de reference x frequence"
       },
       "4_temps_residuel_h": {
-        "valeur": 490.65,
+        "valeur": 647.93,
         "etat": "estime",
         "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
       },
       "5_heures_economisees_h": {
-        "valeur": 14.75,
+        "valeur": 14.97,
         "etat": "simule",
         "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
       },
       "5_heures_economisees_PAR_ETAT": {
-        "simule": 14.75
+        "simule": 14.97
       },
       "3_temps_sans_neomundi_PAR_ETAT": {
-        "estime": 505.4
+        "estime": 662.9
       },
       "4_temps_residuel_PAR_ETAT": {
-        "simule": 490.65
+        "simule": 647.93
       },
       "durees_du_catalogue_par_etat": {
         "estime": 21
@@ -605,7 +605,7 @@
         "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
       },
       "7_economies_brutes_eur": {
-        "valeur": 811.2,
+        "valeur": 823.23,
         "etat": "simule",
         "comment": "heures evitees x taux horaire charge (55.0 EUR)"
       },
@@ -634,9 +634,9 @@
           "famille": "collecter",
           "unite": "par_exigence",
           "frequence_par_an": 4.0,
-          "heures_de_reference": 218.4,
-          "heures_residuelles": 216.15,
-          "heures_evitees": 2.25,
+          "heures_de_reference": 294.0,
+          "heures_residuelles": 291.3,
+          "heures_evitees": 2.7,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -648,9 +648,9 @@
           "famille": "structurer",
           "unite": "par_exigence",
           "frequence_par_an": 4.0,
-          "heures_de_reference": 145.6,
-          "heures_residuelles": 144.1,
-          "heures_evitees": 1.5,
+          "heures_de_reference": 196.0,
+          "heures_residuelles": 194.2,
+          "heures_evitees": 1.8,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -662,9 +662,9 @@
           "famille": "verifier",
           "unite": "par_exigence",
           "frequence_par_an": 2.0,
-          "heures_de_reference": 54.6,
-          "heures_residuelles": 54.04,
-          "heures_evitees": 0.56,
+          "heures_de_reference": 73.5,
+          "heures_residuelles": 72.82,
+          "heures_evitees": 0.67,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -677,8 +677,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 2.0,
           "heures_de_reference": 22.4,
-          "heures_residuelles": 16.86,
-          "heures_evitees": 5.54,
+          "heures_residuelles": 17.26,
+          "heures_evitees": 5.14,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -691,9 +691,9 @@
           "famille": "maintenir",
           "unite": "par_exigence",
           "frequence_par_an": 2.0,
-          "heures_de_reference": 36.4,
-          "heures_residuelles": 36.02,
-          "heures_evitees": 0.38,
+          "heures_de_reference": 49.0,
+          "heures_residuelles": 48.55,
+          "heures_evitees": 0.45,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -706,8 +706,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 1.0,
           "heures_de_reference": 16.8,
-          "heures_residuelles": 15.05,
-          "heures_evitees": 1.75,
+          "heures_residuelles": 15.17,
+          "heures_evitees": 1.63,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -721,8 +721,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 2.0,
           "heures_de_reference": 11.2,
-          "heures_residuelles": 8.43,
-          "heures_evitees": 2.77,
+          "heures_residuelles": 8.63,
+          "heures_evitees": 2.57,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -738,51 +738,51 @@
       "regle_residuel_par_dossier": "pondere_par_couverture",
       "granularite_de_preuve": "par_intersection_de_preuve",
       "part_incrementale_sur_preuve_partagee": 0.25,
-      "exigences_partageant_une_preuve": 11,
+      "exigences_partageant_une_preuve": 14,
       "catalogue_de_taches": "2026-12-01",
-      "1_exigences_applicables": 26,
+      "1_exigences_applicables": 35,
       "2_couverture_ventilee": {
         "entierement_couvertes": 0,
-        "partiellement_couvertes": 12,
-        "non_couvertes": 9,
-        "hors_portee_technique": 5
+        "partiellement_couvertes": 15,
+        "non_couvertes": 11,
+        "hors_portee_technique": 9
       },
       "3_temps_sans_neomundi_h": {
-        "valeur": 794.0,
+        "valeur": 1019.0,
         "etat": "estime",
         "comment": "somme, tache par tache, des durees de reference x frequence"
       },
       "4_temps_residuel_h": {
-        "valeur": 700.97,
+        "valeur": 919.89,
         "etat": "estime",
         "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
       },
       "5_heures_economisees_h": {
-        "valeur": 93.03,
+        "valeur": 99.11,
         "etat": "simule",
         "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
       },
       "5_heures_economisees_PAR_ETAT": {
-        "simule": 46.88,
-        "estime": 46.15
+        "simule": 56.25,
+        "estime": 42.86
       },
       "3_temps_sans_neomundi_PAR_ETAT": {
-        "estime": 794.0
+        "estime": 1019.0
       },
       "4_temps_residuel_PAR_ETAT": {
-        "simule": 603.12,
-        "estime": 97.85
+        "simule": 818.75,
+        "estime": 101.14
       },
       "durees_du_catalogue_par_etat": {
         "estime": 21
       },
       "6_etp_libere": {
-        "valeur": 0.058,
+        "valeur": 0.062,
         "etat": "simule",
         "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
       },
       "7_economies_brutes_eur": {
-        "valeur": 6977.16,
+        "valeur": 7433.04,
         "etat": "simule",
         "comment": "heures evitees x taux horaire charge (75.0 EUR)"
       },
@@ -811,9 +811,9 @@
           "famille": "collecter",
           "unite": "par_exigence",
           "frequence_par_an": 4.0,
-          "heures_de_reference": 312.0,
-          "heures_residuelles": 289.5,
-          "heures_evitees": 22.5,
+          "heures_de_reference": 420.0,
+          "heures_residuelles": 393.0,
+          "heures_evitees": 27.0,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -825,9 +825,9 @@
           "famille": "structurer",
           "unite": "par_exigence",
           "frequence_par_an": 4.0,
-          "heures_de_reference": 208.0,
-          "heures_residuelles": 193.0,
-          "heures_evitees": 15.0,
+          "heures_de_reference": 280.0,
+          "heures_residuelles": 262.0,
+          "heures_evitees": 18.0,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -839,9 +839,9 @@
           "famille": "verifier",
           "unite": "par_exigence",
           "frequence_par_an": 2.0,
-          "heures_de_reference": 78.0,
-          "heures_residuelles": 72.38,
-          "heures_evitees": 5.62,
+          "heures_de_reference": 105.0,
+          "heures_residuelles": 98.25,
+          "heures_evitees": 6.75,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -854,8 +854,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 4.0,
           "heures_de_reference": 64.0,
-          "heures_residuelles": 41.85,
-          "heures_evitees": 22.15,
+          "heures_residuelles": 43.43,
+          "heures_evitees": 20.57,
           "etat": "estime",
           "etat_par_duree": {
             "reference": "estime",
@@ -868,9 +868,9 @@
           "famille": "maintenir",
           "unite": "par_exigence",
           "frequence_par_an": 2.0,
-          "heures_de_reference": 52.0,
-          "heures_residuelles": 48.25,
-          "heures_evitees": 3.75,
+          "heures_de_reference": 70.0,
+          "heures_residuelles": 65.5,
+          "heures_evitees": 4.5,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -883,8 +883,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 2.0,
           "heures_de_reference": 48.0,
-          "heures_residuelles": 35.08,
-          "heures_evitees": 12.92,
+          "heures_residuelles": 36.0,
+          "heures_evitees": 12.0,
           "etat": "estime",
           "etat_par_duree": {
             "reference": "estime",
@@ -898,8 +898,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 4.0,
           "heures_de_reference": 32.0,
-          "heures_residuelles": 20.92,
-          "heures_evitees": 11.08,
+          "heures_residuelles": 21.71,
+          "heures_evitees": 10.29,
           "etat": "estime",
           "etat_par_duree": {
             "reference": "estime",
@@ -915,49 +915,49 @@
       "regle_residuel_par_dossier": "pondere_par_couverture",
       "granularite_de_preuve": "par_intersection_de_preuve",
       "part_incrementale_sur_preuve_partagee": 0.25,
-      "exigences_partageant_une_preuve": 11,
+      "exigences_partageant_une_preuve": 14,
       "catalogue_de_taches": "2026-12-01",
-      "1_exigences_applicables": 26,
+      "1_exigences_applicables": 35,
       "2_couverture_ventilee": {
         "entierement_couvertes": 0,
-        "partiellement_couvertes": 12,
-        "non_couvertes": 9,
-        "hors_portee_technique": 5
+        "partiellement_couvertes": 15,
+        "non_couvertes": 11,
+        "hors_portee_technique": 9
       },
       "3_temps_sans_neomundi_h": {
-        "valeur": 1219.4,
+        "valeur": 1511.9,
         "etat": "estime",
         "comment": "somme, tache par tache, des durees de reference x frequence"
       },
       "4_temps_residuel_h": {
-        "valeur": 985.97,
+        "valeur": 1270.97,
         "etat": "estime",
         "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
       },
       "5_heures_economisees_h": {
-        "valeur": 233.43,
+        "valeur": 240.93,
         "etat": "simule",
         "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
       },
       "5_heures_economisees_PAR_ETAT": {
-        "simule": 233.43
+        "simule": 240.93
       },
       "3_temps_sans_neomundi_PAR_ETAT": {
-        "estime": 1219.4
+        "estime": 1511.9
       },
       "4_temps_residuel_PAR_ETAT": {
-        "simule": 985.97
+        "simule": 1270.97
       },
       "durees_du_catalogue_par_etat": {
         "estime": 21
       },
       "6_etp_libere": {
-        "valeur": 0.145,
+        "valeur": 0.15,
         "etat": "simule",
         "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
       },
       "7_economies_brutes_eur": {
-        "valeur": 25677.49,
+        "valeur": 26502.54,
         "etat": "simule",
         "comment": "heures evitees x taux horaire charge (110.0 EUR)"
       },
@@ -986,9 +986,9 @@
           "famille": "collecter",
           "unite": "par_exigence",
           "frequence_par_an": 4.0,
-          "heures_de_reference": 405.6,
-          "heures_residuelles": 362.85,
-          "heures_evitees": 42.75,
+          "heures_de_reference": 546.0,
+          "heures_residuelles": 494.7,
+          "heures_evitees": 51.3,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1000,9 +1000,9 @@
           "famille": "structurer",
           "unite": "par_exigence",
           "frequence_par_an": 4.0,
-          "heures_de_reference": 270.4,
-          "heures_residuelles": 241.9,
-          "heures_evitees": 28.5,
+          "heures_de_reference": 364.0,
+          "heures_residuelles": 329.8,
+          "heures_evitees": 34.2,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1014,9 +1014,9 @@
           "famille": "verifier",
           "unite": "par_exigence",
           "frequence_par_an": 2.0,
-          "heures_de_reference": 101.4,
-          "heures_residuelles": 90.71,
-          "heures_evitees": 10.69,
+          "heures_de_reference": 136.5,
+          "heures_residuelles": 123.67,
+          "heures_evitees": 12.83,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1029,8 +1029,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 8.0,
           "heures_de_reference": 166.4,
-          "heures_residuelles": 99.94,
-          "heures_evitees": 66.46,
+          "heures_residuelles": 104.69,
+          "heures_evitees": 61.71,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1043,9 +1043,9 @@
           "famille": "maintenir",
           "unite": "par_exigence",
           "frequence_par_an": 2.0,
-          "heures_de_reference": 67.6,
-          "heures_residuelles": 60.47,
-          "heures_evitees": 7.13,
+          "heures_de_reference": 91.0,
+          "heures_residuelles": 82.45,
+          "heures_evitees": 8.55,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1058,8 +1058,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 4.0,
           "heures_de_reference": 124.8,
-          "heures_residuelles": 80.12,
-          "heures_evitees": 44.68,
+          "heures_residuelles": 83.31,
+          "heures_evitees": 41.49,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1073,8 +1073,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 8.0,
           "heures_de_reference": 83.2,
-          "heures_residuelles": 49.97,
-          "heures_evitees": 33.23,
+          "heures_residuelles": 52.34,
+          "heures_evitees": 30.86,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1090,38 +1090,38 @@
       "regle_residuel_par_dossier": "pondere_par_couverture",
       "granularite_de_preuve": "par_intersection_de_preuve",
       "part_incrementale_sur_preuve_partagee": 0.25,
-      "exigences_partageant_une_preuve": 11,
+      "exigences_partageant_une_preuve": 13,
       "catalogue_de_taches": "2026-12-01",
-      "1_exigences_applicables": 25,
+      "1_exigences_applicables": 32,
       "2_couverture_ventilee": {
         "entierement_couvertes": 0,
-        "partiellement_couvertes": 12,
-        "non_couvertes": 8,
-        "hors_portee_technique": 5
+        "partiellement_couvertes": 14,
+        "non_couvertes": 10,
+        "hors_portee_technique": 8
       },
       "3_temps_sans_neomundi_h": {
-        "valeur": 487.9,
+        "valeur": 610.4,
         "etat": "estime",
         "comment": "somme, tache par tache, des durees de reference x frequence"
       },
       "4_temps_residuel_h": {
-        "valeur": 472.75,
+        "valeur": 595.55,
         "etat": "estime",
         "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
       },
       "5_heures_economisees_h": {
-        "valeur": 15.15,
+        "valeur": 14.85,
         "etat": "simule",
         "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
       },
       "5_heures_economisees_PAR_ETAT": {
-        "simule": 15.15
+        "simule": 14.85
       },
       "3_temps_sans_neomundi_PAR_ETAT": {
-        "estime": 487.9
+        "estime": 610.4
       },
       "4_temps_residuel_PAR_ETAT": {
-        "simule": 472.75
+        "simule": 595.55
       },
       "durees_du_catalogue_par_etat": {
         "estime": 21
@@ -1132,7 +1132,7 @@
         "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
       },
       "7_economies_brutes_eur": {
-        "valeur": 833.33,
+        "valeur": 816.75,
         "etat": "simule",
         "comment": "heures evitees x taux horaire charge (55.0 EUR)"
       },
@@ -1161,9 +1161,9 @@
           "famille": "collecter",
           "unite": "par_exigence",
           "frequence_par_an": 4.0,
-          "heures_de_reference": 210.0,
-          "heures_residuelles": 207.75,
-          "heures_evitees": 2.25,
+          "heures_de_reference": 268.8,
+          "heures_residuelles": 266.25,
+          "heures_evitees": 2.55,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1175,9 +1175,9 @@
           "famille": "structurer",
           "unite": "par_exigence",
           "frequence_par_an": 4.0,
-          "heures_de_reference": 140.0,
-          "heures_residuelles": 138.5,
-          "heures_evitees": 1.5,
+          "heures_de_reference": 179.2,
+          "heures_residuelles": 177.5,
+          "heures_evitees": 1.7,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1189,9 +1189,9 @@
           "famille": "verifier",
           "unite": "par_exigence",
           "frequence_par_an": 2.0,
-          "heures_de_reference": 52.5,
-          "heures_residuelles": 51.94,
-          "heures_evitees": 0.56,
+          "heures_de_reference": 67.2,
+          "heures_residuelles": 66.56,
+          "heures_evitees": 0.64,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1204,8 +1204,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 2.0,
           "heures_de_reference": 22.4,
-          "heures_residuelles": 16.64,
-          "heures_evitees": 5.76,
+          "heures_residuelles": 17.15,
+          "heures_evitees": 5.25,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1218,9 +1218,9 @@
           "famille": "maintenir",
           "unite": "par_exigence",
           "frequence_par_an": 2.0,
-          "heures_de_reference": 35.0,
-          "heures_residuelles": 34.62,
-          "heures_evitees": 0.38,
+          "heures_de_reference": 44.8,
+          "heures_residuelles": 44.38,
+          "heures_evitees": 0.42,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1233,8 +1233,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 1.0,
           "heures_de_reference": 16.8,
-          "heures_residuelles": 14.98,
-          "heures_evitees": 1.82,
+          "heures_residuelles": 15.14,
+          "heures_evitees": 1.66,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1248,8 +1248,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 2.0,
           "heures_de_reference": 11.2,
-          "heures_residuelles": 8.32,
-          "heures_evitees": 2.88,
+          "heures_residuelles": 8.57,
+          "heures_evitees": 2.62,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1265,51 +1265,51 @@
       "regle_residuel_par_dossier": "pondere_par_couverture",
       "granularite_de_preuve": "par_intersection_de_preuve",
       "part_incrementale_sur_preuve_partagee": 0.25,
-      "exigences_partageant_une_preuve": 11,
+      "exigences_partageant_une_preuve": 13,
       "catalogue_de_taches": "2026-12-01",
-      "1_exigences_applicables": 25,
+      "1_exigences_applicables": 32,
       "2_couverture_ventilee": {
         "entierement_couvertes": 0,
-        "partiellement_couvertes": 12,
-        "non_couvertes": 8,
-        "hors_portee_technique": 5
+        "partiellement_couvertes": 14,
+        "non_couvertes": 10,
+        "hors_portee_technique": 8
       },
       "3_temps_sans_neomundi_h": {
-        "valeur": 769.0,
+        "valeur": 944.0,
         "etat": "estime",
         "comment": "somme, tache par tache, des durees de reference x frequence"
       },
       "4_temps_residuel_h": {
-        "valeur": 674.12,
+        "valeur": 847.12,
         "etat": "estime",
         "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
       },
       "5_heures_economisees_h": {
-        "valeur": 94.88,
+        "valeur": 96.88,
         "etat": "simule",
         "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
       },
       "5_heures_economisees_PAR_ETAT": {
-        "simule": 46.88,
-        "estime": 48.0
+        "simule": 53.12,
+        "estime": 43.75
       },
       "3_temps_sans_neomundi_PAR_ETAT": {
-        "estime": 769.0
+        "estime": 944.0
       },
       "4_temps_residuel_PAR_ETAT": {
-        "simule": 578.12,
-        "estime": 96.0
+        "simule": 746.88,
+        "estime": 100.25
       },
       "durees_du_catalogue_par_etat": {
         "estime": 21
       },
       "6_etp_libere": {
-        "valeur": 0.059,
+        "valeur": 0.06,
         "etat": "simule",
         "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
       },
       "7_economies_brutes_eur": {
-        "valeur": 7115.62,
+        "valeur": 7265.62,
         "etat": "simule",
         "comment": "heures evitees x taux horaire charge (75.0 EUR)"
       },
@@ -1338,9 +1338,9 @@
           "famille": "collecter",
           "unite": "par_exigence",
           "frequence_par_an": 4.0,
-          "heures_de_reference": 300.0,
-          "heures_residuelles": 277.5,
-          "heures_evitees": 22.5,
+          "heures_de_reference": 384.0,
+          "heures_residuelles": 358.5,
+          "heures_evitees": 25.5,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1352,9 +1352,9 @@
           "famille": "structurer",
           "unite": "par_exigence",
           "frequence_par_an": 4.0,
-          "heures_de_reference": 200.0,
-          "heures_residuelles": 185.0,
-          "heures_evitees": 15.0,
+          "heures_de_reference": 256.0,
+          "heures_residuelles": 239.0,
+          "heures_evitees": 17.0,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1366,9 +1366,9 @@
           "famille": "verifier",
           "unite": "par_exigence",
           "frequence_par_an": 2.0,
-          "heures_de_reference": 75.0,
-          "heures_residuelles": 69.38,
-          "heures_evitees": 5.62,
+          "heures_de_reference": 96.0,
+          "heures_residuelles": 89.62,
+          "heures_evitees": 6.38,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1381,8 +1381,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 4.0,
           "heures_de_reference": 64.0,
-          "heures_residuelles": 40.96,
-          "heures_evitees": 23.04,
+          "heures_residuelles": 43.0,
+          "heures_evitees": 21.0,
           "etat": "estime",
           "etat_par_duree": {
             "reference": "estime",
@@ -1395,9 +1395,9 @@
           "famille": "maintenir",
           "unite": "par_exigence",
           "frequence_par_an": 2.0,
-          "heures_de_reference": 50.0,
-          "heures_residuelles": 46.25,
-          "heures_evitees": 3.75,
+          "heures_de_reference": 64.0,
+          "heures_residuelles": 59.75,
+          "heures_evitees": 4.25,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1410,8 +1410,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 2.0,
           "heures_de_reference": 48.0,
-          "heures_residuelles": 34.56,
-          "heures_evitees": 13.44,
+          "heures_residuelles": 35.75,
+          "heures_evitees": 12.25,
           "etat": "estime",
           "etat_par_duree": {
             "reference": "estime",
@@ -1425,8 +1425,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 4.0,
           "heures_de_reference": 32.0,
-          "heures_residuelles": 20.48,
-          "heures_evitees": 11.52,
+          "heures_residuelles": 21.5,
+          "heures_evitees": 10.5,
           "etat": "estime",
           "etat_par_duree": {
             "reference": "estime",
@@ -1442,49 +1442,49 @@
       "regle_residuel_par_dossier": "pondere_par_couverture",
       "granularite_de_preuve": "par_intersection_de_preuve",
       "part_incrementale_sur_preuve_partagee": 0.25,
-      "exigences_partageant_une_preuve": 11,
+      "exigences_partageant_une_preuve": 13,
       "catalogue_de_taches": "2026-12-01",
-      "1_exigences_applicables": 25,
+      "1_exigences_applicables": 32,
       "2_couverture_ventilee": {
         "entierement_couvertes": 0,
-        "partiellement_couvertes": 12,
-        "non_couvertes": 8,
-        "hors_portee_technique": 5
+        "partiellement_couvertes": 14,
+        "non_couvertes": 10,
+        "hors_portee_technique": 8
       },
       "3_temps_sans_neomundi_h": {
-        "valeur": 1186.9,
+        "valeur": 1414.4,
         "etat": "estime",
         "comment": "somme, tache par tache, des durees de reference x frequence"
       },
       "4_temps_residuel_h": {
-        "valeur": 947.69,
+        "valeur": 1176.61,
         "etat": "estime",
         "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
       },
       "5_heures_economisees_h": {
-        "valeur": 239.21,
+        "valeur": 237.79,
         "etat": "simule",
         "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
       },
       "5_heures_economisees_PAR_ETAT": {
-        "simule": 239.21
+        "simule": 237.79
       },
       "3_temps_sans_neomundi_PAR_ETAT": {
-        "estime": 1186.9
+        "estime": 1414.4
       },
       "4_temps_residuel_PAR_ETAT": {
-        "simule": 947.69
+        "simule": 1176.61
       },
       "durees_du_catalogue_par_etat": {
         "estime": 21
       },
       "6_etp_libere": {
-        "valeur": 0.149,
+        "valeur": 0.148,
         "etat": "simule",
         "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
       },
       "7_economies_brutes_eur": {
-        "valeur": 26312.72,
+        "valeur": 26156.62,
         "etat": "simule",
         "comment": "heures evitees x taux horaire charge (110.0 EUR)"
       },
@@ -1513,9 +1513,9 @@
           "famille": "collecter",
           "unite": "par_exigence",
           "frequence_par_an": 4.0,
-          "heures_de_reference": 390.0,
-          "heures_residuelles": 347.25,
-          "heures_evitees": 42.75,
+          "heures_de_reference": 499.2,
+          "heures_residuelles": 450.75,
+          "heures_evitees": 48.45,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1527,9 +1527,9 @@
           "famille": "structurer",
           "unite": "par_exigence",
           "frequence_par_an": 4.0,
-          "heures_de_reference": 260.0,
-          "heures_residuelles": 231.5,
-          "heures_evitees": 28.5,
+          "heures_de_reference": 332.8,
+          "heures_residuelles": 300.5,
+          "heures_evitees": 32.3,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1541,9 +1541,9 @@
           "famille": "verifier",
           "unite": "par_exigence",
           "frequence_par_an": 2.0,
-          "heures_de_reference": 97.5,
-          "heures_residuelles": 86.81,
-          "heures_evitees": 10.69,
+          "heures_de_reference": 124.8,
+          "heures_residuelles": 112.69,
+          "heures_evitees": 12.11,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1556,8 +1556,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 8.0,
           "heures_de_reference": 166.4,
-          "heures_residuelles": 97.28,
-          "heures_evitees": 69.12,
+          "heures_residuelles": 103.4,
+          "heures_evitees": 63.0,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1570,9 +1570,9 @@
           "famille": "maintenir",
           "unite": "par_exigence",
           "frequence_par_an": 2.0,
-          "heures_de_reference": 65.0,
-          "heures_residuelles": 57.88,
-          "heures_evitees": 7.12,
+          "heures_de_reference": 83.2,
+          "heures_residuelles": 75.12,
+          "heures_evitees": 8.08,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1585,8 +1585,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 4.0,
           "heures_de_reference": 124.8,
-          "heures_residuelles": 78.34,
-          "heures_evitees": 46.46,
+          "heures_residuelles": 82.45,
+          "heures_evitees": 42.35,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1600,8 +1600,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 8.0,
           "heures_de_reference": 83.2,
-          "heures_residuelles": 48.64,
-          "heures_evitees": 34.56,
+          "heures_residuelles": 51.7,
+          "heures_evitees": 31.5,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1619,47 +1619,47 @@
       "part_incrementale_sur_preuve_partagee": 0.25,
       "exigences_partageant_une_preuve": 0,
       "catalogue_de_taches": "2026-12-01",
-      "1_exigences_applicables": 3,
+      "1_exigences_applicables": 5,
       "2_couverture_ventilee": {
         "entierement_couvertes": 0,
         "partiellement_couvertes": 1,
-        "non_couvertes": 1,
-        "hors_portee_technique": 1
+        "non_couvertes": 2,
+        "hors_portee_technique": 2
       },
       "3_temps_sans_neomundi_h": {
-        "valeur": 102.9,
+        "valeur": 137.9,
         "etat": "estime",
         "comment": "somme, tache par tache, des durees de reference x frequence"
       },
       "4_temps_residuel_h": {
-        "valeur": 94.38,
+        "valeur": 132.29,
         "etat": "estime",
         "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
       },
       "5_heures_economisees_h": {
-        "valeur": 8.52,
+        "valeur": 5.61,
         "etat": "simule",
         "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
       },
       "5_heures_economisees_PAR_ETAT": {
-        "simule": 8.52
+        "simule": 5.61
       },
       "3_temps_sans_neomundi_PAR_ETAT": {
-        "estime": 102.9
+        "estime": 137.9
       },
       "4_temps_residuel_PAR_ETAT": {
-        "simule": 94.38
+        "simule": 132.29
       },
       "durees_du_catalogue_par_etat": {
         "estime": 21
       },
       "6_etp_libere": {
-        "valeur": 0.005,
+        "valeur": 0.003,
         "etat": "simule",
         "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
       },
       "7_economies_brutes_eur": {
-        "valeur": 468.42,
+        "valeur": 308.55,
         "etat": "simule",
         "comment": "heures evitees x taux horaire charge (55.0 EUR)"
       },
@@ -1679,9 +1679,9 @@
         "comment": "🔴 non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux."
       },
       "alertes": [
-        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
-        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
-        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte."
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 5. 🔴 Ecart d un facteur 4.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 5. 🔴 Ecart d un facteur 4.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 5. 🔴 Ecart d un facteur 4.0 -- le chiffre ne doit pas etre presente sans cette alerte."
       ],
       "role": "deployer",
       "categorie": "annex_iii_high_risk",
@@ -1692,8 +1692,8 @@
           "famille": "collecter",
           "unite": "par_exigence",
           "frequence_par_an": 4.0,
-          "heures_de_reference": 25.2,
-          "heures_residuelles": 24.6,
+          "heures_de_reference": 42.0,
+          "heures_residuelles": 41.4,
           "heures_evitees": 0.6,
           "etat": "simule",
           "etat_par_duree": {
@@ -1706,8 +1706,8 @@
           "famille": "structurer",
           "unite": "par_exigence",
           "frequence_par_an": 4.0,
-          "heures_de_reference": 16.8,
-          "heures_residuelles": 16.4,
+          "heures_de_reference": 28.0,
+          "heures_residuelles": 27.6,
           "heures_evitees": 0.4,
           "etat": "simule",
           "etat_par_duree": {
@@ -1720,8 +1720,8 @@
           "famille": "verifier",
           "unite": "par_exigence",
           "frequence_par_an": 2.0,
-          "heures_de_reference": 6.3,
-          "heures_residuelles": 6.15,
+          "heures_de_reference": 10.5,
+          "heures_residuelles": 10.35,
           "heures_evitees": 0.15,
           "etat": "simule",
           "etat_par_duree": {
@@ -1735,8 +1735,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 2.0,
           "heures_de_reference": 22.4,
-          "heures_residuelles": 18.4,
-          "heures_evitees": 4.0,
+          "heures_residuelles": 20.0,
+          "heures_evitees": 2.4,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1749,8 +1749,8 @@
           "famille": "maintenir",
           "unite": "par_exigence",
           "frequence_par_an": 2.0,
-          "heures_de_reference": 4.2,
-          "heures_residuelles": 4.1,
+          "heures_de_reference": 7.0,
+          "heures_residuelles": 6.9,
           "heures_evitees": 0.1,
           "etat": "simule",
           "etat_par_duree": {
@@ -1764,8 +1764,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 1.0,
           "heures_de_reference": 16.8,
-          "heures_residuelles": 15.53,
-          "heures_evitees": 1.27,
+          "heures_residuelles": 16.04,
+          "heures_evitees": 0.76,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1779,8 +1779,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 2.0,
           "heures_de_reference": 11.2,
-          "heures_residuelles": 9.2,
-          "heures_evitees": 2.0,
+          "heures_residuelles": 10.0,
+          "heures_evitees": 1.2,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -1798,47 +1798,47 @@
       "part_incrementale_sur_preuve_partagee": 0.25,
       "exigences_partageant_une_preuve": 0,
       "catalogue_de_taches": "2026-12-01",
-      "1_exigences_applicables": 3,
+      "1_exigences_applicables": 5,
       "2_couverture_ventilee": {
         "entierement_couvertes": 0,
         "partiellement_couvertes": 1,
-        "non_couvertes": 1,
-        "hors_portee_technique": 1
+        "non_couvertes": 2,
+        "hors_portee_technique": 2
       },
       "3_temps_sans_neomundi_h": {
-        "valeur": 219.0,
+        "valeur": 269.0,
         "etat": "estime",
         "comment": "somme, tache par tache, des durees de reference x frequence"
       },
       "4_temps_residuel_h": {
-        "valeur": 173.17,
+        "valeur": 236.5,
         "etat": "estime",
         "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
       },
       "5_heures_economisees_h": {
-        "valeur": 45.83,
+        "valeur": 32.5,
         "etat": "estime",
         "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
       },
       "5_heures_economisees_PAR_ETAT": {
-        "estime": 45.83
+        "estime": 32.5
       },
       "3_temps_sans_neomundi_PAR_ETAT": {
-        "estime": 219.0
+        "estime": 269.0
       },
       "4_temps_residuel_PAR_ETAT": {
-        "estime": 173.17
+        "estime": 236.5
       },
       "durees_du_catalogue_par_etat": {
         "estime": 21
       },
       "6_etp_libere": {
-        "valeur": 0.029,
+        "valeur": 0.02,
         "etat": "estime",
         "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
       },
       "7_economies_brutes_eur": {
-        "valeur": 3437.5,
+        "valeur": 2437.5,
         "etat": "estime",
         "comment": "heures evitees x taux horaire charge (75.0 EUR)"
       },
@@ -1858,9 +1858,9 @@
         "comment": "🔴 non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux."
       },
       "alertes": [
-        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
-        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
-        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte."
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 5. 🔴 Ecart d un facteur 4.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 5. 🔴 Ecart d un facteur 4.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 5. 🔴 Ecart d un facteur 4.0 -- le chiffre ne doit pas etre presente sans cette alerte."
       ],
       "role": "deployer",
       "categorie": "annex_iii_high_risk",
@@ -1871,8 +1871,8 @@
           "famille": "collecter",
           "unite": "par_exigence",
           "frequence_par_an": 4.0,
-          "heures_de_reference": 36.0,
-          "heures_residuelles": 30.0,
+          "heures_de_reference": 60.0,
+          "heures_residuelles": 54.0,
           "heures_evitees": 6.0,
           "etat": "estime",
           "etat_par_duree": {
@@ -1885,8 +1885,8 @@
           "famille": "structurer",
           "unite": "par_exigence",
           "frequence_par_an": 4.0,
-          "heures_de_reference": 24.0,
-          "heures_residuelles": 20.0,
+          "heures_de_reference": 40.0,
+          "heures_residuelles": 36.0,
           "heures_evitees": 4.0,
           "etat": "estime",
           "etat_par_duree": {
@@ -1899,8 +1899,8 @@
           "famille": "verifier",
           "unite": "par_exigence",
           "frequence_par_an": 2.0,
-          "heures_de_reference": 9.0,
-          "heures_residuelles": 7.5,
+          "heures_de_reference": 15.0,
+          "heures_residuelles": 13.5,
           "heures_evitees": 1.5,
           "etat": "estime",
           "etat_par_duree": {
@@ -1914,8 +1914,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 4.0,
           "heures_de_reference": 64.0,
-          "heures_residuelles": 48.0,
-          "heures_evitees": 16.0,
+          "heures_residuelles": 54.4,
+          "heures_evitees": 9.6,
           "etat": "estime",
           "etat_par_duree": {
             "reference": "estime",
@@ -1928,8 +1928,8 @@
           "famille": "maintenir",
           "unite": "par_exigence",
           "frequence_par_an": 2.0,
-          "heures_de_reference": 6.0,
-          "heures_residuelles": 5.0,
+          "heures_de_reference": 10.0,
+          "heures_residuelles": 9.0,
           "heures_evitees": 1.0,
           "etat": "estime",
           "etat_par_duree": {
@@ -1943,8 +1943,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 2.0,
           "heures_de_reference": 48.0,
-          "heures_residuelles": 38.67,
-          "heures_evitees": 9.33,
+          "heures_residuelles": 42.4,
+          "heures_evitees": 5.6,
           "etat": "estime",
           "etat_par_duree": {
             "reference": "estime",
@@ -1958,8 +1958,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 4.0,
           "heures_de_reference": 32.0,
-          "heures_residuelles": 24.0,
-          "heures_evitees": 8.0,
+          "heures_residuelles": 27.2,
+          "heures_evitees": 4.8,
           "etat": "estime",
           "etat_par_duree": {
             "reference": "estime",
@@ -1977,47 +1977,47 @@
       "part_incrementale_sur_preuve_partagee": 0.25,
       "exigences_partageant_une_preuve": 0,
       "catalogue_de_taches": "2026-12-01",
-      "1_exigences_applicables": 3,
+      "1_exigences_applicables": 5,
       "2_couverture_ventilee": {
         "entierement_couvertes": 0,
         "partiellement_couvertes": 1,
-        "non_couvertes": 1,
-        "hors_portee_technique": 1
+        "non_couvertes": 2,
+        "hors_portee_technique": 2
       },
       "3_temps_sans_neomundi_h": {
-        "valeur": 471.9,
+        "valeur": 536.9,
         "etat": "estime",
         "comment": "somme, tache par tache, des durees de reference x frequence"
       },
       "4_temps_residuel_h": {
-        "valeur": 343.88,
+        "valeur": 450.59,
         "etat": "estime",
         "comment": "somme des durees residuelles, par niveau de couverture ; une exigence non couverte garde son temps de REFERENCE"
       },
       "5_heures_economisees_h": {
-        "valeur": 128.02,
+        "valeur": 86.31,
         "etat": "simule",
         "comment": "Σ (reference − residuel) × frequence, tache par tache. 🔴 Aucun pourcentage de couverture n entre dans ce nombre."
       },
       "5_heures_economisees_PAR_ETAT": {
-        "simule": 128.02
+        "simule": 86.31
       },
       "3_temps_sans_neomundi_PAR_ETAT": {
-        "estime": 471.9
+        "estime": 536.9
       },
       "4_temps_residuel_PAR_ETAT": {
-        "simule": 343.88
+        "simule": 450.59
       },
       "durees_du_catalogue_par_etat": {
         "estime": 21
       },
       "6_etp_libere": {
-        "valeur": 0.08,
+        "valeur": 0.054,
         "etat": "simule",
         "comment": "heures evitees / base ETP declaree (1607.0 h/an). 🔴 La base est une hypothese : 1 607, 1 820 ou 2 080 h donnent trois resultats pour les memes heures."
       },
       "7_economies_brutes_eur": {
-        "valeur": 14081.83,
+        "valeur": 9494.1,
         "etat": "simule",
         "comment": "heures evitees x taux horaire charge (110.0 EUR)"
       },
@@ -2037,9 +2037,9 @@
         "comment": "🔴 non calculable sans le prix. Un cout suppose nul rendrait un ROI INFINI et faux."
       },
       "alertes": [
-        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
-        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte.",
-        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 3. 🔴 Ecart d un facteur 6.7 -- le chiffre ne doit pas etre presente sans cette alerte."
+        "TACHE-CONSOLIDATION : duree estimee pour 20 exigences, appliquee a un perimetre de 5. 🔴 Ecart d un facteur 4.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PREPARATION-AUDIT : duree estimee pour 20 exigences, appliquee a un perimetre de 5. 🔴 Ecart d un facteur 4.0 -- le chiffre ne doit pas etre presente sans cette alerte.",
+        "TACHE-PRESENTATION : duree estimee pour 20 exigences, appliquee a un perimetre de 5. 🔴 Ecart d un facteur 4.0 -- le chiffre ne doit pas etre presente sans cette alerte."
       ],
       "role": "deployer",
       "categorie": "annex_iii_high_risk",
@@ -2050,8 +2050,8 @@
           "famille": "collecter",
           "unite": "par_exigence",
           "frequence_par_an": 4.0,
-          "heures_de_reference": 46.8,
-          "heures_residuelles": 35.4,
+          "heures_de_reference": 78.0,
+          "heures_residuelles": 66.6,
           "heures_evitees": 11.4,
           "etat": "simule",
           "etat_par_duree": {
@@ -2064,8 +2064,8 @@
           "famille": "structurer",
           "unite": "par_exigence",
           "frequence_par_an": 4.0,
-          "heures_de_reference": 31.2,
-          "heures_residuelles": 23.6,
+          "heures_de_reference": 52.0,
+          "heures_residuelles": 44.4,
           "heures_evitees": 7.6,
           "etat": "simule",
           "etat_par_duree": {
@@ -2078,8 +2078,8 @@
           "famille": "verifier",
           "unite": "par_exigence",
           "frequence_par_an": 2.0,
-          "heures_de_reference": 11.7,
-          "heures_residuelles": 8.85,
+          "heures_de_reference": 19.5,
+          "heures_residuelles": 16.65,
           "heures_evitees": 2.85,
           "etat": "simule",
           "etat_par_duree": {
@@ -2093,8 +2093,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 8.0,
           "heures_de_reference": 166.4,
-          "heures_residuelles": 118.4,
-          "heures_evitees": 48.0,
+          "heures_residuelles": 137.6,
+          "heures_evitees": 28.8,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -2107,8 +2107,8 @@
           "famille": "maintenir",
           "unite": "par_exigence",
           "frequence_par_an": 2.0,
-          "heures_de_reference": 7.8,
-          "heures_residuelles": 5.9,
+          "heures_de_reference": 13.0,
+          "heures_residuelles": 11.1,
           "heures_evitees": 1.9,
           "etat": "simule",
           "etat_par_duree": {
@@ -2122,8 +2122,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 4.0,
           "heures_de_reference": 124.8,
-          "heures_residuelles": 92.53,
-          "heures_evitees": 32.27,
+          "heures_residuelles": 105.44,
+          "heures_evitees": 19.36,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",
@@ -2137,8 +2137,8 @@
           "unite": "par_dossier",
           "frequence_par_an": 8.0,
           "heures_de_reference": 83.2,
-          "heures_residuelles": 59.2,
-          "heures_evitees": 24.0,
+          "heures_residuelles": 68.8,
+          "heures_evitees": 14.4,
           "etat": "simule",
           "etat_par_duree": {
             "reference": "estime",

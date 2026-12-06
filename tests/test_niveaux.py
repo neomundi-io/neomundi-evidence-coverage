@@ -51,8 +51,9 @@ def test_la_cascade_est_119_113_19_0(cascade) -> None:
     assert cascade.denominateur == 119
     assert cascade.numerateur("inventaire") == 119
     assert cascade.numerateur("analyse") == 119
-    # 🔴 19 -> 21 le 2026-12-06 : articles 16 et 18 desormais interpretes.
-    assert cascade.numerateur("interpretation") == 21
+    # 🔴 19 -> 28 le 2026-12-06 : les 10 derniers articles candidats
+    # instruits, dont 9 sur des articles desormais interpretes.
+    assert cascade.numerateur("interpretation") == 28
     assert cascade.numerateur("validation_juridique") == 0
 
 
@@ -173,10 +174,11 @@ def test_la_file_etroite_est_un_PLANCHER_et_l_elargie_la_borne(cascade) -> None:
     # il arrivait PREMIER de la file STRICT avec 9 obligations. ⚠ L article 113
     # est « Entry into force and application » : il ne porte AUCUNE obligation
     # substantielle, et l instruction aurait commence par lui.
-    # 🔴 32/80 -> 30/78 le 2026-12-06 : articles 16 et 18 desormais
-    # interpretes quittent la file (verifie directement via charger()).
-    assert plancher == 30
-    assert elargie == 78
+    # 🔴 32/80 -> 23/... le 2026-12-06 : les 9 articles desormais interpretes
+    # (16,18,20,21,60,86,43,47,49) quittent la file etroite (verifie
+    # directement via charger()).
+    assert plancher == 23
+    assert elargie == 71
     assert plancher < elargie, (
         "la file elargie doit contenir l etroite : un article a operateur nomme "
         "porte par construction du normatif"
