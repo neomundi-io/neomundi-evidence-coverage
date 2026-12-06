@@ -1,0 +1,686 @@
+{
+ "lignes": [
+  {
+   "numero": 1,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 2,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 3,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 4,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 5,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 6,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=['not_assessable']"
+  },
+  {
+   "numero": 7,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 8,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 9,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=['not_covered']"
+  },
+  {
+   "numero": 10,
+   "verdict": "COHERENT",
+   "detail": "categorie=demonstration_a_faire | mapping.yaml=['not_assessable']"
+  },
+  {
+   "numero": 11,
+   "verdict": "COHERENT",
+   "detail": "categorie=vert | mapping.yaml=['partially_documented']"
+  },
+  {
+   "numero": 12,
+   "verdict": "COHERENT",
+   "detail": "categorie=vert | mapping.yaml=['not_covered', 'partially_documented']"
+  },
+  {
+   "numero": 13,
+   "verdict": "COHERENT",
+   "detail": "categorie=vert | mapping.yaml=['not_assessable']"
+  },
+  {
+   "numero": 14,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=['partially_documented']"
+  },
+  {
+   "numero": 15,
+   "verdict": "COHERENT",
+   "detail": "categorie=vert | mapping.yaml=['not_covered', 'partially_documented']"
+  },
+  {
+   "numero": 16,
+   "verdict": "COHERENT_SANS_CORROBORATION",
+   "detail": "categorie=demonstration_a_faire | mapping.yaml=absent"
+  },
+  {
+   "numero": 17,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=['not_covered']"
+  },
+  {
+   "numero": 18,
+   "verdict": "COHERENT_SANS_CORROBORATION",
+   "detail": "categorie=demonstration_a_faire | mapping.yaml=absent"
+  },
+  {
+   "numero": 19,
+   "verdict": "COHERENT",
+   "detail": "categorie=demonstration_a_faire | mapping.yaml=['not_covered']"
+  },
+  {
+   "numero": 20,
+   "verdict": "COHERENT_SANS_CORROBORATION",
+   "detail": "categorie=demonstration_a_faire | mapping.yaml=absent"
+  },
+  {
+   "numero": 21,
+   "verdict": "COHERENT_SANS_CORROBORATION",
+   "detail": "categorie=demonstration_a_faire | mapping.yaml=absent"
+  },
+  {
+   "numero": 22,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 23,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=['not_covered']"
+  },
+  {
+   "numero": 24,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=['not_covered']"
+  },
+  {
+   "numero": 25,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 26,
+   "verdict": "COHERENT",
+   "detail": "categorie=vert | mapping.yaml=['not_covered', 'partially_documented']"
+  },
+  {
+   "numero": 27,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=['not_assessable']"
+  },
+  {
+   "numero": 28,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 29,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 30,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 31,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 32,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 33,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 34,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 35,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 36,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 37,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 38,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 39,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 40,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 41,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 42,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 43,
+   "verdict": "COHERENT_SANS_CORROBORATION",
+   "detail": "categorie=capacite_manquante | mapping.yaml=absent"
+  },
+  {
+   "numero": 44,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 45,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 46,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 47,
+   "verdict": "COHERENT_SANS_CORROBORATION",
+   "detail": "categorie=capacite_manquante | mapping.yaml=absent"
+  },
+  {
+   "numero": 48,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 49,
+   "verdict": "COHERENT_SANS_CORROBORATION",
+   "detail": "categorie=capacite_manquante | mapping.yaml=absent"
+  },
+  {
+   "numero": 50,
+   "verdict": "COHERENT",
+   "detail": "categorie=capacite_manquante | mapping.yaml=['not_assessable']"
+  },
+  {
+   "numero": 51,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 52,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 53,
+   "verdict": "COHERENT",
+   "detail": "categorie=vert | mapping.yaml=['partially_documented']"
+  },
+  {
+   "numero": 54,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 55,
+   "verdict": "COHERENT",
+   "detail": "categorie=vert | mapping.yaml=['not_assessable', 'not_covered', 'partially_documented']"
+  },
+  {
+   "numero": 56,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 57,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 58,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 59,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 60,
+   "verdict": "COHERENT_SANS_CORROBORATION",
+   "detail": "categorie=demonstration_a_faire | mapping.yaml=absent"
+  },
+  {
+   "numero": 61,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 62,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 63,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 64,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 65,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 66,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 67,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 68,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 69,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 70,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 71,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 72,
+   "verdict": "COHERENT",
+   "detail": "categorie=vert | mapping.yaml=['not_covered', 'partially_documented']"
+  },
+  {
+   "numero": 73,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=['not_covered']"
+  },
+  {
+   "numero": 74,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 75,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 76,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 77,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 78,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 79,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 80,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 81,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 82,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 83,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 84,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 85,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 86,
+   "verdict": "COHERENT_SANS_CORROBORATION",
+   "detail": "categorie=demonstration_a_faire | mapping.yaml=absent"
+  },
+  {
+   "numero": 87,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 88,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 89,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 90,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 91,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 92,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 93,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 94,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 95,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 96,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 97,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 98,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 99,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 100,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 101,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 102,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 103,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 104,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 105,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 106,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 107,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 108,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 109,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 110,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 111,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 112,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  },
+  {
+   "numero": 113,
+   "verdict": "COHERENT",
+   "detail": "categorie=hors_perimetre | mapping.yaml=absent"
+  }
+ ],
+ "manquants": [],
+ "divergents": [],
+ "coherent_sans_corroboration": [
+  16,
+  18,
+  20,
+  21,
+  43,
+  47,
+  49,
+  60,
+  86
+ ],
+ "decompte_definitif": {
+  "articles_etudies": 113,
+  "articles_pertinents": 20,
+  "articles_contribution_neomundi": 8,
+  "appuyes_preuve_experimentale_valide": 6,
+  "restant_a_qualifier_experimentalement": 0,
+  "hors_perimetre": 93
+ },
+ "detail_pertinents": {
+  "vert": [
+   11,
+   12,
+   13,
+   15,
+   26,
+   53,
+   55,
+   72
+  ],
+  "demonstration_a_faire": [
+   10,
+   16,
+   18,
+   19,
+   20,
+   21,
+   60,
+   86
+  ],
+  "capacite_manquante": [
+   43,
+   47,
+   49,
+   50
+  ]
+ },
+ "ensembles_articles_pertinents_vs_mapping": {
+  "pertinents_balayage_113": [
+   10,
+   11,
+   12,
+   13,
+   15,
+   16,
+   18,
+   19,
+   20,
+   21,
+   26,
+   43,
+   47,
+   49,
+   50,
+   53,
+   55,
+   60,
+   72,
+   86
+  ],
+  "instruits_mapping_yaml_19": [
+   6,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   17,
+   19,
+   23,
+   24,
+   26,
+   27,
+   50,
+   53,
+   55,
+   72,
+   73
+  ],
+  "instruits_mais_hors_balayage": [
+   6,
+   9,
+   14,
+   17,
+   23,
+   24,
+   27,
+   73
+  ],
+  "pertinents_mais_non_instruits_couche3": [
+   16,
+   18,
+   20,
+   21,
+   43,
+   47,
+   49,
+   60,
+   86
+  ]
+ },
+ "source_gateway_ref": "main",
+ "source_dossiers_ref": "main"
+}
