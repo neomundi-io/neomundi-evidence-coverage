@@ -11,20 +11,20 @@
   "provenance": {
     "depot": "neomundi-io/neomundi-evidence-dossiers",
     "visibilite": "prive",
-    "ref": "origin/main",
-    "commit": "04af7d09477455eba4ca972d89e3e7b7aceaa74a",
+    "ref": "e309f8aa098cbd5fc7afa52933d47d04279dbdd4",
+    "commit": "e309f8aa098cbd5fc7afa52933d47d04279dbdd4",
     "chemin": "referentials/eu-ai-act/2026-07-27/referential.yaml",
-    "octets": 32309,
-    "sha256": "0548035125dbc34108408f1cf0474924053d9033946e112fcf273fb279466f7e",
+    "octets": 33822,
+    "sha256": "57d043680241524cbdf300222c0e791b013f6bd16b46b135af5b1481a7193ea3",
     "referential_version": "2026-07-27",
-    "referential_content_revision": "2026-12-03",
+    "referential_content_revision": "2026-12-06",
     "status_du_referentiel": "proposed"
   },
   "decomptes": {
     "articles_du_corpus": 119,
-    "articles_avec_exigences_extraites": 19,
-    "articles_non_analyses": 100,
-    "exigences_atomiques": 41
+    "articles_avec_exigences_extraites": 21,
+    "articles_non_analyses": 98,
+    "exigences_atomiques": 43
   },
   "articles": [
     {
@@ -154,8 +154,10 @@
     },
     {
       "numero": "16",
-      "etat_analyse": "non_analyse",
-      "exigences": [],
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART16-K"
+      ],
       "revue_juridique": "not_reviewed"
     },
     {
@@ -168,8 +170,10 @@
     },
     {
       "numero": "18",
-      "etat_analyse": "non_analyse",
-      "exigences": [],
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART18"
+      ],
       "revue_juridique": "not_reviewed"
     },
     {

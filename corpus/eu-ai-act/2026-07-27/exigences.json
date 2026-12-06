@@ -34,18 +34,18 @@
   "provenance": {
     "depot": "neomundi-io/neomundi-evidence-dossiers",
     "visibilite": "prive",
-    "ref": "origin/main",
-    "commit": "04af7d09477455eba4ca972d89e3e7b7aceaa74a",
+    "ref": "e309f8aa098cbd5fc7afa52933d47d04279dbdd4",
+    "commit": "e309f8aa098cbd5fc7afa52933d47d04279dbdd4",
     "chemin": "referentials/eu-ai-act/2026-07-27/referential.yaml",
-    "octets": 32309,
-    "sha256": "0548035125dbc34108408f1cf0474924053d9033946e112fcf273fb279466f7e",
+    "octets": 33822,
+    "sha256": "57d043680241524cbdf300222c0e791b013f6bd16b46b135af5b1481a7193ea3",
     "referential_version": "2026-07-27",
-    "referential_content_revision": "2026-12-03",
+    "referential_content_revision": "2026-12-06",
     "status_du_referentiel": "proposed"
   },
   "decomptes": {
-    "exigences": 41,
-    "articles_distincts": 19,
+    "exigences": 43,
+    "articles_distincts": 21,
     "exigences_tirees_d_une_annexe": 10,
     "annexes_distinctes": 1,
     "exigences_sans_date_pour_une_categorie": 1
@@ -1024,6 +1024,54 @@
       "besoin_de_preuve": "Que la documentation technique contient une copie de la déclaration UE de conformité visée à l'article 47.",
       "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_IV",
       "relu_le": "2026-12-01"
+    },
+    {
+      "exigence": "AIA-ART16-K",
+      "article": "16",
+      "paragraphe": "1(k)",
+      "point": null,
+      "annexe": null,
+      "intitule": "Démontrer la conformité sur requête motivée d'une autorité nationale compétente",
+      "roles": [
+        "provider"
+      ],
+      "categories": [
+        "annex_i_high_risk",
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_i_high_risk": "2028-08-02",
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [],
+      "besoin_de_preuve": "Que le fournisseur a démontré, sur requête motivée d'une autorité nationale compétente, la conformité du système aux exigences de la section 2 (articles 8 à 15).",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_16",
+      "relu_le": "2026-12-06"
+    },
+    {
+      "exigence": "AIA-ART18",
+      "article": "18",
+      "paragraphe": "1",
+      "point": null,
+      "annexe": null,
+      "intitule": "Conserver la documentation technique, QMS et déclaration UE pendant 10 ans",
+      "roles": [
+        "provider"
+      ],
+      "categories": [
+        "annex_i_high_risk",
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_i_high_risk": "2028-08-02",
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [],
+      "besoin_de_preuve": "Que le fournisseur conserve, pendant 10 ans après la mise sur le marché ou la mise en service, la documentation technique (art. 11), la documentation du système de management de la qualité (art. 17), les documents des organismes notifiés le cas échéant, et la déclaration UE de conformité (art. 47), à la disposition des autorités nationales compétentes.",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_18",
+      "relu_le": "2026-12-06"
     }
   ],
   "limites": [
