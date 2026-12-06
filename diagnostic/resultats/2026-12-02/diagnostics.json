@@ -17,8 +17,8 @@
   },
   "provenance": {
     "corpus": "eu-ai-act/2026-07-27",
-    "corpus_referentiel_commit": "2132bc4d6e4818720e178289bb5bb793a0b16a2d",
-    "corpus_referentiel_sha256": "0f3ea7e9c1c89e24e32954db1f82cd6d73e31c1fe30dc19f22d166fdb707e709",
+    "corpus_referentiel_commit": "27006952497250dae952ec9461b3218e3eb0d38d",
+    "corpus_referentiel_sha256": "1329b49d2a4462fd7146848fa5004159cd6457250400f039f70828384faec4e3",
     "corpus_referentiel_revision": "2026-12-06",
     "correspondances": "v1",
     "matrice": "2026-12-03",
@@ -117,7 +117,7 @@
       },
       "profil": {
         "libelle": "provider / annex_iii_high_risk / 2028-01-01",
-        "exigences_applicables": 28,
+        "exigences_applicables": 35,
         "applicabilite_indeterminee": 0
       },
       "potentiel_theorique": {
@@ -125,9 +125,9 @@
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 13,
-          "non_couvertes": 10,
-          "hors_portee_technique": 5
+          "partiellement_couvertes": 15,
+          "non_couvertes": 11,
+          "hors_portee_technique": 9
         }
       },
       "situation_declaree": {
@@ -588,7 +588,7 @@
       },
       "plancher": {
         "sens": "ce qui est ACQUIS — toute source inconnue comptée absente",
-        "exigences_mobilisables": 15,
+        "exigences_mobilisables": 20,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ART72-2",
@@ -602,19 +602,21 @@
           "AIA-ART15-1",
           "AIA-ART13",
           "AIA-ANNEXIV-6",
-          "AIA-ART16-K"
+          "AIA-ART16-K",
+          "AIA-ART21-1",
+          "AIA-ART43"
         ],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
           "partiellement_couvertes": 0,
-          "non_couvertes": 23,
-          "hors_portee_technique": 5
+          "non_couvertes": 26,
+          "hors_portee_technique": 9
         }
       },
       "plafond": {
         "sens": "ce qui est AU MIEUX — toute source inconnue comptée disponible",
-        "exigences_mobilisables": 15,
+        "exigences_mobilisables": 20,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ART72-2",
@@ -628,23 +630,25 @@
           "AIA-ART15-1",
           "AIA-ART13",
           "AIA-ANNEXIV-6",
-          "AIA-ART16-K"
+          "AIA-ART16-K",
+          "AIA-ART21-1",
+          "AIA-ART43"
         ],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
           "partiellement_couvertes": 0,
-          "non_couvertes": 23,
-          "hors_portee_technique": 5
+          "non_couvertes": 26,
+          "hors_portee_technique": 9
         }
       },
       "economie_par_scenario": {
         "prudent": {
           "plancher_heures_evitees": 0.0,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 540.4,
+          "plancher_reference": 662.9,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 540.4,
+          "plancher_residuel": 662.9,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.0,
           "plancher_etp_libere_etat": "simule",
@@ -659,9 +663,9 @@
           "plancher_alertes": [],
           "plafond_heures_evitees": 0.0,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 540.4,
+          "plafond_reference": 662.9,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 540.4,
+          "plafond_residuel": 662.9,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.0,
           "plafond_etp_libere_etat": "simule",
@@ -678,9 +682,9 @@
         "median": {
           "plancher_heures_evitees": 0.0,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 844.0,
+          "plancher_reference": 1019.0,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 844.0,
+          "plancher_residuel": 1019.0,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.0,
           "plancher_etp_libere_etat": "simule",
@@ -695,9 +699,9 @@
           "plancher_alertes": [],
           "plafond_heures_evitees": 0.0,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 844.0,
+          "plafond_reference": 1019.0,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 844.0,
+          "plafond_residuel": 1019.0,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.0,
           "plafond_etp_libere_etat": "simule",
@@ -714,9 +718,9 @@
         "optimiste": {
           "plancher_heures_evitees": 0.0,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 1284.4,
+          "plancher_reference": 1511.9,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 1284.4,
+          "plancher_residuel": 1511.9,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.0,
           "plancher_etp_libere_etat": "simule",
@@ -731,9 +735,9 @@
           "plancher_alertes": [],
           "plafond_heures_evitees": 0.0,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 1284.4,
+          "plafond_reference": 1511.9,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 1284.4,
+          "plafond_residuel": 1511.9,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.0,
           "plafond_etp_libere_etat": "simule",
@@ -1069,6 +1073,73 @@
           "capacites_candidates": [],
           "besoin_de_preuve": "Que le fournisseur conserve, pendant 10 ans après la mise sur le marché ou la mise en service, la documentation technique (art. 11), la documentation du système de management de la qualité (art. 17), les documents des organismes notifiés le cas échéant, et la déclaration UE de conformité (art. 47), à la disposition des autorités nationales compétentes.",
           "ce_qui_reste_a_votre_charge": "La conservation, PAR LE FOURNISSEUR, de SA PROPRE documentation (technique, QMS, actes des organismes notifies, declaration UE) pendant 10 ans a la disposition des autorites nationales. Le registre canonique declare CAP-CONSERVATION-ETABLIE comme \"Rien. Aucune conservation n'est etablie.\" -- et la capacite existante va dans le sens OPPOSE : CAP-CONS-EFFACEMENT-SANS-RESIDU garantit l'effacement sans residu des donnees d'un compte, pas leur retention sur 10 ans."
+        },
+        {
+          "exigence": "AIA-ART20",
+          "article": "20",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le fournisseur, estimant son système non conforme, l'a mis en conformité, retiré, désactivé ou rappelé, en a informé distributeurs et déployeurs, et -- en cas de risque au sens de l'article 79(1) -- a investigué les causes et informé les autorités de surveillance du marché et l'organisme notifié.",
+          "ce_qui_reste_a_votre_charge": "L'action corrective elle-meme (mise en conformite, retrait, desactivation ou rappel) prise par le FOURNISSEUR sur SON systeme a haut risque, et l'information des distributeurs/autorites/organisme notifie. CAP-API-GARDE-DE-LIGNEE-DE-DEPLOIEMENT, seule piste candidate, a ete verifiee reellement (architecture/DEPLOY_TOPO_02_PROTECTION_BRANCHES_2026-11-22.md) : elle protege la lignee de deploiement INTERNE de NeoMundi, sans aucun rapport avec l'action corrective d'un fournisseur tiers sur son propre systeme."
+        },
+        {
+          "exigence": "AIA-ART21-1",
+          "article": "21",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a fourni, sur demande motivée d'une autorité compétente, toute l'information et la documentation que la Section 2 exige -- sans qu'aucune mesure NeoMundi n'établisse à elle seule la conformité ainsi démontrée.",
+          "ce_qui_reste_a_votre_charge": "TOUTE l'information et la documentation necessaires pour demontrer la conformite aux exigences de la Section 2 : documentation technique (art. 11), QMS (art. 17), declaration UE (art. 47). Un dossier NeoMundi peut etre CITE en piece annexe, jamais substitue a ces objets."
+        },
+        {
+          "exigence": "AIA-ART21-2",
+          "article": "21",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le fournisseur a donné, sur demande motivée d'une autorité compétente, accès aux journaux générés automatiquement par le système (visés à l'article 12(1)), dans la mesure où ils sont sous son contrôle.",
+          "ce_qui_reste_a_votre_charge": "L'ACCES aux journaux generes automatiquement par le systeme a haut risque, vises a l'article 12(1). Meme double raison qu'a l'article 19 : les observations NeoMundi ne sont pas ces journaux, et aucune conservation n'est etablie de notre cote."
+        },
+        {
+          "exigence": "AIA-ART60",
+          "article": "60",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Qu'un plan d'essai en conditions réelles a été soumis et approuvé par l'autorité de surveillance du marché, l'essai enregistré dans la base de données UE avec un identifiant unique, le consentement éclairé des sujets recueilli, et l'essai effectivement supervisé par des personnes qualifiées — dans la limite des six (plus six) mois prévus.",
+          "ce_qui_reste_a_votre_charge": "Le regime reglementaire entier de l'essai en conditions reelles pre-commercialisation : plan d'essai approuve, enregistrement, consentement eclaire, supervision par des personnes qualifiees, signalement d'incident."
+        },
+        {
+          "exigence": "AIA-ART43",
+          "article": "43",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a choisi et suivi l'une des procédures d'évaluation de la conformité prévues (contrôle interne, annexe VI ; ou évaluation du système de gestion de la qualité et de la documentation technique avec un organisme notifié, annexe VII), selon les conditions de l'article 43(1).",
+          "ce_qui_reste_a_votre_charge": "Le choix et la conduite de la procedure d'evaluation de la conformite elle-meme (controle interne Annexe VI, ou evaluation QMS/documentation avec organisme notifie, Annexe VII) -- un acte reserve au fournisseur et/ou a l'organisme notifie. Meme raison structurelle que AIA-ART47 et AIA-ANNEXIV-8 : un dossier NeoMundi n'est, au mieux, qu'une piece citee -- jamais l'evaluation elle-meme ni son issue."
+        },
+        {
+          "exigence": "AIA-ART47",
+          "article": "47",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Une déclaration UE de conformité écrite, lisible par machine, signée, établie par le fournisseur pour le système à haut risque, attestant sa conformité aux exigences de la Section 2, tenue à disposition des autorités nationales compétentes pendant 10 ans et mise à jour.",
+          "ce_qui_reste_a_votre_charge": "La déclaration UE de conformité elle-même (art. 47) : document écrit, lisible par machine, signé, attestant la conformité du système à la Section 2, établi et tenu à jour par le fournisseur."
+        },
+        {
+          "exigence": "AIA-ART49",
+          "article": "49",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "L'enregistrement effectif du fournisseur (ou représentant autorisé) et de son système dans la base de données UE visée à l'article 71, avant sa mise sur le marché ou son service ; ou, pour les systèmes visés au point 2 de l'annexe III, au niveau national.",
+          "ce_qui_reste_a_votre_charge": "L'enregistrement effectif du fournisseur/déployeur et du système dans la base de données UE visée à l'article 71, ou au niveau national pour les systèmes de l'annexe III point 2."
         }
       ],
       "taches_residuelles": [
@@ -1248,7 +1319,7 @@
       },
       "profil": {
         "libelle": "provider / annex_iii_high_risk / 2028-01-01",
-        "exigences_applicables": 28,
+        "exigences_applicables": 35,
         "applicabilite_indeterminee": 0
       },
       "potentiel_theorique": {
@@ -1256,9 +1327,9 @@
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 13,
-          "non_couvertes": 10,
-          "hors_portee_technique": 5
+          "partiellement_couvertes": 15,
+          "non_couvertes": 11,
+          "hors_portee_technique": 9
         }
       },
       "situation_declaree": {
@@ -1731,7 +1802,7 @@
       },
       "plancher": {
         "sens": "ce qui est ACQUIS — toute source inconnue comptée absente",
-        "exigences_mobilisables": 24,
+        "exigences_mobilisables": 31,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ANNEXIV-2G",
@@ -1741,14 +1812,14 @@
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 9,
-          "non_couvertes": 14,
-          "hors_portee_technique": 5
+          "partiellement_couvertes": 11,
+          "non_couvertes": 15,
+          "hors_portee_technique": 9
         }
       },
       "plafond": {
         "sens": "ce qui est AU MIEUX — toute source inconnue comptée disponible",
-        "exigences_mobilisables": 24,
+        "exigences_mobilisables": 31,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ANNEXIV-2G",
@@ -1758,22 +1829,22 @@
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 9,
-          "non_couvertes": 14,
-          "hors_portee_technique": 5
+          "partiellement_couvertes": 11,
+          "non_couvertes": 15,
+          "hors_portee_technique": 9
         }
       },
       "economie_par_scenario": {
         "prudent": {
-          "plancher_heures_evitees": 9.82,
+          "plancher_heures_evitees": 10.29,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 540.4,
+          "plancher_reference": 662.9,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 530.58,
+          "plancher_residuel": 652.61,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.006,
           "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 540.08,
+          "plancher_economies_brutes_eur": 565.89,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",
@@ -1782,15 +1853,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 9.82,
+          "plafond_heures_evitees": 10.29,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 540.4,
+          "plafond_reference": 662.9,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 530.58,
+          "plafond_residuel": 652.61,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.006,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 540.08,
+          "plafond_economies_brutes_eur": 565.89,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -1801,15 +1872,15 @@
           "plafond_alertes": []
         },
         "median": {
-          "plancher_heures_evitees": 60.27,
+          "plancher_heures_evitees": 65.8,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 844.0,
+          "plancher_reference": 1019.0,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 783.73,
+          "plancher_residuel": 953.2,
           "plancher_residuel_etat": "estime",
-          "plancher_etp_libere": 0.038,
+          "plancher_etp_libere": 0.041,
           "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 4520.09,
+          "plancher_economies_brutes_eur": 4935.27,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",
@@ -1818,15 +1889,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 60.27,
+          "plafond_heures_evitees": 65.8,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 844.0,
+          "plafond_reference": 1019.0,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 783.73,
+          "plafond_residuel": 953.2,
           "plafond_residuel_etat": "estime",
-          "plafond_etp_libere": 0.038,
+          "plafond_etp_libere": 0.041,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 4520.09,
+          "plafond_economies_brutes_eur": 4935.27,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -1837,15 +1908,15 @@
           "plafond_alertes": []
         },
         "optimiste": {
-          "plancher_heures_evitees": 153.98,
+          "plancher_heures_evitees": 163.62,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 1284.4,
+          "plancher_reference": 1511.9,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 1130.42,
+          "plancher_residuel": 1348.28,
           "plancher_residuel_etat": "estime",
-          "plancher_etp_libere": 0.096,
+          "plancher_etp_libere": 0.102,
           "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 16937.84,
+          "plancher_economies_brutes_eur": 17998.32,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",
@@ -1854,15 +1925,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 153.98,
+          "plafond_heures_evitees": 163.62,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 1284.4,
+          "plafond_reference": 1511.9,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 1130.42,
+          "plafond_residuel": 1348.28,
           "plafond_residuel_etat": "estime",
-          "plafond_etp_libere": 0.096,
+          "plafond_etp_libere": 0.102,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 16937.84,
+          "plafond_economies_brutes_eur": 17998.32,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -2194,6 +2265,73 @@
           "capacites_candidates": [],
           "besoin_de_preuve": "Que le fournisseur conserve, pendant 10 ans après la mise sur le marché ou la mise en service, la documentation technique (art. 11), la documentation du système de management de la qualité (art. 17), les documents des organismes notifiés le cas échéant, et la déclaration UE de conformité (art. 47), à la disposition des autorités nationales compétentes.",
           "ce_qui_reste_a_votre_charge": "La conservation, PAR LE FOURNISSEUR, de SA PROPRE documentation (technique, QMS, actes des organismes notifies, declaration UE) pendant 10 ans a la disposition des autorites nationales. Le registre canonique declare CAP-CONSERVATION-ETABLIE comme \"Rien. Aucune conservation n'est etablie.\" -- et la capacite existante va dans le sens OPPOSE : CAP-CONS-EFFACEMENT-SANS-RESIDU garantit l'effacement sans residu des donnees d'un compte, pas leur retention sur 10 ans."
+        },
+        {
+          "exigence": "AIA-ART20",
+          "article": "20",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le fournisseur, estimant son système non conforme, l'a mis en conformité, retiré, désactivé ou rappelé, en a informé distributeurs et déployeurs, et -- en cas de risque au sens de l'article 79(1) -- a investigué les causes et informé les autorités de surveillance du marché et l'organisme notifié.",
+          "ce_qui_reste_a_votre_charge": "L'action corrective elle-meme (mise en conformite, retrait, desactivation ou rappel) prise par le FOURNISSEUR sur SON systeme a haut risque, et l'information des distributeurs/autorites/organisme notifie. CAP-API-GARDE-DE-LIGNEE-DE-DEPLOIEMENT, seule piste candidate, a ete verifiee reellement (architecture/DEPLOY_TOPO_02_PROTECTION_BRANCHES_2026-11-22.md) : elle protege la lignee de deploiement INTERNE de NeoMundi, sans aucun rapport avec l'action corrective d'un fournisseur tiers sur son propre systeme."
+        },
+        {
+          "exigence": "AIA-ART21-1",
+          "article": "21",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a fourni, sur demande motivée d'une autorité compétente, toute l'information et la documentation que la Section 2 exige -- sans qu'aucune mesure NeoMundi n'établisse à elle seule la conformité ainsi démontrée.",
+          "ce_qui_reste_a_votre_charge": "TOUTE l'information et la documentation necessaires pour demontrer la conformite aux exigences de la Section 2 : documentation technique (art. 11), QMS (art. 17), declaration UE (art. 47). Un dossier NeoMundi peut etre CITE en piece annexe, jamais substitue a ces objets."
+        },
+        {
+          "exigence": "AIA-ART21-2",
+          "article": "21",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le fournisseur a donné, sur demande motivée d'une autorité compétente, accès aux journaux générés automatiquement par le système (visés à l'article 12(1)), dans la mesure où ils sont sous son contrôle.",
+          "ce_qui_reste_a_votre_charge": "L'ACCES aux journaux generes automatiquement par le systeme a haut risque, vises a l'article 12(1). Meme double raison qu'a l'article 19 : les observations NeoMundi ne sont pas ces journaux, et aucune conservation n'est etablie de notre cote."
+        },
+        {
+          "exigence": "AIA-ART60",
+          "article": "60",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Qu'un plan d'essai en conditions réelles a été soumis et approuvé par l'autorité de surveillance du marché, l'essai enregistré dans la base de données UE avec un identifiant unique, le consentement éclairé des sujets recueilli, et l'essai effectivement supervisé par des personnes qualifiées — dans la limite des six (plus six) mois prévus.",
+          "ce_qui_reste_a_votre_charge": "Le regime reglementaire entier de l'essai en conditions reelles pre-commercialisation : plan d'essai approuve, enregistrement, consentement eclaire, supervision par des personnes qualifiees, signalement d'incident."
+        },
+        {
+          "exigence": "AIA-ART43",
+          "article": "43",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a choisi et suivi l'une des procédures d'évaluation de la conformité prévues (contrôle interne, annexe VI ; ou évaluation du système de gestion de la qualité et de la documentation technique avec un organisme notifié, annexe VII), selon les conditions de l'article 43(1).",
+          "ce_qui_reste_a_votre_charge": "Le choix et la conduite de la procedure d'evaluation de la conformite elle-meme (controle interne Annexe VI, ou evaluation QMS/documentation avec organisme notifie, Annexe VII) -- un acte reserve au fournisseur et/ou a l'organisme notifie. Meme raison structurelle que AIA-ART47 et AIA-ANNEXIV-8 : un dossier NeoMundi n'est, au mieux, qu'une piece citee -- jamais l'evaluation elle-meme ni son issue."
+        },
+        {
+          "exigence": "AIA-ART47",
+          "article": "47",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Une déclaration UE de conformité écrite, lisible par machine, signée, établie par le fournisseur pour le système à haut risque, attestant sa conformité aux exigences de la Section 2, tenue à disposition des autorités nationales compétentes pendant 10 ans et mise à jour.",
+          "ce_qui_reste_a_votre_charge": "La déclaration UE de conformité elle-même (art. 47) : document écrit, lisible par machine, signé, attestant la conformité du système à la Section 2, établi et tenu à jour par le fournisseur."
+        },
+        {
+          "exigence": "AIA-ART49",
+          "article": "49",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "L'enregistrement effectif du fournisseur (ou représentant autorisé) et de son système dans la base de données UE visée à l'article 71, avant sa mise sur le marché ou son service ; ou, pour les systèmes visés au point 2 de l'annexe III, au niveau national.",
+          "ce_qui_reste_a_votre_charge": "L'enregistrement effectif du fournisseur/déployeur et du système dans la base de données UE visée à l'article 71, ou au niveau national pour les systèmes de l'annexe III point 2."
         }
       ],
       "taches_residuelles": [
@@ -2373,7 +2511,7 @@
       },
       "profil": {
         "libelle": "provider / annex_iii_high_risk / 2028-01-01",
-        "exigences_applicables": 28,
+        "exigences_applicables": 35,
         "applicabilite_indeterminee": 0
       },
       "potentiel_theorique": {
@@ -2381,9 +2519,9 @@
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 13,
-          "non_couvertes": 10,
-          "hors_portee_technique": 5
+          "partiellement_couvertes": 15,
+          "non_couvertes": 11,
+          "hors_portee_technique": 9
         }
       },
       "situation_declaree": {
@@ -2405,7 +2543,7 @@
           "ou_les_nommer": "jointure/eu-ai-act/2026-12-02/jointure.json, et la matrice elle-meme -- seules autorites a les nommer"
         },
         "fourchette_serree": false,
-        "ecart_exigences_mobilisables": 5
+        "ecart_exigences_mobilisables": 7
       },
       "integrations": {
         "renseigne": true,
@@ -2858,7 +2996,7 @@
       },
       "plancher": {
         "sens": "ce qui est ACQUIS — toute source inconnue comptée absente",
-        "exigences_mobilisables": 19,
+        "exigences_mobilisables": 24,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ART72-2",
@@ -2868,19 +3006,21 @@
           "AIA-ART12-1-2",
           "AIA-ART11",
           "AIA-ANNEXIV-6",
-          "AIA-ART16-K"
+          "AIA-ART16-K",
+          "AIA-ART21-1",
+          "AIA-ART43"
         ],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
           "partiellement_couvertes": 4,
-          "non_couvertes": 19,
-          "hors_portee_technique": 5
+          "non_couvertes": 22,
+          "hors_portee_technique": 9
         }
       },
       "plafond": {
         "sens": "ce qui est AU MIEUX — toute source inconnue comptée disponible",
-        "exigences_mobilisables": 24,
+        "exigences_mobilisables": 31,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ANNEXIV-2G",
@@ -2890,22 +3030,22 @@
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 9,
-          "non_couvertes": 14,
-          "hors_portee_technique": 5
+          "partiellement_couvertes": 11,
+          "non_couvertes": 15,
+          "hors_portee_technique": 9
         }
       },
       "economie_par_scenario": {
         "prudent": {
-          "plancher_heures_evitees": 4.36,
+          "plancher_heures_evitees": 3.74,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 540.4,
+          "plancher_reference": 662.9,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 536.04,
+          "plancher_residuel": 659.16,
           "plancher_residuel_etat": "estime",
-          "plancher_etp_libere": 0.003,
+          "plancher_etp_libere": 0.002,
           "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 240.04,
+          "plancher_economies_brutes_eur": 205.78,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",
@@ -2914,15 +3054,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 9.82,
+          "plafond_heures_evitees": 10.29,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 540.4,
+          "plafond_reference": 662.9,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 530.58,
+          "plafond_residuel": 652.61,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.006,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 540.08,
+          "plafond_economies_brutes_eur": 565.89,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -2933,15 +3073,15 @@
           "plafond_alertes": []
         },
         "median": {
-          "plancher_heures_evitees": 26.79,
+          "plancher_heures_evitees": 23.93,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 844.0,
+          "plancher_reference": 1019.0,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 817.21,
+          "plancher_residuel": 995.07,
           "plancher_residuel_etat": "estime",
-          "plancher_etp_libere": 0.017,
+          "plancher_etp_libere": 0.015,
           "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 2008.93,
+          "plancher_economies_brutes_eur": 1794.64,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",
@@ -2950,15 +3090,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 60.27,
+          "plafond_heures_evitees": 65.8,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 844.0,
+          "plafond_reference": 1019.0,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 783.73,
+          "plafond_residuel": 953.2,
           "plafond_residuel_etat": "estime",
-          "plafond_etp_libere": 0.038,
+          "plafond_etp_libere": 0.041,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 4520.09,
+          "plafond_economies_brutes_eur": 4935.27,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -2969,15 +3109,15 @@
           "plafond_alertes": []
         },
         "optimiste": {
-          "plancher_heures_evitees": 68.44,
+          "plancher_heures_evitees": 59.5,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 1284.4,
+          "plancher_reference": 1511.9,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 1215.96,
+          "plancher_residuel": 1452.4,
           "plancher_residuel_etat": "estime",
-          "plancher_etp_libere": 0.043,
+          "plancher_etp_libere": 0.037,
           "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 7527.93,
+          "plancher_economies_brutes_eur": 6544.84,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",
@@ -2986,15 +3126,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 153.98,
+          "plafond_heures_evitees": 163.62,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 1284.4,
+          "plafond_reference": 1511.9,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 1130.42,
+          "plafond_residuel": 1348.28,
           "plafond_residuel_etat": "estime",
-          "plafond_etp_libere": 0.096,
+          "plafond_etp_libere": 0.102,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 16937.84,
+          "plafond_economies_brutes_eur": 17998.32,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -3326,6 +3466,73 @@
           "capacites_candidates": [],
           "besoin_de_preuve": "Que le fournisseur conserve, pendant 10 ans après la mise sur le marché ou la mise en service, la documentation technique (art. 11), la documentation du système de management de la qualité (art. 17), les documents des organismes notifiés le cas échéant, et la déclaration UE de conformité (art. 47), à la disposition des autorités nationales compétentes.",
           "ce_qui_reste_a_votre_charge": "La conservation, PAR LE FOURNISSEUR, de SA PROPRE documentation (technique, QMS, actes des organismes notifies, declaration UE) pendant 10 ans a la disposition des autorites nationales. Le registre canonique declare CAP-CONSERVATION-ETABLIE comme \"Rien. Aucune conservation n'est etablie.\" -- et la capacite existante va dans le sens OPPOSE : CAP-CONS-EFFACEMENT-SANS-RESIDU garantit l'effacement sans residu des donnees d'un compte, pas leur retention sur 10 ans."
+        },
+        {
+          "exigence": "AIA-ART20",
+          "article": "20",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le fournisseur, estimant son système non conforme, l'a mis en conformité, retiré, désactivé ou rappelé, en a informé distributeurs et déployeurs, et -- en cas de risque au sens de l'article 79(1) -- a investigué les causes et informé les autorités de surveillance du marché et l'organisme notifié.",
+          "ce_qui_reste_a_votre_charge": "L'action corrective elle-meme (mise en conformite, retrait, desactivation ou rappel) prise par le FOURNISSEUR sur SON systeme a haut risque, et l'information des distributeurs/autorites/organisme notifie. CAP-API-GARDE-DE-LIGNEE-DE-DEPLOIEMENT, seule piste candidate, a ete verifiee reellement (architecture/DEPLOY_TOPO_02_PROTECTION_BRANCHES_2026-11-22.md) : elle protege la lignee de deploiement INTERNE de NeoMundi, sans aucun rapport avec l'action corrective d'un fournisseur tiers sur son propre systeme."
+        },
+        {
+          "exigence": "AIA-ART21-1",
+          "article": "21",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a fourni, sur demande motivée d'une autorité compétente, toute l'information et la documentation que la Section 2 exige -- sans qu'aucune mesure NeoMundi n'établisse à elle seule la conformité ainsi démontrée.",
+          "ce_qui_reste_a_votre_charge": "TOUTE l'information et la documentation necessaires pour demontrer la conformite aux exigences de la Section 2 : documentation technique (art. 11), QMS (art. 17), declaration UE (art. 47). Un dossier NeoMundi peut etre CITE en piece annexe, jamais substitue a ces objets."
+        },
+        {
+          "exigence": "AIA-ART21-2",
+          "article": "21",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le fournisseur a donné, sur demande motivée d'une autorité compétente, accès aux journaux générés automatiquement par le système (visés à l'article 12(1)), dans la mesure où ils sont sous son contrôle.",
+          "ce_qui_reste_a_votre_charge": "L'ACCES aux journaux generes automatiquement par le systeme a haut risque, vises a l'article 12(1). Meme double raison qu'a l'article 19 : les observations NeoMundi ne sont pas ces journaux, et aucune conservation n'est etablie de notre cote."
+        },
+        {
+          "exigence": "AIA-ART60",
+          "article": "60",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Qu'un plan d'essai en conditions réelles a été soumis et approuvé par l'autorité de surveillance du marché, l'essai enregistré dans la base de données UE avec un identifiant unique, le consentement éclairé des sujets recueilli, et l'essai effectivement supervisé par des personnes qualifiées — dans la limite des six (plus six) mois prévus.",
+          "ce_qui_reste_a_votre_charge": "Le regime reglementaire entier de l'essai en conditions reelles pre-commercialisation : plan d'essai approuve, enregistrement, consentement eclaire, supervision par des personnes qualifiees, signalement d'incident."
+        },
+        {
+          "exigence": "AIA-ART43",
+          "article": "43",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a choisi et suivi l'une des procédures d'évaluation de la conformité prévues (contrôle interne, annexe VI ; ou évaluation du système de gestion de la qualité et de la documentation technique avec un organisme notifié, annexe VII), selon les conditions de l'article 43(1).",
+          "ce_qui_reste_a_votre_charge": "Le choix et la conduite de la procedure d'evaluation de la conformite elle-meme (controle interne Annexe VI, ou evaluation QMS/documentation avec organisme notifie, Annexe VII) -- un acte reserve au fournisseur et/ou a l'organisme notifie. Meme raison structurelle que AIA-ART47 et AIA-ANNEXIV-8 : un dossier NeoMundi n'est, au mieux, qu'une piece citee -- jamais l'evaluation elle-meme ni son issue."
+        },
+        {
+          "exigence": "AIA-ART47",
+          "article": "47",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Une déclaration UE de conformité écrite, lisible par machine, signée, établie par le fournisseur pour le système à haut risque, attestant sa conformité aux exigences de la Section 2, tenue à disposition des autorités nationales compétentes pendant 10 ans et mise à jour.",
+          "ce_qui_reste_a_votre_charge": "La déclaration UE de conformité elle-même (art. 47) : document écrit, lisible par machine, signé, attestant la conformité du système à la Section 2, établi et tenu à jour par le fournisseur."
+        },
+        {
+          "exigence": "AIA-ART49",
+          "article": "49",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "L'enregistrement effectif du fournisseur (ou représentant autorisé) et de son système dans la base de données UE visée à l'article 71, avant sa mise sur le marché ou son service ; ou, pour les systèmes visés au point 2 de l'annexe III, au niveau national.",
+          "ce_qui_reste_a_votre_charge": "L'enregistrement effectif du fournisseur/déployeur et du système dans la base de données UE visée à l'article 71, ou au niveau national pour les systèmes de l'annexe III point 2."
         }
       ],
       "taches_residuelles": [
@@ -3503,7 +3710,7 @@
       },
       "profil": {
         "libelle": "provider / annex_iii_high_risk / 2028-01-01",
-        "exigences_applicables": 28,
+        "exigences_applicables": 35,
         "applicabilite_indeterminee": 0
       },
       "potentiel_theorique": {
@@ -3511,9 +3718,9 @@
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 13,
-          "non_couvertes": 10,
-          "hors_portee_technique": 5
+          "partiellement_couvertes": 15,
+          "non_couvertes": 11,
+          "hors_portee_technique": 9
         }
       },
       "situation_declaree": {
@@ -3974,7 +4181,7 @@
       },
       "plancher": {
         "sens": "ce qui est ACQUIS — toute source inconnue comptée absente",
-        "exigences_mobilisables": 15,
+        "exigences_mobilisables": 20,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ART72-2",
@@ -3988,19 +4195,21 @@
           "AIA-ART15-1",
           "AIA-ART13",
           "AIA-ANNEXIV-6",
-          "AIA-ART16-K"
+          "AIA-ART16-K",
+          "AIA-ART21-1",
+          "AIA-ART43"
         ],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
           "partiellement_couvertes": 0,
-          "non_couvertes": 23,
-          "hors_portee_technique": 5
+          "non_couvertes": 26,
+          "hors_portee_technique": 9
         }
       },
       "plafond": {
         "sens": "ce qui est AU MIEUX — toute source inconnue comptée disponible",
-        "exigences_mobilisables": 15,
+        "exigences_mobilisables": 20,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ART72-2",
@@ -4014,23 +4223,25 @@
           "AIA-ART15-1",
           "AIA-ART13",
           "AIA-ANNEXIV-6",
-          "AIA-ART16-K"
+          "AIA-ART16-K",
+          "AIA-ART21-1",
+          "AIA-ART43"
         ],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
           "partiellement_couvertes": 0,
-          "non_couvertes": 23,
-          "hors_portee_technique": 5
+          "non_couvertes": 26,
+          "hors_portee_technique": 9
         }
       },
       "economie_par_scenario": {
         "prudent": {
           "plancher_heures_evitees": 0.0,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 540.4,
+          "plancher_reference": 662.9,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 540.4,
+          "plancher_residuel": 662.9,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.0,
           "plancher_etp_libere_etat": "simule",
@@ -4045,9 +4256,9 @@
           "plancher_alertes": [],
           "plafond_heures_evitees": 0.0,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 540.4,
+          "plafond_reference": 662.9,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 540.4,
+          "plafond_residuel": 662.9,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.0,
           "plafond_etp_libere_etat": "simule",
@@ -4064,9 +4275,9 @@
         "median": {
           "plancher_heures_evitees": 0.0,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 844.0,
+          "plancher_reference": 1019.0,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 844.0,
+          "plancher_residuel": 1019.0,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.0,
           "plancher_etp_libere_etat": "simule",
@@ -4081,9 +4292,9 @@
           "plancher_alertes": [],
           "plafond_heures_evitees": 0.0,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 844.0,
+          "plafond_reference": 1019.0,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 844.0,
+          "plafond_residuel": 1019.0,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.0,
           "plafond_etp_libere_etat": "simule",
@@ -4100,9 +4311,9 @@
         "optimiste": {
           "plancher_heures_evitees": 0.0,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 1284.4,
+          "plancher_reference": 1511.9,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 1284.4,
+          "plancher_residuel": 1511.9,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.0,
           "plancher_etp_libere_etat": "simule",
@@ -4117,9 +4328,9 @@
           "plancher_alertes": [],
           "plafond_heures_evitees": 0.0,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 1284.4,
+          "plafond_reference": 1511.9,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 1284.4,
+          "plafond_residuel": 1511.9,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.0,
           "plafond_etp_libere_etat": "simule",
@@ -4455,6 +4666,73 @@
           "capacites_candidates": [],
           "besoin_de_preuve": "Que le fournisseur conserve, pendant 10 ans après la mise sur le marché ou la mise en service, la documentation technique (art. 11), la documentation du système de management de la qualité (art. 17), les documents des organismes notifiés le cas échéant, et la déclaration UE de conformité (art. 47), à la disposition des autorités nationales compétentes.",
           "ce_qui_reste_a_votre_charge": "La conservation, PAR LE FOURNISSEUR, de SA PROPRE documentation (technique, QMS, actes des organismes notifies, declaration UE) pendant 10 ans a la disposition des autorites nationales. Le registre canonique declare CAP-CONSERVATION-ETABLIE comme \"Rien. Aucune conservation n'est etablie.\" -- et la capacite existante va dans le sens OPPOSE : CAP-CONS-EFFACEMENT-SANS-RESIDU garantit l'effacement sans residu des donnees d'un compte, pas leur retention sur 10 ans."
+        },
+        {
+          "exigence": "AIA-ART20",
+          "article": "20",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le fournisseur, estimant son système non conforme, l'a mis en conformité, retiré, désactivé ou rappelé, en a informé distributeurs et déployeurs, et -- en cas de risque au sens de l'article 79(1) -- a investigué les causes et informé les autorités de surveillance du marché et l'organisme notifié.",
+          "ce_qui_reste_a_votre_charge": "L'action corrective elle-meme (mise en conformite, retrait, desactivation ou rappel) prise par le FOURNISSEUR sur SON systeme a haut risque, et l'information des distributeurs/autorites/organisme notifie. CAP-API-GARDE-DE-LIGNEE-DE-DEPLOIEMENT, seule piste candidate, a ete verifiee reellement (architecture/DEPLOY_TOPO_02_PROTECTION_BRANCHES_2026-11-22.md) : elle protege la lignee de deploiement INTERNE de NeoMundi, sans aucun rapport avec l'action corrective d'un fournisseur tiers sur son propre systeme."
+        },
+        {
+          "exigence": "AIA-ART21-1",
+          "article": "21",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a fourni, sur demande motivée d'une autorité compétente, toute l'information et la documentation que la Section 2 exige -- sans qu'aucune mesure NeoMundi n'établisse à elle seule la conformité ainsi démontrée.",
+          "ce_qui_reste_a_votre_charge": "TOUTE l'information et la documentation necessaires pour demontrer la conformite aux exigences de la Section 2 : documentation technique (art. 11), QMS (art. 17), declaration UE (art. 47). Un dossier NeoMundi peut etre CITE en piece annexe, jamais substitue a ces objets."
+        },
+        {
+          "exigence": "AIA-ART21-2",
+          "article": "21",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le fournisseur a donné, sur demande motivée d'une autorité compétente, accès aux journaux générés automatiquement par le système (visés à l'article 12(1)), dans la mesure où ils sont sous son contrôle.",
+          "ce_qui_reste_a_votre_charge": "L'ACCES aux journaux generes automatiquement par le systeme a haut risque, vises a l'article 12(1). Meme double raison qu'a l'article 19 : les observations NeoMundi ne sont pas ces journaux, et aucune conservation n'est etablie de notre cote."
+        },
+        {
+          "exigence": "AIA-ART60",
+          "article": "60",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Qu'un plan d'essai en conditions réelles a été soumis et approuvé par l'autorité de surveillance du marché, l'essai enregistré dans la base de données UE avec un identifiant unique, le consentement éclairé des sujets recueilli, et l'essai effectivement supervisé par des personnes qualifiées — dans la limite des six (plus six) mois prévus.",
+          "ce_qui_reste_a_votre_charge": "Le regime reglementaire entier de l'essai en conditions reelles pre-commercialisation : plan d'essai approuve, enregistrement, consentement eclaire, supervision par des personnes qualifiees, signalement d'incident."
+        },
+        {
+          "exigence": "AIA-ART43",
+          "article": "43",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a choisi et suivi l'une des procédures d'évaluation de la conformité prévues (contrôle interne, annexe VI ; ou évaluation du système de gestion de la qualité et de la documentation technique avec un organisme notifié, annexe VII), selon les conditions de l'article 43(1).",
+          "ce_qui_reste_a_votre_charge": "Le choix et la conduite de la procedure d'evaluation de la conformite elle-meme (controle interne Annexe VI, ou evaluation QMS/documentation avec organisme notifie, Annexe VII) -- un acte reserve au fournisseur et/ou a l'organisme notifie. Meme raison structurelle que AIA-ART47 et AIA-ANNEXIV-8 : un dossier NeoMundi n'est, au mieux, qu'une piece citee -- jamais l'evaluation elle-meme ni son issue."
+        },
+        {
+          "exigence": "AIA-ART47",
+          "article": "47",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Une déclaration UE de conformité écrite, lisible par machine, signée, établie par le fournisseur pour le système à haut risque, attestant sa conformité aux exigences de la Section 2, tenue à disposition des autorités nationales compétentes pendant 10 ans et mise à jour.",
+          "ce_qui_reste_a_votre_charge": "La déclaration UE de conformité elle-même (art. 47) : document écrit, lisible par machine, signé, attestant la conformité du système à la Section 2, établi et tenu à jour par le fournisseur."
+        },
+        {
+          "exigence": "AIA-ART49",
+          "article": "49",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "L'enregistrement effectif du fournisseur (ou représentant autorisé) et de son système dans la base de données UE visée à l'article 71, avant sa mise sur le marché ou son service ; ou, pour les systèmes visés au point 2 de l'annexe III, au niveau national.",
+          "ce_qui_reste_a_votre_charge": "L'enregistrement effectif du fournisseur/déployeur et du système dans la base de données UE visée à l'article 71, ou au niveau national pour les systèmes de l'annexe III point 2."
         }
       ],
       "taches_residuelles": [
@@ -4634,7 +4912,7 @@
       },
       "profil": {
         "libelle": "provider / annex_iii_high_risk / 2028-01-01",
-        "exigences_applicables": 28,
+        "exigences_applicables": 35,
         "applicabilite_indeterminee": 0
       },
       "potentiel_theorique": {
@@ -4642,9 +4920,9 @@
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 13,
-          "non_couvertes": 10,
-          "hors_portee_technique": 5
+          "partiellement_couvertes": 15,
+          "non_couvertes": 11,
+          "hors_portee_technique": 9
         }
       },
       "situation_declaree": {
@@ -5115,7 +5393,7 @@
       },
       "plancher": {
         "sens": "ce qui est ACQUIS — toute source inconnue comptée absente",
-        "exigences_mobilisables": 15,
+        "exigences_mobilisables": 20,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ART72-2",
@@ -5129,19 +5407,21 @@
           "AIA-ART15-1",
           "AIA-ART13",
           "AIA-ANNEXIV-6",
-          "AIA-ART16-K"
+          "AIA-ART16-K",
+          "AIA-ART21-1",
+          "AIA-ART43"
         ],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
           "partiellement_couvertes": 0,
-          "non_couvertes": 23,
-          "hors_portee_technique": 5
+          "non_couvertes": 26,
+          "hors_portee_technique": 9
         }
       },
       "plafond": {
         "sens": "ce qui est AU MIEUX — toute source inconnue comptée disponible",
-        "exigences_mobilisables": 15,
+        "exigences_mobilisables": 20,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ART72-2",
@@ -5155,23 +5435,25 @@
           "AIA-ART15-1",
           "AIA-ART13",
           "AIA-ANNEXIV-6",
-          "AIA-ART16-K"
+          "AIA-ART16-K",
+          "AIA-ART21-1",
+          "AIA-ART43"
         ],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
           "partiellement_couvertes": 0,
-          "non_couvertes": 23,
-          "hors_portee_technique": 5
+          "non_couvertes": 26,
+          "hors_portee_technique": 9
         }
       },
       "economie_par_scenario": {
         "prudent": {
           "plancher_heures_evitees": 0.0,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 540.4,
+          "plancher_reference": 662.9,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 540.4,
+          "plancher_residuel": 662.9,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.0,
           "plancher_etp_libere_etat": "simule",
@@ -5186,9 +5468,9 @@
           "plancher_alertes": [],
           "plafond_heures_evitees": 0.0,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 540.4,
+          "plafond_reference": 662.9,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 540.4,
+          "plafond_residuel": 662.9,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.0,
           "plafond_etp_libere_etat": "simule",
@@ -5205,9 +5487,9 @@
         "median": {
           "plancher_heures_evitees": 0.0,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 844.0,
+          "plancher_reference": 1019.0,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 844.0,
+          "plancher_residuel": 1019.0,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.0,
           "plancher_etp_libere_etat": "simule",
@@ -5222,9 +5504,9 @@
           "plancher_alertes": [],
           "plafond_heures_evitees": 0.0,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 844.0,
+          "plafond_reference": 1019.0,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 844.0,
+          "plafond_residuel": 1019.0,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.0,
           "plafond_etp_libere_etat": "simule",
@@ -5241,9 +5523,9 @@
         "optimiste": {
           "plancher_heures_evitees": 0.0,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 1284.4,
+          "plancher_reference": 1511.9,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 1284.4,
+          "plancher_residuel": 1511.9,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.0,
           "plancher_etp_libere_etat": "simule",
@@ -5258,9 +5540,9 @@
           "plancher_alertes": [],
           "plafond_heures_evitees": 0.0,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 1284.4,
+          "plafond_reference": 1511.9,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 1284.4,
+          "plafond_residuel": 1511.9,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.0,
           "plafond_etp_libere_etat": "simule",
@@ -5596,6 +5878,73 @@
           "capacites_candidates": [],
           "besoin_de_preuve": "Que le fournisseur conserve, pendant 10 ans après la mise sur le marché ou la mise en service, la documentation technique (art. 11), la documentation du système de management de la qualité (art. 17), les documents des organismes notifiés le cas échéant, et la déclaration UE de conformité (art. 47), à la disposition des autorités nationales compétentes.",
           "ce_qui_reste_a_votre_charge": "La conservation, PAR LE FOURNISSEUR, de SA PROPRE documentation (technique, QMS, actes des organismes notifies, declaration UE) pendant 10 ans a la disposition des autorites nationales. Le registre canonique declare CAP-CONSERVATION-ETABLIE comme \"Rien. Aucune conservation n'est etablie.\" -- et la capacite existante va dans le sens OPPOSE : CAP-CONS-EFFACEMENT-SANS-RESIDU garantit l'effacement sans residu des donnees d'un compte, pas leur retention sur 10 ans."
+        },
+        {
+          "exigence": "AIA-ART20",
+          "article": "20",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le fournisseur, estimant son système non conforme, l'a mis en conformité, retiré, désactivé ou rappelé, en a informé distributeurs et déployeurs, et -- en cas de risque au sens de l'article 79(1) -- a investigué les causes et informé les autorités de surveillance du marché et l'organisme notifié.",
+          "ce_qui_reste_a_votre_charge": "L'action corrective elle-meme (mise en conformite, retrait, desactivation ou rappel) prise par le FOURNISSEUR sur SON systeme a haut risque, et l'information des distributeurs/autorites/organisme notifie. CAP-API-GARDE-DE-LIGNEE-DE-DEPLOIEMENT, seule piste candidate, a ete verifiee reellement (architecture/DEPLOY_TOPO_02_PROTECTION_BRANCHES_2026-11-22.md) : elle protege la lignee de deploiement INTERNE de NeoMundi, sans aucun rapport avec l'action corrective d'un fournisseur tiers sur son propre systeme."
+        },
+        {
+          "exigence": "AIA-ART21-1",
+          "article": "21",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a fourni, sur demande motivée d'une autorité compétente, toute l'information et la documentation que la Section 2 exige -- sans qu'aucune mesure NeoMundi n'établisse à elle seule la conformité ainsi démontrée.",
+          "ce_qui_reste_a_votre_charge": "TOUTE l'information et la documentation necessaires pour demontrer la conformite aux exigences de la Section 2 : documentation technique (art. 11), QMS (art. 17), declaration UE (art. 47). Un dossier NeoMundi peut etre CITE en piece annexe, jamais substitue a ces objets."
+        },
+        {
+          "exigence": "AIA-ART21-2",
+          "article": "21",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le fournisseur a donné, sur demande motivée d'une autorité compétente, accès aux journaux générés automatiquement par le système (visés à l'article 12(1)), dans la mesure où ils sont sous son contrôle.",
+          "ce_qui_reste_a_votre_charge": "L'ACCES aux journaux generes automatiquement par le systeme a haut risque, vises a l'article 12(1). Meme double raison qu'a l'article 19 : les observations NeoMundi ne sont pas ces journaux, et aucune conservation n'est etablie de notre cote."
+        },
+        {
+          "exigence": "AIA-ART60",
+          "article": "60",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Qu'un plan d'essai en conditions réelles a été soumis et approuvé par l'autorité de surveillance du marché, l'essai enregistré dans la base de données UE avec un identifiant unique, le consentement éclairé des sujets recueilli, et l'essai effectivement supervisé par des personnes qualifiées — dans la limite des six (plus six) mois prévus.",
+          "ce_qui_reste_a_votre_charge": "Le regime reglementaire entier de l'essai en conditions reelles pre-commercialisation : plan d'essai approuve, enregistrement, consentement eclaire, supervision par des personnes qualifiees, signalement d'incident."
+        },
+        {
+          "exigence": "AIA-ART43",
+          "article": "43",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a choisi et suivi l'une des procédures d'évaluation de la conformité prévues (contrôle interne, annexe VI ; ou évaluation du système de gestion de la qualité et de la documentation technique avec un organisme notifié, annexe VII), selon les conditions de l'article 43(1).",
+          "ce_qui_reste_a_votre_charge": "Le choix et la conduite de la procedure d'evaluation de la conformite elle-meme (controle interne Annexe VI, ou evaluation QMS/documentation avec organisme notifie, Annexe VII) -- un acte reserve au fournisseur et/ou a l'organisme notifie. Meme raison structurelle que AIA-ART47 et AIA-ANNEXIV-8 : un dossier NeoMundi n'est, au mieux, qu'une piece citee -- jamais l'evaluation elle-meme ni son issue."
+        },
+        {
+          "exigence": "AIA-ART47",
+          "article": "47",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Une déclaration UE de conformité écrite, lisible par machine, signée, établie par le fournisseur pour le système à haut risque, attestant sa conformité aux exigences de la Section 2, tenue à disposition des autorités nationales compétentes pendant 10 ans et mise à jour.",
+          "ce_qui_reste_a_votre_charge": "La déclaration UE de conformité elle-même (art. 47) : document écrit, lisible par machine, signé, attestant la conformité du système à la Section 2, établi et tenu à jour par le fournisseur."
+        },
+        {
+          "exigence": "AIA-ART49",
+          "article": "49",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "L'enregistrement effectif du fournisseur (ou représentant autorisé) et de son système dans la base de données UE visée à l'article 71, avant sa mise sur le marché ou son service ; ou, pour les systèmes visés au point 2 de l'annexe III, au niveau national.",
+          "ce_qui_reste_a_votre_charge": "L'enregistrement effectif du fournisseur/déployeur et du système dans la base de données UE visée à l'article 71, ou au niveau national pour les systèmes de l'annexe III point 2."
         }
       ],
       "taches_residuelles": [
@@ -5780,7 +6129,7 @@
       },
       "profil": {
         "libelle": "provider / annex_iii_high_risk / 2028-01-01",
-        "exigences_applicables": 28,
+        "exigences_applicables": 35,
         "applicabilite_indeterminee": 0
       },
       "potentiel_theorique": {
@@ -5788,9 +6137,9 @@
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 13,
-          "non_couvertes": 10,
-          "hors_portee_technique": 5
+          "partiellement_couvertes": 15,
+          "non_couvertes": 11,
+          "hors_portee_technique": 9
         }
       },
       "situation_declaree": {
@@ -6306,39 +6655,39 @@
       },
       "plancher": {
         "sens": "ce qui est ACQUIS — toute source inconnue comptée absente",
-        "exigences_mobilisables": 28,
+        "exigences_mobilisables": 35,
         "exigences_degradees": [],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 13,
-          "non_couvertes": 10,
-          "hors_portee_technique": 5
+          "partiellement_couvertes": 15,
+          "non_couvertes": 11,
+          "hors_portee_technique": 9
         }
       },
       "plafond": {
         "sens": "ce qui est AU MIEUX — toute source inconnue comptée disponible",
-        "exigences_mobilisables": 28,
+        "exigences_mobilisables": 35,
         "exigences_degradees": [],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 13,
-          "non_couvertes": 10,
-          "hors_portee_technique": 5
+          "partiellement_couvertes": 15,
+          "non_couvertes": 11,
+          "hors_portee_technique": 9
         }
       },
       "economie_par_scenario": {
         "prudent": {
-          "plancher_heures_evitees": 15.12,
+          "plancher_heures_evitees": 14.97,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 540.4,
+          "plancher_reference": 662.9,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 525.28,
+          "plancher_residuel": 647.93,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.009,
           "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 831.68,
+          "plancher_economies_brutes_eur": 823.23,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",
@@ -6347,15 +6696,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 15.12,
+          "plafond_heures_evitees": 14.97,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 540.4,
+          "plafond_reference": 662.9,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 525.28,
+          "plafond_residuel": 647.93,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.009,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 831.68,
+          "plafond_economies_brutes_eur": 823.23,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -6366,15 +6715,15 @@
           "plafond_alertes": []
         },
         "median": {
-          "plancher_heures_evitees": 96.43,
+          "plancher_heures_evitees": 99.11,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 844.0,
+          "plancher_reference": 1019.0,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 747.57,
+          "plancher_residuel": 919.89,
           "plancher_residuel_etat": "estime",
-          "plancher_etp_libere": 0.06,
+          "plancher_etp_libere": 0.062,
           "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 7232.14,
+          "plancher_economies_brutes_eur": 7433.04,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",
@@ -6383,15 +6732,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 96.43,
+          "plafond_heures_evitees": 99.11,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 844.0,
+          "plafond_reference": 1019.0,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 747.57,
+          "plafond_residuel": 919.89,
           "plafond_residuel_etat": "estime",
-          "plafond_etp_libere": 0.06,
+          "plafond_etp_libere": 0.062,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 7232.14,
+          "plafond_economies_brutes_eur": 7433.04,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -6402,15 +6751,15 @@
           "plafond_alertes": []
         },
         "optimiste": {
-          "plancher_heures_evitees": 240.23,
+          "plancher_heures_evitees": 240.93,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 1284.4,
+          "plancher_reference": 1511.9,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 1044.17,
+          "plancher_residuel": 1270.97,
           "plancher_residuel_etat": "estime",
-          "plancher_etp_libere": 0.149,
+          "plancher_etp_libere": 0.15,
           "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 26425.14,
+          "plancher_economies_brutes_eur": 26502.54,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",
@@ -6419,15 +6768,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 240.23,
+          "plafond_heures_evitees": 240.93,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 1284.4,
+          "plafond_reference": 1511.9,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 1044.17,
+          "plafond_residuel": 1270.97,
           "plafond_residuel_etat": "estime",
-          "plafond_etp_libere": 0.149,
+          "plafond_etp_libere": 0.15,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 26425.14,
+          "plafond_economies_brutes_eur": 26502.54,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -6759,6 +7108,73 @@
           "capacites_candidates": [],
           "besoin_de_preuve": "Que le fournisseur conserve, pendant 10 ans après la mise sur le marché ou la mise en service, la documentation technique (art. 11), la documentation du système de management de la qualité (art. 17), les documents des organismes notifiés le cas échéant, et la déclaration UE de conformité (art. 47), à la disposition des autorités nationales compétentes.",
           "ce_qui_reste_a_votre_charge": "La conservation, PAR LE FOURNISSEUR, de SA PROPRE documentation (technique, QMS, actes des organismes notifies, declaration UE) pendant 10 ans a la disposition des autorites nationales. Le registre canonique declare CAP-CONSERVATION-ETABLIE comme \"Rien. Aucune conservation n'est etablie.\" -- et la capacite existante va dans le sens OPPOSE : CAP-CONS-EFFACEMENT-SANS-RESIDU garantit l'effacement sans residu des donnees d'un compte, pas leur retention sur 10 ans."
+        },
+        {
+          "exigence": "AIA-ART20",
+          "article": "20",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le fournisseur, estimant son système non conforme, l'a mis en conformité, retiré, désactivé ou rappelé, en a informé distributeurs et déployeurs, et -- en cas de risque au sens de l'article 79(1) -- a investigué les causes et informé les autorités de surveillance du marché et l'organisme notifié.",
+          "ce_qui_reste_a_votre_charge": "L'action corrective elle-meme (mise en conformite, retrait, desactivation ou rappel) prise par le FOURNISSEUR sur SON systeme a haut risque, et l'information des distributeurs/autorites/organisme notifie. CAP-API-GARDE-DE-LIGNEE-DE-DEPLOIEMENT, seule piste candidate, a ete verifiee reellement (architecture/DEPLOY_TOPO_02_PROTECTION_BRANCHES_2026-11-22.md) : elle protege la lignee de deploiement INTERNE de NeoMundi, sans aucun rapport avec l'action corrective d'un fournisseur tiers sur son propre systeme."
+        },
+        {
+          "exigence": "AIA-ART21-1",
+          "article": "21",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a fourni, sur demande motivée d'une autorité compétente, toute l'information et la documentation que la Section 2 exige -- sans qu'aucune mesure NeoMundi n'établisse à elle seule la conformité ainsi démontrée.",
+          "ce_qui_reste_a_votre_charge": "TOUTE l'information et la documentation necessaires pour demontrer la conformite aux exigences de la Section 2 : documentation technique (art. 11), QMS (art. 17), declaration UE (art. 47). Un dossier NeoMundi peut etre CITE en piece annexe, jamais substitue a ces objets."
+        },
+        {
+          "exigence": "AIA-ART21-2",
+          "article": "21",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le fournisseur a donné, sur demande motivée d'une autorité compétente, accès aux journaux générés automatiquement par le système (visés à l'article 12(1)), dans la mesure où ils sont sous son contrôle.",
+          "ce_qui_reste_a_votre_charge": "L'ACCES aux journaux generes automatiquement par le systeme a haut risque, vises a l'article 12(1). Meme double raison qu'a l'article 19 : les observations NeoMundi ne sont pas ces journaux, et aucune conservation n'est etablie de notre cote."
+        },
+        {
+          "exigence": "AIA-ART60",
+          "article": "60",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Qu'un plan d'essai en conditions réelles a été soumis et approuvé par l'autorité de surveillance du marché, l'essai enregistré dans la base de données UE avec un identifiant unique, le consentement éclairé des sujets recueilli, et l'essai effectivement supervisé par des personnes qualifiées — dans la limite des six (plus six) mois prévus.",
+          "ce_qui_reste_a_votre_charge": "Le regime reglementaire entier de l'essai en conditions reelles pre-commercialisation : plan d'essai approuve, enregistrement, consentement eclaire, supervision par des personnes qualifiees, signalement d'incident."
+        },
+        {
+          "exigence": "AIA-ART43",
+          "article": "43",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a choisi et suivi l'une des procédures d'évaluation de la conformité prévues (contrôle interne, annexe VI ; ou évaluation du système de gestion de la qualité et de la documentation technique avec un organisme notifié, annexe VII), selon les conditions de l'article 43(1).",
+          "ce_qui_reste_a_votre_charge": "Le choix et la conduite de la procedure d'evaluation de la conformite elle-meme (controle interne Annexe VI, ou evaluation QMS/documentation avec organisme notifie, Annexe VII) -- un acte reserve au fournisseur et/ou a l'organisme notifie. Meme raison structurelle que AIA-ART47 et AIA-ANNEXIV-8 : un dossier NeoMundi n'est, au mieux, qu'une piece citee -- jamais l'evaluation elle-meme ni son issue."
+        },
+        {
+          "exigence": "AIA-ART47",
+          "article": "47",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Une déclaration UE de conformité écrite, lisible par machine, signée, établie par le fournisseur pour le système à haut risque, attestant sa conformité aux exigences de la Section 2, tenue à disposition des autorités nationales compétentes pendant 10 ans et mise à jour.",
+          "ce_qui_reste_a_votre_charge": "La déclaration UE de conformité elle-même (art. 47) : document écrit, lisible par machine, signé, attestant la conformité du système à la Section 2, établi et tenu à jour par le fournisseur."
+        },
+        {
+          "exigence": "AIA-ART49",
+          "article": "49",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "L'enregistrement effectif du fournisseur (ou représentant autorisé) et de son système dans la base de données UE visée à l'article 71, avant sa mise sur le marché ou son service ; ou, pour les systèmes visés au point 2 de l'annexe III, au niveau national.",
+          "ce_qui_reste_a_votre_charge": "L'enregistrement effectif du fournisseur/déployeur et du système dans la base de données UE visée à l'article 71, ou au niveau national pour les systèmes de l'annexe III point 2."
         }
       ],
       "taches_residuelles": [
@@ -6934,7 +7350,7 @@
       },
       "profil": {
         "libelle": "provider / annex_iii_high_risk / 2028-01-01",
-        "exigences_applicables": 28,
+        "exigences_applicables": 35,
         "applicabilite_indeterminee": 0
       },
       "potentiel_theorique": {
@@ -6942,9 +7358,9 @@
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 13,
-          "non_couvertes": 10,
-          "hors_portee_technique": 5
+          "partiellement_couvertes": 15,
+          "non_couvertes": 11,
+          "hors_portee_technique": 9
         }
       },
       "situation_declaree": {
@@ -6968,7 +7384,7 @@
           "ou_les_nommer": "jointure/eu-ai-act/2026-12-02/jointure.json, et la matrice elle-meme -- seules autorites a les nommer"
         },
         "fourchette_serree": false,
-        "ecart_exigences_mobilisables": 13
+        "ecart_exigences_mobilisables": 15
       },
       "integrations": {
         "renseigne": false,
@@ -7409,7 +7825,7 @@
       },
       "plancher": {
         "sens": "ce qui est ACQUIS — toute source inconnue comptée absente",
-        "exigences_mobilisables": 15,
+        "exigences_mobilisables": 20,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ART72-2",
@@ -7423,35 +7839,37 @@
           "AIA-ART15-1",
           "AIA-ART13",
           "AIA-ANNEXIV-6",
-          "AIA-ART16-K"
+          "AIA-ART16-K",
+          "AIA-ART21-1",
+          "AIA-ART43"
         ],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
           "partiellement_couvertes": 0,
-          "non_couvertes": 23,
-          "hors_portee_technique": 5
+          "non_couvertes": 26,
+          "hors_portee_technique": 9
         }
       },
       "plafond": {
         "sens": "ce qui est AU MIEUX — toute source inconnue comptée disponible",
-        "exigences_mobilisables": 28,
+        "exigences_mobilisables": 35,
         "exigences_degradees": [],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 13,
-          "non_couvertes": 10,
-          "hors_portee_technique": 5
+          "partiellement_couvertes": 15,
+          "non_couvertes": 11,
+          "hors_portee_technique": 9
         }
       },
       "economie_par_scenario": {
         "prudent": {
           "plancher_heures_evitees": 0.0,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 540.4,
+          "plancher_reference": 662.9,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 540.4,
+          "plancher_residuel": 662.9,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.0,
           "plancher_etp_libere_etat": "simule",
@@ -7464,15 +7882,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 15.12,
+          "plafond_heures_evitees": 14.97,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 540.4,
+          "plafond_reference": 662.9,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 525.28,
+          "plafond_residuel": 647.93,
           "plafond_residuel_etat": "estime",
           "plafond_etp_libere": 0.009,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 831.68,
+          "plafond_economies_brutes_eur": 823.23,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -7485,9 +7903,9 @@
         "median": {
           "plancher_heures_evitees": 0.0,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 844.0,
+          "plancher_reference": 1019.0,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 844.0,
+          "plancher_residuel": 1019.0,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.0,
           "plancher_etp_libere_etat": "simule",
@@ -7500,15 +7918,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 96.43,
+          "plafond_heures_evitees": 99.11,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 844.0,
+          "plafond_reference": 1019.0,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 747.57,
+          "plafond_residuel": 919.89,
           "plafond_residuel_etat": "estime",
-          "plafond_etp_libere": 0.06,
+          "plafond_etp_libere": 0.062,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 7232.14,
+          "plafond_economies_brutes_eur": 7433.04,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -7521,9 +7939,9 @@
         "optimiste": {
           "plancher_heures_evitees": 0.0,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 1284.4,
+          "plancher_reference": 1511.9,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 1284.4,
+          "plancher_residuel": 1511.9,
           "plancher_residuel_etat": "estime",
           "plancher_etp_libere": 0.0,
           "plancher_etp_libere_etat": "simule",
@@ -7536,15 +7954,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 240.23,
+          "plafond_heures_evitees": 240.93,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 1284.4,
+          "plafond_reference": 1511.9,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 1044.17,
+          "plafond_residuel": 1270.97,
           "plafond_residuel_etat": "estime",
-          "plafond_etp_libere": 0.149,
+          "plafond_etp_libere": 0.15,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 26425.14,
+          "plafond_economies_brutes_eur": 26502.54,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -7876,6 +8294,73 @@
           "capacites_candidates": [],
           "besoin_de_preuve": "Que le fournisseur conserve, pendant 10 ans après la mise sur le marché ou la mise en service, la documentation technique (art. 11), la documentation du système de management de la qualité (art. 17), les documents des organismes notifiés le cas échéant, et la déclaration UE de conformité (art. 47), à la disposition des autorités nationales compétentes.",
           "ce_qui_reste_a_votre_charge": "La conservation, PAR LE FOURNISSEUR, de SA PROPRE documentation (technique, QMS, actes des organismes notifies, declaration UE) pendant 10 ans a la disposition des autorites nationales. Le registre canonique declare CAP-CONSERVATION-ETABLIE comme \"Rien. Aucune conservation n'est etablie.\" -- et la capacite existante va dans le sens OPPOSE : CAP-CONS-EFFACEMENT-SANS-RESIDU garantit l'effacement sans residu des donnees d'un compte, pas leur retention sur 10 ans."
+        },
+        {
+          "exigence": "AIA-ART20",
+          "article": "20",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le fournisseur, estimant son système non conforme, l'a mis en conformité, retiré, désactivé ou rappelé, en a informé distributeurs et déployeurs, et -- en cas de risque au sens de l'article 79(1) -- a investigué les causes et informé les autorités de surveillance du marché et l'organisme notifié.",
+          "ce_qui_reste_a_votre_charge": "L'action corrective elle-meme (mise en conformite, retrait, desactivation ou rappel) prise par le FOURNISSEUR sur SON systeme a haut risque, et l'information des distributeurs/autorites/organisme notifie. CAP-API-GARDE-DE-LIGNEE-DE-DEPLOIEMENT, seule piste candidate, a ete verifiee reellement (architecture/DEPLOY_TOPO_02_PROTECTION_BRANCHES_2026-11-22.md) : elle protege la lignee de deploiement INTERNE de NeoMundi, sans aucun rapport avec l'action corrective d'un fournisseur tiers sur son propre systeme."
+        },
+        {
+          "exigence": "AIA-ART21-1",
+          "article": "21",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a fourni, sur demande motivée d'une autorité compétente, toute l'information et la documentation que la Section 2 exige -- sans qu'aucune mesure NeoMundi n'établisse à elle seule la conformité ainsi démontrée.",
+          "ce_qui_reste_a_votre_charge": "TOUTE l'information et la documentation necessaires pour demontrer la conformite aux exigences de la Section 2 : documentation technique (art. 11), QMS (art. 17), declaration UE (art. 47). Un dossier NeoMundi peut etre CITE en piece annexe, jamais substitue a ces objets."
+        },
+        {
+          "exigence": "AIA-ART21-2",
+          "article": "21",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le fournisseur a donné, sur demande motivée d'une autorité compétente, accès aux journaux générés automatiquement par le système (visés à l'article 12(1)), dans la mesure où ils sont sous son contrôle.",
+          "ce_qui_reste_a_votre_charge": "L'ACCES aux journaux generes automatiquement par le systeme a haut risque, vises a l'article 12(1). Meme double raison qu'a l'article 19 : les observations NeoMundi ne sont pas ces journaux, et aucune conservation n'est etablie de notre cote."
+        },
+        {
+          "exigence": "AIA-ART60",
+          "article": "60",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Qu'un plan d'essai en conditions réelles a été soumis et approuvé par l'autorité de surveillance du marché, l'essai enregistré dans la base de données UE avec un identifiant unique, le consentement éclairé des sujets recueilli, et l'essai effectivement supervisé par des personnes qualifiées — dans la limite des six (plus six) mois prévus.",
+          "ce_qui_reste_a_votre_charge": "Le regime reglementaire entier de l'essai en conditions reelles pre-commercialisation : plan d'essai approuve, enregistrement, consentement eclaire, supervision par des personnes qualifiees, signalement d'incident."
+        },
+        {
+          "exigence": "AIA-ART43",
+          "article": "43",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a choisi et suivi l'une des procédures d'évaluation de la conformité prévues (contrôle interne, annexe VI ; ou évaluation du système de gestion de la qualité et de la documentation technique avec un organisme notifié, annexe VII), selon les conditions de l'article 43(1).",
+          "ce_qui_reste_a_votre_charge": "Le choix et la conduite de la procedure d'evaluation de la conformite elle-meme (controle interne Annexe VI, ou evaluation QMS/documentation avec organisme notifie, Annexe VII) -- un acte reserve au fournisseur et/ou a l'organisme notifie. Meme raison structurelle que AIA-ART47 et AIA-ANNEXIV-8 : un dossier NeoMundi n'est, au mieux, qu'une piece citee -- jamais l'evaluation elle-meme ni son issue."
+        },
+        {
+          "exigence": "AIA-ART47",
+          "article": "47",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Une déclaration UE de conformité écrite, lisible par machine, signée, établie par le fournisseur pour le système à haut risque, attestant sa conformité aux exigences de la Section 2, tenue à disposition des autorités nationales compétentes pendant 10 ans et mise à jour.",
+          "ce_qui_reste_a_votre_charge": "La déclaration UE de conformité elle-même (art. 47) : document écrit, lisible par machine, signé, attestant la conformité du système à la Section 2, établi et tenu à jour par le fournisseur."
+        },
+        {
+          "exigence": "AIA-ART49",
+          "article": "49",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "L'enregistrement effectif du fournisseur (ou représentant autorisé) et de son système dans la base de données UE visée à l'article 71, avant sa mise sur le marché ou son service ; ou, pour les systèmes visés au point 2 de l'annexe III, au niveau national.",
+          "ce_qui_reste_a_votre_charge": "L'enregistrement effectif du fournisseur/déployeur et du système dans la base de données UE visée à l'article 71, ou au niveau national pour les systèmes de l'annexe III point 2."
         }
       ],
       "taches_residuelles": [
@@ -8053,7 +8538,7 @@
       },
       "profil": {
         "libelle": "provider / annex_iii_high_risk / 2028-01-01",
-        "exigences_applicables": 28,
+        "exigences_applicables": 35,
         "applicabilite_indeterminee": 0
       },
       "potentiel_theorique": {
@@ -8061,9 +8546,9 @@
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
-          "partiellement_couvertes": 13,
-          "non_couvertes": 10,
-          "hors_portee_technique": 5
+          "partiellement_couvertes": 15,
+          "non_couvertes": 11,
+          "hors_portee_technique": 9
         }
       },
       "situation_declaree": {
@@ -8535,7 +9020,7 @@
       },
       "plancher": {
         "sens": "ce qui est ACQUIS — toute source inconnue comptée absente",
-        "exigences_mobilisables": 19,
+        "exigences_mobilisables": 24,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ART72-2",
@@ -8545,19 +9030,21 @@
           "AIA-ART12-1-2",
           "AIA-ART11",
           "AIA-ANNEXIV-6",
-          "AIA-ART16-K"
+          "AIA-ART16-K",
+          "AIA-ART21-1",
+          "AIA-ART43"
         ],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
           "partiellement_couvertes": 4,
-          "non_couvertes": 19,
-          "hors_portee_technique": 5
+          "non_couvertes": 22,
+          "hors_portee_technique": 9
         }
       },
       "plafond": {
         "sens": "ce qui est AU MIEUX — toute source inconnue comptée disponible",
-        "exigences_mobilisables": 19,
+        "exigences_mobilisables": 24,
         "exigences_degradees": [
           "AIA-ART72-1",
           "AIA-ART72-2",
@@ -8567,27 +9054,29 @@
           "AIA-ART12-1-2",
           "AIA-ART11",
           "AIA-ANNEXIV-6",
-          "AIA-ART16-K"
+          "AIA-ART16-K",
+          "AIA-ART21-1",
+          "AIA-ART43"
         ],
         "capacites_distinctes_mobilisables": 24,
         "couverture": {
           "entierement_couvertes": 0,
           "partiellement_couvertes": 4,
-          "non_couvertes": 19,
-          "hors_portee_technique": 5
+          "non_couvertes": 22,
+          "hors_portee_technique": 9
         }
       },
       "economie_par_scenario": {
         "prudent": {
-          "plancher_heures_evitees": 4.36,
+          "plancher_heures_evitees": 3.74,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 540.4,
+          "plancher_reference": 662.9,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 536.04,
+          "plancher_residuel": 659.16,
           "plancher_residuel_etat": "estime",
-          "plancher_etp_libere": 0.003,
+          "plancher_etp_libere": 0.002,
           "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 240.04,
+          "plancher_economies_brutes_eur": 205.78,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",
@@ -8596,15 +9085,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 4.36,
+          "plafond_heures_evitees": 3.74,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 540.4,
+          "plafond_reference": 662.9,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 536.04,
+          "plafond_residuel": 659.16,
           "plafond_residuel_etat": "estime",
-          "plafond_etp_libere": 0.003,
+          "plafond_etp_libere": 0.002,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 240.04,
+          "plafond_economies_brutes_eur": 205.78,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -8615,15 +9104,15 @@
           "plafond_alertes": []
         },
         "median": {
-          "plancher_heures_evitees": 26.79,
+          "plancher_heures_evitees": 23.93,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 844.0,
+          "plancher_reference": 1019.0,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 817.21,
+          "plancher_residuel": 995.07,
           "plancher_residuel_etat": "estime",
-          "plancher_etp_libere": 0.017,
+          "plancher_etp_libere": 0.015,
           "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 2008.93,
+          "plancher_economies_brutes_eur": 1794.64,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",
@@ -8632,15 +9121,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 26.79,
+          "plafond_heures_evitees": 23.93,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 844.0,
+          "plafond_reference": 1019.0,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 817.21,
+          "plafond_residuel": 995.07,
           "plafond_residuel_etat": "estime",
-          "plafond_etp_libere": 0.017,
+          "plafond_etp_libere": 0.015,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 2008.93,
+          "plafond_economies_brutes_eur": 1794.64,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -8651,15 +9140,15 @@
           "plafond_alertes": []
         },
         "optimiste": {
-          "plancher_heures_evitees": 68.44,
+          "plancher_heures_evitees": 59.5,
           "plancher_heures_evitees_etat": "simule",
-          "plancher_reference": 1284.4,
+          "plancher_reference": 1511.9,
           "plancher_reference_etat": "estime",
-          "plancher_residuel": 1215.96,
+          "plancher_residuel": 1452.4,
           "plancher_residuel_etat": "estime",
-          "plancher_etp_libere": 0.043,
+          "plancher_etp_libere": 0.037,
           "plancher_etp_libere_etat": "simule",
-          "plancher_economies_brutes_eur": 7527.93,
+          "plancher_economies_brutes_eur": 6544.84,
           "plancher_economies_brutes_eur_etat": "simule",
           "plancher_prix_neomundi_eur": null,
           "plancher_prix_neomundi_eur_etat": "non_calculable",
@@ -8668,15 +9157,15 @@
           "plancher_roi": null,
           "plancher_roi_etat": "non_calculable",
           "plancher_alertes": [],
-          "plafond_heures_evitees": 68.44,
+          "plafond_heures_evitees": 59.5,
           "plafond_heures_evitees_etat": "simule",
-          "plafond_reference": 1284.4,
+          "plafond_reference": 1511.9,
           "plafond_reference_etat": "estime",
-          "plafond_residuel": 1215.96,
+          "plafond_residuel": 1452.4,
           "plafond_residuel_etat": "estime",
-          "plafond_etp_libere": 0.043,
+          "plafond_etp_libere": 0.037,
           "plafond_etp_libere_etat": "simule",
-          "plafond_economies_brutes_eur": 7527.93,
+          "plafond_economies_brutes_eur": 6544.84,
           "plafond_economies_brutes_eur_etat": "simule",
           "plafond_prix_neomundi_eur": null,
           "plafond_prix_neomundi_eur_etat": "non_calculable",
@@ -9008,6 +9497,73 @@
           "capacites_candidates": [],
           "besoin_de_preuve": "Que le fournisseur conserve, pendant 10 ans après la mise sur le marché ou la mise en service, la documentation technique (art. 11), la documentation du système de management de la qualité (art. 17), les documents des organismes notifiés le cas échéant, et la déclaration UE de conformité (art. 47), à la disposition des autorités nationales compétentes.",
           "ce_qui_reste_a_votre_charge": "La conservation, PAR LE FOURNISSEUR, de SA PROPRE documentation (technique, QMS, actes des organismes notifies, declaration UE) pendant 10 ans a la disposition des autorites nationales. Le registre canonique declare CAP-CONSERVATION-ETABLIE comme \"Rien. Aucune conservation n'est etablie.\" -- et la capacite existante va dans le sens OPPOSE : CAP-CONS-EFFACEMENT-SANS-RESIDU garantit l'effacement sans residu des donnees d'un compte, pas leur retention sur 10 ans."
+        },
+        {
+          "exigence": "AIA-ART20",
+          "article": "20",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le fournisseur, estimant son système non conforme, l'a mis en conformité, retiré, désactivé ou rappelé, en a informé distributeurs et déployeurs, et -- en cas de risque au sens de l'article 79(1) -- a investigué les causes et informé les autorités de surveillance du marché et l'organisme notifié.",
+          "ce_qui_reste_a_votre_charge": "L'action corrective elle-meme (mise en conformite, retrait, desactivation ou rappel) prise par le FOURNISSEUR sur SON systeme a haut risque, et l'information des distributeurs/autorites/organisme notifie. CAP-API-GARDE-DE-LIGNEE-DE-DEPLOIEMENT, seule piste candidate, a ete verifiee reellement (architecture/DEPLOY_TOPO_02_PROTECTION_BRANCHES_2026-11-22.md) : elle protege la lignee de deploiement INTERNE de NeoMundi, sans aucun rapport avec l'action corrective d'un fournisseur tiers sur son propre systeme."
+        },
+        {
+          "exigence": "AIA-ART21-1",
+          "article": "21",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a fourni, sur demande motivée d'une autorité compétente, toute l'information et la documentation que la Section 2 exige -- sans qu'aucune mesure NeoMundi n'établisse à elle seule la conformité ainsi démontrée.",
+          "ce_qui_reste_a_votre_charge": "TOUTE l'information et la documentation necessaires pour demontrer la conformite aux exigences de la Section 2 : documentation technique (art. 11), QMS (art. 17), declaration UE (art. 47). Un dossier NeoMundi peut etre CITE en piece annexe, jamais substitue a ces objets."
+        },
+        {
+          "exigence": "AIA-ART21-2",
+          "article": "21",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_non_couvert",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Que le fournisseur a donné, sur demande motivée d'une autorité compétente, accès aux journaux générés automatiquement par le système (visés à l'article 12(1)), dans la mesure où ils sont sous son contrôle.",
+          "ce_qui_reste_a_votre_charge": "L'ACCES aux journaux generes automatiquement par le systeme a haut risque, vises a l'article 12(1). Meme double raison qu'a l'article 19 : les observations NeoMundi ne sont pas ces journaux, et aucune conservation n'est etablie de notre cote."
+        },
+        {
+          "exigence": "AIA-ART60",
+          "article": "60",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Qu'un plan d'essai en conditions réelles a été soumis et approuvé par l'autorité de surveillance du marché, l'essai enregistré dans la base de données UE avec un identifiant unique, le consentement éclairé des sujets recueilli, et l'essai effectivement supervisé par des personnes qualifiées — dans la limite des six (plus six) mois prévus.",
+          "ce_qui_reste_a_votre_charge": "Le regime reglementaire entier de l'essai en conditions reelles pre-commercialisation : plan d'essai approuve, enregistrement, consentement eclaire, supervision par des personnes qualifiees, signalement d'incident."
+        },
+        {
+          "exigence": "AIA-ART43",
+          "article": "43",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_partiellement_couvert",
+          "capacites_candidates": [
+            "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+          ],
+          "besoin_de_preuve": "Que le fournisseur a choisi et suivi l'une des procédures d'évaluation de la conformité prévues (contrôle interne, annexe VI ; ou évaluation du système de gestion de la qualité et de la documentation technique avec un organisme notifié, annexe VII), selon les conditions de l'article 43(1).",
+          "ce_qui_reste_a_votre_charge": "Le choix et la conduite de la procedure d'evaluation de la conformite elle-meme (controle interne Annexe VI, ou evaluation QMS/documentation avec organisme notifie, Annexe VII) -- un acte reserve au fournisseur et/ou a l'organisme notifie. Meme raison structurelle que AIA-ART47 et AIA-ANNEXIV-8 : un dossier NeoMundi n'est, au mieux, qu'une piece citee -- jamais l'evaluation elle-meme ni son issue."
+        },
+        {
+          "exigence": "AIA-ART47",
+          "article": "47",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "Une déclaration UE de conformité écrite, lisible par machine, signée, établie par le fournisseur pour le système à haut risque, attestant sa conformité aux exigences de la Section 2, tenue à disposition des autorités nationales compétentes pendant 10 ans et mise à jour.",
+          "ce_qui_reste_a_votre_charge": "La déclaration UE de conformité elle-même (art. 47) : document écrit, lisible par machine, signé, attestant la conformité du système à la Section 2, établi et tenu à jour par le fournisseur."
+        },
+        {
+          "exigence": "AIA-ART49",
+          "article": "49",
+          "annexe": null,
+          "couverture_du_besoin": "besoin_hors_portee_technique",
+          "capacites_candidates": [],
+          "besoin_de_preuve": "L'enregistrement effectif du fournisseur (ou représentant autorisé) et de son système dans la base de données UE visée à l'article 71, avant sa mise sur le marché ou son service ; ou, pour les systèmes visés au point 2 de l'annexe III, au niveau national.",
+          "ce_qui_reste_a_votre_charge": "L'enregistrement effectif du fournisseur/déployeur et du système dans la base de données UE visée à l'article 71, ou au niveau national pour les systèmes de l'annexe III point 2."
         }
       ],
       "taches_residuelles": [

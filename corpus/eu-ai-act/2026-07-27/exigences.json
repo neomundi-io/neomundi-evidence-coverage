@@ -34,18 +34,18 @@
   "provenance": {
     "depot": "neomundi-io/neomundi-evidence-dossiers",
     "visibilite": "prive",
-    "ref": "2132bc4d6e4818720e178289bb5bb793a0b16a2d",
-    "commit": "2132bc4d6e4818720e178289bb5bb793a0b16a2d",
+    "ref": "eu-ai-act-12-articles-consolidation-20261206",
+    "commit": "27006952497250dae952ec9461b3218e3eb0d38d",
     "chemin": "referentials/eu-ai-act/2026-07-27/referential.yaml",
-    "octets": 33822,
-    "sha256": "0f3ea7e9c1c89e24e32954db1f82cd6d73e31c1fe30dc19f22d166fdb707e709",
+    "octets": 39860,
+    "sha256": "1329b49d2a4462fd7146848fa5004159cd6457250400f039f70828384faec4e3",
     "referential_version": "2026-07-27",
     "referential_content_revision": "2026-12-06",
     "status_du_referentiel": "proposed"
   },
   "decomptes": {
-    "exigences": 43,
-    "articles_distincts": 21,
+    "exigences": 51,
+    "articles_distincts": 28,
     "exigences_tirees_d_une_annexe": 10,
     "annexes_distinctes": 1,
     "exigences_sans_date_pour_une_categorie": 1
@@ -1071,6 +1071,203 @@
       "verbes": [],
       "besoin_de_preuve": "Que le fournisseur conserve, pendant 10 ans après la mise sur le marché ou la mise en service, la documentation technique (art. 11), la documentation du système de management de la qualité (art. 17), les documents des organismes notifiés le cas échéant, et la déclaration UE de conformité (art. 47), à la disposition des autorités nationales compétentes.",
       "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_18",
+      "relu_le": "2026-12-06"
+    },
+    {
+      "exigence": "AIA-ART20",
+      "article": "20",
+      "paragraphe": "1, 2",
+      "point": null,
+      "annexe": null,
+      "intitule": "Le fournisseur prend des actions correctives et informe les autorités",
+      "roles": [
+        "provider"
+      ],
+      "categories": [
+        "annex_i_high_risk",
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_i_high_risk": "2028-08-02",
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [],
+      "besoin_de_preuve": "Que le fournisseur, estimant son système non conforme, l'a mis en conformité, retiré, désactivé ou rappelé, en a informé distributeurs et déployeurs, et -- en cas de risque au sens de l'article 79(1) -- a investigué les causes et informé les autorités de surveillance du marché et l'organisme notifié.",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_20",
+      "relu_le": "2026-12-06"
+    },
+    {
+      "exigence": "AIA-ART21-1",
+      "article": "21",
+      "paragraphe": "1",
+      "point": null,
+      "annexe": null,
+      "intitule": "Le fournisseur fournit à l'autorité l'information et la documentation démontrant la conformité",
+      "roles": [
+        "provider"
+      ],
+      "categories": [
+        "annex_i_high_risk",
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_i_high_risk": "2028-08-02",
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [],
+      "besoin_de_preuve": "Que le fournisseur a fourni, sur demande motivée d'une autorité compétente, toute l'information et la documentation que la Section 2 exige -- sans qu'aucune mesure NeoMundi n'établisse à elle seule la conformité ainsi démontrée.",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_21",
+      "relu_le": "2026-12-06"
+    },
+    {
+      "exigence": "AIA-ART21-2",
+      "article": "21",
+      "paragraphe": "2",
+      "point": null,
+      "annexe": null,
+      "intitule": "Le fournisseur donne à l'autorité l'accès aux journaux générés automatiquement",
+      "roles": [
+        "provider"
+      ],
+      "categories": [
+        "annex_i_high_risk",
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_i_high_risk": "2028-08-02",
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [],
+      "besoin_de_preuve": "Que le fournisseur a donné, sur demande motivée d'une autorité compétente, accès aux journaux générés automatiquement par le système (visés à l'article 12(1)), dans la mesure où ils sont sous son contrôle.",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_21",
+      "relu_le": "2026-12-06"
+    },
+    {
+      "exigence": "AIA-ART60",
+      "article": "60",
+      "paragraphe": "4",
+      "point": null,
+      "annexe": null,
+      "intitule": "Plan d'essai en conditions réelles, approuvé et enregistré, à consentement éclairé",
+      "roles": [
+        "provider"
+      ],
+      "categories": [
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [
+        "draft",
+        "submit",
+        "register",
+        "obtain_consent",
+        "oversee"
+      ],
+      "besoin_de_preuve": "Qu'un plan d'essai en conditions réelles a été soumis et approuvé par l'autorité de surveillance du marché, l'essai enregistré dans la base de données UE avec un identifiant unique, le consentement éclairé des sujets recueilli, et l'essai effectivement supervisé par des personnes qualifiées — dans la limite des six (plus six) mois prévus.",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_60",
+      "relu_le": "2026-12-06"
+    },
+    {
+      "exigence": "AIA-ART86",
+      "article": "86",
+      "paragraphe": "1",
+      "point": null,
+      "annexe": null,
+      "intitule": "Explication claire et significative d'une décision individuelle",
+      "roles": [
+        "deployer"
+      ],
+      "categories": [
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [
+        "explain"
+      ],
+      "besoin_de_preuve": "Que la personne affectée par une décision du déployeur fondée sur la sortie d'un système à haut risque (hors point 2 de l'annexe III) a obtenu une explication claire et significative du rôle du système dans la procédure décisionnelle et des éléments principaux de la décision prise.",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_86",
+      "relu_le": "2026-12-06"
+    },
+    {
+      "exigence": "AIA-ART43",
+      "article": "43",
+      "paragraphe": "1",
+      "point": null,
+      "annexe": null,
+      "intitule": "Procédure d'évaluation de la conformité (contrôle interne ou organisme notifié)",
+      "roles": [
+        "provider"
+      ],
+      "categories": [
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [
+        "assess"
+      ],
+      "besoin_de_preuve": "Que le fournisseur a choisi et suivi l'une des procédures d'évaluation de la conformité prévues (contrôle interne, annexe VI ; ou évaluation du système de gestion de la qualité et de la documentation technique avec un organisme notifié, annexe VII), selon les conditions de l'article 43(1).",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_43",
+      "relu_le": "2026-12-06"
+    },
+    {
+      "exigence": "AIA-ART47",
+      "article": "47",
+      "paragraphe": "1, 2, 3, 4",
+      "point": null,
+      "annexe": null,
+      "intitule": "Déclaration UE de conformité",
+      "roles": [
+        "provider"
+      ],
+      "categories": [
+        "annex_i_high_risk",
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_i_high_risk": "2028-08-02",
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [],
+      "besoin_de_preuve": "Une déclaration UE de conformité écrite, lisible par machine, signée, établie par le fournisseur pour le système à haut risque, attestant sa conformité aux exigences de la Section 2, tenue à disposition des autorités nationales compétentes pendant 10 ans et mise à jour.",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_47",
+      "relu_le": "2026-12-06"
+    },
+    {
+      "exigence": "AIA-ART49",
+      "article": "49",
+      "paragraphe": "1, 2, 3, 5",
+      "point": null,
+      "annexe": null,
+      "intitule": "Enregistrement dans la base de données UE",
+      "roles": [
+        "deployer",
+        "provider"
+      ],
+      "categories": [
+        "annex_i_high_risk",
+        "annex_iii_high_risk"
+      ],
+      "applicable_depuis": {
+        "annex_i_high_risk": "2028-08-02",
+        "annex_iii_high_risk": "2027-12-02"
+      },
+      "categories_sans_date": [],
+      "verbes": [],
+      "besoin_de_preuve": "L'enregistrement effectif du fournisseur (ou représentant autorisé) et de son système dans la base de données UE visée à l'article 71, avant sa mise sur le marché ou son service ; ou, pour les systèmes visés au point 2 de l'annexe III, au niveau national.",
+      "source_texte": "http://data.europa.eu/eli/reg/2024/1689/oj#art_49",
       "relu_le": "2026-12-06"
     }
   ],
