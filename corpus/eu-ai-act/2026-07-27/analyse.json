@@ -11,20 +11,20 @@
   "provenance": {
     "depot": "neomundi-io/neomundi-evidence-dossiers",
     "visibilite": "prive",
-    "ref": "origin/main",
-    "commit": "04af7d09477455eba4ca972d89e3e7b7aceaa74a",
+    "ref": "eu-ai-act-12-articles-consolidation-20261206",
+    "commit": "27006952497250dae952ec9461b3218e3eb0d38d",
     "chemin": "referentials/eu-ai-act/2026-07-27/referential.yaml",
-    "octets": 32309,
-    "sha256": "0548035125dbc34108408f1cf0474924053d9033946e112fcf273fb279466f7e",
+    "octets": 39860,
+    "sha256": "1329b49d2a4462fd7146848fa5004159cd6457250400f039f70828384faec4e3",
     "referential_version": "2026-07-27",
-    "referential_content_revision": "2026-12-03",
+    "referential_content_revision": "2026-12-06",
     "status_du_referentiel": "proposed"
   },
   "decomptes": {
     "articles_du_corpus": 119,
-    "articles_avec_exigences_extraites": 19,
-    "articles_non_analyses": 100,
-    "exigences_atomiques": 41
+    "articles_avec_exigences_extraites": 28,
+    "articles_non_analyses": 91,
+    "exigences_atomiques": 51
   },
   "articles": [
     {
@@ -154,8 +154,10 @@
     },
     {
       "numero": "16",
-      "etat_analyse": "non_analyse",
-      "exigences": [],
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART16-K"
+      ],
       "revue_juridique": "not_reviewed"
     },
     {
@@ -168,8 +170,10 @@
     },
     {
       "numero": "18",
-      "etat_analyse": "non_analyse",
-      "exigences": [],
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART18"
+      ],
       "revue_juridique": "not_reviewed"
     },
     {
@@ -182,14 +186,19 @@
     },
     {
       "numero": "20",
-      "etat_analyse": "non_analyse",
-      "exigences": [],
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART20"
+      ],
       "revue_juridique": "not_reviewed"
     },
     {
       "numero": "21",
-      "etat_analyse": "non_analyse",
-      "exigences": [],
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART21-1",
+        "AIA-ART21-2"
+      ],
       "revue_juridique": "not_reviewed"
     },
     {
@@ -332,8 +341,10 @@
     },
     {
       "numero": "43",
-      "etat_analyse": "non_analyse",
-      "exigences": [],
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART43"
+      ],
       "revue_juridique": "not_reviewed"
     },
     {
@@ -356,8 +367,10 @@
     },
     {
       "numero": "47",
-      "etat_analyse": "non_analyse",
-      "exigences": [],
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART47"
+      ],
       "revue_juridique": "not_reviewed"
     },
     {
@@ -368,8 +381,10 @@
     },
     {
       "numero": "49",
-      "etat_analyse": "non_analyse",
-      "exigences": [],
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART49"
+      ],
       "revue_juridique": "not_reviewed"
     },
     {
@@ -443,8 +458,10 @@
     },
     {
       "numero": "60",
-      "etat_analyse": "non_analyse",
-      "exigences": [],
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART60"
+      ],
       "revue_juridique": "not_reviewed"
     },
     {
@@ -635,8 +652,10 @@
     },
     {
       "numero": "86",
-      "etat_analyse": "non_analyse",
-      "exigences": [],
+      "etat_analyse": "exigences_extraites",
+      "exigences": [
+        "AIA-ART86"
+      ],
       "revue_juridique": "not_reviewed"
     },
     {

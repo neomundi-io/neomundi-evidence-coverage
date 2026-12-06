@@ -480,7 +480,8 @@ def test_le_REFERENTIEL_n_est_pas_touche_par_la_revue() -> None:
     if not REFERENTIEL.is_file():
         pytest.skip("le referentiel voisin n est pas la : NON TESTE ici")
     charge = yaml.safe_load(REFERENTIEL.read_text(encoding="utf-8"))
-    assert len(charge["requirements"]) == 41
+    # 🔴 41 -> 43 le 2026-12-06 : AIA-ART16-K et AIA-ART18 instruites.
+    assert len(charge["requirements"]) == 43
     identifiants = {str(r["id"]) for r in charge["requirements"]}
     assert not any(i.startswith("AIA-ANX") for i in identifiants)
 

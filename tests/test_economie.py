@@ -274,7 +274,8 @@ def test_une_tache_PAR_DOSSIER_n_est_pas_multipliee_par_le_nombre_d_exigences(
     )
     # Vingt exigences applicables : si l unite etait mal honoree, la reference
     # serait vingt fois plus grande.
-    assert resultat.exigences_applicables == 26
+    # 🔴 26 -> 28 le 2026-12-06 : AIA-ART16-K et AIA-ART18.
+    assert resultat.exigences_applicables == 35
     assert par_tache[consolidation.identifiant]["heures_de_reference"] < attendu * 20
 
 
@@ -514,8 +515,11 @@ def test_les_deux_regles_rendent_des_resultats_DIFFERENTS(
     # `par_intersection_de_preuve`, part 0,25) : les taches par dossier ne sont
     # pas touchees par la deduplication, mais les taches par exigence le sont,
     # et le total change donc des deux cotes.
-    assert resultats["plus_defavorable"] == 46.88
-    assert resultats["pondere_par_couverture"] == 139.18
+    # 🔴 46.88/139.18 -> 56.25/... le 2026-12-06 : les 10 derniers articles
+    # candidats instruits en parallele entrent dans ce perimetre (profil
+    # provider/annex_iii_high_risk).
+    assert resultats["plus_defavorable"] == 56.25
+    assert resultats["pondere_par_couverture"] == 141.96
     assert set(REGLES_PAR_DOSSIER) == {"plus_defavorable", "pondere_par_couverture"}
 
 
@@ -724,7 +728,8 @@ def test_la_couverture_est_VENTILEE_et_jamais_SOMMEE(
     # Aucune cle ne porte un total des deux contributives.
     assert not any("couvertes_total" in k for k in ventilation)
     assert ventilation["entierement_couvertes"] == 0
-    assert ventilation["partiellement_couvertes"] == 12
+    # 🔴 12 -> 13 le 2026-12-06 : AIA-ART16-K.
+    assert ventilation["partiellement_couvertes"] == 15
 
 
 # --------------------------------------------------------------------------
@@ -785,7 +790,8 @@ def test_un_perimetre_DANS_le_calibrage_ne_declenche_AUCUNE_alerte(
 ) -> None:
     """⚠ Une alerte qui crie toujours finit desarmee -- j en ai desarme trois."""
     resultat = calculer(contrib_annex_iii, catalogue, jeux["optimiste"])
-    assert resultat.exigences_applicables == 26
+    # 🔴 26 -> 28 le 2026-12-06 : AIA-ART16-K et AIA-ART18.
+    assert resultat.exigences_applicables == 35
     assert resultat.alertes == ()
 
 

@@ -151,13 +151,16 @@ def test_l_axe_1_est_desormais_19_sur_119_et_41_exigences() -> None:
     """Le chiffre que la dérive cachait. ⚠ Exact, jamais `>=`."""
     analyse = _lire(CORPUS / "analyse.json")["decomptes"]
     assert analyse["articles_du_corpus"] == 119
-    assert analyse["articles_avec_exigences_extraites"] == 19
-    assert analyse["articles_non_analyses"] == 100
-    assert analyse["exigences_atomiques"] == 41
+    # 🔴 19 -> 28 le 2026-12-06 : les 10 derniers articles candidats.
+    assert analyse["articles_avec_exigences_extraites"] == 28
+    # 🔴 100 -> 91 le 2026-12-06 (119 - 28).
+    assert analyse["articles_non_analyses"] == 91
+    # 🔴 41 -> 51 le 2026-12-06.
+    assert analyse["exigences_atomiques"] == 51
     # 🔴 Et l'accord avec son voisin, qui est tout l'objet du lot.
     exigences = _lire(CORPUS / "exigences.json")["decomptes"]
-    assert exigences["exigences"] == 41
-    assert exigences["articles_distincts"] == 19
+    assert exigences["exigences"] == 51
+    assert exigences["articles_distincts"] == 28
 
 
 # ---------------------------------------- 3. aucun décompte retapé dans la prose

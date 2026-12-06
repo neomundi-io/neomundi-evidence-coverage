@@ -541,8 +541,10 @@ def test_le_REFERENTIEL_n_est_pas_touche_par_l_instruction() -> None:
             "TESTEE ici, et elle le declare"
         )
     charge = yaml.safe_load(referentiel.read_text(encoding="utf-8"))
-    assert len(charge["requirements"]) == 41, (
-        "le referentiel porte un nombre d exigences different de 41 : "
+    # 🔴 41 -> 43 le 2026-12-06 : AIA-ART16-K et AIA-ART18 instruites,
+    # deux a deux, avec checked_on -- pas un versement en bloc.
+    assert len(charge["requirements"]) == 43, (
+        "le referentiel porte un nombre d exigences different de 43 : "
         "l instruction a franchi la barriere"
     )
     identifiants = {str(r["id"]) for r in charge["requirements"]}

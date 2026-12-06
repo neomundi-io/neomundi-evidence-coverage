@@ -413,9 +413,14 @@ def test_REFUS_DOUBLE_COMPTAGE_DE_PREUVE(materiel, refus: dict) -> None:
     assert "REFUS-DOUBLE-COMPTAGE-DE-PREUVE" in refus
 
     # 🔴 La granularite retenue trouve du partage reel.
-    assert contrib.exigences_partageant_une_preuve("par_intersection_de_preuve") == 11
+    # 🔴 11 -> 14 le 2026-12-06 : AIA-ART16-K et AIA-ART21-1 rejoignent le
+    # groupe de preuve deja partage (CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER,
+    # meme mecanisme que l art.13).
+    assert contrib.exigences_partageant_une_preuve("par_intersection_de_preuve") == 14
     # ⚠ Et l egalite EXACTE des ensembles n en trouve presque aucun.
-    assert contrib.exigences_partageant_une_preuve("par_signature_de_preuve") == 1
+    # 🔴 1 -> 3 le 2026-12-06 : AIA-ART13/16-K/21-1 partagent la MEME
+    # signature exacte ({CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER} seule).
+    assert contrib.exigences_partageant_une_preuve("par_signature_de_preuve") == 3
 
     # Les deux bornes sont ATTEIGNABLES, et elles diffèrent.
     hautes = calculer(

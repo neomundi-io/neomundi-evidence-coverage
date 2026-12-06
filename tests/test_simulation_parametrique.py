@@ -226,11 +226,14 @@ def test_les_QUATRE_granularites_rendent_des_denominateurs_DIFFERENTS(
     contrib, _catalogue, _jeux = materiel
     d = contrib.denominateurs_par_granularite()
     assert set(d) == set(GRANULARITES_DE_PREUVE)
-    assert d["par_exigence"] == 26
-    assert d["par_signature_de_preuve"] == 25
-    assert d["par_intersection_de_preuve"] == 15
+    # 🔴 26/25/15/38 -> 35/32/21/44 le 2026-12-06 : les 10 derniers
+    # articles candidats instruits, sur ce profil filtre (calcule
+    # directement, pas extrapole).
+    assert d["par_exigence"] == 35
+    assert d["par_signature_de_preuve"] == 32
+    assert d["par_intersection_de_preuve"] == 21
     # 🔴 Plus que `par_exigence` : compter par capacité AUGMENTERAIT la charge.
-    assert d["par_capacite_mobilisee"] == 38
+    assert d["par_capacite_mobilisee"] == 44
     assert d["par_capacite_mobilisee"] > d["par_exigence"]
 
 
@@ -263,12 +266,15 @@ def test_une_exigence_SANS_capacite_est_toujours_SA_PROPRE_unite(materiel) -> No
         for x in contrib.lignes
         if not x.capacites_candidates
     ]
-    assert len(sans_preuve) == 14
+    # 🔴 14 -> 20 le 2026-12-06 : les 10 derniers articles candidats, dont 8
+    # n ont aucune capacite candidate (AIA-ART16-K et AIA-ART21-1 en citent
+    # une, donc n y entrent pas).
+    assert len(sans_preuve) == 20
     groupes = dict(contrib.groupes_de_preuve("par_intersection_de_preuve"))
     propres = [
         c for c in groupes if c.startswith("sans-preuve-partagee::")
     ]
-    assert len(propres) == 14
+    assert len(propres) == 20
     assert all(len(groupes[c]) == 1 for c in propres)
 
 
@@ -329,7 +335,9 @@ def test_le_resultat_DECLARE_sa_granularite_et_sa_part(materiel) -> None:
     rendu = calculer(contrib, catalogue, jeux["median"]).decomptes()
     assert rendu["granularite_de_preuve"] == "par_intersection_de_preuve"
     assert rendu["part_incrementale_sur_preuve_partagee"] == 0.25
-    assert rendu["exigences_partageant_une_preuve"] == 11
+    # 🔴 11 -> 14 le 2026-12-06 : AIA-ART16-K et AIA-ART21-1 rejoignent un
+    # groupe de preuve deja partage (CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER).
+    assert rendu["exigences_partageant_une_preuve"] == 14
 
 
 # --------------------------------------------------------------------------
@@ -715,7 +723,7 @@ def test_la_page_de_lecture_montre_les_TROIS_scenarios() -> None:
 
     La page annonçait **93,03 h** et ne nommait jamais `prudent` ni
     `optimiste` : zéro occurrence des deux, alors que l'étendue honnête va de
-    **14,75 h à 233,43 h** — un facteur 16. ⚠ Un seul nombre se lit comme bien
+    **14,97 h à 240,93 h** — un facteur 16. ⚠ Un seul nombre se lit comme bien
     plus solide qu'il n'est, et c'est exactement ce que
     `REFUS-SIMULE-PRESENTE-COMME-EXPERIMENTAL` garde.
     """
@@ -730,8 +738,8 @@ def test_la_page_de_lecture_montre_les_TROIS_scenarios() -> None:
         )
     assert page.count("trois scénarios") == len(PROFILS)
     # Les deux bornes du profil de référence sont bien écrites.
-    assert "14,75" in page
-    assert "233,43" in page
+    assert "14,97" in page
+    assert "240,93" in page
     # 🔴 Et la page dit POURQUOI l'écart est l'information.
     assert page.count("l’apparence d’une mesure") == len(PROFILS)
     assert "l’écart entre les scénarios est l’information" in page

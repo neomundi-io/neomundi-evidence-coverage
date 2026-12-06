@@ -52,9 +52,11 @@ def test_les_DEUX_perimetres_sont_coherents_avec_la_mesure_de_reference() -> Non
     # |---|---|---|
     # | 2026-12-02 | 44 / 31 | 55 / 42 |
     # | 2026-12-03 | **46 / 33** | **59 / 46** |
-    assert strict["a_instruire"] == 32
+    # | 2026-12-06 | 45 / **23** | 58 / **36** -- instruction des 10 derniers
+    #   articles candidats : 9 articles QUITTENT la file "a instruire".
+    assert strict["a_instruire"] == 23
     assert large["total"] == 58
-    assert large["a_instruire"] == 45
+    assert large["a_instruire"] == 36
     # 🔴 L INVARIANT qui vaut mieux que quatre nombres : le large CONTIENT le
     # strict, donc son total ne peut pas etre inferieur.
     assert large["total"] >= strict["total"]
@@ -119,8 +121,10 @@ def test_les_articles_a_COMPLETER_ne_sont_pas_comptes_comme_FAITS() -> None:
     """Un article instruit dont des phrases restent indeterminees n est pas
     « fait »."""
     brut = _file()
-    assert brut["mesures_de_reference"]["articles_deja_instruits_a_completer"] == 18
-    assert len(brut["articles_deja_instruits_a_completer"]) == 18
+    # 🔴 18 -> 24 le 2026-12-06 : instruction des 10 derniers articles
+    # candidats, dont plusieurs rejoignent "deja instruits a completer".
+    assert brut["mesures_de_reference"]["articles_deja_instruits_a_completer"] == 24
+    assert len(brut["articles_deja_instruits_a_completer"]) == 24
 
 
 def test_l_annexe_IV_est_nommee_comme_le_gisement_NON_couvert() -> None:

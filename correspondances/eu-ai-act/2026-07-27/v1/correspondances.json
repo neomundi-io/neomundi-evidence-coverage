@@ -6,13 +6,13 @@
   "provenance": {
     "depot": "neomundi-io/neomundi-evidence-dossiers",
     "visibilite": "prive",
-    "ref": "origin/main",
-    "commit": "04af7d09477455eba4ca972d89e3e7b7aceaa74a",
+    "ref": "eu-ai-act-12-articles-consolidation-20261206",
+    "commit": "27006952497250dae952ec9461b3218e3eb0d38d",
     "chemin": "referentials/eu-ai-act/2026-07-27/referential.yaml",
-    "octets": 32309,
-    "sha256": "0548035125dbc34108408f1cf0474924053d9033946e112fcf273fb279466f7e",
+    "octets": 39860,
+    "sha256": "1329b49d2a4462fd7146848fa5004159cd6457250400f039f70828384faec4e3",
     "referential_version": "2026-07-27",
-    "referential_content_revision": "2026-12-03",
+    "referential_content_revision": "2026-12-06",
     "status_du_referentiel": "proposed",
     "ce_que_cette_provenance_N_ETABLIT_PAS": "🔴 Que les correspondances aient ete INSTRUITES en regardant cette revision. Leur contenu est un jugement humain, et aucun controle mecanique ne peut l attester. Ce qui est etabli est plus modeste : la revision qu elles DECLARENT viser, et toute divergence avec les autres artefacts actifs fait desormais echouer `verifier_provenances.py`."
   },
@@ -573,6 +573,128 @@
       "ce_qui_manque": "La declaration UE de conformite, etablie et signee par le fournisseur.",
       "limites": [
         "🔴 C est l endroit du reglement ou la confusion serait la plus grave : un dossier de preuves NeoMundi n est PAS une declaration de conformite, et aucun de ses niveaux ne signifie « conforme »."
+      ]
+    },
+    {
+      "exigence": "AIA-ART16-K",
+      "statut": "candidate",
+      "couverture_du_besoin": "besoin_partiellement_couvert",
+      "capacites_candidates": [
+        "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+      ],
+      "ce_que_les_capacites_documentent": "Pour le seul point (k) de l'article (demontrer la conformite sur requete motivee d'une autorite nationale) : un dossier verifiable existe deja pour la PART de la section 2 (art.8-15) couverte ailleurs par NeoMundi (AIA-ART11, ART12-1-2, ART12-3, ART15-1, ART15-3, ART15-4 ; ART13 plafonnee structurellement). Mecanisme deja eprouve en execution reelle le 2026-12-06 pour l'article 13 (request_id e037c3a8..., mode post-hoc).",
+      "ce_qui_manque": "Les points (b),(c),(f)-(j) de l'article -- marquage, QMS, evaluation de conformite, CE, enregistrement -- actes materiels ou reglementaires du fournisseur, hors de portee technique. Les art.9 (gestion des risques) et art.10 (gouvernance des donnees d'entrainement) de la section 2, non couverts par aucune capacite.",
+      "limites": [
+        "⚠ Rien n'etablit que le dossier SUFFIT a satisfaire une autorite sur une requete motivee -- c'est un jugement de l'autorite, jamais du dossier lui-meme.",
+        "🔴 Aucune experimentation nouvelle n'a ete necessaire ni executee : le mecanisme technique est identique a celui deja demontre pour l'article 13."
+      ]
+    },
+    {
+      "exigence": "AIA-ART18",
+      "statut": "candidate",
+      "couverture_du_besoin": "besoin_non_couvert",
+      "capacites_candidates": [],
+      "ce_que_les_capacites_documentent": "Rien qui satisfasse l'exigence.",
+      "ce_qui_manque": "La conservation, PAR LE FOURNISSEUR, de SA PROPRE documentation (technique, QMS, actes des organismes notifies, declaration UE) pendant 10 ans a la disposition des autorites nationales. Le registre canonique declare CAP-CONSERVATION-ETABLIE comme \"Rien. Aucune conservation n'est etablie.\" -- et la capacite existante va dans le sens OPPOSE : CAP-CONS-EFFACEMENT-SANS-RESIDU garantit l'effacement sans residu des donnees d'un compte, pas leur retention sur 10 ans.",
+      "limites": [
+        "🔴 Ce n'est pas un manque d'execution : construire une capacite de retention sans arbitrage contredirait une capacite deja existante et deliberement orientee en sens inverse (effacement sans residu)."
+      ]
+    },
+    {
+      "exigence": "AIA-ART20",
+      "statut": "candidate",
+      "couverture_du_besoin": "besoin_hors_portee_technique",
+      "capacites_candidates": [],
+      "ce_que_les_capacites_documentent": "Rien qui satisfasse l'exigence.",
+      "ce_qui_manque": "L'action corrective elle-meme (mise en conformite, retrait, desactivation ou rappel) prise par le FOURNISSEUR sur SON systeme a haut risque, et l'information des distributeurs/autorites/organisme notifie. CAP-API-GARDE-DE-LIGNEE-DE-DEPLOIEMENT, seule piste candidate, a ete verifiee reellement (architecture/DEPLOY_TOPO_02_PROTECTION_BRANCHES_2026-11-22.md) : elle protege la lignee de deploiement INTERNE de NeoMundi, sans aucun rapport avec l'action corrective d'un fournisseur tiers sur son propre systeme.",
+      "limites": [
+        "🔴 Candidate rejetee apres verification reelle, pas seulement ecartee par hypothese.",
+        "⚠ Les signaux mesures peuvent ALIMENTER la decision d'un fournisseur, ils ne l'etablissent pas (meme raison que l'article 9)."
+      ]
+    },
+    {
+      "exigence": "AIA-ART21-1",
+      "statut": "candidate",
+      "couverture_du_besoin": "besoin_partiellement_couvert",
+      "capacites_candidates": [
+        "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+      ],
+      "ce_que_les_capacites_documentent": "Le dispositif d'observation effectivement en service sur un perimetre : assemble en dossier JSON reproductible a l'octet, signe (protocole Evidence). Mecanisme deja execute reellement le 2026-12-06 pour l'article 13 (request_id e037c3a8..., ~0,0075 CHF) ; meme capacite generique, reutilisee ici.",
+      "ce_qui_manque": "TOUTE l'information et la documentation necessaires pour demontrer la conformite aux exigences de la Section 2 : documentation technique (art. 11), QMS (art. 17), declaration UE (art. 47). Un dossier NeoMundi peut etre CITE en piece annexe, jamais substitue a ces objets.",
+      "limites": [
+        "🔴 Meme limite structurelle et pour la meme raison que l'article 13.",
+        "⚠ Perimetre limite aux interactions INSTRUMENTEES par NeoMundi."
+      ]
+    },
+    {
+      "exigence": "AIA-ART21-2",
+      "statut": "candidate",
+      "couverture_du_besoin": "besoin_non_couvert",
+      "capacites_candidates": [],
+      "ce_que_les_capacites_documentent": "Rien qui satisfasse l'exigence.",
+      "ce_qui_manque": "L'ACCES aux journaux generes automatiquement par le systeme a haut risque, vises a l'article 12(1). Meme double raison qu'a l'article 19 : les observations NeoMundi ne sont pas ces journaux, et aucune conservation n'est etablie de notre cote.",
+      "limites": [
+        "🔴 Verifie contre le registre complet (41/41) le 2026-12-06 : aucune capacite candidate trouvee."
+      ]
+    },
+    {
+      "exigence": "AIA-ART60",
+      "statut": "candidate",
+      "couverture_du_besoin": "besoin_hors_portee_technique",
+      "capacites_candidates": [],
+      "ce_que_les_capacites_documentent": "Rien pour cet article. Aucune des 41 capacites ne redige un plan d'essai, ne le soumet a une autorite de surveillance du marche, n'enregistre un essai dans la base UE, ni ne recueille un consentement eclaire de sujets humains.",
+      "ce_qui_manque": "Le regime reglementaire entier de l'essai en conditions reelles pre-commercialisation : plan d'essai approuve, enregistrement, consentement eclaire, supervision par des personnes qualifiees, signalement d'incident.",
+      "limites": [
+        "🔴 L'hypothese initiale (coverage-113.json, 2026-12-04) comparait cet article a l'art.72 (surveillance post-marche, deja vert) -- une analogie de surface qui ne tient pas : l'art.60 est un essai BORNE, PRE-marche, fonde sur le consentement de sujets humains, pas une surveillance continue d'un systeme deja deploye.",
+        "⬜ CAP-STATION-CAMPAGNE-REPRENABLE documente une campagne de MESURE de sorties d'IA, jamais un essai reglementaire avec sujets humains."
+      ]
+    },
+    {
+      "exigence": "AIA-ART86",
+      "statut": "candidate",
+      "couverture_du_besoin": "besoin_non_couvert",
+      "capacites_candidates": [],
+      "ce_que_les_capacites_documentent": "Rien pour cet article. CAP-EVAL-JUGE-D-ANCRAGE produit un score d'ancrage dans des documents FOURNIS -- un signal de qualite de texte, pas une explication decisionnelle -- et n'est donc pas retenue comme contribution reelle apres la sonde empirique.",
+      "ce_qui_manque": "L'explication CLAIRE ET SIGNIFICATIVE du role du systeme d'IA dans la procedure decisionnelle et des elements principaux de la decision, adressee a la PERSONNE AFFECTEE. Sonde reelle executee le 2026-12-06 (POST /v1/govern, mode post-hoc, request_id 4d8339a5-357a-435f-90db-8f1b205c9357, cout fournisseur nul) sur un cas simule de refus de credit explique au demandeur : le moteur a rendu governance.decision=ALLOW avec pour motif 'stability_score=0.915, regime=STABLE' -- c'est-a-dire qu'il a juge la QUALITE LINGUISTIQUE du texte fourni, jamais si ce texte explique reellement le role du systeme ou les elements de la decision. Preuve empirique, pas seulement un raisonnement.",
+      "limites": [
+        "🔴 Demontre empiriquement le 2026-12-06 : aucune capacite ne verifie le contenu substantiel d'une explication decisionnelle individuelle.",
+        "🔴 Toutes les capacites produisent des observations pour un operateur/auditeur/developpeur, jamais une sortie adressee a une personne affectee."
+      ]
+    },
+    {
+      "exigence": "AIA-ART43",
+      "statut": "candidate",
+      "couverture_du_besoin": "besoin_partiellement_couvert",
+      "capacites_candidates": [
+        "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+      ],
+      "ce_que_les_capacites_documentent": "Un dossier de preuves assemble, qui peut etre CITE comme piece annexe dans la documentation technique (Annexe IV) soumise a l'evaluation de conformite.",
+      "ce_qui_manque": "Le choix et la conduite de la procedure d'evaluation de la conformite elle-meme (controle interne Annexe VI, ou evaluation QMS/documentation avec organisme notifie, Annexe VII) -- un acte reserve au fournisseur et/ou a l'organisme notifie. Meme raison structurelle que AIA-ART47 et AIA-ANNEXIV-8 : un dossier NeoMundi n'est, au mieux, qu'une piece citee -- jamais l'evaluation elle-meme ni son issue.",
+      "limites": [
+        "🔴 Aucune capacite ne choisit ni ne mene une procedure d'evaluation de la conformite."
+      ]
+    },
+    {
+      "exigence": "AIA-ART47",
+      "statut": "candidate",
+      "couverture_du_besoin": "besoin_hors_portee_technique",
+      "capacites_candidates": [],
+      "ce_que_les_capacites_documentent": "Rien. Aucune capacité ne produit ni ne signe un acte d'attestation juridique au nom du fournisseur.",
+      "ce_qui_manque": "La déclaration UE de conformité elle-même (art. 47) : document écrit, lisible par machine, signé, attestant la conformité du système à la Section 2, établi et tenu à jour par le fournisseur.",
+      "limites": [
+        "🔴 Un dossier de preuves NeoMundi (CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER) peut être CITÉ comme pièce annexe d'une telle déclaration — il ne la remplace pas, ne la constitue pas, et ne signifie jamais conforme.",
+        "⚠ Même objet que AIA-ANNEXIV-8 (copie de cette même déclaration citée en annexe), même verdict."
+      ]
+    },
+    {
+      "exigence": "AIA-ART49",
+      "statut": "candidate",
+      "couverture_du_besoin": "besoin_hors_portee_technique",
+      "capacites_candidates": [],
+      "ce_que_les_capacites_documentent": "Rien. NeoMundi n'enregistre aucun système dans une base de données externe.",
+      "ce_qui_manque": "L'enregistrement effectif du fournisseur/déployeur et du système dans la base de données UE visée à l'article 71, ou au niveau national pour les systèmes de l'annexe III point 2.",
+      "limites": [
+        "🔴 Acte administratif réservé exclusivement au fournisseur, au déployeur ou à l'autorité publique concernée — aucune mesure runtime ne peut l'établir ni s'y substituer."
       ]
     }
   ],
