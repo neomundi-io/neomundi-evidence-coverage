@@ -70,14 +70,14 @@ jobs:
       ETIQUETTE: ${{ inputs.etiquette || 'latest' }}
       REFERENCE: ${{ github.workspace }}/amont/EMPREINTES.intoto.json
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
       - name: installer ORAS
-        uses: oras-project/setup-oras@v1
+        uses: oras-project/setup-oras@v2
 
       # 🔴 L ACCES EST MESURE, PAS SUPPOSE. Si le jeton de ce depot n a pas
       # recu l acces en lecture au paquet, l etape le DIT -- elle ne se tait
